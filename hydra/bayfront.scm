@@ -1,7 +1,7 @@
 ;; OS configuration for bayfront, the frontend of the compile farm.
 
 (use-modules (gnu) (guix) (sysadmin people))
-(use-service-modules base networking admin mcron ssh web cuirass)
+(use-service-modules base networking admin mcron shepherd ssh web cuirass)
 (use-package-modules admin linux ssh tls vim package-management web wget ci)
 
 (define %sysadmins
@@ -41,6 +41,38 @@
    (extra-options '("--max-jobs=5" "--cores=8"    ;we have 32 cores
                     "--cache-failures"
                     "--gc-keep-outputs" "--gc-keep-derivations"))))
+
+(define start-firewall
+  ;; Rules to throttle malicious SSH connection attempts.  This will allow at
+  ;; most 3 connections per minute from any host, and will block the host for
+  ;; another minute if this rate is exceeded.  Taken from
+  ;; <http://www.la-samhna.de/library/brutessh.html#3>.
+  #~(let ((iptables
+           (lambda (str)
+             (zero? (apply system*
+                           #$(file-append iptables
+                                          "/sbin/iptables")
+                           (string-tokenize str))))))
+      (format #t "Installing iptables SSH rules...~%")
+      (and (iptables "-A INPUT -p tcp --dport 22 -m state \
+  --state NEW -m recent --set --name SSH -j ACCEPT")
+           (iptables "-A INPUT -p tcp --dport 22 -m recent \
+  --update --seconds 60 --hitcount 4 --rttl \
+  --name SSH -j LOG --log-prefix SSH_brute_force")
+           (iptables "-A INPUT -p tcp --dport 22 -m recent \
+  --update --seconds 60 --hitcount 4 --rttl --name SSH -j DROP"))))
+
+(define firewall-service
+  ;; The "firewall".  Make it a Shepherd service because as an activation
+  ;; script it might run too early, before the Netfilter modules can be
+  ;; loaded for some reason.
+  (simple-service 'firewall shepherd-root-service-type
+                  (list (shepherd-service
+                         (provision '(firewall))
+                         (requirement '())
+                         (start #~(lambda ()
+                                    #$start-firewall))
+                         (respawn? #f)))))
 
 
 ;;;
@@ -218,6 +250,8 @@ Happy hacking!\n"))
                    (service mcron-service-type
                             (mcron-configuration
                              (jobs (list %gc-job %certbot-job))))
+
+                   firewall-service
 
                   (modify-services %base-services
                     ;; Disable substitutes altogether.
