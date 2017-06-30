@@ -1,0 +1,22 @@
+(techreport dybvig1992:syntax-case
+  (author "R. Kent Dybvig")
+  (title "Writing Hygienic Macros in Scheme with Syntax-Case")
+  (institution "Indiana Computer Science Department")
+  (number "356")
+  (month "June")
+  (year "1992")
+  (url "http://www.cs.indiana.edu/~dyb/pubs/tr356.pdf"))
+
+(article serrano2010:multitier
+  (author "Manuel Serrano and Christian Queinnec")
+  (title "A Multi-tier Semantics for Hop")
+  (journal "Higher Order Symbol. Comput.")
+  (volume "23")
+  (number "4")
+  (month "November")
+  (year "2010")
+  (issn "1388-3690")
+  (pages "409--431")
+  (url "http://dx.doi.org/10.1007/s10990-010-9061-9")
+  (publisher "Kluwer Academic Publishers")
+  (address "Hingham, MA, USA"))
