@@ -20,3 +20,70 @@
   (url "http://dx.doi.org/10.1007/s10990-010-9061-9")
   (publisher "Kluwer Academic Publishers")
   (address "Hingham, MA, USA"))
+
+(misc kiselyov2008:metascheme
+  (author "Oleg Kiselyov")
+  (year "2008")
+  (month "August")
+  (url "http://okmij.org/ftp/meta-programming/#meta-scheme")
+  (title "MetaScheme, or untyped MetaOCaml"))
+  
+(inbook wang2002:s2
+  (author "Zhenghao Wang and Richard R. Muntz")
+  (editor "Batory, Don and Consel, Charles and Taha, Walid")
+  (title "Managing Dynamic Changes in Multi-stage Program Generation Systems")
+  (booktitle "Proceedings of Generative Programming and Component Engineering (GPCE)")
+  (year "2002")
+  (month "October")
+  (publisher "Springer Berlin Heidelberg")
+  (address "Berlin, Heidelberg")
+  (pages "316--334")
+  (abstract "In a multi-stage program generation (MSPG) system, a stage-s program generates a stage-s + 1 program when the values of some variables are known. We call such variables program parameters for stage-s.")
+  (isbn "978-3-540-45821-0")
+  (doi "10.1007/3-540-45821-2_20")
+  (url "http://dx.doi.org/10.1007/3-540-45821-2_20"))
+
+(inproceedings ganz2001:macroml
+  (author "Steven E. Ganz, Amr Sabry, and Walid Taha")
+  (title "Macros As Multi-stage Computations: Type-safe, Generative, Binding Macros in MacroML")
+  (booktitle "Proceedings of the Sixth ACM SIGPLAN International Conference on Functional Programming")
+  (series "ICFP '01")
+  (year "2001")
+  (isbn "1-58113-415-0")
+  (location "Florence, Italy")
+  (pages "74--85")
+  (numpages "12")
+  (url "http://doi.acm.org/10.1145/507635.507646")
+  (doi "10.1145/507635.507646")
+  (acmid "507646")
+  (publisher "ACM")
+  (address "New York, NY, USA"))
+
+(misc courtes2017:servicecontainers
+  (author "Ludovic Courtès")
+  (title "Running system services in containers")
+  (url "https://gnu.org/s/guix/news/running-system-services-in-containers.html")
+  (month "April")
+  (year "2017"))
+;Proceedings of the ACM SIGPLAN Workshop on Partial Evaluation and Semantics-Based Program Manipulation (PEPM 1999), number NS-99-1 in BRICS Note Series, pages 4--12, San Antonio, Texas, 1999. 
+
+(inproceedings bawden1999:quasiquotation
+  (author "Alan Bawden")
+  (title "Quasiquotation in Lisp")
+  (booktitle "Proceedings of the ACM SIGPLAN Workshop on Partial
+Evaluation and Semantics-Based Program Manipulation (PEPM 1999)")
+  (pages "4--12")
+  (year "1999")
+  (editor "Olivier Danvy")
+  (address "San Antonio, Texas, USA")
+  (url "http://repository.readscheme.org/ftp/papers/pepm99/bawden.pdf"))
+
+;; http://dl.acm.org/citation.cfm?doid=2661103.2661109
+
+#|
+(defun skr-from-bibtex ()
+  "Vaguely convert the BibTeX snippets after POINT to SBibTeX."
+  (interactive)
+  (while (re-search-forward "\\([a-z_-]+\\) *= *[{\"]\\([^}\"]+\\)[}\"] *, *$" nil nil)
+    (replace-match "(\\1 \"\\2\")")))
+|#
