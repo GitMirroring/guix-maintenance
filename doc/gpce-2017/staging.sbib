@@ -8,7 +8,7 @@
   (url "http://www.cs.indiana.edu/~dyb/pubs/tr356.pdf"))
 
 (inproceedings kohlbecker1986:hygienic
-  (author "Kohlbecker, Eugene and Friedman, Daniel P. and Felleisen, Matthias and Duba, Bruce")
+  (author "Eugene Kohlbecker, Daniel P. Friedman, Matthias Felleisen, and Bruce Duba")
   (title "Hygienic Macro Expansion")
   (booktitle "Proceedings of the 1986 ACM Conference on LISP and Functional Programming")
   (series "LFP '86")
@@ -95,7 +95,7 @@ Evaluation and Semantics-Based Program Manipulation (PEPM 1999)")
   (url "http://repository.readscheme.org/ftp/papers/pepm99/bawden.pdf"))
 
 (inproceedings rhiger2012:hygienic
-  (author "Rhiger, Morten")
+  (author "Morten Rhiger")
   (title "Hygienic Quasiquotation in Scheme")
   (booktitle "Proceedings of the 2012 Annual Workshop on Scheme and Functional Programming")
   (series "Scheme '12")

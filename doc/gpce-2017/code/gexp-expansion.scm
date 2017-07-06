@@ -34,7 +34,7 @@
   #~(let ((x 2))
       #$(gen-body #~x))
 
-⇒ (let ((x0 2))
-    (let ((x1 40)) (+ x1 x0)))
+⇝ (let ((x-1bd8-0 2))
+    (let ((x-4f05-0 40)) (+ x-4f05-0 x-1bd8-0)))
 ;;!end-gexp-hygiene
 
