@@ -7,6 +7,22 @@
   (year "1992")
   (url "http://www.cs.indiana.edu/~dyb/pubs/tr356.pdf"))
 
+(inproceedings kohlbecker1986:hygienic
+  (author "Kohlbecker, Eugene and Friedman, Daniel P. and Felleisen, Matthias and Duba, Bruce")
+  (title "Hygienic Macro Expansion")
+  (booktitle "Proceedings of the 1986 ACM Conference on LISP and Functional Programming")
+  (series "LFP '86")
+  (year "1986")
+  (isbn "0-89791-200-4")
+  (location "Cambridge, Massachusetts, USA")
+  (pages "151--161")
+  (numpages "11")
+  (url "http://doi.acm.org/10.1145/319838.319859")
+  (doi "10.1145/319838.319859")
+  (acmid "319859")
+  (publisher "ACM")
+  (address "New York, NY, USA"))
+
 (article serrano2010:multitier
   (author "Manuel Serrano and Christian Queinnec")
   (title "A Multi-tier Semantics for Hop")
@@ -22,7 +38,7 @@
   (address "Hingham, MA, USA"))
 
 (misc kiselyov2008:metascheme
-  (author "Oleg Kiselyov")
+  (author "Oleg Kiselyov and Chung-chieh Shan")
   (year "2008")
   (month "August")
   (url "http://okmij.org/ftp/meta-programming/#meta-scheme")
@@ -78,7 +94,22 @@ Evaluation and Semantics-Based Program Manipulation (PEPM 1999)")
   (address "San Antonio, Texas, USA")
   (url "http://repository.readscheme.org/ftp/papers/pepm99/bawden.pdf"))
 
-;; http://dl.acm.org/citation.cfm?doid=2661103.2661109
+(inproceedings rhiger2012:hygienic
+  (author "Rhiger, Morten")
+  (title "Hygienic Quasiquotation in Scheme")
+  (booktitle "Proceedings of the 2012 Annual Workshop on Scheme and Functional Programming")
+  (series "Scheme '12")
+  (year "2012")
+  (isbn "978-1-4503-1895-2")
+  (location "Copenhagen, Denmark")
+  (pages "58--64")
+  (numpages "7")
+  (url "http://doi.acm.org/10.1145/2661103.2661109")
+  (doi "10.1145/2661103.2661109")
+  (acmid "2661109")
+  (publisher "ACM")
+  (address "New York, NY, USA")
+  (keywords "hygiene, lexical scope, program generation, quasiquotation, types"))
 
 #|
 (defun skr-from-bibtex ()
