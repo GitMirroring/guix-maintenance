@@ -3,7 +3,7 @@
                  (srfi srfi-64) (ice-9 match))
 
     ;; Spawn the VM that runs the declared OS.
-    (define marionette (make-marionette (list #$run)))
+    (define marionette (make-marionette (list #$vm)))
 
     (test-begin "basic")
     (test-assert "uname"
