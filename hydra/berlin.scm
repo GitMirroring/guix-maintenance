@@ -5,23 +5,20 @@
 (use-service-modules base networking admin mcron shepherd ssh web cuirass)
 (use-package-modules admin emacs linux ssh tls vim package-management web wget ci)
 
-(define (maintenance-file name)
-  (local-file (string-append "/root/maintenance/hydra/" name)))
-
 (define %sysadmins
   ;; The sysadmins.
   (list (sysadmin (name "ludo")
                   (full-name "Ludovic Courtès")
-                  (lsh-public-key (maintenance-file "keys/lsh/ludo.pub")))
+                  (lsh-public-key (local-file "keys/lsh/ludo.pub")))
         (sysadmin (name "rekado")
                   (full-name "Ricardo Wurmus")
-                  (lsh-public-key (maintenance-file "keys/lsh/rekado.pub")))
+                  (lsh-public-key (local-file "keys/lsh/rekado.pub")))
         (sysadmin (name "andreas")
                   (full-name "Andreas Enge")
-                  (lsh-public-key (maintenance-file "keys/lsh/andreas.pub")))
+                  (lsh-public-key (local-file "keys/lsh/andreas.pub")))
         ;; (sysadmin (name "bi-admin")
         ;;           (full-name "MDC admin")
-        ;;           (lsh-public-key (maintenance-file "keys/lsh/bi-admin.pub")))
+        ;;           (lsh-public-key (local-file "keys/lsh/bi-admin.pub")))
         ))
 
 
@@ -97,13 +94,14 @@
 
                        (mkdir #$output)
                        (chdir #$output)
-                       (symlink #$(local-file "/root/berlin-nginx.conf") "berlin.conf")
+                       (symlink #$(local-file "nginx/berlin.conf")
+                                "berlin.conf")
                        (copy-file #$(local-file
-                                     "/root/maintenance/hydra/nginx/bayfront-locations.conf")
+                                     "nginx/bayfront-locations.conf")
                                   "berlin-locations.conf")
                        (substitute* "berlin-locations.conf"
                          (("@WWWROOT@")
-                          #$(local-file "/root/maintenance/hydra/nginx/html" #:recursive? #t)))))))
+                          #$(local-file "nginx/html" #:recursive? #t)))))))
 
 (define %nginx-mime-types
   ;; Provide /etc/nginx/mime.types (and a bunch of other files.)
@@ -136,7 +134,7 @@
             ;; the 'evaluate' command of Cuirass loads it with
             ;; 'primitive-load'.
             ;; Use our own variant of Cuirass' 'examples/gnu-system.scm'.
-            (#:file . #$(local-file "/root/maintenance/hydra/cuirass-jobs.scm"))
+            (#:file . #$(local-file "cuirass-jobs.scm"))
             (#:no-compile? #t)      ;don't try to run ./bootstrap etc.
 
             (#:proc . hydra-jobs)
