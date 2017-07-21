@@ -3,7 +3,7 @@
 
 (use-modules (gnu) (guix) (sysadmin people))
 (use-service-modules base networking admin mcron shepherd ssh web cuirass)
-(use-package-modules admin emacs linux ssh tls vim package-management web wget ci)
+(use-package-modules admin certs emacs linux ssh tls vim package-management web wget ci)
 
 (define %sysadmins
   ;; The sysadmins.
@@ -219,7 +219,7 @@ Happy hacking!\n"))
                %base-user-accounts))
 
   (packages (cons* certbot emacs wget iptables
-                   jnettop lm-sensors openssh
+                   jnettop lm-sensors openssh nss-certs
                    %base-packages))
 
   (services (cons*
