@@ -249,7 +249,7 @@ Happy hacking!\n"))
                        (cache "/var/cache/guix/publish")
                        (ttl (* 45 24 3600))
                        (compression-level 9)
-                       (workers 8)))
+                       (workers 6)))
 
              (nginx-service #:config-file
                             (file-append %nginx-config
