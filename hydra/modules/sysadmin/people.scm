@@ -1,6 +1,6 @@
 ;;; GNU Guix system administration tools.
 ;;;
-;;; Copyright © 2016 Ludovic Courtès <ludo@gnu.org>
+;;; Copyright © 2016, 2017 Ludovic Courtès <ludo@gnu.org>
 ;;;
 ;;; This program is free software: you can redistribute it and/or modify
 ;;; it under the terms of the GNU General Public License as published by
@@ -20,7 +20,7 @@
   #:use-module (guix records)
   #:use-module (gnu services)
   #:use-module (gnu system shadow)
-  #:use-module (gnu packages ssh)
+  #:use-module (gnu services ssh)
   #:use-module (gnu packages base)
   #:use-module (ice-9 match)
   #:export (sysadmin?
@@ -37,7 +37,7 @@
   sysadmin?
   (name            sysadmin-name)
   (full-name       sysadmin-full-name)
-  (lsh-public-key  sysadmin-lsh-public-key)
+  (ssh-public-key  sysadmin-ssh-public-key)
   (restricted?     sysadmin-restricted? (default #f)))
 
 (define (sysadmin->account sysadmin)
@@ -53,37 +53,10 @@
                                 '("wheel" "kvm"))) ;sudoer
       (home-directory (string-append "/home/" name))))))
 
-(define (sysadmin-lsh-authorization sysadmin)
-  "Return a gexp that invokes 'lsh-authorize' for SYSADMIN."
-  (match sysadmin
-    (($ <sysadmin> name _ public-key)
-     #~(begin
-         (match (primitive-fork)
-           (0
-            (dynamic-wind
-              (const #t)
-              (lambda ()
-                (let* ((pw   (getpw #$name))
-                       (uid  (passwd:uid pw))
-                       (gid  (passwd:gid pw))
-                       (home (passwd:dir pw)))
-                  (setgroups #())
-                  (setgid gid)
-                  (setuid uid)
-
-                  ;; 'lsh-authorize' is a shell script so set up a couple of
-                  ;; environment variables.
-                  (setenv "HOME" home)
-                  (setenv "PATH" (string-append #$coreutils "/bin"))
-
-                  (format #t "registering lsh key for '~a' (UID ~a)...~%"
-                          #$name (getuid))
-                  (system* (string-append #$lsh "/bin/lsh-authorize")
-                           #$public-key)))
-              (lambda ()
-                (primitive-exit 0))))
-           (pid
-            (waitpid pid)))))))
+(define (sysadmin->authorized-key sysadmin)
+  "Return an authorized key tuple for SYSADMIN."
+  (list (sysadmin-name sysadmin)
+        (sysadmin-ssh-public-key sysadmin)))
 
 (define sysadmin-service-type
   ;; The service that initializes sysadmin accounts.
@@ -92,11 +65,9 @@
    (extensions (list (service-extension account-service-type
                                         (lambda (lst)
                                           (map sysadmin->account lst)))
-                     (service-extension activation-service-type
+                     (service-extension openssh-service-type
                                         (lambda (lst)
-                                          #~(begin
-                                              (use-modules (ice-9 match))
-                                              #$@(map sysadmin-lsh-authorization
-                                                      lst))))))))
+                                          (map sysadmin->authorized-key
+                                               lst)))))))
 
 ;;; people.scm ends here

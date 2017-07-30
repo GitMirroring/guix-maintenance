@@ -1,5 +1,5 @@
 ;; GuixSD configuration file for the build machines.
-;; Copyright © 2016 Ludovic Courtès <ludo@gnu.org>
+;; Copyright © 2016, 2017 Ludovic Courtès <ludo@gnu.org>
 ;; Released under the GNU GPLv3 or any later version.
 
 (use-modules (sysadmin people)
@@ -10,12 +10,12 @@
   ;; The fine folks!
   (list (sysadmin (name "ludo")
                   (full-name "Ludovic Courtès")
-                  (lsh-public-key (local-file "keys/lsh/ludo.pub")))
+                  (ssh-public-key (local-file "keys/ssh/ludo.pub")))
         (sysadmin (name "hydra")                  ;fake sysadmin
                   (full-name "Hydra User")
                   (restricted? #t)
-                  (lsh-public-key
-                   (local-file "keys/lsh/hydra.gnu.org.pub")))))
+                  (ssh-public-key
+                   (local-file "keys/ssh/hydra.gnu.org.pub")))))
 
 (define %authorized-guix-keys
   ;; List of authorized 'guix archive' keys.

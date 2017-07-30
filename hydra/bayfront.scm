@@ -8,13 +8,13 @@
   ;; The sysadmins.
   (list (sysadmin (name "ludo")
                   (full-name "Ludovic Courtès")
-                  (lsh-public-key (local-file "keys/lsh/ludo.pub")))
+                  (ssh-public-key (local-file "keys/ssh/ludo.pub")))
         (sysadmin (name "andreas")
                   (full-name "Andreas Enge")
-                  (lsh-public-key (local-file "keys/lsh/andreas.pub")))
+                  (ssh-public-key (local-file "keys/ssh/andreas.pub")))
         (sysadmin (name "rekado")
                   (full-name "Ricardo Wurmus")
-                  (lsh-public-key (local-file "keys/lsh/rekado.pub")))))
+                  (ssh-public-key (local-file "keys/ssh/rekado.pub")))))
 
 
 (define %gc-job
@@ -215,7 +215,7 @@ Happy hacking!\n"))
                     ;; Don't repeat #:gateway and #:name-servers.
                     )
 
-                   (lsh-service #:port-number 22)
+                   (service openssh-service-type)
 
                    ;; The Web service.
                    (service guix-publish-service-type

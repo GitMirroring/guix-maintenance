@@ -4,22 +4,22 @@
 (use-modules (gnu) (guix) (sysadmin people))
 (use-service-modules base networking admin mcron shepherd ssh web cuirass)
 (use-package-modules admin certs emacs linux ssh tls vim package-management
-                     web wget ci version-control)
+                     web wget ci)
 
 (define %sysadmins
   ;; The sysadmins.
   (list (sysadmin (name "ludo")
                   (full-name "Ludovic Courtès")
-                  (lsh-public-key (local-file "keys/lsh/ludo.pub")))
+                  (ssh-public-key (local-file "keys/ssh/ludo.pub")))
         (sysadmin (name "rekado")
                   (full-name "Ricardo Wurmus")
-                  (lsh-public-key (local-file "keys/lsh/rekado.pub")))
+                  (ssh-public-key (local-file "keys/ssh/rekado.pub")))
         (sysadmin (name "andreas")
                   (full-name "Andreas Enge")
-                  (lsh-public-key (local-file "keys/lsh/andreas.pub")))
+                  (ssh-public-key (local-file "keys/ssh/andreas.pub")))
         ;; (sysadmin (name "bi-admin")
         ;;           (full-name "MDC admin")
-        ;;           (lsh-public-key (local-file "keys/lsh/bi-admin.pub")))
+        ;;           (ssh-public-key (local-file "keys/ssh/bi-admin.pub")))
         ))
 
 
@@ -235,7 +235,7 @@ Happy hacking!\n"))
                                         "141.80.181.40"
                                         #:netmask "255.255.255.0"
                                         #:gateway "141.80.181.1")
-             (lsh-service #:port-number 22)
+             (service openssh-service-type)
 
              ;; Allow login over serial console.
              (agetty-service (agetty-configuration

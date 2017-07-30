@@ -1,6 +1,6 @@
 ;;; GNU Guix system administration tools.
 ;;;
-;;; Copyright © 2016 Ludovic Courtès <ludo@gnu.org>
+;;; Copyright © 2016, 2017 Ludovic Courtès <ludo@gnu.org>
 ;;;
 ;;; This program is free software: you can redistribute it and/or modify
 ;;; it under the terms of the GNU General Public License as published by
@@ -54,7 +54,7 @@ HOST-NAME and accessibly by SYSADMINS, with the given AUTHORIZED-GUIX-KEYS."
                         %base-file-systems))
 
     (services (cons* (service sysadmin-service-type sysadmins)
-                     (lsh-service)
+                     (service openssh-service-type)
                      (dhcp-client-service)
                      (mcron-service (list gc-job))
                      (modify-services %base-services
