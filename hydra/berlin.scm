@@ -235,6 +235,9 @@ Happy hacking!\n"))
                                         "141.80.181.40"
                                         #:netmask "255.255.255.0"
                                         #:gateway "141.80.181.1")
+             (static-networking-service "enp0s8"
+                                        "192.168.0.1"
+                                        #:netmask "255.255.255.0")
              (service openssh-service-type)
 
              ;; Allow login over serial console.
