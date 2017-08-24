@@ -107,7 +107,11 @@ the given AUTHORIZED-GUIX-KEYS."
                  %base-user-accounts))
 
     (packages (cons* openssh %base-packages))
-    (services (cons* (agetty-service (agetty-configuration
+    (services (cons* (simple-service 'guile-load-path-in-global-env
+                                     session-environment-service-type
+                                     `(("GUILE_LOAD_PATH"
+                                        . ,(file-append guile-2.2 "/share/guile/site/2.2"))))
+                     (agetty-service (agetty-configuration
                                       (tty "ttyS1")
                                       (baud-rate "9600")))
                      (static-networking-service "enp0s8"
