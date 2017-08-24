@@ -24,7 +24,6 @@
   #:use-module (gnu services networking)
   #:use-module (guix gexp)
   #:use-module (sysadmin people)
-  #:use-module (gnu packages guile)
   #:use-module (gnu packages ssh)
   #:export (build-machine-os
             berlin-build-machine-os))
@@ -111,7 +110,7 @@ the given AUTHORIZED-GUIX-KEYS."
     (services (cons* (simple-service 'guile-load-path-in-global-env
                                      session-environment-service-type
                                      `(("GUILE_LOAD_PATH"
-                                        . ,(file-append guile-2.2 "/share/guile/site/2.2"))))
+                                        . "/run/current-system/profile/share/guile/site/2.2")))
                      (agetty-service (agetty-configuration
                                       (tty "ttyS1")
                                       (baud-rate "9600")))
