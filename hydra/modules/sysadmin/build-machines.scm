@@ -24,7 +24,7 @@
   #:use-module (gnu services networking)
   #:use-module (guix gexp)
   #:use-module (sysadmin people)
-  #:use-module (guix packages ssh)
+  #:use-module (gnu packages ssh)
   #:export (build-machine-os
             berlin-build-machine-os))
 
