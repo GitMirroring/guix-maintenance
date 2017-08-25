@@ -1,0 +1,15 @@
+Minutes of the Solidary Administrative Council meeting of 2016-11-11
+
+
+Present: Ludovic Courtès, Andreas Enge, Mathieu Lirzin, Cyril Roelandt
+
+
+1) Hosting of Bayfront, the server replacing Hydra
+
+It is unanimously decided to have the server hosted by Aquilenet, for a price
+of 75€ per month, with November 2016 being paid proportionally. The hosting
+fees will in a first time be advanced by Guix Europe, but ultimately be
+billed to the FSF, which will reimburse them from the funds of the donation
+campaign. Possible losses resulting from the exchange rate or banking fees
+will be borne by Guix Europe.
+
