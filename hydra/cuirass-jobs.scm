@@ -212,14 +212,19 @@ valid."
                   (case subset
                     ((all)
                      ;; Build everything, including replacements.
-                     (let ((pkgs (fold-packages
-                                  (lambda (package result)
-                                    (if (package-replacement package)
-                                        (cons* package
-                                               (package-replacement package)
-                                               result)
-                                        (cons package result)))
-                                  '())))
+                     ;; XXX: If a replacement is also exported, it ends up
+                     ;; twice in our list, so we delete duplicates to work
+                     ;; around <http://bugs.gnu.org/28094>.
+                     (let ((pkgs (delete-duplicates
+                                  (fold-packages
+                                   (lambda (package result)
+                                     (if (package-replacement package)
+                                         (cons* package
+                                                (package-replacement package)
+                                                result)
+                                         (cons package result)))
+                                   '())
+                                  eq?)))
                        (append (filter-map (lambda (pkg)
                                              (and (not (string=? "wine" (package-name pkg)))
                                                   (package->job store pkg system)))
