@@ -110,7 +110,10 @@ the given AUTHORIZED-GUIX-KEYS."
     (services (cons* (simple-service 'guile-load-path-in-global-env
                                      session-environment-service-type
                                      `(("GUILE_LOAD_PATH"
-                                        . "/run/current-system/profile/share/guile/site/2.2")))
+                                        . "/run/current-system/profile/share/guile/site/2.2")
+                                       ("GUILE_LOAD_COMPILED_PATH"
+                                        . ,(string-append "/run/current-system/profile/lib/guile/2.2/site-ccache:"
+                                                          "/run/current-system/profile/share/guile/site/2.2"))))
                      (agetty-service (agetty-configuration
                                       (tty "ttyS1")
                                       (baud-rate "9600")))
