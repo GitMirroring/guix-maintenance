@@ -226,9 +226,11 @@ Happy hacking!\n"))
                              (compression-level 9)
                              (workers 8)))
 
-                   (nginx-service #:config-file
-                                  (file-append %nginx-config
-                                               "/bayfront.conf"))
+                   (service nginx-service-type
+                            (nginx-configuration
+                             (file
+                              (file-append %nginx-config "/bayfront.conf"))))
+
                    %nginx-mime-types
                    %nginx-cache-activation
 
