@@ -96,10 +96,24 @@
 
 (let ((latex (find-engine 'latex)))
    (engine-custom-set! latex 'documentclass
-		       "\\documentclass[sigplan, anonymous, review]{acmart}")
+		       "\\documentclass[sigplan]{acmart}")
 
    (engine-custom-set! latex 'maketitle #f)
-   
+
+   (markup-writer '&latex-author latex
+      :action (lambda (n e)
+		 (let ((body (markup-body n)))
+		    (for-each (lambda (a)
+		    	         (display "\\author{")
+				 (output (markup-option a :name) e)
+				 (display "}\n\\affiliation{\n")
+				 (display "  \\institution{")
+				 (output (markup-option a :affiliation) e)
+				 (display "}\n  \\streetaddress{")
+				 (output (markup-option a :address) e)
+				 (display "}}\n"))
+			      (if (pair? body) body (list body))))))
+
    (markup-writer '&acm-category latex
       :options '(:index :section :subsection)
       :action (lambda (n e)
@@ -151,6 +165,9 @@
 
 
 (document :title [Code Staging in GNU Guix]
+   :author (list (author :name "Ludovic Courtès"
+		    :affiliation "Inria"
+		    :address (list "Bordeaux, France")))
    
    (acmart-abstract
    
