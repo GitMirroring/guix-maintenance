@@ -147,6 +147,35 @@ Evaluation and Semantics-Based Program Manipulation (PEPM 1999)")
   (keywords "code generation, domain-specific languages, generative programming, high-performance computing, staging"))
 
 
+(article madhavapeddy2013:unikernels
+ (author "Anil Madhavapeddy and David J. Scott")
+ (title "Unikernels: Rise of the Virtual Library Operating System")
+ (journal "Queue")
+ (issue_date "November 2013")
+ (volume "11")
+ (number "11")
+ (month "December")
+ (year "2013")
+ (issn "1542-7730")
+ (pages "30:30--30:44")
+ (articleno "30")
+ (numpages "15")
+ (url "http://doi.acm.org/10.1145/2557963.2566628")
+ (doi "10.1145/2557963.2566628")
+ (acmid "2566628")
+ (publisher "ACM")
+ (address "New York, NY, USA"))
+
+#|
+@MISC{Gazagnaire10statically-typedvalue,
+    (author "Thomas Gazagnaire and Anil Madhavapeddy")
+    (title " Statically-typed value persistence for ML")
+    (booktitle "1st Workshop on Generative Technologies")
+    (month "March")
+    year = {2010}
+}
+|#
+
 #|
 (defun skr-from-bibtex ()
   "Vaguely convert the BibTeX snippets after POINT to SBibTeX."
