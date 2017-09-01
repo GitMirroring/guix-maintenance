@@ -42,6 +42,11 @@
 (define (=>)
   (symbol "=>"))
   
+;; XXX: Terrible hack to turn hyphens into hyphenation points in 'tt'.
+(set! (@@ (skribilo engine latex) latex-tt-encoding)
+      `((#\- "-\\-")
+        ,@(@@ (skribilo engine latex) latex-tt-encoding)))
+
 (define %guix-keywords
   (append (map (lambda (x) (cons x '&source-keyword))
 		  '(set! if let let* letrec quote cond case else begin do lambda
