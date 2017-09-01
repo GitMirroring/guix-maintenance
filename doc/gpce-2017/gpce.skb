@@ -303,7 +303,7 @@ definitions in Nix can embed Bash or Perl snippets to refine build
 steps, Guix package definitions instead embed Scheme code.
 Consequently, we have two strata of Scheme code: the ,(emph [host code]),
 which provides the package definition, and the ,(emph [build code]), which is
-staged for later execution by the build daemon.)
+staged for later execution by the build daemon.])
       (p [This paper focuses on code staging in Guix.  Our contribution
 is twofold: we present G-expressions (or “gexps”), a new code staging
 mechanism implemented through mere syntactic extensions of the Scheme
