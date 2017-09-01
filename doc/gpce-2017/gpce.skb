@@ -89,9 +89,13 @@
 				    "\\DeclareUnicodeCharacter{2026}{\\textrm{\\ldots}}\n"
 
 				    "\
-\\acmConference[GPCE'17]{International Conference on Generative Programming: Concepts \\& Experience}{October 2017}{Vancouver, Canada}
+% \\setcopyright{ACMUNKNOWN}
+% \\acmPrice{15.00}
+\\acmDOI{10.1145/3136040.3136045}
 \\acmYear{2017}
 \\copyrightyear{2017}
+% \acmISBN{978-1-4503-5524-7/17/10}
+\\acmConference[GPCE'17]{16th ACM SIGPLAN International Conference on Generative Programming: Concepts and Experiences}{October 23--24, 2017}{Vancouver, Canada}
 
 \\let\\oldthing\\footnotetextcopyrightpermission
 \\renewcommand\\footnotetextcopyrightpermission[1]{\\oldthing{
@@ -128,7 +132,7 @@
 				 (display "}\n\\affiliation{\n")
 				 (display "  \\institution{")
 				 (output (markup-option a :affiliation) e)
-				 (display "}\n  \\streetaddress{")
+				 (display "}\n  \\city{")
 				 (output (markup-option a :address) e)
 				 (display "}}\n"))
 			      (if (pair? body) body (list body))))))
