@@ -256,7 +256,7 @@ Happy hacking!\n"))
 
              (service nginx-service-type
                       (nginx-configuration
-                       (config-file
+                       (file
                         (file-append %nginx-config "/berlin.conf"))))
 
              %nginx-mime-types
