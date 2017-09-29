@@ -254,9 +254,11 @@ Happy hacking!\n"))
                        (compression-level 9)
                        (workers 6)))
 
-             (nginx-service #:config-file
-                            (file-append %nginx-config
-                                         "/berlin.conf"))
+             (service nginx-service-type
+                      (nginx-configuration
+                       (config-file
+                        (file-append %nginx-config "/berlin.conf"))))
+
              %nginx-mime-types
              %nginx-cache-activation
 
