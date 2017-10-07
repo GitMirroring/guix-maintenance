@@ -220,7 +220,7 @@ Happy hacking!\n"))
                %base-user-accounts))
 
   (packages (cons* certbot emacs wget iptables
-                   jnettop lm-sensors openssh
+                   jnettop openssh
                    ;; This is needed to set GIT_SSL_CAINFO allowing
                    ;; Cuirass to fetch sources via HTTPS.
                    nss-certs
