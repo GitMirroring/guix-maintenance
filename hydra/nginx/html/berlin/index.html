@@ -1,0 +1,27 @@
+<html>
+  <head>
+    <title>GNU&nbsp;Guix Substitute Server</title>
+    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+    <meta name="keywords" content="GNU Guix, substitutes">
+  </head>
+
+  <body>
+    <h1>GNU&nbsp;Guix Substitute Server</h1>
+
+    <p>
+      Welcome!  This is <tt>berlin.guixsd.org</tt>, a
+      <a href="https://www.gnu.org/software/guix/">GNU&nbsp;Guix</a>
+      <a href="https://www.gnu.org/software/guix/manual/html_node/Substitutes.html">substitute</a>
+      server hosted at the <a href="https://mdc-berlin.de">Max Delbrück Center for Molecular Medicine in the Helmholtz Association (MDC)</a> in Berlin, Germany.
+    </p>
+    <p>
+      To use it, follow these steps:
+    </p>
+    <ul>
+      <li>Download the <a href="berlin.guixsd.org-export.pub">public key</a>.</li>
+      <li>Authorize the key by running <tt>guix archive --authorize &lt; berlin.guixsd.org-export.pub</tt> as the root user.</li>
+      <li>Run <tt>guix-daemon</tt> or other <tt>guix</tt> commands
+      with <tt>--substitute-urls=https://berlin.guixsd.org</tt>.</li>
+    </ul>
+  </body>
+</html>

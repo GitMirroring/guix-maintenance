@@ -102,7 +102,7 @@
                                   "berlin-locations.conf")
                        (substitute* "berlin-locations.conf"
                          (("@WWWROOT@")
-                          #$(local-file "nginx/html" #:recursive? #t)))))))
+                          #$(local-file "nginx/html/berlin" #:recursive? #t)))))))
 
 (define %nginx-mime-types
   ;; Provide /etc/nginx/mime.types (and a bunch of other files.)
