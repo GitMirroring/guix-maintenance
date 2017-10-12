@@ -16,11 +16,7 @@
                   (ssh-public-key (local-file "keys/ssh/rekado.pub")))
         (sysadmin (name "andreas")
                   (full-name "Andreas Enge")
-                  (ssh-public-key (local-file "keys/ssh/andreas.pub")))
-        ;; (sysadmin (name "bi-admin")
-        ;;           (full-name "MDC admin")
-        ;;           (ssh-public-key (local-file "keys/ssh/bi-admin.pub")))
-        ))
+                  (ssh-public-key (local-file "keys/ssh/andreas.pub")))))
 
 
 (define %gc-job
