@@ -4,7 +4,7 @@
 (use-modules (gnu) (guix) (sysadmin people))
 (use-service-modules base networking admin mcron shepherd ssh web cuirass)
 (use-package-modules admin certs emacs linux ssh tls vim package-management
-                     web wget ci)
+                     web wget ci rsync)
 
 (define %sysadmins
   ;; The sysadmins.
@@ -216,7 +216,7 @@ Happy hacking!\n"))
                %base-user-accounts))
 
   (packages (cons* certbot emacs wget iptables
-                   jnettop openssh
+                   jnettop openssh rsync
                    ;; This is needed to set GIT_SSL_CAINFO allowing
                    ;; Cuirass to fetch sources via HTTPS.
                    nss-certs
