@@ -47,6 +47,7 @@
       (user "hydra")
       (system "x86_64-linux")
       (host-key key)
+      (compression "no")
       (speed 2)
       (parallel-builds 2)))))
 
