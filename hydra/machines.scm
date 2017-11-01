@@ -54,7 +54,6 @@
 (define redhill
   (build-machine
     (name "redhill.guixsd.org")
-    (port 9023)
     (user "hydra")
     (system "armhf-linux")
     (private-key %openssh-private-key)
@@ -129,7 +128,7 @@
       ;; librenote-mips64el    ; dead fan
       hydra-slave0
 
-      ;; redhill   ; networking issue
+      redhill
 
       hydra-slave1
       hydra-slave2
