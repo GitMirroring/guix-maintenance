@@ -89,9 +89,11 @@ the given AUTHORIZED-GUIX-KEYS."
               (apply base-initrd fs
                      #:extra-modules (list "sata_nv")
                      args)))
-    (bootloader (grub-configuration (device "/dev/sda")
-                                    (terminal-inputs '(serial))
-                                    (terminal-outputs '(serial))))
+    (bootloader (bootloader-configuration
+                 (bootloader grub-bootloader)
+                 (target "/dev/sda")
+                 (terminal-inputs '(serial))
+                 (terminal-outputs '(serial))))
     (file-systems (cons (file-system
                           (device "my-root")
                           (title 'label)
