@@ -1,8 +1,8 @@
 ;; Install this file as /etc/guix/machines.scm on berlin.guixsd.org
 (use-modules (ice-9 match))
 
-;; These are all hosted at the MDC in rack A2.  They are only
-;; accessible through berlin.guixsd.org, which is used as a gateway.
+;; These are all hosted at the MDC in rack A4.  They are connected to
+;; a dedicated VLAN and can only be accessed from berlin.guixsd.org.
 (define hosts
   '(("192.168.0.2"
      "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIOTaTAJNxFbPQTXjGiQ0+taDGJCirxOTe3vK++jxHTtR")
