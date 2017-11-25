@@ -120,9 +120,9 @@ the given AUTHORIZED-GUIX-KEYS."
                                       (tty "ttyS1")
                                       (baud-rate "9600")))
                      (static-networking-service "enp0s8"
-                                                (format #f "192.168.0.~d" id)
-                                                #:netmask "255.255.255.0"
-                                                #:gateway "192.168.0.1")
+                                                (format #f "141.80.167.~d" (+ 131 id))
+                                                #:netmask "255.255.255.192"
+                                                #:gateway "141.80.167.129")
                      (mcron-service (list gc-job))
                      (service sysadmin-service-type sysadmins)
                      (service openssh-service-type)
