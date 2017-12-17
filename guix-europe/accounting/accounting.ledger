@@ -92,3 +92,19 @@
    Assets:Bank                     €10
    Income:Membership
 
+2017-11-14 * Membership fee
+   Assets:Bank                     €10
+   Income:Membership
+
+2017-11-21 * Reimbursement by FSF for hosting fees from November 2016 to October 2017
+   Assets:Bank                     €875
+   Income:Hosting
+
+2017-11-21 * Reimbursement by FSF for external hard disk for Redhill
+   Assets:Bank                     €55.90
+   Income:Purchases
+
+2017-10-15 * Hosting Aquilenet November 2017
+   Assets:Bank                     €-95
+   Expenses:Hosting
+
