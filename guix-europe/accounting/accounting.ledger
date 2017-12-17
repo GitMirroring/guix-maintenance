@@ -60,9 +60,13 @@
    Assets:Bank                     €10
    Income:Membership
 
-2017-05-02 * Membership fee for Aquilenet and hosting November 2016 to April 2017
-   Assets:Bank                     €-445
+2017-05-02 * Hosting Aquilenet from November 2016 to April 2017
+   Assets:Bank                     €-425
    Expenses:Hosting
+
+2017-05-02 * Membership fee Aquilenet
+   Assets:Bank                     €-20
+   Expenses:Membership
 
 2017-05-07 * Hosting Aquilenet May 2017
    Assets:Bank                     €-75
@@ -105,6 +109,11 @@
    Income:Purchases
 
 2017-10-15 * Hosting Aquilenet November 2017
-   Assets:Bank                     €-95
+   Assets:Bank                     €-75
    Expenses:Hosting
+
+2017-10-15 * Membership fee Aquilenet
+   Assets:Bank                     €-20
+   Expenses:Membership
+
 
