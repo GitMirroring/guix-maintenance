@@ -37,6 +37,7 @@
    (authorized-keys '())
    (max-silent-time 7200)
    (timeout (* 4 max-silent-time))
+   (log-compression 'gzip)               ;be friendly to 'guix publish' users
 
    (extra-options '("--max-jobs=5" "--cores=8"    ;we have 32 cores
                     "--cache-failures"
