@@ -81,5 +81,19 @@
   (build-machine (inherit machine)
    (system "i686-linux")))
 
+(define overdrive1
+  ;; The SoftIron OverDrive 1000 donated by ARM:
+  ;; <https://softiron.com/development-tools/overdrive-1000/>.
+  (build-machine
+   ;; 91.160.117.201 or 2a01:e0a:1d:7270:af76:b9b:ca24:c465
+   (name "overdrive1.guixsd.org")
+   (port 52522)
+   (user "hydra")
+   (system "aarch64-linux")
+   (host-key
+    "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIPf2f93c90oi9s9qGVGWC3sDgG7kEBvIEwR021NsfG+z root@overdrive")
+   (parallel-builds 2)))
+
 (let ((x86_64 (map template-x86_64 hosts)))
-  (append x86_64 (map x86_64->i686 x86_64)))
+  (cons overdrive1
+        (append x86_64 (map x86_64->i686 x86_64))))
