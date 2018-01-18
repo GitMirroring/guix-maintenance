@@ -240,4 +240,4 @@ valid."
                              (cross-jobs system)))
                     (else
                      (error "unknown subset" subset))))
-                '("x86_64-linux" "i686-linux"))))
+                '("x86_64-linux" "i686-linux" "aarch64-linux"))))
