@@ -1,10 +1,10 @@
 ;; OS configuration for "berlin", the frontend of the compile farm
 ;; hosted at the MDC.
 
-(use-modules (gnu) (guix) (sysadmin people))
-(use-service-modules base networking admin mcron shepherd ssh web cuirass)
-(use-package-modules admin certs emacs linux ssh tls vim
-		     package-management web wget ci rsync)
+(use-modules (gnu) (guix) (sysadmin services) (sysadmin people))
+(use-service-modules base networking admin shepherd)
+(use-package-modules admin certs emacs linux ssh tls vim package-management
+                     web wget ci rsync)
 
 (define %sysadmins
   ;; The sysadmins.
@@ -17,69 +17,6 @@
         (sysadmin (name "andreas")
                   (full-name "Andreas Enge")
                   (ssh-public-key (local-file "keys/ssh/andreas.pub")))))
-
-
-(define %gc-job
-  ;; The garbage collection mcron job, once per day.
-  #~(job '(next-hour '(4))
-         (string-append #$guix "/bin/guix gc -F80G")))
-
-(define %certbot-job
-  ;; Attempt to renew the Let's Encrypt certificate twice a week.
-  #~(job (lambda (now)
-           (next-day-from (next-hour-from now '(3))
-                          '(2 5)))
-         (string-append #$certbot "/bin/certbot renew")))
-
-(define %guix-daemon-config
-  (guix-configuration
-   ;; Disable substitutes altogether.
-   (use-substitutes? #f)
-   (substitute-urls '())
-   (authorized-keys '())
-   (max-silent-time 7200)
-   (timeout (* 4 max-silent-time))
-
-   (extra-options '("--max-jobs=5" "--cores=4" ;we have 8 cores
-                    "--cache-failures"
-                    "--gc-keep-outputs" "--gc-keep-derivations"))))
-
-(define start-firewall
-  ;; Rules to throttle malicious SSH connection attempts.  This will allow at
-  ;; most 3 connections per minute from any host, and will block the host for
-  ;; another minute if this rate is exceeded.  Taken from
-  ;; <http://www.la-samhna.de/library/brutessh.html#3>.
-  #~(let ((iptables
-           (lambda (str)
-             (zero? (apply system*
-                           #$(file-append iptables
-                                          "/sbin/iptables")
-                           (string-tokenize str))))))
-      (format #t "Installing iptables SSH rules...~%")
-      (and (iptables "-A INPUT -p tcp --dport 22 -m state \
-  --state NEW -m recent --set --name SSH -j ACCEPT")
-           (iptables "-A INPUT -p tcp --dport 22 -m recent \
-  --update --seconds 60 --hitcount 4 --rttl \
-  --name SSH -j LOG --log-prefix SSH_brute_force")
-           (iptables "-A INPUT -p tcp --dport 22 -m recent \
-  --update --seconds 60 --hitcount 4 --rttl --name SSH -j DROP"))))
-
-(define firewall-service
-  ;; The "firewall".  Make it a Shepherd service because as an activation
-  ;; script it might run too early, before the Netfilter modules can be
-  ;; loaded for some reason.
-  (simple-service 'firewall shepherd-root-service-type
-                  (list (shepherd-service
-                         (provision '(firewall))
-                         (requirement '())
-                         (start #~(lambda ()
-                                    #$start-firewall))
-                         (respawn? #f)))))
-
-
-;;;
-;;; NGINX.
-;;;
 
 (define %nginx-config
   ;; Our nginx configuration directory.  It expects 'guix publish' to be
@@ -100,43 +37,6 @@
                          (("@WWWROOT@")
                           #$(local-file "nginx/html/berlin" #:recursive? #t)))))))
 
-(define %nginx-mime-types
-  ;; Provide /etc/nginx/mime.types (and a bunch of other files.)
-  (simple-service 'nginx-mime.types
-                  etc-service-type
-                  `(("nginx" ,(file-append nginx "/share/nginx/conf")))))
-
-(define %nginx-cache-activation
-  ;; Make sure /var/cache/nginx exists on the first run.
-  (simple-service 'nginx-/var/cache/nginx
-                  activation-service-type
-                  (with-imported-modules '((guix build utils))
-                    #~(begin
-                        (use-modules (guix build utils))
-                        (mkdir-p "/var/cache/nginx")))))
-
-
-;;;
-;;; Cuirass.
-;;;
-
-(define %cuirass-specs
-  ;; Cuirass specifications to build Guix.
-  #~(list `((#:name . "guix")
-            ;; FIXME: The campus firewall blocks access to git://
-            (#:url . "https://git.savannah.gnu.org/git/guix.git")
-            (#:load-path . ".")
-
-            ;; FIXME: Currently this must be an absolute file name because
-            ;; the 'evaluate' command of Cuirass loads it with
-            ;; 'primitive-load'.
-            ;; Use our own variant of Cuirass' 'examples/gnu-system.scm'.
-            (#:file . #$(local-file "cuirass-jobs.scm"))
-            (#:no-compile? #t)      ;don't try to run ./bootstrap etc.
-
-            (#:proc . hydra-jobs)
-            (#:arguments (subset . "all"))
-            (#:branch . "master"))))
 
 
 ;;;
@@ -224,8 +124,6 @@ Happy hacking!\n"))
                    %base-packages))
 
   (services (cons*
-             (service sysadmin-service-type %sysadmins)
-
              ;; Connection to the DMZ for public access
              (static-networking-service "eno1"
                                         "141.80.181.40"
@@ -241,34 +139,11 @@ Happy hacking!\n"))
              (static-networking-service "enp4s0f1"
                                         "192.168.168.2"
                                         #:netmask "255.255.255.0")
-             (service openssh-service-type)
 
              ;; Allow login over serial console.
              (agetty-service (agetty-configuration
                               (tty "ttyS0")
                               (baud-rate "115200")))
-
-             ;; The Web service.
-             (service guix-publish-service-type
-                      (guix-publish-configuration
-                       (port 3000)
-                       (cache "/var/cache/guix/publish")
-                       (ttl (* 45 24 3600))
-                       (compression-level 9)
-                       (workers 6)))
-
-             (service nginx-service-type
-                      (nginx-configuration
-                       (file
-                        (file-append %nginx-config "/berlin.conf"))))
-
-             %nginx-mime-types
-             %nginx-cache-activation
-
-             (service cuirass-service-type
-                      (cuirass-configuration
-                       (interval (* 5 60))
-                       (specifications %cuirass-specs)))
 
              ;; Make SSH and HTTP/HTTPS available over Tor.
              (tor-hidden-service "http"
@@ -277,18 +152,7 @@ Happy hacking!\n"))
                                    (443 "127.0.0.1:443")))
              (tor-service)
 
-             ;; Cron and log rotation.
-             (service rottlog-service-type (rottlog-configuration))
-             (service mcron-service-type
-                      (mcron-configuration
-                       (jobs (list %gc-job %certbot-job))))
-
-             firewall-service
-
-             (modify-services %base-services
-               ;; Disable substitutes altogether.
-               (guix-service-type config => %guix-daemon-config)
-               (login-service-type
-                config => (login-configuration
-                           (inherit config)
-                           (motd %motd)))))))
+             (frontend-services %sysadmins
+                                #:motd %motd
+                                #:nginx-config-file
+                                (file-append %nginx-config "/berlin.conf")))))
