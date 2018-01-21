@@ -108,34 +108,34 @@
    Assets:Bank                     €55.90
    Income:Purchases
 
-2017-10-15 * Hosting Aquilenet November 2017
+2017-11-30 * Hosting Aquilenet November 2017
    Assets:Bank                     €-75
    Expenses:Hosting
 
-2017-10-15 * Membership fee Aquilenet
+2017-11-30 * Membership fee Aquilenet
    Assets:Bank                     €-20
    Expenses:Membership
 
-2017-12-18 Overdrive 1000 machines
+2017-12-18 * Overdrive 1000 machines
    Assets:Stock:Overdrive 1000     €2
    Equity
 
-2017-12-18 Membership fee
+2017-12-18 * Membership fee
    Assets:Bank                     €20
    Income:Membership
 
-2017-12-18 Import duties for Redhill
+2017-12-18 * Import duties for Redhill
    Assets:Bank                     €-77.40
    Expenses:Purchases
 
-2017-12-18 SD card for Redhill
+2017-12-18 * SD card for Redhill
    Assets:Bank                     €-5.49
    Expenses:Purchases
-2017-12-18 SD card for Redhill
+2017-12-18 * SD card for Redhill
    Assets:Stock:Redhill            €1
    Equity
 
-2017-12-30 Hosting Aquilenet December 2017
+2018-01-02 * Hosting Aquilenet December 2017
    Assets:Bank                     €-75
    Expenses:Hosting
 
