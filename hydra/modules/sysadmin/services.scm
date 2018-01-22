@@ -50,6 +50,7 @@
    (timeout (* 4 max-silent-time))
    (log-compression 'gzip)               ;be friendly to 'guix publish' users
 
+   (build-accounts (* 2 max-jobs))
    (extra-options (list "--max-jobs" (number->string max-jobs)
                         "--cores" (number->string cores)
                         "--cache-failures"

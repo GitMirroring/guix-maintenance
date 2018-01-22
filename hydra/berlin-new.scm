@@ -155,4 +155,5 @@ Happy hacking!\n"))
              (frontend-services %sysadmins
                                 #:motd %motd
                                 #:nginx-config-file
-                                (file-append %nginx-config "/berlin.conf")))))
+                                (file-append %nginx-config "/berlin.conf")
+                                #:max-jobs 20))))
