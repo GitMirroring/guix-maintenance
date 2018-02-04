@@ -54,6 +54,7 @@
 (define redhill
   (build-machine
     (name "redhill.guixsd.org")
+    (port 9022)
     (user "hydra")
     (system "armhf-linux")
     (private-key %openssh-private-key)
