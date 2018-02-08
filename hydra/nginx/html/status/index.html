@@ -535,20 +535,21 @@ function startJobsetsrequest() {
 	startRequest(URLPREFIX + "jobsets?nr=100", function(response) {
 		let projectelement = document.getElementById("project");
 		let jobsetelement = document.getElementById("jobset");
+
 		systems = [];
+		Array.prototype.forEach.call(response, function(row) {
+			let project = row.name;
+			let jobset = row.branch;
+			let xsystems = row.arguments.systems ? row.arguments.systems : [];
 
-		let row = response; // pretty sure cuirass has a bug here.
-		let project = row.name;
-		let jobset = row.branch;
-		let xsystems = row.arguments.systems;
-
-		systems = systems.concat(xsystems.filter(function (item) {
-			return systems.indexOf(item) == -1;
-		}));
-		if (!isOptionPresent(projectelement, project))
-			projectelement.appendChild(createOption(project));
-		if (!isOptionPresent(jobsetelement, jobset))
-			jobsetelement.appendChild(createOption(jobset));
+			systems = systems.concat(xsystems.filter(function (item) {
+				return systems.indexOf(item) == -1;
+			}));
+			if (!isOptionPresent(projectelement, project))
+				projectelement.appendChild(createOption(project));
+			if (!isOptionPresent(jobsetelement, jobset))
+				jobsetelement.appendChild(createOption(jobset));
+		});
 
 		// The global systems are now correct, so install these filters only now.
 		installBuildfilter2('latestbuilds', latestbuildsfilters);
