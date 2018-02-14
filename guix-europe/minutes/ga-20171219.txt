@@ -31,3 +31,9 @@ Ricardo Wurmus
    Manolis and Andreas, the General Assembly has unanimously elected
    Christopher Baines, Ludovic and Ricardo.
 
+5) Support for the Guix day preceding FOSDEM
+
+   The General Assembly has unanimously voted for the proposal to support
+   the Guix day in Brussels preceding FOSDEM 2018 with at most 500€ for
+   renting the meeting room and a projector and for refreshments.
+
