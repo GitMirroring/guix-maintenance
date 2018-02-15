@@ -258,7 +258,7 @@ function addPackagegroupelement(table, packagegroupid, buildid, system, buildtim
 			a.textContent = "Log " + system;
 		} else
 			a.textContent = system;
-		a.title = system + " (built at " + new Date((buildtime*1)*1000) + ")";
+		a.title = system + " (build at " + new Date((buildtime*1)*1000) + ")";
 		a.target = a.href;
 		div.appendChild(a);
 		return div;
