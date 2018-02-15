@@ -22,18 +22,18 @@ Ricardo Wurmus
 
 3) Elections of the Presidency and Treasury
    
-   The General Assembly has unanimously elected Manolis for Presidency
-   and Andreas for Treasury.
+   The General Assembly unanimously elects Manolis for Presidency and
+   Andreas for Treasury.
 
 4) Election of the Solidary Administrative Council
 
    As additional members of the Solidary Administrative Council besides
-   Manolis and Andreas, the General Assembly has unanimously elected
-   Christopher Baines, Ludovic and Ricardo.
+   Manolis and Andreas, the General Assembly unanimously elects Christopher
+   Baines, Ludovic and Ricardo.
 
 5) Support for the Guix day preceding FOSDEM
 
-   The General Assembly has unanimously voted for the proposal to support
-   the Guix day in Brussels preceding FOSDEM 2018 with at most 500€ for
-   renting the meeting room and a projector and for refreshments.
+   The General Assembly unanimously approves the proposal to support the
+   Guix day in Brussels preceding FOSDEM 2018 with at most 500€ for renting
+   the meeting room and a projector and for refreshments.
 
