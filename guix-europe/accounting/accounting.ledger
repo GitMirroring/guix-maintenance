@@ -139,10 +139,6 @@
    Assets:Bank                     €-75
    Expenses:Hosting
 
-2018-01-04 Hosting Aquilenet January 2018
-   Assets:Bank                     €-75
-   Expenses:Hosting
-
 2018-01-12 * Membership fee
    Assets:Bank                     €10
    Income:Membership
@@ -151,11 +147,15 @@
    Assets:Bank                     €10
    Income:Membership
 
-2018-01-22 Domain registration guixsd.org
+2018-01-22 * Domain registration guixsd.org
    Assets:Bank                     €-14.64
    Expenses:Domain
 
-2018-01-22 Membership fee
+2018-01-22 * Membership fee
    Assets:Bank                     €10
    Income:Membership
+
+2018-01-30 * Hosting Aquilenet January 2018
+   Assets:Bank                     €-75
+   Expenses:Hosting
 
