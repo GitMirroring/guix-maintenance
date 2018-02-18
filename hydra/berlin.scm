@@ -18,7 +18,6 @@
                   (full-name "Andreas Enge")
                   (ssh-public-key (local-file "keys/ssh/andreas.pub")))))
 
-
 (define %nginx-config
   ;; Our nginx configuration directory.  It expects 'guix publish' to be
   ;; running on port 3000.
@@ -32,7 +31,7 @@
                        (symlink #$(local-file "nginx/berlin.conf")
                                 "berlin.conf")
                        (copy-file #$(local-file
-                                     "nginx/bayfront-locations.conf")
+                                     "nginx/berlin-locations.conf")
                                   "berlin-locations.conf")
                        (substitute* "berlin-locations.conf"
                          (("@WWWROOT@")
@@ -81,17 +80,18 @@ Happy hacking!\n"))
   (timezone "Europe/Berlin")
   (locale "en_US.utf8")
 
-  ;; Allow access through the serial console at 141.80.113.141; the
+  ;; Allow access through the serial console at 141.80.167.201; the
   ;; management interface can only be accessed through selected
   ;; servers within the MDC campus network.
   (kernel-arguments '("console=tty0"
-                      "console=ttyS1,9600n8"))
+                      "console=ttyS0,115200"))
 
-  ;; The SunFire X2200 M2 servers need this kernel module for their
-  ;; disk controllers.
+  ;; The Dell server need these kernel modules for the
+  ;; RAID controller.
   (initrd (lambda (fs . args)
             (apply base-initrd fs
-                   #:extra-modules (list "sata_nv")
+                   #:extra-modules
+                   (list "megaraid_sas" "libsas" "scsi_transport_sas")
                    args)))
 
   ;; Show the GRUB menu on the serial interface.
@@ -124,20 +124,26 @@ Happy hacking!\n"))
                    %base-packages))
 
   (services (cons*
-             ;; TODO: configure the second network interface once it's
-             ;; hooked up to the switch.
-             (static-networking-service "enp6s4f0"
+             ;; Connection to the DMZ for public access
+             (static-networking-service "eno1"
                                         "141.80.181.40"
                                         #:netmask "255.255.255.0"
                                         #:gateway "141.80.181.1")
-             (static-networking-service "enp0s8"
-                                        "192.168.0.1"
+             ;; Connection to build nodes
+             (static-networking-service "eno3"
+                                        "141.80.167.131"
+                                        #:netmask "255.255.255.192")
+             ;; Connection to storage head
+             ;; TODO: This should become a bonded interface with
+             ;; enp4s0f0 and enp4s0f1.
+             (static-networking-service "enp4s0f1"
+                                        "192.168.168.2"
                                         #:netmask "255.255.255.0")
 
              ;; Allow login over serial console.
              (agetty-service (agetty-configuration
-                              (tty "ttyS1")
-                              (baud-rate "9600")))
+                              (tty "ttyS0")
+                              (baud-rate "115200")))
 
              ;; Make SSH and HTTP/HTTPS available over Tor.
              (tor-hidden-service "http"
@@ -147,6 +153,9 @@ Happy hacking!\n"))
              (tor-service)
 
              (frontend-services %sysadmins
+                                #:systems '("x86_64-linux" "i686-linux"
+                                            "aarch64-linux")
                                 #:motd %motd
                                 #:nginx-config-file
-                                (file-append %nginx-config "/berlin.conf")))))
+                                (file-append %nginx-config "/berlin.conf")
+                                #:max-jobs 20))))
