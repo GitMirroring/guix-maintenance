@@ -61,22 +61,21 @@
 ;;; Cuirass.
 ;;;
 
-(define %cuirass-specs
-  ;; Cuirass specifications to build Guix.
+(define (cuirass-specs systems)
+  "Return the Cuirass specifications to build Guix for the given SYSTEMS."
   #~(list `((#:name . "guix")
             ;; FIXME: The campus firewall blocks access to git://
             (#:url . "https://git.savannah.gnu.org/git/guix.git")
             (#:load-path . ".")
 
-            ;; FIXME: Currently this must be an absolute file name because
-            ;; the 'evaluate' command of Cuirass loads it with
-            ;; 'primitive-load'.
-            ;; Use our own variant of Cuirass' 'examples/gnu-system.scm'.
-            (#:file . #$(local-file "../../cuirass-jobs.scm"))
+            ;; This file is loaded relative to the checkout.
+            (#:file . "build-aux/cuirass/gnu-system.scm")
+
             (#:no-compile? #t)      ;don't try to run ./bootstrap etc.
 
-            (#:proc . hydra-jobs)
-            (#:arguments (subset . "all"))
+            (#:proc . cuirass-jobs)
+
+            (#:arguments (subset . "all") (systems #$@systems))
             (#:branch . "master"))))
 
 
@@ -173,6 +172,7 @@
                             nginx-config-file
                             (max-jobs 5)
                             (cores 4)
+                            (systems '("x86_64-linux" "i686-linux"))
                             (motd %default-motd)
                             (nar-ttl (* 45 24 3600))
                             (publish-workers 6))
@@ -203,7 +203,7 @@
          (service cuirass-service-type
                   (cuirass-configuration
                    (interval (* 5 60))
-                   (specifications %cuirass-specs)))
+                   (specifications (cuirass-specs systems))))
 
          (service openssh-service-type)
          (service sysadmin-service-type sysadmins)

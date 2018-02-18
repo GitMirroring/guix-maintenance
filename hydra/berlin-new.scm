@@ -153,6 +153,8 @@ Happy hacking!\n"))
              (tor-service)
 
              (frontend-services %sysadmins
+                                #:systems '("x86_64-linux" "i686-linux"
+                                            "aarch64-linux")
                                 #:motd %motd
                                 #:nginx-config-file
                                 (file-append %nginx-config "/berlin.conf")
