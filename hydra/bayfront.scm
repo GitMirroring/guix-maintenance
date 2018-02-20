@@ -66,7 +66,10 @@ Happy hacking!\n"))
   (timezone "Europe/Paris")
   (locale "en_US.UTF-8")
 
-  (bootloader (grub-configuration (device "/dev/sda")))
+  (bootloader (bootloader-configuration
+               (bootloader grub-bootloader)
+               (target "/dev/sda")
+               (terminal-outputs '(console))))
 
   (mapped-devices (list (mapped-device
                          (source (list "/dev/sda2" "/dev/sdb2"))
