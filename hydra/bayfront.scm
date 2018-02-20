@@ -98,14 +98,14 @@ Happy hacking!\n"))
                    ;;   ip a add dev ens10 2a01:474:0::56/48
                    ;;   ip -6 route add default via 2a01:474:0::126
                    (static-networking-service
-                    "ens10" "141.255.128.56"
+                    "ens10" "185.233.100.56"
                     #:netmask "255.255.255.128"
-                    #:gateway "141.255.128.126"
-                    #:name-servers '("141.255.128.100" "141.255.129.101"))
+                    #:gateway "185.233.100.126"
+                    #:name-servers '("185.233.100.100" "185.233.100.101"))
 
                    ;; Alternate interface.
                    (static-networking-service
-                    "ens9" "141.255.128.57"
+                    "ens9" "185.233.100.57"
                     #:netmask "255.255.255.128"
                     ;; Don't repeat #:gateway and #:name-servers.
                     )
