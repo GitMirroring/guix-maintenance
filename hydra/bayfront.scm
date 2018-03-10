@@ -2,7 +2,7 @@
 
 (use-modules (gnu) (guix) (sysadmin people) (sysadmin services))
 (use-service-modules base networking admin shepherd)
-(use-package-modules admin linux ssh tls vim package-management web wget)
+(use-package-modules admin certs linux ssh tls vim package-management web wget)
 
 (define %sysadmins
   ;; The sysadmins.
@@ -91,6 +91,9 @@ Happy hacking!\n"))
 
   (packages (cons* certbot wget iptables jnettop
                    mdadm vim lm-sensors openssh
+                   ;; This is needed to set GIT_SSL_CAINFO allowing
+                   ;; Cuirass to fetch sources via HTTPS.
+                   nss-certs
                    %base-packages))
 
   (services (cons* ;; TODO: create a bonding interface over ens9 + ens10
