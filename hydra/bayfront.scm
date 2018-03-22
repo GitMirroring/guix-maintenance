@@ -122,6 +122,9 @@ Happy hacking!\n"))
 
                    (frontend-services %sysadmins
                                       #:motd %motd
+                                      #:max-jobs 10
+                                      #:cores 6
+                                      #:systems '("x86_64-linux" "armhf-linux")
                                       #:nginx-config-file
                                       (file-append %nginx-config
                                                    "/bayfront.conf")))))
