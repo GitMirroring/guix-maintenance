@@ -88,11 +88,9 @@ Happy hacking!\n"))
 
   ;; The Dell server need these kernel modules for the
   ;; RAID controller.
-  (initrd (lambda (fs . args)
-            (apply base-initrd fs
-                   #:extra-modules
-                   (list "megaraid_sas" "libsas" "scsi_transport_sas")
-                   args)))
+  (initrd-modules (append (list "megaraid_sas" "scsi_transport_sas"
+                                "libsas" "shpchp")
+                          %base-initrd-modules))
 
   ;; Show the GRUB menu on the serial interface.
   (bootloader (grub-configuration (device "/dev/sda")
