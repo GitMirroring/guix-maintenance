@@ -65,7 +65,8 @@
       (system "x86_64-linux")
       (host-key key)
       (compression "no")
-      (speed 16)
+      (speed 2.2)                                 ;don't increase it too much
+                                                  ;or everything goes there
       (parallel-builds 16)))
     ((ip key)
      (build-machine
