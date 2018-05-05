@@ -299,15 +299,12 @@ function cpackagegroupid(datanode) {
 	let s = datanode.job;
 	let buildstatus = datanode.buildstatus;
 	let i = s.lastIndexOf(".");
-	let s_buildstatus = isBuildstatusQueued(buildstatus) ? "queued." : "finished.";
-	// Strip off ".i686-linux" etc.
-	return s_buildstatus + s.substring(0, i);
+	return s.substring(0, i);
 }
 
 /* Given a cpackagegroupid, returns a human-readable label for it. */
 function cpackagegrouplabel(id) {
-	let i = id.indexOf(".");
-	return id.substring(i + 1);
+	return id;
 }
 
 /** Update filtered tables */
