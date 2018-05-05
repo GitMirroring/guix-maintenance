@@ -233,9 +233,7 @@ function isBuildstatusQueued(buildstatus) {
 	return buildstatus && buildstatus < 0;
 }
 
-/** Given a TABLE and PACKAGEGROUPID, adds an entry for build BUILDID to it.
-LOGLINK specifies whether to add a link to show the log. */
-function addPackagegroupelement(table, packagegroupid, buildid, system, buildtime, buildstatus, loglink) {
+function ensurePackagegroupExists(table, packagegroupid) {
 	let rootbody = table.getElementsByTagName("tbody")[0];
 	let packagegroups = getElementsByName(rootbody, "packagegroup_" + packagegroupid);
 	if (packagegroups.length == 0) {
@@ -259,7 +257,13 @@ function addPackagegroupelement(table, packagegroupid, buildid, system, buildtim
 		rootbody.appendChild(tr);
 		packagegroups = [rootbody];
 	}
-	let packagegroup = packagegroups[0];
+	return packagegroups[0];
+}
+
+/** Given a TABLE and PACKAGEGROUPID, adds an entry for build BUILDID to it.
+LOGLINK specifies whether to add a link to show the log. */
+function addPackagegroupelement(table, packagegroupid, buildid, system, buildtime, buildstatus, loglink) {
+	let packagegroup = ensurePackagegroupExists(table, packagegroupid);
 	let buildstd = getElementsByName(packagegroup, "builds")[0];
 	updateMultientry(buildstd, buildid, function() {
 		let div = document.createElement("div");
