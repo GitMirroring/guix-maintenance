@@ -165,6 +165,7 @@ function updateLatestbuildtime(td) {
 	latestbuildtimenode.textContent = value;
 }
 
+/** Returns a list of child elements of ROOT with name NAME, non-recursively. */
 function getElementsByName(root, name) {
 	let result = [];
 	let childNodes = root.childNodes;
@@ -176,8 +177,6 @@ function getElementsByName(root, name) {
 	}
 	return result;
 }
-
-// XXX: I think getElementsByTagName does depth recursion.  That's not what I want.
 
 /** Given a TABLE and PACKAGEGROUPID, removes the entry for build BUILDID from it. */
 function removePackagegroupelement(table, packagegroupid, buildid) {
