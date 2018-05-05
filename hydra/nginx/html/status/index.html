@@ -166,12 +166,14 @@ function updateLatestbuildtime(td) {
 }
 
 function getElementsByName(root, name) {
-	let childelements = root.getElementsByTagName("*"); // also returns itself, sigh...
 	let result = [];
-	Array.prototype.forEach.call(childelements, function(e) {
-		if (root != e && e.name == name)
-			result.push(e);
-	});
+	let childNodes = root.childNodes;
+	let i = 0;
+	for (i = 0; i < childNodes.length; ++i) {
+		let childNode = childNodes[i];
+		if (childNode.nodeType == Node.ELEMENT_NODE && childNode.name == name)
+			result.push(childNode);
+	}
 	return result;
 }
 
@@ -256,7 +258,7 @@ function ensurePackagegroupExists(table, packagegroupid) {
 		tr.appendChild(buildtimes);
 
 		rootbody.appendChild(tr);
-		packagegroups = [rootbody];
+		packagegroups = [tr];
 	}
 	return packagegroups[0];
 }
