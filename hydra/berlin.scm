@@ -142,6 +142,8 @@ Happy hacking!\n"))
                               (tty "ttyS0")
                               (baud-rate "115200")))
 
+             (ntp-service)
+
              ;; Make SSH and HTTP/HTTPS available over Tor.
              (tor-hidden-service "http"
                                  '((22 "127.0.0.1:22")
