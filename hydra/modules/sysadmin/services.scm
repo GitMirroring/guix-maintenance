@@ -76,6 +76,20 @@
             (#:proc . cuirass-jobs)
 
             (#:arguments (subset . "all") (systems #$@systems))
+            (#:branch . "master"))
+
+          `((#:name . "guix-modular")
+            (#:url . "https://git.savannah.gnu.org/git/guix.git")
+            (#:load-path . ".")
+
+            ;; This file is loaded relative to the checkout.
+            (#:file . "build-aux/cuirass/guix-modular.scm")
+
+            (#:no-compile? #t)      ;don't try to run ./bootstrap etc.
+
+            (#:proc . cuirass-jobs)
+
+            (#:arguments (systems #$@systems))
             (#:branch . "master"))))
 
 
