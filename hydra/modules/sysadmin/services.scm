@@ -71,7 +71,7 @@
             ;; This file is loaded relative to the checkout.
             (#:file . "build-aux/cuirass/gnu-system.scm")
 
-            (#:no-compile? #t)      ;don't try to run ./bootstrap etc.
+            (#:no-compile? . #t)      ;don't try to run ./bootstrap etc.
 
             (#:proc . cuirass-jobs)
 
@@ -85,7 +85,7 @@
             ;; This file is loaded relative to the checkout.
             (#:file . "build-aux/cuirass/guix-modular.scm")
 
-            (#:no-compile? #t)      ;don't try to run ./bootstrap etc.
+            (#:no-compile? . #t)      ;don't try to run ./bootstrap etc.
 
             (#:proc . cuirass-jobs)
 
