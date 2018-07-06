@@ -137,7 +137,7 @@ Send to these places, preferably in the morning on a working day (UTC):
   - comp.lang.scheme
   - comp.lang.functional
 
-** Post a news item on [[http://sv.gnu.org/p/guile/][Savannah]]
+** Post a news item on the web site
 
 The news will end up on planet.gnu.org and [[http://scheme.dk/planet/][Planet Scheme]].  The text can
 be shorter and more informal, with a link to the email announcement for
@@ -145,7 +145,7 @@ details.  Add the [[./announcements/savannah/about.txt]["About" footer]] at the 
 
 
 
-Copyright © 2014 Ludovic Courtès <ludo@gnu.org>
+Copyright © 2014, 2018 Ludovic Courtès <ludo@gnu.org>
 Copyright © 2011, 2012, 2013 Free Software Foundation, Inc.
 
   Copying and distribution of this file, with or without modification,
