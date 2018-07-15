@@ -198,3 +198,11 @@
    Assets:Bank                     €-75
    Expenses:Hosting
 
+2018-05-14 * Membership fee
+   Assets:Bank                     €10
+   Income:Membership
+
+2018-05-22 * Membership fee
+   Assets:Bank                     €10
+   Income:Membership
+
