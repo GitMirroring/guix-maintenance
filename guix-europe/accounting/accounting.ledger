@@ -159,11 +159,11 @@
    Assets:Bank                     €-75
    Expenses:Hosting
 
-2018-02-19 Membership fee
+2018-02-19 * Membership fee
    Assets:Bank                     €20
    Income:Membership
 
-2018-02-19 Postage to return Bayfront to Vikings
+2018-02-19 * Postage to return Bayfront to Vikings
    Assets:Bank                     €-101.56
    Expenses:Purchases
 
@@ -174,7 +174,11 @@
    Assets:Bank                     €210
    Income:Guix Day
 
-2018-02-28 Hosting Aquilenet February 2018
+2018-02-23 * Membership fee
+   Assets:Bank                     €10
+   Income:Membership
+
+2018-02-28 * Hosting Aquilenet February 2018
    Assets:Bank                     €-75
    Expenses:Hosting
 
