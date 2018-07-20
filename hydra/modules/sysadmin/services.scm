@@ -61,7 +61,7 @@
 ;;; Cuirass.
 ;;;
 
-(define* (guix-input #:key (branch "master"))
+(define* (guix-input #:optional (branch "master"))
   `((#:name . "guix")
     (#:url . "https://git.savannah.gnu.org/git/guix.git")
     (#:load-path . ".")
