@@ -77,14 +77,14 @@
             (#:proc-file . "build-aux/cuirass/gnu-system.scm")
             (#:proc . cuirass-jobs)
             (#:proc-arguments (subset . "all") (systems #$@systems))
-            (#:inputs . ,(list (guix-input "master"))))
+            (#:inputs . ,(list #$(guix-input "master"))))
 
           `((#:name . "guix-modular-master")
             (#:proc-input . "guix")
             (#:proc-file . "build-aux/cuirass/guix-modular.scm")
             (#:proc . cuirass-jobs)
             (#:proc-arguments (systems #$@systems))
-            (#:inputs . ,(list (guix-input "master"))))))
+            (#:inputs . ,(list #$(guix-input "master"))))))
 
 
 ;;;
