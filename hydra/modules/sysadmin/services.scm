@@ -61,36 +61,30 @@
 ;;; Cuirass.
 ;;;
 
+(define* (guix-input #:key (branch "master"))
+  `((#:name . "guix")
+    (#:url . "https://git.savannah.gnu.org/git/guix.git")
+    (#:load-path . ".")
+    (#:branch . ,branch)
+    (#:no-compile? . #t)))
+
 (define (cuirass-specs systems)
   "Return the Cuirass specifications to build Guix for the given SYSTEMS."
-  #~(list `((#:name . "guix")
-            ;; FIXME: The campus firewall blocks access to git://
-            (#:url . "https://git.savannah.gnu.org/git/guix.git")
-            (#:load-path . ".")
+  #~(list `((#:name . "guix-master")
+            (#:load-path-inputs . ("guix"))
 
-            ;; This file is loaded relative to the checkout.
-            (#:file . "build-aux/cuirass/gnu-system.scm")
-
-            (#:no-compile? . #t)      ;don't try to run ./bootstrap etc.
-
+            (#:proc-input . "guix")
+            (#:proc-file . "build-aux/cuirass/gnu-system.scm")
             (#:proc . cuirass-jobs)
+            (#:proc-arguments (subset . "all") (systems #$@systems))
+            (#:inputs . ,(list (guix-input "master"))))
 
-            (#:arguments (subset . "all") (systems #$@systems))
-            (#:branch . "master"))
-
-          `((#:name . "guix-modular")
-            (#:url . "https://git.savannah.gnu.org/git/guix.git")
-            (#:load-path . ".")
-
-            ;; This file is loaded relative to the checkout.
-            (#:file . "build-aux/cuirass/guix-modular.scm")
-
-            (#:no-compile? . #t)      ;don't try to run ./bootstrap etc.
-
+          `((#:name . "guix-modular-master")
+            (#:proc-input . "guix")
+            (#:proc-file . "build-aux/cuirass/guix-modular.scm")
             (#:proc . cuirass-jobs)
-
-            (#:arguments (systems #$@systems))
-            (#:branch . "master"))))
+            (#:proc-arguments (systems #$@systems))
+            (#:inputs . ,(list (guix-input "master"))))))
 
 
 ;;;
