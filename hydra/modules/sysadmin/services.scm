@@ -61,8 +61,8 @@
 ;;; Cuirass.
 ;;;
 
-(define* (guix-input #:optional (branch "master"))
-  `((#:name . "guix")
+(define* (guix-input name #:optional (branch "master"))
+  `((#:name . ,name)
     (#:url . "https://git.savannah.gnu.org/git/guix.git")
     (#:load-path . ".")
     (#:branch . ,branch)
@@ -72,19 +72,36 @@
   "Return the Cuirass specifications to build Guix for the given SYSTEMS."
   #~(list `((#:name . "guix-master")
             (#:load-path-inputs . ("guix"))
-
+            (#:package-path-inputs . ())
             (#:proc-input . "guix")
             (#:proc-file . "build-aux/cuirass/gnu-system.scm")
             (#:proc . cuirass-jobs)
-            (#:proc-arguments (subset . "all") (systems #$@systems))
-            (#:inputs . ,(list #$(guix-input "master"))))
-
+            (#:proc-args (subset . "all") (systems #$@systems))
+            (#:inputs . (#$(guix-input "guix" "master"))))
           `((#:name . "guix-modular-master")
-            (#:proc-input . "guix")
+            (#:load-path-inputs . ("guix-modular"))
+            (#:package-path-inputs . ())
+            (#:proc-input . "guix-modular")
             (#:proc-file . "build-aux/cuirass/guix-modular.scm")
             (#:proc . cuirass-jobs)
-            (#:proc-arguments (systems #$@systems))
-            (#:inputs . ,(list #$(guix-input "master"))))))
+            (#:proc-args (systems #$@systems))
+            (#:inputs . (#$(guix-input "guix-modular" "master"))))
+          `((#:name . "staging-staging")
+            (#:load-path-inputs . ("staging"))
+            (#:package-path-inputs . ())
+            (#:proc-input . "staging")
+            (#:proc-file . "build-aux/cuirass/gnu-system.scm")
+            (#:proc . cuirass-jobs)
+            (#:proc-args (systems #$@systems))
+            (#:inputs . (#$(guix-input "staging" "staging"))))
+          `((#:name . "core-updates-core-updates")
+            (#:load-path-inputs . ("core-updates"))
+            (#:package-path-inputs . ())
+            (#:proc-input . "core-updates")
+            (#:proc-file . "build-aux/cuirass/gnu-system.scm")
+            (#:proc . cuirass-jobs)
+            (#:proc-args (subset . core) (systems #$@systems))
+            (#:inputs . (#$(guix-input "core-updates" "core-updates"))))))
 
 
 ;;;
