@@ -3,7 +3,8 @@
 #+STARTUP: hidestars
 
 * 'guix pull' & co.
-** TODO 'guix pull' honors ~/.config/guix/channels.scm
+** DONE 'guix pull' honors ~/.config/guix/channels.scm
+   - State "DONE"       from "TODO"       [2018-09-02 Sun 17:12]
 *** (guix channels) module provides easy way to build a set of channels
 *** (guix inferior) uses that to allow interaction with an arbitrary Guix
 ** MAYBE 'guix pull' & commit authentication <https://bugs.gnu.org/22883>
@@ -28,8 +29,10 @@
 ** TODO ci.guix.gnu.org points to berlin.guixsd.org
 ** TODO ci.guix.gnu.org is the default substitute server; hydra.gnu.org is deprecated
 ** TODO ARM build machines (+ qemu-binfmt) added behind berlin.guixsd.org
-** TODO Tatiana's web UI deployed on berlin.guixsd.org
-** TODO Clément's Cuirass improvements deployed (inputs, non-blocking SQLite, etc.)
+** DONE Tatiana's web UI deployed on berlin.guixsd.org
+   - State "DONE"       from "TODO"       [2018-09-02 Sun 17:12]
+** DONE Clément's Cuirass improvements deployed (inputs, non-blocking SQLite, etc.)
+   - State "DONE"       from "TODO"       [2018-09-02 Sun 17:12]
 ** TODO web site available at guix.gnu.org
 *** DNS already set up with two entries, but how to do deal with LE certs and all?
 ** TODO Mumi web UI available at patches.guix.gnu.org and bugs.guix.gnu.org
@@ -38,6 +41,7 @@
 * miscellaneous
 ** TODO “GuixSD” renamed to “Guix System”?
 ** TODO “Cuirass” renamed to “Guix CI”?
+** TODO Use GDM in ‘%desktop-services’ (this will fix GNOME’s screen locker)
 ** TODO Replace "texlive" dependency with minimal TeXlive unions
 TeXlive is rather important for lots of users but also lots of packages.  Some
 packages (e.g. "asymptote" and "mit-scheme") depend on the full TeXlive
