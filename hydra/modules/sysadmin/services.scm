@@ -79,7 +79,9 @@
             (#:proc-args (subset . "all") (systems #$@systems))
             (#:inputs . (#$(guix-input "guix" "master"))))
           `((#:name . "guix-modular-master")
-            (#:load-path-inputs . ("guix-modular"))
+            ;; Keep the load path empty: it uses the available Guix modules
+            ;; to build a trampoline.
+            (#:load-path-inputs . ())
             (#:package-path-inputs . ())
             (#:proc-input . "guix-modular")
             (#:proc-file . "build-aux/cuirass/guix-modular.scm")
