@@ -8,13 +8,13 @@
 *** (guix channels) module provides easy way to build a set of channels
 *** (guix inferior) uses that to allow interaction with an arbitrary Guix
 ** MAYBE 'guix pull' & commit authentication <https://bugs.gnu.org/22883>
-** TODO 'guix package -m' (?) allows users to specify a Guix channel
-** TODO Profile manifest entries record the channel instance they come from
+** DONE 'guix package -m' (?) allows users to specify a Guix channel
+** DONE Profile manifest entries record the channel instance they come from
 ** TODO build-self.scm trampoline runs faster
 ** TODO 'guix package --upgrade' reverses the order of packages <https://bugs.gnu.org/31142>
 * UI/UX
-** TODO Add colors for messages (error, warnings, hints, and possibly build logs)
-** MAYBE Hide build logs in some UIs, as in ‘wip-ui’ branch & Cuirass
+** DONE Add colors for messages (error, warnings, hints, and possibly build logs)
+** DONE Hide build logs in some UIs, as in ‘wip-ui’ branch & Cuirass
 ** MAYBE Rework grafts and profile hooks to run as “build continuations” <https://bugs.gnu.org/28310>
 ** MAYBE Add ‘guix install’ alias
 ** TODO Add ‘guix system --delete-generations’
@@ -22,8 +22,8 @@
 * core
 ** TODO Update & merge ‘wip-build-systems-gexp’
 ** MAYBE Merge ‘wip-gexp-hygiene’ if we have a portable way to compute gensyms
-** TODO Use [[https://notabug.org/cwebber/guile-gcrypt][Guile-gcrypt]] instead of (guix gcrypt) & co.
-** TODO Minimal bootstrap with Mes & co. for i686/x86_64 merged (‘wip-bootstrap’)
+** DONE Use [[https://notabug.org/cwebber/guile-gcrypt][Guile-gcrypt]] instead of (guix gcrypt) & co.
+** DONE Minimal bootstrap with Mes & co. for i686/x86_64 merged (‘wip-bootstrap’)
 ** MAYBE Use [[https://gitlab.com/rutger.van.beusekom/gash][Gash]] instead of Bash during bootstrap
 * infrastructure
 ** TODO ci.guix.gnu.org points to berlin.guixsd.org
@@ -42,6 +42,7 @@
 ** TODO “GuixSD” renamed to “Guix System”?
 ** TODO “Cuirass” renamed to “Guix CI”?
 ** TODO Use GDM in ‘%desktop-services’ (this will fix GNOME’s screen locker)
+** TODO 'static-networking-service' supports IPv6
 ** TODO Replace "texlive" dependency with minimal TeXlive unions
 TeXlive is rather important for lots of users but also lots of packages.  Some
 packages (e.g. "asymptote" and "mit-scheme") depend on the full TeXlive
