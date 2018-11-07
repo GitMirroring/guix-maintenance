@@ -35,10 +35,14 @@
   #:export (firewall-service
             frontend-services))
 
-(define %gc-job
-  ;; The garbage collection mcron job, once per day.
-  #~(job '(next-hour '(4))
-         (string-append #$guix "/bin/guix gc -F80G")))
+(define %gc-jobs
+  ;; The garbage collection mcron jobs.
+  (list #~(job '(next-hour '(4))
+               (string-append #$guix "/bin/guix gc -F80G"))
+
+        ;; Half a day later, make sure half of our quota is available.
+        #~(job '(next-hour '(16))
+               (string-append #$guix "/bin/guix gc -F40G"))))
 
 (define* (guix-daemon-config #:key (max-jobs 5) (cores 4))
   (guix-configuration
@@ -207,7 +211,7 @@
   (cons* (service rottlog-service-type (rottlog-configuration))
          (service mcron-service-type
                   (mcron-configuration
-                   (jobs (list %gc-job %certbot-job))))
+                   (jobs (cons %certbot-job %gc-jobs))))
 
          firewall-service
 
