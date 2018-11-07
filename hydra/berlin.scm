@@ -93,9 +93,11 @@ Happy hacking!\n"))
                           %base-initrd-modules))
 
   ;; Show the GRUB menu on the serial interface.
-  (bootloader (grub-configuration (device "/dev/sda")
-                                  (terminal-inputs '(serial))
-                                  (terminal-outputs '(serial))))
+  (bootloader (bootloader-configuration
+               (bootloader grub-bootloader)
+               (target "/dev/sda")
+               (terminal-inputs '(serial))
+               (terminal-outputs '(serial))))
 
   ;; Just a single disk, no RAID :-/
   (file-systems (cons (file-system
