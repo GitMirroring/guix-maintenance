@@ -234,6 +234,7 @@
          (service cuirass-service-type
                   (cuirass-configuration
                    (interval (* 5 60))
+                   (ttl (* 20 24 3600))
                    (specifications (cuirass-specs systems))))
 
          (service openssh-service-type)
