@@ -124,6 +124,6 @@
 
 
 (let ((x86_64 (map template-x86_64 hosts)))
-  (append overdrive (map aarch64->armv7 overdrive)
+  (append overdrive (map aarch64->armhf overdrive)
           armv7
           x86_64 (map x86_64->i686 x86_64)))
