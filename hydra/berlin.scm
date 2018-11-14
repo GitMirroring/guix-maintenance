@@ -140,12 +140,6 @@ Happy hacking!\n"))
              (static-networking-service "eno3"
                                         "141.80.167.131"
                                         #:netmask "255.255.255.192")
-             ;; Connection to storage head
-             ;; TODO: This should become a bonded interface with
-             ;; enp4s0f0 and enp4s0f1.
-             (static-networking-service "enp4s0f1"
-                                        "192.168.168.2"
-                                        #:netmask "255.255.255.0")
 
              ;; Allow login over serial console.
              (agetty-service (agetty-configuration
