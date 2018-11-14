@@ -99,12 +99,20 @@ Happy hacking!\n"))
                (terminal-inputs '(serial))
                (terminal-outputs '(serial))))
 
-  ;; Just a single disk, no RAID :-/
-  (file-systems (cons (file-system
-                        (device (file-system-label "my-root"))
-                        (mount-point "/")
-                        (type "ext4"))
-                      %base-file-systems))
+  ;; The root file system resides on just a single disk, no RAID :-/
+  (file-systems (cons* (file-system
+                         (device (file-system-label "my-root"))
+                         (mount-point "/")
+                         (type "ext4"))
+		               ;; This is a large external storage array
+		               ;; connected via 2 HBA cards.  We only mount it
+		               ;; through one of the HBA cards.  We would need
+		               ;; to use multipathd otherwise.
+		               (file-system
+			             (device (uuid "a6455b66-59d2-40bd-bddb-0c572bb62a2f"))
+			             (mount-point "/gnu")
+			             (type "ext4"))
+                       %base-file-systems))
 
   ;; Local admin account for MDC maintenance.
   (users (cons (user-account
