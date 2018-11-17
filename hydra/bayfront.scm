@@ -79,7 +79,6 @@ Happy hacking!\n"))
                          (target "/dev/md0")
                          (type raid-device-mapping))))
   (file-systems (cons (file-system
-                        (title 'device)
                         (device "/dev/md0")
                         (mount-point "/")
                         (type "ext4")
@@ -87,10 +86,7 @@ Happy hacking!\n"))
                       %base-file-systems))
 
   ;; Add a kernel module for RAID-10.
-  (initrd (lambda (file-systems . rest)
-            (apply base-initrd file-systems
-                   #:extra-modules '("raid10")
-                                   rest)))
+  (initrd-modules (cons "raid10" %base-initrd-modules))
 
   (packages (cons* certbot wget iptables jnettop
                    mdadm vim lm-sensors openssh
