@@ -36,7 +36,7 @@
 ** TODO web site available at guix.gnu.org
 *** DNS already set up with two entries, but how to do deal with LE certs and all?
 ** TODO Mumi web UI available at patches.guix.gnu.org and bugs.guix.gnu.org
-** TODO berlin.guixsd.org has big storage, uses a TTL > 60 days
+** DONE berlin.guixsd.org has big storage, uses a TTL > 60 days
 ** TODO Nar bandwidth issues on berlin fixed (nginx misconfiguration?)
 * miscellaneous
 ** TODO “GuixSD” renamed to “Guix System”?
