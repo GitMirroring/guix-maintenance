@@ -205,7 +205,7 @@
                             (cores 4)
                             (systems '("x86_64-linux" "i686-linux"))
                             (motd %default-motd)
-                            (nar-ttl (* 45 24 3600))
+                            (nar-ttl (* 90 24 3600))
                             (publish-workers 6))
   "Return the list of services for the build farm frontend."
   (cons* (service rottlog-service-type (rottlog-configuration))
@@ -234,7 +234,7 @@
          (service cuirass-service-type
                   (cuirass-configuration
                    (interval (* 5 60))
-                   (ttl (* 20 24 3600))
+                   (ttl (quotient nar-ttl 3))
                    (specifications (cuirass-specs systems))))
 
          (service openssh-service-type)

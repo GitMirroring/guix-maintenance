@@ -124,6 +124,7 @@ Happy hacking!\n"))
                    (tor-service)
 
                    (frontend-services %sysadmins
+                                      #:nar-ttl (* 45 24 3600)
                                       #:motd %motd
                                       #:max-jobs 10
                                       #:cores 6
