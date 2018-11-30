@@ -63,6 +63,23 @@ PublicKey: (public-key
 +   )
 + 
 
+Nickname: x15
+Hostname: x15.sjd.se
+Port: 22
+Physical: Yes
+Location: Sweden
+Contact: Simon Joseffson <simon@josefsson.org>
+SystemType: armhf-linux
+Cores: 2
+BaseSystem: Debian GNU/Linux 9, BeagleBoard.org Debian Image 2018-09-30
+MuninURL: https://munin.sjd.se/munin/sjd.se/x15.sjd.se/index.html
+PublicKey: (public-key 
++  (ecc 
++   (curve Ed25519)
++   (q #256BA7A2A9588A36F56EC7437464CAF3C3430CBDFCB35A05189B1F67EF8FDE87#)
++   )
++  )
+
 Nickname: hydra-slave3
 Hostname: hydra-slave3.netris.org
 Port: 7274
