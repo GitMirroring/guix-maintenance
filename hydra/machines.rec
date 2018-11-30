@@ -48,6 +48,7 @@ Port: 22
 Physical: Yes
 Location: TUM, Munich, Germany
 Contact: Christian Grothoff <christian@grothoff.org>
+Contact: Andreas Korsten <korsten@net.in.tum.de>
 Contact: Sree Harsha Totakura <totakura@in.tum.de>
 Contact: Sree Harsha Totakura <sreeharsha@totakura.in>
 SystemType: x86_64-linux
