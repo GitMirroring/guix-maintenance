@@ -187,3 +187,19 @@ PublicKey: (public-key
 +   )
 +
 
+Nickname: berlin
+Hostname: berlin.guixsd.org
+Port: 22
+Physical: Yes
+Vendor: ?
+Location: Berlin, Germany
+Contact: Ricardo Wurmus <rekado@elephly.net>
+Cores: 72
+SystemType: x86_64-linux (front-end)
+BaseSystem: GuixSD, see berlin.scm
+PublicKey: (public-key 
++  (ecc 
++   (curve Ed25519)
++   (q #8D156F295D24B0D9A86FA5741A840FF2D24F60F7B6C4134814AD55625971B394#)
++   )
++  )
