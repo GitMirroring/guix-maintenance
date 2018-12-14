@@ -178,6 +178,7 @@ Vendor: Novena
 Location: Bordeaux, France
 Contact: Andreas Enge <andreas@enge.fr>
 Cores: 4
+SystemType: armhf-linux
 BaseSystem: Debian GNU/Linux Jessie
 PublicKey: (public-key
 +   (ecc
