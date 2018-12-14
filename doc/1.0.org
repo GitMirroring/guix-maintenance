@@ -1,5 +1,5 @@
 #+TITLE: Roadmap for Guix 1.0, 2018
-#+SEQ_TODO: MAYBE TODO DONE
+#+SEQ_TODO: MAYBE TODO DONE CANCELED
 #+STARTUP: hidestars
 
 * 'guix pull' & co.
@@ -16,6 +16,7 @@
 ** DONE Add colors for messages (error, warnings, hints, and possibly build logs)
 ** DONE Hide build logs in some UIs, as in ‘wip-ui’ branch & Cuirass
 ** MAYBE Rework grafts and profile hooks to run as “build continuations” <https://bugs.gnu.org/28310>
+** TODO Hack something to display what needs to be built upfront (disable grafts)
 ** MAYBE Add ‘guix install’ alias
 ** TODO Add ‘guix system --delete-generations’
 ** MAYBE Polish & merge ‘wip-installer’
@@ -26,8 +27,8 @@
 ** DONE Minimal bootstrap with Mes & co. for i686/x86_64 merged (‘wip-bootstrap’)
 ** MAYBE Use [[https://gitlab.com/rutger.van.beusekom/gash][Gash]] instead of Bash during bootstrap
 * infrastructure
-** TODO ci.guix.gnu.org points to berlin.guixsd.org
-** TODO ci.guix.gnu.org is the default substitute server; hydra.gnu.org is deprecated
+** DONE ci.guix.gnu.org points to berlin.guixsd.org
+** DONE ci.guix.gnu.org is the default substitute server; hydra.gnu.org is deprecated
 ** TODO ARM build machines (+ qemu-binfmt) added behind berlin.guixsd.org
 ** DONE Tatiana's web UI deployed on berlin.guixsd.org
    - State "DONE"       from "TODO"       [2018-09-02 Sun 17:12]
@@ -35,7 +36,7 @@
    - State "DONE"       from "TODO"       [2018-09-02 Sun 17:12]
 ** TODO web site available at guix.gnu.org
 *** DNS already set up with two entries, but how to do deal with LE certs and all?
-** TODO Mumi web UI available at patches.guix.gnu.org and bugs.guix.gnu.org
+** DONE Mumi web UI available at patches.guix.gnu.org and bugs.guix.gnu.org
 ** DONE berlin.guixsd.org has big storage, uses a TTL > 60 days
 ** TODO Nar bandwidth issues on berlin fixed (nginx misconfiguration?)
 * miscellaneous
@@ -43,6 +44,9 @@
 ** TODO “Cuirass” renamed to “Guix CI”?
 ** TODO Use GDM in ‘%desktop-services’ (this will fix GNOME’s screen locker)
 ** TODO 'static-networking-service' supports IPv6
+** TODO TeXlive profile hook <https://bugs.gnu.org/27217>
+We’ll need a profile hook so people have the option to directly install
+individual texlive packages in their profile.
 ** TODO Replace "texlive" dependency with minimal TeXlive unions
 TeXlive is rather important for lots of users but also lots of packages.  Some
 packages (e.g. "asymptote" and "mit-scheme") depend on the full TeXlive
@@ -51,7 +55,4 @@ bandwidth, or simply lack of time), so we need to work out the set of strictly
 required TeXlive packages for each package depending on TeXlive.
 We need to package the missing individual TeXlive packages in those unions.
 https://lists.gnu.org/archive/html/help-guix/2018-05/msg00218.html
-** TODO TeXlive profile hook <https://bugs.gnu.org/27217>
-We’ll need a profile hook so people have the option to directly install
-individual texlive packages in their profile.
 ** TODO Fix truncated/repeating utf-8 man pages <https://debbugs.gnu.org/cgi/bugreport.cgi?bug=30785>
