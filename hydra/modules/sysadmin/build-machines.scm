@@ -87,10 +87,7 @@ the given AUTHORIZED-GUIX-KEYS."
     (timezone "Europe/Berlin")
     (locale "en_US.utf8")
     (kernel-arguments '("console=tty0" "console=ttyS1,9600n8"))
-    (initrd (lambda (fs . args)
-              (apply base-initrd fs
-                     #:extra-modules (list "sata_nv")
-                     args)))
+    (initrd-modules (append (list "sata_nv") %base-initrd-modules))
     (bootloader (bootloader-configuration
                  (bootloader grub-bootloader)
                  (target "/dev/sda")
