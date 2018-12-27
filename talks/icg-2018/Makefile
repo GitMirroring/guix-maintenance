@@ -4,9 +4,10 @@ SLIDES=\
   reproducible-4 \
   reproducible-2 \
   reproducible-3 \
-  big-graph \
+  big-graph-fixed \
   containers \
   smoothie \
+  pigx \
   pigx-design-1 \
   bonus-chipseq \
   pigx-design-2 \
