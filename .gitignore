@@ -152,3 +152,6 @@
 /talks/jcad-2018/talk.snm
 /talks/jcad-2018/talk.toc
 /talks/jcad-2018/talk.vrb
+/cdn/terraform/terraform.tfstate
+/cdn/terraform/terraform.tfstate.backup
+/cdn/terraform/.terraform
