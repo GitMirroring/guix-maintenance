@@ -32,3 +32,13 @@ slides.pdf: $(addsuffix .pdf, ${SLIDES} ${BONUS})
 
 %.pdf: %.svg
 	inkscape -z --export-dpi=300 --export-pdf=$@ $<
+
+%.png: %.svg
+	inkscape -z --export-height=800 --export-png=$@ $<
+
+#-vsync vfr
+video.webm: durations.txt $(addsuffix .png, ${SLIDES})
+	ffmpeg -f concat -copytb 1 -vsync cfr -i durations.txt -i session.flac \
+		-c:a libopus -ac 2 -b:a 192k \
+		-c:v libvpx-vp9 -crf 31 -b:v 0 -pix_fmt gbrp -threads 4 -shortest \
+        video.webm

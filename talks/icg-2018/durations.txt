@@ -1,0 +1,72 @@
+ffconcat version 1.0
+file title.png
+duration 23
+
+# "in an effort..."
+file reproducible-1.png
+duration 29
+
+# "to repeat an experiment..."
+file reproducible-4.png
+duration 15
+
+# "to repeat a computer-supported..."  1:07
+file reproducible-2.png
+duration 25
+
+# "how hard.." 1:32
+file reproducible-3.png
+duration 6
+
+# "very" 1:38
+file big-graph-fixed.png
+duration 53
+
+# "a common approach..." 2:31
+file containers.png
+duration 55
+
+# "containers are opaque" 3:26
+file smoothie.png
+duration 55
+
+# "called pigx" 4:21
+file pigx.png
+duration 9
+
+# "the pipelines that are..." 4:30
+file pigx-design-1.png
+duration 30
+
+# "here's a simplified..." 5:00
+file bonus-chipseq.png
+duration 39.5
+
+# "to this end..." 5:39.5
+file pigx-design-2.png
+duration 27.5
+
+# "we wanted the pipelines..."  6:07
+file pigx-design-3.png
+duration 19
+
+# "Guix is a general..." 6:26
+file guix-features.png
+duration 77
+
+# "We packaged PiGx..." 7:43
+file guix-to-container.png
+duration 28
+
+# "We built all PiGx pipelines..." 8:11
+file pigx-reproducible.png
+duration 33
+
+# "Okay, let's recap" 8:44
+file summary.png
+duration 37
+
+# 9:21
+file end.png
+duration 4
+file end.png
