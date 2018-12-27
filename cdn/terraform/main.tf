@@ -46,6 +46,8 @@ resource "aws_iam_group_membership" "administrators-membership" {
   name = "administrators-membership"
   users = [
     "${aws_iam_user.marusich.name}",
+    "${aws_iam_user.civodul.name}",
+    "${aws_iam_user.rekado.name}",
   ]
   group = "${aws_iam_group.administrators.name}"
 }
@@ -84,3 +86,58 @@ output "marusich-access-key-1-secret" {
   value = "${aws_iam_access_key.marusich-access-key-1.encrypted_secret}"
 }
 
+# Ludovic Courtès <ludo@gnu.org>
+
+resource "aws_iam_user" "civodul" {
+  name = "civodul"
+  force_destroy = true
+}
+resource "aws_iam_access_key" "civodul-access-key-1" {
+  user = "${aws_iam_user.civodul.name}"
+  pgp_key = "${var.pgp_key_civodul}"
+}
+resource "aws_iam_user_login_profile" "civodul-login-profile" {
+  user    = "${aws_iam_user.civodul.name}"
+  pgp_key = "${var.pgp_key_civodul}"
+}
+
+output "civodul-name" {
+  value = "${aws_iam_user.civodul.name}"
+}
+output "civodul-password" {
+  value = "${aws_iam_user_login_profile.civodul-login-profile.encrypted_password}"
+}
+output "civodul-access-key-1-id" {
+  value = "${aws_iam_access_key.civodul-access-key-1.id}"
+}
+output "civodul-access-key-1-secret" {
+  value = "${aws_iam_access_key.civodul-access-key-1.encrypted_secret}"
+}
+
+# Ricardo Wurmus <rekado@elephly.net>
+
+resource "aws_iam_user" "rekado" {
+  name = "rekado"
+  force_destroy = true
+}
+resource "aws_iam_access_key" "rekado-access-key-1" {
+  user = "${aws_iam_user.rekado.name}"
+  pgp_key = "${var.pgp_key_rekado}"
+}
+resource "aws_iam_user_login_profile" "rekado-login-profile" {
+  user    = "${aws_iam_user.rekado.name}"
+  pgp_key = "${var.pgp_key_rekado}"
+}
+
+output "rekado-name" {
+  value = "${aws_iam_user.rekado.name}"
+}
+output "rekado-password" {
+  value = "${aws_iam_user_login_profile.rekado-login-profile.encrypted_password}"
+}
+output "rekado-access-key-1-id" {
+  value = "${aws_iam_access_key.rekado-access-key-1.id}"
+}
+output "rekado-access-key-1-secret" {
+  value = "${aws_iam_access_key.rekado-access-key-1.encrypted_secret}"
+}
