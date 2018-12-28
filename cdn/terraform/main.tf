@@ -2,6 +2,7 @@
 # https://www.terraform.io/docs/backends/types/s3.html
 terraform {
   backend "s3" {
+    # TODO: Add a Dynamo DB table for locking.
     bucket = "guix-terraform-state"
     key    = "state"
     region = "us-west-2"
@@ -289,6 +290,23 @@ resource "aws_s3_bucket" "guix-terraform-state" {
       apply_server_side_encryption_by_default {
         sse_algorithm = "AES256"
       }
+    }
+  }
+  # The intent of this rule is to retain the current version and zero
+  # or more recent non-current versions, while preventing the size of
+  # the bucket from growing out of hand.
+  lifecycle_rule {
+    id = "clean-up"
+    enabled = true
+    # It seems unlikely that Terraform would use multi-part uploads to
+    # upload the state, since the state is small, but just in case,
+    # let's automatically abort any stuck multi-part uploads.
+    # TODO: Increase this to 7 days after initial testing is over.
+    abort_incomplete_multipart_upload_days = 1
+    # Clean up old non-current versions.
+    # TODO: Increase this to 14 days after initial testing is over.
+    noncurrent_version_expiration {
+      days = 1
     }
   }
   lifecycle {
