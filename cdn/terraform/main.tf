@@ -1,3 +1,13 @@
+# Backend documentation:
+# https://www.terraform.io/docs/backends/types/s3.html
+terraform {
+  backend "s3" {
+    bucket = "guix-terraform-state"
+    key    = "state"
+    region = "us-west-2"
+  }
+}
+
 # Provider documentation: https://www.terraform.io/docs/providers/aws
 #
 # Some AWS credentials documentation:

@@ -859,10 +859,9 @@ So, let's get started!  Let's set up S3 without DynamoDB first.
 
 - Back up the state.
 - modify the main.tf file
-- Run "terraform init"
-- Ignore .terraform directory from version control (already done!)
-
-
+- Run "terraform init" and say "yes" when it prompts you if you want
+  to copy existing state into the new backend.
+- Ignore .terraform directory from version control
 
 * Configuration strucure
 There can be multiple files (*.tf, *.tfvars), or just one file.  Name
