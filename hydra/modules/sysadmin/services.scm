@@ -50,8 +50,13 @@
    (use-substitutes? #f)
    (substitute-urls '())
    (authorized-keys '())
-   (max-silent-time 7200)
-   (timeout (* 4 max-silent-time))
+
+   ;; We don't want to let builds get stuck for too long, but we still want
+   ;; to allow building, say, Guile 2.2 on armhf-linux, which takes < 3h on
+   ;; an OverDrive 1000.
+   (max-silent-time 3600)
+   (timeout (* 6 3600))
+
    (log-compression 'gzip)               ;be friendly to 'guix publish' users
 
    (build-accounts (* 2 max-jobs))
