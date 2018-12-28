@@ -243,3 +243,45 @@ output "berlin-mirror-status" {
 output "berlin-mirror-domain-name" {
   value = "${aws_cloudfront_distribution.berlin-mirror.domain_name}"
 }
+
+# S3
+
+# DO NOT DELETE THIS BUCKET!  If you think you need to delete this
+# bucket, think twice.  This bucket contains the Terraform state,
+# shared by all Terraform users in the Guix project.  Only delete the
+# bucket if you're sure it's OK to delete that state!
+resource "aws_s3_bucket" "guix-terraform-state" {
+  bucket = "guix-terraform-state"
+  # Access should be granted via IAM policies.
+  acl = "private"
+  # This allows us to recover state if something ever goes wrong.  The
+  # cost of storing all versions of the state is negligible for the
+  # foreseeable future, but if it ever becomes a concern, we can
+  # (1) stop using the S3 backend, (2) suspend versioning, (3) delete
+  # old versions manually, or (4) add a "lifecycle policy" to expire
+  # non-current versions.  For details, see:
+  # https://docs.aws.amazon.com/AmazonS3/latest/dev/DeletingObjectVersions.html
+  versioning {
+    enabled = true
+  }
+  # When we destroy the bucket, destroy all objects first so that the
+  # bucket deletion succeeds.  Of course, you should think twice
+  # before deleting this bucket!
+  force_destroy = true
+  # The best region!  :-) This could be any region, really, but since
+  # I'm the primary user right now, I'm choosing the one that's
+  # closest to me.
+  region = "us-west-2"
+  # Encrypt data at rest using S3's server side encryption.  See:
+  # https://docs.aws.amazon.com/AmazonS3/latest/dev/serv-side-encryption.html
+  server_side_encryption_configuration {
+    rule {
+      apply_server_side_encryption_by_default {
+        sse_algorithm = "AES256"
+      }
+    }
+  }
+  lifecycle {
+    prevent_destroy = true
+  }
+}
