@@ -229,7 +229,10 @@ resource "aws_cloudfront_distribution" "berlin-mirror" {
     max_ttl = 31536000 # 365 days
     min_ttl = 0
     target_origin_id = "berlin.guixsd.org"
-    viewer_protocol_policy = "https-only"
+    # Before ci.guix.info pointed to this distribution, it allowed
+    # both HTTP and HTTPS.  We choose to maintain that policy here.
+    # In the future, we should consider changing this to "https-only".
+    viewer_protocol_policy = "allow-all"
   }
   # TODO: Maybe add more behaviors for specific paths/prefixes.
   # ordered_cache_behavior {}
