@@ -20,9 +20,6 @@
                  (if privkey "privkey" "fullchain")
                  ".pem;"))
 
-;; TODO
-(define %wwwroot "WWWROOT")
-
 (define %publish-url "http://localhost:3000")
 
 (define %tls-settings
@@ -61,7 +58,7 @@
    (nginx-location-configuration
     (uri "/berlin.guixsd.org-export.pub")
     (body
-     (list (string-append "root " %wwwroot ";"))))
+     (list "root /var/www/guix;")))
 
    (nginx-location-configuration
     (uri "/nix-cache-info")
