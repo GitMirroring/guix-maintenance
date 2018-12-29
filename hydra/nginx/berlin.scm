@@ -112,7 +112,7 @@
       )))
 
    (nginx-location-configuration
-    (uri "~ \.narinfo$")
+    (uri "~ \\.narinfo$")
     (body
      (list
       ;; Since 'guix publish' has its own caching, and since it relies
