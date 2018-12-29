@@ -18,7 +18,7 @@
   (string-append "/etc/letsencrypt/live/"
                  host "/"
                  (if privkey "privkey" "fullchain")
-                 ".pem;"))
+                 ".pem"))
 
 (define %publish-url "http://localhost:3000")
 
