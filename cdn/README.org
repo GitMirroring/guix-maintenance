@@ -814,6 +814,14 @@ After that, do this:
   particular, this prints out information such as the output from the
   last run, which can be useful.
 
+Example command:
+
+  AWS_PROFILE=guix AWS_DEFAULT_REGION=us-east-1 terraform apply
+
+The AWS_PROFILE can be customized to whatever you like, but the
+AWS_DEFAULT_REGION must be us-east-1, since we store Terraform's state
+in a bucket in that region specifically.
+
 When creating or updating a CloudFront distribution, "terraform apply"
 will finish quickly.  However, it seems this is an asynchronous
 operation, so the distribution may not return to the "Deployed" state
