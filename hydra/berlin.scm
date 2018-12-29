@@ -18,6 +18,7 @@
                   (full-name "Andreas Enge")
                   (ssh-public-key (local-file "keys/ssh/andreas.pub")))))
 
+;; TODO: We don't use this any more.
 (define %nginx-config
   ;; Our nginx configuration directory.  It expects 'guix publish' to be
   ;; running on port 3000.
@@ -36,6 +37,8 @@
                        (substitute* "berlin-locations.conf"
                          (("@WWWROOT@")
                           #$(local-file "nginx/html/berlin" #:recursive? #t)))))))
+
+(include "nginx/berlin.scm")
 
 
 
@@ -182,10 +185,14 @@ Happy hacking!\n"))
                                    (443 "127.0.0.1:443")))
              (tor-service)
 
-             (frontend-services %sysadmins
-                                #:systems '("x86_64-linux" "i686-linux"
-                                            "aarch64-linux")
-                                #:motd %motd
-                                #:nginx-config-file
-                                (file-append %nginx-config "/berlin.conf")
-                                #:max-jobs 20))))
+             (modify-services
+                 (frontend-services %sysadmins
+                                    #:systems '("x86_64-linux" "i686-linux"
+                                                "aarch64-linux")
+                                    #:motd %motd
+                                    ;; We don't use this.
+                                    #:nginx-config-file
+                                    (file-append %nginx-config "/berlin.conf")
+                                    #:max-jobs 20)
+               (nginx-service-type
+                config => %nginx-configuration)))))
