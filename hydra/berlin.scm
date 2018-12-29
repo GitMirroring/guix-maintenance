@@ -165,6 +165,7 @@ Happy hacking!\n"))
                               (baud-rate "115200")))
 
              ;; Monitoring
+             (service zabbix-agent-service-type)
              (service zabbix-server-service-type
                       (zabbix-server-configuration
                        (include-files '("/root/zabbix-pass"))))
