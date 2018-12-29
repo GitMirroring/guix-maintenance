@@ -1,5 +1,7 @@
 ;; Nginx configuration for ci.guix.info
 
+(use-modules (gnu services web))
+
 ;; TODO: these settings cannot currently expressed with Guix:
 
 ;; # This is a 72-core machine, but let's not use all of them for nginx.
