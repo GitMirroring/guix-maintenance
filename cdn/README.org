@@ -972,8 +972,6 @@ Currently, we have all the IAM configuration in Terraform config.  That's great!
 - Use origin failover to serve requests via the CDN from berlin first,
   and hydra second?
   https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/high_availability_origin_failover.html
-- Set a billing alarm (or perhaps a "budget"):
-  https://docs.aws.amazon.com/awsaccountbilling/latest/aboutv2/billing-what-is.html
 
 ** Setting up a budget
 I haven't actually set up a "budget".  But this guide explains how to
@@ -1019,11 +1017,6 @@ Management Console for ad-hoc investigation.
 - Is it OK to ignore query parameters, headers, and cookies when
   deciding whether or not to cache?
 
-** CloudFront
-
-- Do we need a "default root object"?  Probably not, but try making a
-  request to the distribution, and see what happens:
-  https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/DefaultRootObject.html
 ** Terraform
 - What does Terraform store in its "state"?  Does it store anything
   sensitive, like secrets?
@@ -1339,3 +1332,15 @@ Rollback as follows:
 Initial validation of the ACM certificate requires manual creation of
 DNS records.  See the comment next to berlin-mirror-certificate in the
 file "main.tf" for details.
+** Alarm Notifications via Email (i.e., SNS Topic Email Subscriptions)
+CloudWatch can send alerts via email.  It does this by sending a
+notification to an SNS topic.  To receive an email from a topic, you
+must subscribe to the topic.  To do that, you must follow this
+procedure:
+
+https://docs.aws.amazon.com/sns/latest/dg/sns-getting-started.html#SubscribeTopic
+
+Terraform doesn't support the creation of email subscriptions to SNS
+topics, and it probably won't ever.  See here for details:
+
+https://www.terraform.io/docs/providers/aws/r/sns_topic_subscription.html
