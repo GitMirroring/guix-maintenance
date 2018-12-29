@@ -1,11 +1,16 @@
 # Backend documentation:
 # https://www.terraform.io/docs/backends/types/s3.html
 terraform {
+  # If you ever want to rebuild everything from scratch, including the
+  # state bucket and the state it contains, you will need to remove or
+  # comment out this backend and use the local backend first.  After
+  # creating the bucket, you can then add this backend back and
+  # migrate the state into it via "terraform init".
   backend "s3" {
     # TODO: Add a Dynamo DB table for locking.
     bucket = "guix-terraform-state"
     key    = "state"
-    region = "us-west-2"
+    region = "us-east-1"
   }
 }
 
@@ -23,7 +28,7 @@ terraform {
 #
 # Then you can invoke "terraform" like this to use the credentials:
 #
-#   AWS_PROFILE=guix AWS_DEFAULT_REGION=us-west-2 terraform apply
+#   AWS_PROFILE=guix AWS_DEFAULT_REGION=us-east-1 terraform apply
 #
 # The first environment variable tells the AWS provider to look for a
 # "profile" named "guix".  You can use any profile name you want, but
@@ -282,7 +287,7 @@ resource "aws_s3_bucket" "guix-terraform-state" {
   # The best region!  :-) This could be any region, really, but since
   # I'm the primary user right now, I'm choosing the one that's
   # closest to me.
-  region = "us-west-2"
+  region = "us-east-1"
   # Encrypt data at rest using S3's server side encryption.  See:
   # https://docs.aws.amazon.com/AmazonS3/latest/dev/serv-side-encryption.html
   server_side_encryption_configuration {
