@@ -2,7 +2,7 @@
 ;; hosted at the MDC.
 
 (use-modules (gnu) (guix) (sysadmin services) (sysadmin people))
-(use-service-modules base networking admin shepherd)
+(use-service-modules base databases monitoring networking admin shepherd)
 (use-package-modules admin certs emacs linux ssh tls vim package-management
                      web wget ci rsync)
 
@@ -159,6 +159,19 @@ Happy hacking!\n"))
              (agetty-service (agetty-configuration
                               (tty "ttyS0")
                               (baud-rate "115200")))
+
+             ;; Monitoring
+             (service zabbix-server-service-type
+                      (zabbix-server-configuration
+                       (include-files '("/root/zabbix-pass"))))
+             (service zabbix-front-end-service-type
+                      (zabbix-front-end-configuration
+                       (db-secret-file "/root/zabbix-front-end-secrets")))
+
+             ;; For the Zabbix database.  It was created by manually
+             ;; following the instructions here:
+             ;; https://www.zabbix.com/documentation/3.0/manual/appendix/install/db_scripts
+             (postgresql-service)
 
              (ntp-service)
 
