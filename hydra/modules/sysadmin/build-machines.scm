@@ -23,6 +23,7 @@
   #:use-module (gnu services base)
   #:use-module (gnu services ssh)
   #:use-module (gnu services mcron)
+  #:use-module (gnu services monitoring)
   #:use-module (gnu services networking)
   #:use-module (guix gexp)
   #:use-module (sysadmin people)
@@ -122,6 +123,10 @@ the given AUTHORIZED-GUIX-KEYS."
                                                 (format #f "141.80.167.~d" (+ 131 id))
                                                 #:netmask "255.255.255.192"
                                                 #:gateway "141.80.167.129")
+                     (service zabbix-agent-service-type
+                              (zabbix-agent-configuration
+                               (server '("141.80.167.131"))
+                               (server-active '("141.80.167.131"))))
                      (mcron-service (list gc-job))
                      (service sysadmin-service-type sysadmins)
                      (service openssh-service-type)
