@@ -965,15 +965,15 @@ signatures.
 * Next steps
 Currently, we have all the IAM configuration in Terraform config.  That's great!
 
-- Integrate the CloudFront distribution with ACM.
 - Set up locking with the S3 backend.
 - Package Terraform
 - Package the AWS Provider plugin for Terraform
 - Simplify variable definitions by using .tfvars file?
-- Use origin failover to server requests via the CDN from berlin
-  first, and hydra second?
+- Use origin failover to serve requests via the CDN from berlin first,
+  and hydra second?
   https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/high_availability_origin_failover.html
-- Set a billing alarm (or perhaps a "budget"): https://docs.aws.amazon.com/awsaccountbilling/latest/aboutv2/billing-what-is.html
+- Set a billing alarm (or perhaps a "budget"):
+  https://docs.aws.amazon.com/awsaccountbilling/latest/aboutv2/billing-what-is.html
 
 ** Setting up a budget
 I haven't actually set up a "budget".  But this guide explains how to
@@ -1334,3 +1334,8 @@ Rollback as follows:
 - Send an email to guix-sysadmin@gnu.org and info@guix, and notify the
   #guix chat room on Freenode, to let people know you have rolled
   back.
+* Resources not managed by Terraform
+** ACM Certificate Validation
+Initial validation of the ACM certificate requires manual creation of
+DNS records.  See the comment next to berlin-mirror-certificate in the
+file "main.tf" for details.
