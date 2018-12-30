@@ -1042,7 +1042,8 @@ We could have used Dave's module.  However, Terraform...
 
 - is mature software - it has been around for years.
 - has a vibrant ecosystem surrounding it already
-- is popular and is used by lots of people.
+- is popular and is used by lots of people
+- avoids vendor lock-in by supporting many different providers
 
 Finally, and most importantly: Terraform is free software that you can
 run on your own computer.  On the other hand, CloudFormation is
