@@ -973,7 +973,6 @@ signatures.
 * Next steps
 Currently, we have all the IAM configuration in Terraform config.  That's great!
 
-- Set up locking with the S3 backend.
 - Package Terraform
 - Package the AWS Provider plugin for Terraform
 - Simplify variable definitions by using .tfvars file?
