@@ -71,17 +71,34 @@ HOST-NAME and accessibly by SYSADMINS, with the given AUTHORIZED-GUIX-KEYS."
                                            (authorized-keys
                                             authorized-guix-keys))))))))
 
-
-(define* (berlin-build-machine-os id sysadmins
+(define* (berlin-build-machine-os id
                                   #:key (authorized-guix-keys '()))
   "Return the <operating-system> declaration for a build machine for
-berlin.guixsd.org with integer ID and accessibly by SYSADMINS, with
-the given AUTHORIZED-GUIX-KEYS."
+berlin.guixsd.org with integer ID, with the given
+AUTHORIZED-GUIX-KEYS."
 
   (define gc-job
     ;; Run 'guix gc' at 3AM every day.
     #~(job '(next-hour '(3))
            "guix gc -F 40G"))
+
+  ;; TODO: this is ugly.
+  (define hydra-dir "/root/maintenance/hydra/")
+  (define (maintenance-file name)
+    (local-file (string-append hydra-dir name)))
+
+  (define sysadmins
+    (list (sysadmin (name "ludo")
+                    (full-name "Ludovic Courtès")
+                    (ssh-public-key (maintenance-file "keys/ssh/ludo.pub")))
+          (sysadmin (name "rekado")
+                    (full-name "Ricardo Wurmus")
+                    (ssh-public-key (maintenance-file "keys/ssh/rekado.pub")))
+          (sysadmin (name "hydra")      ;fake sysadmin
+                    (full-name "Hydra User")
+                    (restricted? #t)
+                    (ssh-public-key
+                     (maintenance-file "keys/ssh/hydra.gnu.org.pub")))))
 
   (operating-system
     (host-name (format #f "hydra-guix-~2,'0d" id))
