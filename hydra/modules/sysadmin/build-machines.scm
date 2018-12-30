@@ -1,7 +1,7 @@
 ;;; GNU Guix system administration tools.
 ;;;
 ;;; Copyright © 2016, 2017 Ludovic Courtès <ludo@gnu.org>
-;;; Copyright © 2017 Ricardo Wurmus <rekado@elephly.net>
+;;; Copyright © 2017, 2018 Ricardo Wurmus <rekado@elephly.net>
 ;;;
 ;;; This program is free software: you can redistribute it and/or modify
 ;;; it under the terms of the GNU General Public License as published by
@@ -25,6 +25,7 @@
   #:use-module (gnu services mcron)
   #:use-module (gnu services monitoring)
   #:use-module (gnu services networking)
+  #:use-module (gnu services virtualization)
   #:use-module (guix gexp)
   #:use-module (sysadmin people)
   #:use-module (gnu packages ssh)
@@ -145,6 +146,9 @@ AUTHORIZED-GUIX-KEYS."
                                (server '("141.80.167.131"))
                                (server-active '("141.80.167.131"))))
                      (mcron-service (list gc-job))
+                     (service qemu-binfmt-service-type
+                              (qemu-binfmt-configuration
+                               (platforms (lookup-qemu-platforms "arm" "aarch64"))))
                      (service sysadmin-service-type sysadmins)
                      (service openssh-service-type)
                      (modify-services %base-services
