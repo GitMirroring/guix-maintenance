@@ -971,7 +971,6 @@ It will be significantly smaller than if we hadn't cleaned up all the
 signatures.
 
 * Next steps
-Currently, we have all the IAM configuration in Terraform config.  That's great!
 
 - Package Terraform
 - Package the AWS Provider plugin for Terraform
