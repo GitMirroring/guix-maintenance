@@ -1,7 +1,7 @@
 ;;; GNU Guix system administration tools.
 ;;;
 ;;; Copyright © 2016, 2017 Ludovic Courtès <ludo@gnu.org>
-;;; Copyright © 2017, 2018 Ricardo Wurmus <rekado@elephly.net>
+;;; Copyright © 2017, 2018, 2019 Ricardo Wurmus <rekado@elephly.net>
 ;;;
 ;;; This program is free software: you can redistribute it and/or modify
 ;;; it under the terms of the GNU General Public License as published by
@@ -149,6 +149,9 @@ AUTHORIZED-GUIX-KEYS."
                      (service qemu-binfmt-service-type
                               (qemu-binfmt-configuration
                                (platforms (lookup-qemu-platforms "arm" "aarch64"))))
+                     (service ntp-service-type
+                              (ntp-configuration
+                               (allow-large-adjustment? #t)))
                      (service sysadmin-service-type sysadmins)
                      (service openssh-service-type)
                      (modify-services %base-services
