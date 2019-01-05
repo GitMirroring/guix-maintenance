@@ -1,4 +1,5 @@
 * Overview
+
 The Guix project maintains an [[https://aws.amazon.com/][AWS]] account to provide a [[https://en.wikipedia.org/wiki/Content_delivery_network][CDN]] for the
 berlin build farm.  Our CDN is built using [[https://aws.amazon.com/cloudfront/][Amazon CloudFront]].
 
@@ -32,6 +33,7 @@ list of administrators), but it should be far easier to set things up
 by re-using this configuration than by starting from nothing.
 
 * How to Use Terraform
+
 ** Prerequisites
 
 To get started with managing Guix's AWS infrastructure using
@@ -91,6 +93,427 @@ saying "no" at the prompt if it doesn't exit immediately with a
 message saying there are no proposed changes), and eventually the
 distribution should arrive at the desired end state.
 
+** Examples for Specific Use Cases
+
+*** Add an administrator
+
+Suppose you want to give Alice administrative access to Guix's AWS
+Account.  Here is the recommended way to do that:
+
+- Obtain a copy of Alice's public PGP key.  This will be used to
+  encrypt her credentials so that you can send them to her securely.
+- Optionally, strip the signatures from the PGP key, as described in
+  the section "How to import keys without all the signatures" farther
+  down in this document.  This just makes it smaller.
+- Add a new entry for Alice's PGP key to terraform/variables.tf, of
+  the same form as the others.
+- Add a new IAM user for Alice to terraform/main.tf.  You can just
+  copy and modify the "resource" and "output" blocks from an existing
+  administrator user.
+- Add Alice's IAM user to the "administrators" IAM group by adding an
+  entry for the user in the "administrators-membership" resource (also
+  in terraform/main.tf).
+- Run "AWS_PROFILE=guix terraform apply" to see what will change.
+- To actually make the changes, enter "yes" at the Terraform prompt.
+  You will see output like the following:
+
+#+BEGIN_EXAMPLE
+alice-access-key-1-id = AKIA...
+alice-access-key-1-secret = wcBM...
+alice-name = alice
+alice-password = wcBMA...
+#+END_EXAMPLE
+
+- Send that output to Alice.  Explain to her that the "id" is her IAM
+  user's AWS Access Key ID, the "secret" is her IAM user's AWS Secret
+  Access Key, the "name" is her IAM user's username, and the
+  "password" is the password that she will use when logging into the
+  AWS Management Console as her IAM user.  These secret and password
+  are encrypted with her PGP key and base64 encoded, so to use them
+  she must first decrypt them - for example, like this:
+
+#+BEGIN_EXAMPLE
+echo "$the_secret" | base64 --decode | gpg --decrypt
+#+END_EXAMPLE
+
+Once Alice has obtained her access key, she can use Terraform, the AWS
+CLI, and any other normal mechanism for interacting with AWS.  She can
+also log into the AWS Management Console with her password (see the
+section titled "IAM Login URL" elsewhere in this document).
+
+*** Remove an administrator
+
+To revoke Alice's access by deleting her IAM user, just delete the
+configuration from terraform/main.tf and terraform/variables.tf, and
+then run "AWS_PROFILE=guix terraform apply".  When you say "yes" to
+the prompt, it will delete Alice's IAM user, which means Alice will no
+longer be able to use her access key or password.
+
+*** Update the CloudFront distribution
+
+Make a change to the configuration in terraform/main.tf.  Then run
+"AWS_PROFILE=guix terraform apply" and say "yes" at the prompt.
+Terraform will make the changes.
+
+It might take a while (minutes) for the update to actually complete,
+even though the terraform command might exit quickly.  In this case,
+you can run "terraform apply" or "terraform plan" multiple times to
+check on the distribution's status.
+
+*** Subscribe to receive billing alerts
+
+In AWS, usually an alarm works like this.  When a CloudWatch metric,
+such as "total estimated charges for the month", exceeds an alarm
+threshold, CloudWatch will send a message to an SNS topic.  To receive
+the message, you must be subscribed to the topic.
+
+Terraform doesn't manage email subscriptions to SNS topics.
+Therefore, if you want to receive an alert via email, you must
+manually subscribe to the topic.  The simplest way to do that is via
+the AWS Management Console, but it is probably possible to do it with
+the AWS CLI, also.  Read here for details:
+
+https://www.terraform.io/docs/providers/aws/r/sns_topic_subscription.html
+https://docs.aws.amazon.com/sns/latest/dg/sns-getting-started.html#SubscribeTopic
+
+*** Evict objects from CloudFront's cache
+
+Sometimes, you might want to evict cached responses from the
+CloudFront distribution.  CloudFront refers to this process as
+"invalidation".  For details, see here:
+
+https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/Invalidation.html
+
+Note that invalidation costs an additional amount of money, but it is
+negligible if you are only doing a few invalidation requests.
+Notably, "the charge to submit an invalidation path is the same
+regardless of the number of files you're invalidating" - this means
+you can invalidate everything if you want, and it will cost basically
+nothing:
+
+https://aws.amazon.com/cloudfront/pricing/
+
+Here is an example that invalidates all cached objects for a
+distribution with ID E2LCS83UL0PPNA (change the ID and paths as
+needed):
+
+#+BEGIN_EXAMPLE
+[0] marusich@garuda.local:~
+$ AWS_DEFAULT_REGION=us-east-1 AWS_PROFILE=guix aws cloudfront create-invalidation --distribution-id E2LCS83UL0PPNA --paths '/*'
+{
+    "Location": "https://cloudfront.amazonaws.com/2017-03-25/distribution/E2LCS83UL0PPNA/invalidation/I2PCH5JZ52HUX7",
+    "Invalidation": {
+        "Id": "I2PCH5JZ52HUX7",
+        "Status": "InProgress",
+        "CreateTime": "2018-12-28T02:43:51.326Z",
+        "InvalidationBatch": {
+            "Paths": {
+                "Quantity": 1,
+                "Items": [
+                    "/*"
+                ]
+            },
+            "CallerReference": "cli-1545965030-886799"
+        }
+    }
+}
+[0] marusich@garuda.local:~
+$ 
+#+END_EXAMPLE
+
+You can also check on the invalidation status like so:
+
+#+BEGIN_EXAMPLE
+[0] marusich@garuda.local:~
+$ AWS_DEFAULT_REGION=us-east-1 AWS_PROFILE=guix aws cloudfront get-invalidation --id I2PCH5JZ52HUX7 --distribution-id E2LCS83UL0PPNA
+{
+    "Invalidation": {
+        "Id": "I2PCH5JZ52HUX7",
+        "Status": "Completed",
+        "CreateTime": "2018-12-28T02:43:51.326Z",
+        "InvalidationBatch": {
+            "Paths": {
+                "Quantity": 1,
+                "Items": [
+                    "/*"
+                ]
+            },
+            "CallerReference": "cli-1545965030-886799"
+        }
+    }
+}
+[0] marusich@garuda.local:~
+$ 
+#+END_EXAMPLE
+
+See the following for details:
+
+https://docs.aws.amazon.com/cli/latest/reference/cloudfront/create-invalidation.html
+https://docs.aws.amazon.com/cli/latest/reference/cloudfront/get-invalidation.html
+
+* How to use AWS without Terraform
+
+Sometimes, it's useful to verify the result of Terraform's activities
+without using Terraform.  There are at least two convenient ways to do
+that:
+
+- Use the AWS CLI.
+- Use the AWS Management Console.
+
+When you need to check something without using Terraform, you should
+prefer to use the AWS CLI if possible because it's definitely free
+software.  The AWS Management Console might contain some non-free
+JavaScript - I haven't looked close enough at it to know for sure.
+
+** Using the AWS CLI
+
+The AWS CLI is packaged in Guix.  It's called "awscli".  This tool
+lets you interact with the AWS services from your shell.  Here's some
+documentation:
+
+https://docs.aws.amazon.com/cli/latest/userguide/cli-chap-welcome.html
+https://docs.aws.amazon.com/cli/latest/index.html
+
+It understands many (perhaps all?) of the same environment variables
+that the Terraform AWS provider understands.
+
+Invoke it like this (customize the environment variables as needed):
+
+#+BEGIN_EXAMPLE
+[0] marusich@garuda.local:~
+$ AWS_DEFAULT_REGION=us-east-1 AWS_PROFILE=guix aws iam list-users
+{
+    "Users": [
+        {
+            "Path": "/",
+            "UserName": "civodul",
+            "UserId": "AIDAJXYCBKCDPUFEJVA3K",
+            "Arn": "arn:aws:iam::354378008360:user/civodul",
+            "CreateDate": "2018-12-27T07:37:19Z"
+        },
+        {
+            "Path": "/",
+            "UserName": "marusich",
+            "UserId": "AIDAJCXVTZTTRDUOTBAL2",
+            "Arn": "arn:aws:iam::354378008360:user/marusich",
+            "CreateDate": "2018-12-27T07:30:53Z",
+            "PasswordLastUsed": "2018-12-28T01:36:32Z"
+        },
+        {
+            "Path": "/",
+            "UserName": "rekado",
+            "UserId": "AIDAIZK2BC4U6R53UVING",
+            "Arn": "arn:aws:iam::354378008360:user/rekado",
+            "CreateDate": "2018-12-27T07:37:19Z"
+        }
+    ]
+}
+[0] marusich@garuda.local:~
+$ 
+#+END_EXAMPLE
+
+** IAM Login URL
+
+Log into this URL with your IAM user name and password:
+
+https://354378008360.signin.aws.amazon.com/console
+
+Alternatively, you can use this friendlier URL:
+
+https://guix.signin.aws.amazon.com/console
+
+* Deployment Plan
+
+** DNS
+
+For information about how Guix has configured its DNS, please contact
+one of the system administrators or guix-sysadmin@gnu.org.
+
+For now, we plan to use ci.guix.info as the entry point into the CDN.
+Currently, ci.guix.info points to the berlin build farm.  To integrate
+ci.guix.info with the CDN, we must change ci.guix.info to be a CNAME
+that points to the CloudFront distribution.
+
+** HTTPS (TLS)
+
+Because ci.guix.info and berlin.guixsd.org currently allow both HTTP
+and HTTPS (i.e., HTTP over TLS), we will do the same for the
+CloudFront distribution.  However, in the future, to protect the
+confidentiality of connections between clients and our build farm (or
+the CDN), we should stop serving requests over HTTP.
+
+In addition, because we want to support HTTPS, we will need to arrange
+for a TLS certificate for ci.guix.info to be used with the CloudFront
+distribution.  For details on how this is done with CloudFront, see:
+
+https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/using-https-alternate-domain-names.html
+
+Currently, the server behind berlin.guixsd.org (which currently, like
+ci.guix.info, is a single A record pointing to 141.80.181.40) returns
+a Let's Encrypt certificate with the following two Subject Alternative
+Names:
+
+- berlin.guixsd.org
+- ci.guix.info
+
+You can see this by running:
+
+  echo -n | openssl s_client ci.guix.info:443 | openssl x509 -text
+
+We are not going to re-use this certificate.  Instead, we are going to
+provision a new certificate using Amazon Certificate Manager (ACM).
+We will do this because if we use an ACM certificate, we gain the
+following benefits:
+
+- ACM will automatically rotate our certificate.
+- The ACM CA, like many CAs, is already trusted by Guix's client
+  software and so requires no additional action for clients to use.
+- By using ACM, we do not have to trust Amazon with the
+  berlin.guixsd.org server's private key.
+- Using ACM is a purely additive operation, so rollback is easy.
+- This use of ACM incurs zero additional cost.
+
+On the contrary, if we re-use berlin.guixsd.org's certificate, we must
+accept the following downsides:
+
+- Certificate rotation must be done manually, or via a cron job of
+  some kind that we would have to implement and maintain.  Even if
+  Let's Encrypt makes it easy to rotate the certificate, importing
+  that certificate into AWS and using it with the CloudFront
+  distribution will require additional steps.
+- We must share the berlin.guixsd.org server's private key with AWS.
+  If rolling back also means eliminating the risk introduced by
+  sharing the private key, then rollback will also become more
+  complicated.
+
+We could provision a new Let's Encrypt certificate to make rollback
+easier, but we would still have to import it into Amazon ourselves and
+rotate it manually.  It just makes more sense to use Amazon
+Certificate Manger for this test.  Perhaps in the future, if we decide
+to stick with CloudFront for a long time, we will implement our own
+automatic rotation mechanism so that we can provision and manage our
+own certificate.
+
+Finally, note that to provision a certificate with ACM will require
+access to both the AWS account and also the DNS provider account.
+This is because, as part of the certificate provisioning process, ACM
+requires us to demonstrate domain ownership.  This can be done via
+email verification (in which ACM emails a bunch of admin emails
+associated with the domain) or DNS record verification (in which we
+create a nonce DNS record, specified by ACM, to demonstrate
+ownership).
+
+** Concrete Steps
+
+Summary of deployment, validation, and rollback plan.
+
+*** Pre-Deployment
+
+Before deploying, make sure the following has been done:
+
+- Fully prepare a working CloudFront distribution using Terraform.
+- Run the validation steps successfully against the CloudFront
+  distribution (i.e., via the "abcd1234.cloudfront.net" hostname
+  instead of ci.guix.info).
+
+*** Deployment
+
+Deploy as follows:
+
+- Send an email to guix-sysadmin@gnu.org and info@guix, and notify the
+  #guix chat room on Freenode, to let people know you are beginning.
+- Update DNS so ci.guix.info is a CNAME pointing to the CloudFront
+  distribution's DNS name.
+
+*** Validation
+
+Validate ci.guix.info as follows:
+
+- Using "guix download", download a substitute.  Confirm it succeeds.
+- Using "guix weather", check the weather of ci.guix.info.  Confirm it
+  succeeds and has more than 0% substitutes available.
+- Using "guix build", build something using substitutes.  Confirm that
+  Guix successfully updates substitute information and downloads
+  substitutes.
+- Using IceCat, view the Cuirass web interface.  Confirm it loads and
+  behaves as expected.
+- After 24 hours, check the cache hit rate using the AWS Management
+  Console and confirm that it is greater than 0%.
+
+*** Rollback
+
+Rollback as follows:
+
+- Restore the original DNS record for ci.guix.info.
+- Once you observe that ci.guix.info starts to resolve to the original
+  address, repeat validation activities for ci.guix.info.
+- After that, once at least 2x the TTL for ci.guix.info has passed
+  since the DNS flip occurred, disable the CloudFront distribution.
+- Send an email to guix-sysadmin@gnu.org and info@guix, and notify the
+  #guix chat room on Freenode, to let people know you have rolled
+  back.
+
+* Miscellaneous Information
+
+** Avoiding "Service as a Software Substitute"
+
+Dave made an awesome Guile module for using CloudFormation:
+
+https://lists.gnu.org/archive/html/guix-devel/2018-12/msg00102.html
+https://gist.github.com/davexunit/db4b9d3e67902216fbdbc66cd9c6413e
+
+We could have used Dave's module.  However, Terraform...
+
+- is mature software - it has been around for years.
+- has a vibrant ecosystem surrounding it already
+- is popular and is used by lots of people
+- avoids vendor lock-in by supporting many different providers
+
+Finally, and most importantly: Terraform is free software that you can
+run on your own computer.  On the other hand, CloudFormation is
+essentially a "service as a software substitute" (SaaSS) that solves
+the same problem by offloading the work to a service.  There is no
+good reason to use CloudFormation when we can use or make free
+software like Terraform to do the job for us just as well - maybe even
+better:
+
+https://www.terraform.io/intro/vs/cloudformation.html
+https://www.gnu.org/philosophy/who-does-that-server-really-serve.html
+
+Primarily because CloudFormation is SaaSS, and secondarily because
+Terraform is mature and widely used, I chose to use Terraform.
+
+But if that's the case, then why are we using CloudFront, IAM, etc.?
+Aren't those services, too?  Well, yes.  They are.  But they are not
+SaaSS.  I will try to explain why.
+
+CloudFront is a CDN, and you cannot do what a CDN does by running a
+program on your computer.  To do what a CDN does would require a huge
+investment of capital and people power to build and operate an
+international network of computers.  In this way, a CDN is not SaaSS.
+
+IAM is also a service.  But again, you cannot replace what it does by
+running software on your computer.  IAM is Amazon's way of knowing who
+should be allowed to do what with the Amazon web services that you
+choose to use.  For example, creating an IAM group for administrators,
+and an IAM policy saying they can do anything they want, and adding an
+IAM user to that group named "Chris Marusich", is analogous to calling
+up your electric company and saying, "Please let Chris Marusich do
+whatever he needs to do with this account."  They record the
+information in their own system, and then when Chris calls asking them
+to change a billing address, they do some verification and determine
+that he's allowed to do that.  IAM is the same.  It doesn't replace
+software that you could have run on your own computer; it's an
+integral part of using the Amazon web services, and it has no function
+outside of that.  Therefore, IAM is also not SaaSS.
+
+Generally speaking, although SaaSS is bad because it takes freedom
+away from the computer user, services that are not SaaSS may be bad or
+good depending on the context.  Services are different from software,
+so they must be treated differently.  We shouldn't be afraid to use a
+service if (1) it isn't SaaSS and (2) it makes sense to use that
+particular service in that particular context.
+
 ** Notes about Terraform's S3 Backend
 
 Terraform stores state.  Since this AWS Account is administered by
@@ -126,7 +549,49 @@ already have an installation of something else that can do the job
 (e.g., Consul).  To support locking, we also use DynamoDB, which again
 is not SaaSS in this case (it's only storing and publishing data).
 
-* Software Environment
+** How to import keys without all the signatures
+
+The file terraform/variables.tf contains some PGP public keys.  Those
+keys are often very large, due to signatures.  This section describes
+how to strip the signatures, which are not necessary when using the
+keys with Terraform.
+
+In most cases, a person's public PGP key has many signatures.  These
+aren't necessary for encrypting the AWS Access Key and password
+mentioned above.  All we need is the public key, not the signatures.
+The presence of the signatures makes the variables.tf file very large.
+We can prune down the exported public key for someone by doing this,
+for example for someone named "marusich":
+
+Use this function:
+
+#+BEGIN_EXAMPLE
+strip_sigs() {
+    local owner="$1"
+    local temphome="$(mktemp -d)"
+    gpg --export "$owner" | GNUPGHOME="$temphome" gpg --import --import-options='import-clean'
+    GNUPGHOME="$temphome" gpg --export "$owner" | base64
+}
+#+END_EXAMPLE
+
+Use it like this:
+
+#+BEGIN_EXAMPLE
+strip_sigs cmmarusich@gmail.com
+#+END_EXAMPLE
+
+You can then copy the output into a new entry in the variables.tf
+file.  It will be significantly smaller than if we hadn't cleaned up
+all the signatures.
+
+** Initial Set-Up
+
+This section describes how the AWS account was initially set up - all
+the steps that had to be done outside of Terraform to set it up in the
+first place.  You only need to read it if you're interested in
+reproducing that work, or if you're just curious.
+
+*** Software Environment
 
 The following software versions were used, on a GuixSD system:
 
@@ -158,7 +623,7 @@ privacy.resistFingerprinting;false
 Terraform version (not managed by Guix): v0.11.11
 Terraform AWS Provider version (not managed by Guix): 1.54.0
 
-* Create the AWS Account
+*** Create an AWS Account
 
 Website: https://aws.amazon.com/
 
@@ -178,11 +643,37 @@ link goes here:
 
 https://aws.amazon.com/agreement/
 
-Here is a copy of the agreement in full as it appeared on 2018-12-26:
+A telephone number is required to complete the default sign-up
+process.  It may be possible to sign up without a phone, but I did not
+try that.  AWS displays a number on the website, an automated system
+calls the phone number you provide, you enter the displayed number,
+and then the process is complete.
+
+**** Free Tier
+
+For first 12 months (from 2018-12-26), this AWS account will have
+access to the "free tier", which gives discounts on some services:
+
+https://aws.amazon.com/free/
+
+Notable parts:
 
 #+BEGIN_QUOTE
+Data Transfer
 
+    15 GB of data transfer out and 1GB of regional data transfer aggregated across all AWS services*
 
+Amazon CloudFront
+
+    50 GB Data Transfer Out, 2,000,000 HTTP and HTTPS Requests of Amazon CloudFront*
+#+END_QUOTE
+
+**** User Agreement
+
+Here is a copy of the above agreement in full as it appeared on
+2018-12-26:
+
+#+BEGIN_QUOTE
 *If your address is in India, please review the AISPL Customer Agreement, which governs your access to and use of the Service Offerings.
 
 *Please note that as of July 1, 2018, customers located in Europe, the Middle East, or Africa contract with our European based AWS Contracting Party, as provided in Section 14. See the AWS Europe FAQ for more information.
@@ -463,43 +954,12 @@ The state or Federal courts in King County, Washington
 “Trademark Use Guidelines” means the guidelines and trademark license located at http://aws.amazon.com/trademark-guidelines/ (and any successor or related locations designated by us), as they may be updated by us from time to time.
 
 “Your Content” means Content that you or any End User transfers to us for processing, storage or hosting by the Services in connection with your AWS account and any computational results that you or any End User derive from the foregoing through their use of the Services. For example, Your Content includes Content that you or any End User stores in Amazon Simple Storage Service. Your Content does not include Account Information. 
-
 #+END_QUOTE
 
-A telephone number is required to complete the default sign-up
-process.  It may be possible to sign up without a phone, but I did not
-try that.  AWS displays a number on the website, an automated system
-calls the phone number you provide, you enter the displayed number,
-and then the process is complete.
+**** Privacy Policy
 
-First things first.  To escape the need to run JavaScript in the AWS
-Management Console, let's create the bare minimum IAM resources
-required to get started without the AWS Management console.  We'll
-create the following:
-
-User: marusich (a user with an API key)
-Group: Administrators (a group with full access to everything in the account)
-
-* Free Tier
-For first 12 months (from 2018-12-26), this AWS account will have
-access to the "free tier", which gives discounts on some services:
-
-https://aws.amazon.com/free/
-
-Notable parts:
-
-#+BEGIN_QUOTE
-Data Transfer
-
-    15 GB of data transfer out and 1GB of regional data transfer aggregated across all AWS services*
-
-Amazon CloudFront
-
-    50 GB Data Transfer Out, 2,000,000 HTTP and HTTPS Requests of Amazon CloudFront*
-#+END_QUOTE
-
-* Privacy Policy
-AWS has a privacy policy:
+AWS also has a privacy policy, which it mentions when you sign up for
+an account:
 
 https://aws.amazon.com/privacy/
 
@@ -763,10 +1223,12 @@ Examples of information you can access through AWS Offerings include:
     if you participate in the AWS Marketplace or Amazon Partner Network (or other similar venues operated or provided by us), your account, your status, subscriptions, and other information.
 
 Customers can access the information above through AWS Offerings, such as the AWS Management Console (including the My Account, Billing Dashboard, Bills, Payment Methods, Payment History, Preferences and Tax Settings pages), the AWS Email Preference Center, AWS Marketplace, and APN Partner Central.
-
 #+END_QUOTE
 
-* Initial manual bootstrap
+*** Bootstrap the AWS Account Manually
+
+**** Create a temporary administrative user
+
 Create a user named safe-to-delete-admin and attach an IAM policy to
 it that lets it do anything.  We'll delete this in a little bit.
 
@@ -789,82 +1251,10 @@ Now, run "terraform init" in the directory containing the file
 "main.tf", and Terraform will download the AWS provider if you don't
 already have it.
 
-Then run "terraform plan", and you should see something like this
-(note that originally, we hard-coded the "profile" in the main.tf
-file, so this command worked at that time):
+Then run "terraform plan", and Terraform will tell you what changes it
+will make.
 
-#+BEGIN_EXAMPLE
-[0] marusich@garuda.local:~/maintenance/cdn/terraform
-$ AWS_DEFAULT_REGION=us-east-1 ~/Downloads/terraform plan
-Refreshing Terraform state in-memory prior to plan...
-The refreshed state will be used to calculate this plan, but will not be
-persisted to local or remote state storage.
-
-
-------------------------------------------------------------------------
-
-An execution plan has been generated and is shown below.
-Resource actions are indicated with the following symbols:
-  + create
-
-Terraform will perform the following actions:
-
-  + aws_iam_access_key.marusich-access-key-1
-      id:                <computed>
-      encrypted_secret:  <computed>
-      key_fingerprint:   <computed>
-      pgp_key:           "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\n/1KD0vaG0FpVrFcZ7hYYLSs=\n"
-      secret:            <computed>
-      ses_smtp_password: <computed>
-      status:            <computed>
-      user:              "marusich"
-
-  + aws_iam_group.administrators
-      id:                <computed>
-      arn:               <computed>
-      name:              "administrators"
-      path:              "/"
-      unique_id:         <computed>
-
-  + aws_iam_group_membership.administrators-membership
-      id:                <computed>
-      group:             "administrators"
-      name:              "administrators-membership"
-      users.#:           "1"
-      users.1205911796:  "marusich"
-
-  + aws_iam_group_policy_attachment.administrators-policy-attachment
-      id:                <computed>
-      group:             "administrators"
-      policy_arn:        "arn:aws:iam::aws:policy/AdministratorAccess"
-
-  + aws_iam_user.marusich
-      id:                <computed>
-      arn:               <computed>
-      force_destroy:     "false"
-      name:              "marusich"
-      path:              "/"
-      unique_id:         <computed>
-
-
-Plan: 5 to add, 0 to change, 0 to destroy.
-
-------------------------------------------------------------------------
-
-Note: You didn't specify an "-out" parameter to save this plan, so Terraform
-can't guarantee that exactly these actions will be performed if
-"terraform apply" is subsequently run.
-
-[0] marusich@garuda.local:~/maintenance/cdn/terraform
-$ 
-
-#+END_EXAMPLE
-
-Note: you have to specify AWS_DEFAULT_REGION or Terraform will ask you
-to enter a region manually, due to this bug:
-https://github.com/terraform-providers/terraform-provider-aws/issues/1767
-
-Cool.  Let's try creating it by running "terraform apply".
+After that, let's try creating it by running "terraform apply".
 
 It worked, hooray!  Now we can update ~/.aws/configuration with the
 newly created access key (you have to decrypt its secret part from the
@@ -872,7 +1262,7 @@ output using GnuPG) and then delete the safe-to-delete-admin user
 manually (without using Terraform).  After that, we can control nearly
 all aspects of the AWS account and its resources via IAM users.
 
-** Enable IAM users to view billing information
+**** Enable IAM users to view billing information
 
 Some activities cannot be done by an IAM user, even an administrator,
 without taking some manual steps first to allow it.  Read more here:
@@ -896,7 +1286,8 @@ information (but not anything else).  For example, we could create a
 group called "accountants" that contains users who need access to view
 billing information (but nothing else).
 
-** Get invoice as PDF via email
+**** Get invoice as PDF via email
+
 To further reduce the need to run JavaScript just to view your
 invoice, follow these instructions to have the invoice mailed to you
 as a PDF file:
@@ -905,7 +1296,9 @@ https://docs.aws.amazon.com/awsaccountbilling/latest/aboutv2/emailed-invoice.htm
 
 I have done this for our account.  It seems this cannot be configured
 using Terraform or any existing AWS API.
-** Enable cost explorer
+
+**** Enable cost explorer
+
 This is Cost Explorer:
 https://docs.aws.amazon.com/awsaccountbilling/latest/aboutv2/ce-what-is.html
 
@@ -916,14 +1309,18 @@ Terraform configuration.
 Enabling it adds no additional cost to our bill, even if we choose to
 use the Cost Explorer tool in the AWS Management Console.  However, if
 we choose to use the Cost Explorer APIs, those do cost extra.
-** Enable "Receive billing alerts"
+
+**** Enable "Receive billing alerts"
+
 It is necessary to enable "receive billing alerts" in order to create
 alarms on billing-related metrics.  I've manually enabled this for our
 account.  It isn't possible (yet?) to configure this in Terraform
 configuration.  For details, see:
 
 https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/monitor_estimated_charges_with_cloudwatch.html
-* Configuration strucure
+
+** Configuration structure
+
 There can be multiple files (*.tf, *.tfvars), or just one file.  Name
 doesn't matter, as long as it ends in .tf or .tfvars.  We could
 probably move our "variables.tf" into some kind of "variables.tfvars"
@@ -946,13 +1343,43 @@ See:
 https://learn.hashicorp.com/terraform/getting-started/variables
 "Note: that the file can be named anything, since Terraform loads all
 files ending in .tf in a directory.  "
-* Terraform-specific Problems
-** Downloads prebuilt binaries
+
+* Questions and Concerns
+
+** Resources not managed by Terraform
+
+Some resources cannot currently be managed by Terraform.
+
+*** ACM Certificate Validation
+
+Initial validation of the ACM certificate requires manual creation of
+DNS records.  See the comment next to berlin-mirror-certificate in the
+file "main.tf" for details.
+
+*** Alarm Notifications via Email (i.e., SNS Topic Email Subscriptions)
+
+CloudWatch can send alerts via email.  It does this by sending a
+notification to an SNS topic.  To receive an email from a topic, you
+must subscribe to the topic.  To do that, you must follow this
+procedure:
+
+https://docs.aws.amazon.com/sns/latest/dg/sns-getting-started.html#SubscribeTopic
+
+Terraform doesn't support the creation of email subscriptions to SNS
+topics, and it probably won't ever.  See here for details:
+
+https://www.terraform.io/docs/providers/aws/r/sns_topic_subscription.html
+
+** Terraform-specific Problems
+
+*** Downloads pre-built binaries
+
 https://learn.hashicorp.com/terraform/getting-started/build
 By default, "terraform init" downloads and installs "plugin" binaries.
 It would be better if they were packaged individually in Guix.
 
-** Needs to keep track of some state
+*** Needs to keep track of some state
+
 https://learn.hashicorp.com/terraform/getting-started/build
 
 "Terraform also wrote some data into the terraform.tfstate file. This
@@ -967,49 +1394,44 @@ consider using s3 backend for remote state
 https://www.terraform.io/docs/backends/
 https://www.terraform.io/docs/state/remote.html
 
-** terraform registry
+*** terraform registry
+
 a collection of 'modules':
 https://registry.terraform.io/
 
-* IAM Login URL
-Log into this URL with your IAM user name and password:
+** Questions
 
-https://354378008360.signin.aws.amazon.com/console
+*** Guix build farm (berlin)
 
-Alternatively, you can use this friendlier URL:
+- Does it ever return 3xx (e.g. redirects)?  Will those be interpreted
+  as redirects to the CloudFront distribution, or will it cause
+  clients to send requests directly to the build farm (which would be
+  undesirable)?
+- Are there any URLs that are not returning a Cache-Control (or
+  Expires) header but should be?  The CloudFront distribution is
+  currently configured to cache a response for 24 hours if it omits
+  such a header.
+- Are there any URLs that are returning a Cache-Control (or Expires)
+  header but either (1) should actually omit the header or (2) is
+  specifying an unreasonable value?
+- Should we include "Cache-Control: max-age" or "Cache-Control:
+  s-maxage" in responses we want to be cached?  It seems the
+  difference only matters when caching results in a web browser.  For
+  our use case, I don't think we need to bother using s-maxage at all.
+- Is it OK to ignore query parameters, headers, and cookies when
+  deciding whether or not to cache?  This might be a problem if
+  something, such as Cuirass, depends on their presence.
 
-https://guix.signin.aws.amazon.com/console
+*** Terraform
 
-* How to import keys without all the signatures
-In most cases, a person's public PGP key has many signatures.  These
-aren't necessary for encrypting the AWS Access Key and password
-mentioned above.  All we need is the public key, not the signatures.
-The presence of the signatures makes the variables.tf file very large.
-We can prune down the exported public key for someone by doing this,
-for example for someone named "marusich":
+- What does Terraform store in its "state"?  Does it store anything
+  sensitive, like secrets?  Depending on the configuration, it might
+  store secrets, and those secrets might be encrypted (e.g., by
+  someone's PGP key) in the state file.  This is independent of any
+  server side encryption that might also be happening within the S3
+  bucket, in the case of the S3 backend.
 
-Use this function:
-
-#+BEGIN_EXAMPLE
-strip_sigs() {
-    local owner="$1"
-    local temphome="$(mktemp -d)"
-    gpg --export "$owner" | GNUPGHOME="$temphome" gpg --import --import-options='import-clean'
-    GNUPGHOME="$temphome" gpg --export "$owner" | base64
-}
-#+END_EXAMPLE
-
-Use it like this:
-
-#+BEGIN_EXAMPLE
-strip_sigs cmmarusich@gmail.com
-#+END_EXAMPLE
-
-You can then copy the output into new entry in the variables.tf file.
-It will be significantly smaller than if we hadn't cleaned up all the
-signatures.
-
-* Next steps
+* How can we improve on this?
 
 - Package Terraform
 - Package the AWS Provider plugin for Terraform
@@ -1017,376 +1439,3 @@ signatures.
 - Use origin failover to serve requests via the CDN from berlin first,
   and hydra second?
   https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/high_availability_origin_failover.html
-
-** Setting up a budget
-I haven't actually set up a "budget".  But this guide explains how to
-do so with Terraform:
-
-https://blog.kylegalbraith.com/2018/10/08/how-to-better-watch-your-aws-costs-before-you-forget/
-
-Summary: set up some CloudWatch alarms in Terraform, set up a "budget"
-in Terraform, and manually configure an alarm on the budget.  Manually
-configuring the alarm on the budget is unfortunately necessary, since
-Terraform doesn't support it yet:
-
-https://github.com/terraform-providers/terraform-provider-aws/issues/4548
-
-That said, it isn't clear to me why we would need a "budget" right
-now.  Having one or two alarms on estimated and actual total cost
-seems just as good, and we CAN do that in Terraform today.  If we need
-to dive into the cost, there is always the invoice PDF or the AWS
-Management Console for ad-hoc investigation.
-
-* Questions
-** Guix build farm (berlin)
-
-- Does it ever return 3xx (e.g. redirects)?
-- Are there any URLs that are not returning a Cache-Control header but
-  should be?
-
-- What should be cached?  What should not be cached?  We can apply
-  different rules to different URLs according to a pattern language
-  similar to shell globbing.  However, if we set it up to respect the
-  origin's cache-related headers when they are included in the
-  response, we can configure all of this at the origin, independent of
-  the CloudFront distribution.  We can tell CloudFront not to cache
-  anything by including "Cache-Control: no-cache, no-store, and/or
-  private directives to objects", provided that we configure our
-  CloudFront distribution's minimum TTL to be 0.
-- How long should it be cached?  This can be set at the origin,
-  independent of the CloudFront distribution.
-- Should we include "Cache-Control: max-age" or "Cache-Control:
-  s-maxage" in responses we want to be cached?  It seems the
-  difference only matters when caching results in a web browser.  For
-  our use case, I don't think we need to bother using s-maxage at all.
-- Is it OK to ignore query parameters, headers, and cookies when
-  deciding whether or not to cache?
-
-** Terraform
-- What does Terraform store in its "state"?  Does it store anything
-  sensitive, like secrets?  Depending on the configuration, it might
-  store secrets, and those secrets might be encrypted (e.g., by
-  someone's PGP key) in the state file.  This is independent of any
-  server side encryption that might also be happening within the S3
-  bucket, in the case of the S3 backend.
-* Avoiding "Service as a Software Substitute"
-Dave made an awesome Guile module for using CloudFormation:
-
-https://lists.gnu.org/archive/html/guix-devel/2018-12/msg00102.html
-https://gist.github.com/davexunit/db4b9d3e67902216fbdbc66cd9c6413e
-
-We could have used Dave's module.  However, Terraform...
-
-- is mature software - it has been around for years.
-- has a vibrant ecosystem surrounding it already
-- is popular and is used by lots of people
-- avoids vendor lock-in by supporting many different providers
-
-Finally, and most importantly: Terraform is free software that you can
-run on your own computer.  On the other hand, CloudFormation is
-essentially a "service as a software substitute" (SaaSS) that solves
-the same problem by offloading the work to a service.  There is no
-good reason to use CloudFormation when we can use or make free
-software like Terraform to do the job for us just as well - maybe even
-better:
-
-https://www.terraform.io/intro/vs/cloudformation.html
-https://www.gnu.org/philosophy/who-does-that-server-really-serve.html
-
-Primarily because CloudFormation is SaaSS, and secondarily because
-Terraform is mature and widely used, I chose to use Terraform.
-
-But if that's the case, then why are we using CloudFront, IAM, etc.?
-Aren't those services, too?  Well, yes.  They are.  But they are not
-SaaSS.  I will try to explain why.
-
-CloudFront is a CDN, and you cannot do what a CDN does by running a
-program on your computer.  To do what a CDN does would require a huge
-investment of capital and people power to build and operate an
-international network of computers.  In this way, a CDN is not SaaSS.
-
-IAM is also a service.  But again, you cannot replace what it does by
-running software on your computer.  IAM is Amazon's way of knowing who
-should be allowed to do what with the Amazon web services that you
-choose to use.  For example, creating an IAM group for administrators,
-and an IAM policy saying they can do anything they want, and adding an
-IAM user to that group named "Chris Marusich", is analogous to calling
-up your electric company and saying, "Please let Chris Marusich do
-whatever he needs to do with this account."  They record the
-information in their own system, and then when Chris calls asking them
-to change a billing address, they do some verification and determine
-that he's allowed to do that.  IAM is the same.  It doesn't replace
-software that you could have run on your own computer; it's an
-integral part of using the Amazon web services, and it has no function
-outside of that.  Therefore, IAM is also not SaaSS.
-
-Generally speaking, although SaaSS is bad because it takes freedom
-away from the computer user, services that are not SaaSS may be bad or
-good depending on the context.  Services are different from software,
-so they must be treated differently.  We shouldn't be afraid to use a
-service if (1) it isn't SaaSS and (2) it makes sense to use that
-particular service in that particular context.
-
-* Using the AWS CLI
-
-The AWS CLI is packaged in Guix.  It's called "awscli".  Here's some
-documentation:
-
-https://docs.aws.amazon.com/cli/latest/userguide/cli-chap-welcome.html
-https://docs.aws.amazon.com/cli/latest/index.html
-
-It understands many (perhaps all?) of the same environment variables
-that the Terraform AWS provider understands.
-
-Invoke it like this (customize the environment variables as needed):
-
-#+BEGIN_EXAMPLE
-[0] marusich@garuda.local:~
-$ AWS_DEFAULT_REGION=us-east-1 AWS_PROFILE=guix aws iam list-users
-{
-    "Users": [
-        {
-            "Path": "/",
-            "UserName": "civodul",
-            "UserId": "AIDAJXYCBKCDPUFEJVA3K",
-            "Arn": "arn:aws:iam::354378008360:user/civodul",
-            "CreateDate": "2018-12-27T07:37:19Z"
-        },
-        {
-            "Path": "/",
-            "UserName": "marusich",
-            "UserId": "AIDAJCXVTZTTRDUOTBAL2",
-            "Arn": "arn:aws:iam::354378008360:user/marusich",
-            "CreateDate": "2018-12-27T07:30:53Z",
-            "PasswordLastUsed": "2018-12-28T01:36:32Z"
-        },
-        {
-            "Path": "/",
-            "UserName": "rekado",
-            "UserId": "AIDAIZK2BC4U6R53UVING",
-            "Arn": "arn:aws:iam::354378008360:user/rekado",
-            "CreateDate": "2018-12-27T07:37:19Z"
-        }
-    ]
-}
-[0] marusich@garuda.local:~
-$ 
-
-#+END_EXAMPLE
-
-** Evict objects from CloudFront's cache
-You can evict cached responses from a CloudFront distribution.
-CloudFront refers to this process as "invalidation".  For details, see
-here:
-
-https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/Invalidation.html
-
-Note that invalidation costs an additional amount of money, but it is
-negligible if you are only doing a few invalidation requests.
-Notably, "the charge to submit an invalidation path is the same
-regardless of the number of files you're invalidating" - this means
-you can invalidate everything if you want, and it will cost basically
-nothing:
-
-https://aws.amazon.com/cloudfront/pricing/
-
-Here is an example that invalidates all cached objects for a
-distribution with ID E2LCS83UL0PPNA (change the ID and paths as
-needed):
-
-#+BEGIN_EXAMPLE
-[0] marusich@garuda.local:~
-$ AWS_DEFAULT_REGION=us-east-1 AWS_PROFILE=guix aws cloudfront create-invalidation --distribution-id E2LCS83UL0PPNA --paths '/*'
-{
-    "Location": "https://cloudfront.amazonaws.com/2017-03-25/distribution/E2LCS83UL0PPNA/invalidation/I2PCH5JZ52HUX7",
-    "Invalidation": {
-        "Id": "I2PCH5JZ52HUX7",
-        "Status": "InProgress",
-        "CreateTime": "2018-12-28T02:43:51.326Z",
-        "InvalidationBatch": {
-            "Paths": {
-                "Quantity": 1,
-                "Items": [
-                    "/*"
-                ]
-            },
-            "CallerReference": "cli-1545965030-886799"
-        }
-    }
-}
-[0] marusich@garuda.local:~
-$ 
-#+END_EXAMPLE
-
-You can also check on the invalidation status like so:
-
-#+BEGIN_EXAMPLE
-[0] marusich@garuda.local:~
-$ AWS_DEFAULT_REGION=us-east-1 AWS_PROFILE=guix aws cloudfront get-invalidation --id I2PCH5JZ52HUX7 --distribution-id E2LCS83UL0PPNA
-{
-    "Invalidation": {
-        "Id": "I2PCH5JZ52HUX7",
-        "Status": "Completed",
-        "CreateTime": "2018-12-28T02:43:51.326Z",
-        "InvalidationBatch": {
-            "Paths": {
-                "Quantity": 1,
-                "Items": [
-                    "/*"
-                ]
-            },
-            "CallerReference": "cli-1545965030-886799"
-        }
-    }
-}
-[0] marusich@garuda.local:~
-$ 
-#+END_EXAMPLE
-
-See the following for details:
-
-https://docs.aws.amazon.com/cli/latest/reference/cloudfront/create-invalidation.html
-https://docs.aws.amazon.com/cli/latest/reference/cloudfront/get-invalidation.html
-* Deployment Plan
-** DNS
-For information about how Guix has configured its DNS, please contact
-one of the system administrators or guix-sysadmin@gnu.org.
-
-For now, we plan to use ci.guix.info as the entrypoint into the CDN.
-Currently, ci.guix.info points to the berlin build farm.  To integrate
-ci.guix.info with the CDN, we must change ci.guix.info to be a CNAME
-that points to the CloudFront distribution.
-
-** HTTPS (TLS)
-Because ci.guix.info and berlin.guixsd.org currently allow both HTTP
-and HTTPS (i.e., HTTP over TLS), we will do the same for the
-CloudFront distribution.  However, in the future, to protect the
-confidentiality of connections between clients and our build farm (or
-the CDN), we should stop serving requests over HTTP.
-
-In addition, because we want to support HTTPS, we will need to arrange
-for a TLS certificate for ci.guix.info to be used with the CloudFront
-distribution.  For details on how this is done with CloudFront, see:
-
-https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/using-https-alternate-domain-names.html
-
-Currently, the server behind berlin.guixsd.org (which currently, like
-ci.guix.info, is a single A record pointing to 141.80.181.40) returns
-a Let's Encrypt certificate with the following two Subject Alternative
-Names:
-
-- berlin.guixsd.org
-- ci.guix.info
-
-You can see this by running:
-
-  echo -n | openssl s_client ci.guix.info:443 | openssl x509 -text
-
-We are not going to re-use this certificate.  Instead, we are going to
-provision a new certificate using Amazon Certificate Manager (ACM).
-We will do this because if we use an ACM certificate, we gain the
-following benefits:
-
-- ACM will automatically rotate our certificate.
-- The ACM CA, like many CAs, is already trusted by Guix's client
-  software and so requires no additional action for clients to use.
-- By using ACM, we do not have to trust Amazon with the
-  berlin.guixsd.org server's private key.
-- Using ACM is a purely additive operation, so rollback is easy.
-- This use of ACM incurs zero additional cost.
-
-On the contrary, if we re-use berlin.guixsd.org's certificate, we must
-accept the following downsides:
-
-- Certificate rotation must be done manually, or via a cron job of
-  some kind that we would have to implement and maintain.  Even if
-  Let's Encrypt makes it easy to rotate the certificate, importing
-  that certificate into AWS and using it with the CloudFront
-  distribution will require additional steps.
-- We must share the berlin.guixsd.org server's private key with AWS.
-  If rolling back also means eliminating the risk introduced by
-  sharing the private key, then rollback will also become more
-  complicated.
-
-We could provision a new Let's Encrypt certificate to make rollback
-easier, but we would still have to import it into Amazon ourselves and
-rotate it manually.  It just makes more sense to use Amazon
-Certificate Manger for this test.  Perhaps in the future, if we decide
-to stick with CloudFront for a long time, we will implement our own
-automatic rotation mechanism so that we can provision and manage our
-own certificate.
-
-Finally, note that to provision a certificate with ACM will require
-access to both the AWS account and also the DNS provider account.
-This is because, as part of the certificate provisioning process, ACM
-requires us to demonstrate domain ownership.  This can be done via
-email verification (in which ACM emails a bunch of admin emails
-associated with the domain) or DNS record verification (in which we
-create a nonce DNS record, specified by ACM, to demonstrate
-ownership).
-
-** Deployment, Validation, and Rollback
-
-Summary of deployment, validation, and rollback plan.
-
-*** Pre-Deployment
-
-Before deploying, make sure the following has been done:
-
-- Fully prepare a working CloudFront distribution using Terraform.
-
-*** Deployment
-
-Deploy as follows:
-
-- Send an email to guix-sysadmin@gnu.org and info@guix, and notify the
-  #guix chat room on Freenode, to let people know you are beginning.
-- Update DNS so ci.guix.info is a CNAME pointing to the CloudFront
-  distribution's DNS name.
-
-*** Validation
-
-Validate ci.guix.info as follows:
-
-- Using "guix download", download a substitute.  Confirm it succeeds.
-- Using "guix weather", check the weather of ci.guix.info.  Confirm it
-  succeeds and has more than 0% substitutes available.
-- Using "guix build", build something using substitutes.  Confirm that
-  Guix successfully updates substitute information and downloads
-  substitutes.
-- Using IceCat, view the Cuirass web interface.  Confirm it loads and
-  behaves as expected.
-- After 24 hours, check the cache hit rate using the AWS Management
-  Console and confirm that it is greater than 0%.
-
-*** Rollback
-
-Rollback as follows:
-
-- Restore the original DNS record for ci.guix.info.
-- Disable the CloudFront distribution when the sooner of the following
-  two conditions occurs:
-    - Time passes equal to 2x the TTL of ci.guix.info.
-    - Request rate to the CloudFront distribution decreases by at
-      least 90% compared to before the rollback.
-- Repeat validation activities for ci.guix.info.
-- Send an email to guix-sysadmin@gnu.org and info@guix, and notify the
-  #guix chat room on Freenode, to let people know you have rolled
-  back.
-* Resources not managed by Terraform
-** ACM Certificate Validation
-Initial validation of the ACM certificate requires manual creation of
-DNS records.  See the comment next to berlin-mirror-certificate in the
-file "main.tf" for details.
-** Alarm Notifications via Email (i.e., SNS Topic Email Subscriptions)
-CloudWatch can send alerts via email.  It does this by sending a
-notification to an SNS topic.  To receive an email from a topic, you
-must subscribe to the topic.  To do that, you must follow this
-procedure:
-
-https://docs.aws.amazon.com/sns/latest/dg/sns-getting-started.html#SubscribeTopic
-
-Terraform doesn't support the creation of email subscriptions to SNS
-topics, and it probably won't ever.  See here for details:
-
-https://www.terraform.io/docs/providers/aws/r/sns_topic_subscription.html
