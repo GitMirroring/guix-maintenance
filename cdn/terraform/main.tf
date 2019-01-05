@@ -43,6 +43,8 @@ provider "aws" {
   region = "us-east-1"
 }
 
+# IAM
+
 # A friendly name for our account.  This is displayed in various
 # places, such as the AWS Management Console.
 
