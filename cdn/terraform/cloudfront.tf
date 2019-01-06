@@ -1,35 +1,7 @@
 # CloudFront
 
-resource "aws_cloudfront_distribution" "berlin-mirror" {
-  enabled = true
-  comment = "Distributed caching proxy for berlin.guixsd.org"
-  origin {
-    domain_name = "berlin.guixsd.org"
-    origin_id = "berlin.guixsd.org"
-    custom_origin_config {
-      http_port = 80 # Required, but not used.
-      https_port = 443
-      # Always use TLS when forwarding requests to the origin.
-      origin_protocol_policy = "https-only"
-      origin_ssl_protocols = ["TLSv1.2"]
-      origin_keepalive_timeout = 60
-      origin_read_timeout = 60
-    }
-  }
-  # The CNAME that will point to this CloudFront distribution.
-  aliases = ["ci.guix.info"]
-  is_ipv6_enabled = true
-  # This is actually the_maximum HTTP version to support. See:
-  # https://www.terraform.io/docs/providers/aws/r/cloudfront_distribution.html#http_version
-  http_version = "http2"
-  # Serve requests from all edge locations.
-  price_class = "PriceClass_All"
-  # Do not restrict access.
-  restrictions { geo_restriction { restriction_type = "none" }}
-  # When deleting the distribution, actually delete it.  See:
-  # https://www.terraform.io/docs/providers/aws/r/cloudfront_distribution.html#retain_on_delete
-  retain_on_delete = false
-  default_cache_behavior {
+locals {
+  default_behavior = {
     # Only allow "read" verbs.
     allowed_methods = ["GET", "HEAD"]
     cached_methods = ["GET", "HEAD"]
@@ -43,10 +15,10 @@ resource "aws_cloudfront_distribution" "berlin-mirror" {
     # addition, this also causes CloudFront to omit these values
     # when forwarding the request to the custom origin. See:
     # https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/ConfiguringCaching.html
-    forwarded_values {
-      cookies { forward = "none" }
+    forwarded_values = [{
+      cookies = [{ forward = "none" }]
       query_string = false
-    }
+    }]
     # Generally speaking, respect any Cache-Control or Expires
     # headers that the origin includes in its responses.  The
     # exception is that if a Cache-Control or Expires header says to
@@ -63,8 +35,78 @@ resource "aws_cloudfront_distribution" "berlin-mirror" {
     # In the future, we should consider changing this to "https-only".
     viewer_protocol_policy = "allow-all"
   }
-  # TODO: Maybe add more behaviors for specific paths/prefixes.
-  # ordered_cache_behavior {}
+}
+
+resource "aws_cloudfront_distribution" "berlin-mirror" {
+  enabled = true
+  comment = "Distributed caching proxy for berlin.guixsd.org"
+  origin {
+    domain_name = "berlin.guixsd.org"
+    origin_id = "berlin.guixsd.org"
+    custom_origin_config {
+      http_port = 80 # Required, but not used.
+      https_port = 443
+      # Always use TLS when forwarding requests to the origin.
+      origin_protocol_policy = "https-only"
+      origin_ssl_protocols = ["TLSv1.2"]
+      origin_keepalive_timeout = 60
+      origin_read_timeout = 60
+    }
+  }
+  origin {
+    domain_name = "${aws_s3_bucket.guix-empty-bucket.bucket_regional_domain_name}"
+    origin_id = "empty-origin"
+  }
+  # The CNAME that will point to this CloudFront distribution.
+  aliases = ["ci.guix.info"]
+  is_ipv6_enabled = true
+  # This is actually the_maximum HTTP version to support. See:
+  # https://www.terraform.io/docs/providers/aws/r/cloudfront_distribution.html#http_version
+  http_version = "http2"
+  # Serve requests from all edge locations.
+  price_class = "PriceClass_All"
+  # Do not restrict access.
+  restrictions { geo_restriction { restriction_type = "none" }}
+  # When deleting the distribution, actually delete it.  See:
+  # https://www.terraform.io/docs/providers/aws/r/cloudfront_distribution.html#retain_on_delete
+  retain_on_delete = false
+  # Fail all requests by default.
+  default_cache_behavior = [
+    "${merge(
+      local.default_behavior,
+      map("target_origin_id", "empty-origin")
+    )}"
+  ]
+  # Cache all the relevant paths published by "guix publish".  See
+  # guix/scripts/publish.scm in the Guix source for details.
+  ordered_cache_behavior = [
+    # /nix-cache-info
+    "${merge(
+      local.default_behavior,
+      map("path_pattern", "/nix-cache-info")
+    )}",
+    # /<hash>.narinfo
+    "${merge(
+      local.default_behavior,
+      map("path_pattern", "/*.narinfo")
+    )}",
+    # /file/<name>/sha256/<hash>
+    "${merge(
+      local.default_behavior,
+      map("path_pattern", "/file/*")
+    )}",
+    # /log/<output>
+    "${merge(
+      local.default_behavior,
+      map("path_pattern", "/log/*")
+    )}",
+    # /nar/gzip/<store-item>
+    # /nar/<store-item>
+    "${merge(
+      local.default_behavior,
+      map("path_pattern", "/nar/*")
+    )}"
+  ]
   # TODO: Maybe set a caching behavior for error responses.
   # custom_error_response {}
   viewer_certificate {
