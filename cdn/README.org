@@ -324,6 +324,13 @@ https://guix.signin.aws.amazon.com/console
 
 * Deployment Plan
 
+** Cuirass will no longer be accessible via ci.guix.info
+
+The CloudFront distribution will only serve substitutes.  This means
+that after the deployment, it will not be possible to access Cuirass
+via ci.guix.info.  Those needing to access Cuirass on the berlin build
+farm will still be able to access it directly via berlin.guixsd.org.
+
 ** DNS
 
 For information about how Guix has configured its DNS, please contact
@@ -347,6 +354,9 @@ for a TLS certificate for ci.guix.info to be used with the CloudFront
 distribution.  For details on how this is done with CloudFront, see:
 
 https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/using-https-alternate-domain-names.html
+
+As of 2019-01-08, we have provisioned the certificate, and it is being
+used by the CloudFront distribution.
 
 Currently, the server behind berlin.guixsd.org (which currently, like
 ci.guix.info, is a single A record pointing to 141.80.181.40) returns
@@ -415,6 +425,11 @@ Before deploying, make sure the following has been done:
 - Run the validation steps successfully against the CloudFront
   distribution (i.e., via the "abcd1234.cloudfront.net" hostname
   instead of ci.guix.info).
+- Additionally, add an entry to /etc/hosts for ci.guix.info that
+  points to one of the distribution's addresses.  Confirm that (1) you
+  can successfully establish a TLS session to ci.guix.info and (2)
+  when you do that, it is using the CloudFront IP address.  This
+  validates that the ACM certificate is working properly.
 
 *** Deployment
 
@@ -427,7 +442,8 @@ Deploy as follows:
 
 *** Validation
 
-Validate ci.guix.info as follows:
+Once you observe that ci.guix.info starts to resolve to the new value,
+perform the following validation activities:
 
 - Using "guix download", download a substitute.  Confirm it succeeds.
 - Using "guix weather", check the weather of ci.guix.info.  Confirm it
@@ -435,8 +451,6 @@ Validate ci.guix.info as follows:
 - Using "guix build", build something using substitutes.  Confirm that
   Guix successfully updates substitute information and downloads
   substitutes.
-- Using IceCat, view the Cuirass web interface.  Confirm it loads and
-  behaves as expected.
 - After 24 hours, check the cache hit rate using the AWS Management
   Console and confirm that it is greater than 0%.
 
@@ -449,6 +463,7 @@ Rollback as follows:
   address, repeat validation activities for ci.guix.info.
 - After that, once at least 2x the TTL for ci.guix.info has passed
   since the DNS flip occurred, disable the CloudFront distribution.
+  This step is only necessary if runaway charges are a concern.
 - Send an email to guix-sysadmin@gnu.org and info@guix, and notify the
   #guix chat room on Freenode, to let people know you have rolled
   back.
