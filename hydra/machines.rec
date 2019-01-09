@@ -193,8 +193,9 @@ Hostname: berlin.guixsd.org
 Port: 22
 Physical: Yes
 Vendor: ?
-Location: Berlin, Germany
+Location: Max Delbrück Center, Berlin, Germany
 Contact: Ricardo Wurmus <rekado@elephly.net>
+Contact: Madalin Patrascu <madalinionel.patrascu@mdc-berlin.de>
 Cores: 72
 SystemType: x86_64-linux (front-end)
 BaseSystem: GuixSD, see berlin.scm
