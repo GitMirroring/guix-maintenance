@@ -35,6 +35,31 @@ locals {
     # In the future, we should consider changing this to "https-only".
     viewer_protocol_policy = "allow-all"
   }
+  # Like the default behavior, but forward everything, and cache
+  # nothing.  The CloudFront documentation says that to disable
+  # caching, it is sufficient to forward all headers and set the
+  # minimum TTL to 0, but we just forward everything and set all the
+  # TTLs to 0 for good measure.  See:
+  # https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/distribution-web-values-specify.html
+  do_not_cache_behavior = {
+    allowed_methods = ["GET", "HEAD"]
+    # This list is not allowed to be empty.  See:
+    # https://docs.aws.amazon.com/cloudfront/latest/APIReference/API_CachedMethods.html
+    cached_methods = ["GET", "HEAD"]
+    compress = false
+    # Forward all cookies, headers, and query strings.
+    forwarded_values = [{
+      cookies = [{ forward = "all" }]
+      headers = ["*"]
+      query_string = true
+    }]
+    # Always serve the latest content from the origin.
+    default_ttl = 0
+    max_ttl = 0
+    min_ttl = 0
+    target_origin_id = "berlin.guixsd.org"
+    viewer_protocol_policy = "allow-all"
+  }
 }
 
 resource "aws_cloudfront_distribution" "berlin-mirror" {
@@ -53,10 +78,6 @@ resource "aws_cloudfront_distribution" "berlin-mirror" {
       origin_read_timeout = 60
     }
   }
-  origin {
-    domain_name = "${aws_s3_bucket.guix-empty-bucket.bucket_regional_domain_name}"
-    origin_id = "empty-origin"
-  }
   # The CNAME that will point to this CloudFront distribution.
   aliases = ["ci.guix.info"]
   is_ipv6_enabled = true
@@ -70,13 +91,10 @@ resource "aws_cloudfront_distribution" "berlin-mirror" {
   # When deleting the distribution, actually delete it.  See:
   # https://www.terraform.io/docs/providers/aws/r/cloudfront_distribution.html#retain_on_delete
   retain_on_delete = false
-  # Fail all requests by default.
-  default_cache_behavior = [
-    "${merge(
-      local.default_behavior,
-      map("target_origin_id", "empty-origin")
-    )}"
-  ]
+  # By default, don't cache anything.  This is useful because on
+  # berlin.guixsd.org, we run Cuirass, which has many URLs we don't
+  # want to cache.
+  default_cache_behavior = ["${local.do_not_cache_behavior}"]
   # Cache all the relevant paths published by "guix publish".  See
   # guix/scripts/publish.scm in the Guix source for details.
   ordered_cache_behavior = [

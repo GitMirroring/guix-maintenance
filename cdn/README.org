@@ -324,13 +324,6 @@ https://guix.signin.aws.amazon.com/console
 
 * Deployment Plan
 
-** Cuirass will no longer be accessible via ci.guix.info
-
-The CloudFront distribution will only serve substitutes.  This means
-that after the deployment, it will not be possible to access Cuirass
-via ci.guix.info.  Those needing to access Cuirass on the berlin build
-farm will still be able to access it directly via berlin.guixsd.org.
-
 ** DNS
 
 For information about how Guix has configured its DNS, please contact
