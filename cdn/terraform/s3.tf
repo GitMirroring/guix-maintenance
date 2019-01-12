@@ -46,8 +46,3 @@ resource "aws_s3_bucket" "guix-terraform-state" {
     prevent_destroy = true
   }
 }
-
-resource "aws_s3_bucket" "guix-empty-bucket" {
-  bucket = "guix-empty-bucket"
-  acl = "private"
-}
