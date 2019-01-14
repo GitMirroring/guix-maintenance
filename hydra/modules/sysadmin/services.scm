@@ -1,6 +1,6 @@
 ;;; GNU Guix system administration tools.
 ;;;
-;;; Copyright © 2016, 2017, 2018 Ludovic Courtès <ludo@gnu.org>
+;;; Copyright © 2016, 2017, 2018, 2019 Ludovic Courtès <ludo@gnu.org>
 ;;; Copyright © 2017, 2018 Ricardo Wurmus <rekado@elephly.net>
 ;;;
 ;;; This program is free software: you can redistribute it and/or modify
@@ -80,7 +80,7 @@
 (define (cuirass-specs systems)
   "Return the Cuirass specifications to build Guix for the given SYSTEMS."
   #~(list `((#:name . "guix-master")
-            (#:load-path-inputs . ("guix"))
+            (#:load-path-inputs . ())
             (#:package-path-inputs . ())
             (#:proc-input . "guix")
             (#:proc-file . "build-aux/cuirass/gnu-system.scm")
@@ -98,7 +98,7 @@
             (#:proc-args (systems #$@systems))
             (#:inputs . (#$(guix-input "guix-modular" "master"))))
           `((#:name . "staging-staging")
-            (#:load-path-inputs . ("staging"))
+            (#:load-path-inputs . ())
             (#:package-path-inputs . ())
             (#:proc-input . "staging")
             (#:proc-file . "build-aux/cuirass/gnu-system.scm")
@@ -106,7 +106,7 @@
             (#:proc-args (systems #$@systems))
             (#:inputs . (#$(guix-input "staging" "staging"))))
           `((#:name . "core-updates-core-updates")
-            (#:load-path-inputs . ("core-updates"))
+            (#:load-path-inputs . ())
             (#:package-path-inputs . ())
             (#:proc-input . "core-updates")
             (#:proc-file . "build-aux/cuirass/gnu-system.scm")
