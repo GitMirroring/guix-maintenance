@@ -29,7 +29,7 @@
 * infrastructure
 ** DONE ci.guix.gnu.org points to berlin.guixsd.org
 ** DONE ci.guix.gnu.org is the default substitute server; hydra.gnu.org is deprecated
-** TODO ARM build machines (+ qemu-binfmt) added behind berlin.guixsd.org
+** DONE ARM build machines (+ qemu-binfmt) added behind berlin.guixsd.org
 ** DONE Tatiana's web UI deployed on berlin.guixsd.org
    - State "DONE"       from "TODO"       [2018-09-02 Sun 17:12]
 ** DONE Clément's Cuirass improvements deployed (inputs, non-blocking SQLite, etc.)
