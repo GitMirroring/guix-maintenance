@@ -44,7 +44,7 @@
 ** TODO “Cuirass” renamed to “Guix CI”?
 ** TODO Use GDM in ‘%desktop-services’ (this will fix GNOME’s screen locker)
 ** TODO 'static-networking-service' supports IPv6
-** TODO TeXlive profile hook <https://bugs.gnu.org/27217>
+** DONE TeXlive profile hook <https://bugs.gnu.org/27217>
 We’ll need a profile hook so people have the option to directly install
 individual texlive packages in their profile.
 ** TODO Replace "texlive" dependency with minimal TeXlive unions
