@@ -1,5 +1,5 @@
 #+TITLE: Roadmap for Guix 1.0, 2018
-#+SEQ_TODO: MAYBE TODO DONE CANCELED
+#+SEQ_TODO: MAYBE TODO | DONE CANCELED
 #+STARTUP: hidestars
 
 * 'guix pull' & co.
@@ -55,4 +55,4 @@ bandwidth, or simply lack of time), so we need to work out the set of strictly
 required TeXlive packages for each package depending on TeXlive.
 We need to package the missing individual TeXlive packages in those unions.
 https://lists.gnu.org/archive/html/help-guix/2018-05/msg00218.html
-** TODO Fix truncated/repeating utf-8 man pages <https://debbugs.gnu.org/cgi/bugreport.cgi?bug=30785>
+** DONE Fix truncated/repeating utf-8 man pages <https://debbugs.gnu.org/cgi/bugreport.cgi?bug=30785>
