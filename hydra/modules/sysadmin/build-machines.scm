@@ -148,7 +148,8 @@ AUTHORIZED-GUIX-KEYS."
                      (mcron-service (list gc-job))
                      (service qemu-binfmt-service-type
                               (qemu-binfmt-configuration
-                               (platforms (lookup-qemu-platforms "arm" "aarch64"))))
+                               (platforms (lookup-qemu-platforms "arm" "aarch64"))
+                               (guix-support? #t)))
                      (service ntp-service-type
                               (ntp-configuration
                                (allow-large-adjustment? #t)))
