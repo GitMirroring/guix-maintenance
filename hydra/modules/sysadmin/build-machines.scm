@@ -154,7 +154,11 @@ AUTHORIZED-GUIX-KEYS."
                               (ntp-configuration
                                (allow-large-adjustment? #t)))
                      (service sysadmin-service-type sysadmins)
-                     (service openssh-service-type)
+                     (service openssh-service-type
+                              (openssh-configuration
+                               (extra-content "\
+Match Address 141.80.167.131
+  PermitRootLogin yes")))
                      (modify-services %base-services
                        (guix-service-type config =>
                                           (guix-configuration
