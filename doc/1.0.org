@@ -11,7 +11,7 @@
 ** DONE 'guix package -m' (?) allows users to specify a Guix channel
 ** DONE Profile manifest entries record the channel instance they come from
 ** TODO build-self.scm trampoline runs faster
-** TODO 'guix package --upgrade' reverses the order of packages <https://bugs.gnu.org/31142>
+** DONE 'guix package --upgrade' reverses the order of packages <https://bugs.gnu.org/31142>
 * UI/UX
 ** DONE Add colors for messages (error, warnings, hints, and possibly build logs)
 ** DONE Hide build logs in some UIs, as in ‘wip-ui’ branch & Cuirass
