@@ -123,6 +123,11 @@ resource "aws_cloudfront_distribution" "berlin-mirror" {
     "${merge(
       local.default_behavior,
       map("path_pattern", "/nar/*")
+    )}",
+    # Static files for the Cuirass website - this is not part of "guix publish".
+    "${merge(
+      local.default_behavior,
+      map("path_pattern", "/static/*")
     )}"
   ]
   # TODO: Maybe set a caching behavior for error responses.
