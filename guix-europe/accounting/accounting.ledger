@@ -247,8 +247,11 @@
    Income:Guix Day
 
 2018-12-27 * Reimbursement by FSF for hosting fees from November 2017 to November 2018
-   Assets:Bank                     €960
+   Assets:Bank                     €975
    Income:Hosting
+2018-12-27 * Banking fees for shared cost wire transfer
+   Assets:Bank                     €-15
+   Expenses:Services
 
 2018-12-31 * Hosting Aquilenet December 2018
    Assets:Bank                     €-75
