@@ -79,9 +79,9 @@ berlin.guixsd.org with integer ID, with the given
 AUTHORIZED-GUIX-KEYS."
 
   (define gc-job
-    ;; Run 'guix gc' at 3AM every day.
-    #~(job '(next-hour '(3))
-           "guix gc -F 40G"))
+    ;; Run 'guix gc' at 3AM and 3PM every day.
+    #~(job '(next-hour '(3 15))
+           "guix gc -F 60G"))
 
   ;; TODO: this is ugly.
   (define hydra-dir "/root/maintenance/hydra/")
