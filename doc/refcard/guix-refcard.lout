@@ -50,7 +50,7 @@ macro @Footer {
 @Text @Begin
 
 @Heading { 1.5f @Font { GNU Guix Reference Card } }
-//1.4fx { for version 0.16.0 }
+//1.4fx { for version 0.16.1 }
 //1.2fx 
 @URL{ "https://gnu.org/software/guix/" }
 //2fx
@@ -163,6 +163,10 @@ spec2}   }
 @LEntry {  guix @Var { command } @Var { spec } "--"with-graft=@Var { spec1 }=@Var {
 spec2}   }
 { graft @Var { spec2 } in lieu of @Var { spec1 } in @Var { spec } }
+@LEntry {  guix @Var { command } @Var { spec } "--"with-branch=@Var { branch }  }
+{ build @Var { spec } from the given Git @Var { branch } }
+@LEntry {  guix @Var { command } @Var { spec } "--"with-commit=@Var { commit } }
+{ build @Var { spec } from the given Git @Var { commit } }
 @End @Category
 
 @C { Developing Packages }
@@ -182,13 +186,9 @@ spec }  }
 print its SHA256 hash }
 @Entry {  guix hash @Var { file } } { print the hash of @Var { file } }
 @Entry {  guix graph @Var { spec } "|" dot -Tpdf @Dots  } {  view dependencies  }
-@Entry {  guix refresh -l @Var { spec }  } {  count dependent packages  }
 @Entry {  guix refresh @Var { spec }  } {  update package definition  }
-@Entry {  guix import json @Var { file } } { import JSON package
-metadata from @Var { file } }
 @Entry {  guix import @Var{ repo } @Var { name }  } {  import
-@Var{name} from @Var { repo }  }
-@Entry {  guix lint @Var { spec } @Dots  } {  ``lint'' packages  }
+@Var{name} from @Var { repo } }
 @End @Category
 
 @C { Creating Application Bundles }
