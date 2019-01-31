@@ -1,0 +1,142 @@
+#+TITLE: GNU Guix’s take on a new approach to software distribution
+
+* Summary
+
+In a time where distros are sometimes viewed as “that thing you run
+inside a container”, where alternative approaches to software
+distribution are taking steam—from CONDA and pip to Flatpak and
+Docker—is there still room for the traditional approach to GNU/Linux
+distros?
+
+As GNU Guix reaches 1.0 after six years of development, this talk will
+reflect on what Guix has to offer to users and how that compares to
+other approaches.  You can view Guix as a package manager, but with
+transactional upgrades and roll-backs.  Or you can view it as a
+standalone distribution like Debian but with a declarative interface à
+la Puppet.  Guix is also an environment manager à la VirtualEnv but not
+limited to a single language, a container provisioning tool like—think
+‘Dockerfile’ but with reproducibility and transparency built in, and a
+continuous integration/deployment tool—why write a lengthy
+‘gitlab-ci.yml’ when you can reuse your package definition?
+
+In this talk I will give an overview of all these tools Guix provides
+and discuss our journey from a “package manager” kind of project to a
+complete software deployment toolbox.  I will present key properties
+that set Guix apart: transparency through reproducible builds and
+provenance tracking, and practical user freedom through a broad range of
+discoverable APIs that we hope invite users to hack.  We believe Guix
+has shown that there’s still room for innovation in the distro space,
+and still value in distro-style software distribution.
+
+* Abstract
+
+As GNU Guix reaches 1.0, this talk will reflect on what it has to offer
+to users and how it compares to other approaches—from CONDA and pip to
+Flatpak and Docker.  Guix is not only a transactional package manager
+and declarative GNU/Linux distribution: it’s also an environment
+manager, a container provisioning tool, and more.  We will describe
+these tools and our journey to 1.0, emphasizing key properties that set
+Guix apart: reproducibility, transparency, and hackability.
+
+
+* intro: sad state of distros
+
+** the “depressed distro developers track”?
+
+** let’s face it, distros are losing momentum
+
+**  “attacks” on distros suggest they’re not serving user needs
+
+*** for users: pip, CONDA, Cargo, Cabal, etc.
+
+*** for developers: VirtualEnv, Spack/EasyBuild/modules, npm, etc.
+
+*** for both: Flatpak, snap, Docker, Vagrant, etc.
+
+**** “that thing you run Docker on”
+
+**** “issues”: snap 2048 mining, Docker vulns, Docker license opacity
+
+*** for admins: Ansible, Puppet, Propellor, etc.
+
+** are distros doomed? are they a bad idea?
+
+  - i never wanted to be a distro developer, i became one by accident
+  - i was a happy Debian user but i never imagined working *on* Debian
+    packaging could be interesting
+
+* distros are invaluable
+
+** license control, QA (integration)
+
+**  “curated package collection” vs jungle-everyone-uploads
+
+** collective control
+
+** transparency? sort-of, can do better!
+
+** flexibility? not quite!
+
+** dev tools? hmm
+
+** conclusion: let’s raise the bar!
+
+* Guix
+
+** liberating, dependable, hackable
+
+*** we protect your freedom (and security!), empower you
+
+*** transactional upgrades and rollbacks => demo
+
+*** reproducibility, bootstrapping!
+
+*** you can inspect package defs, rebuild them, grep/M-. the whole system
+
+** hacking packages: demo
+
+   #+begin_src sh
+     tar xf $(guix build --source hello)
+     cd hello*
+     guix environment hello
+     ./configure
+     make -j5
+   #+end_src
+
+** building app bundles: guix pack
+
+** reproducibility n°1: guix package -m & guix describe & guix pull
+
+** reproducibility n°1: declarative & stateless OS configs
+
+** reproducibility n°2: bit-reproducibility
+
+** building from source: bootstrappable.org
+
+* open questions
+
+** what to do with all the software out there? (Cabal, npm, etc.)
+
+* what’s cooking?
+
+** 1.0!
+
+** 9K+ packages + importers + updaters
+
+** graphical installer
+
+** better UI
+
+** package customization on the command line
+
+** more resilient build farm
+
+** better ARM support
+
+* take-away message
+
+** provides compelling tools for users, devs, admins
+
+** makes it easy to be a distro dev
+
+** takes transparency & hackability to the next level

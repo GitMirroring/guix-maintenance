@@ -155,3 +155,11 @@
 /cdn/terraform/terraform.tfstate
 /cdn/terraform/terraform.tfstate.backup
 /cdn/terraform/.terraform
+/talks/fosdem-2019/minimalist/talk.aux
+/talks/fosdem-2019/minimalist/talk.log
+/talks/fosdem-2019/minimalist/talk.nav
+/talks/fosdem-2019/minimalist/talk.out
+/talks/fosdem-2019/minimalist/talk.pdf
+/talks/fosdem-2019/minimalist/talk.snm
+/talks/fosdem-2019/minimalist/talk.toc
+/talks/fosdem-2019/minimalist/talk.vrb
