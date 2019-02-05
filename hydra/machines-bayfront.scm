@@ -1,6 +1,6 @@
 (define harbourfront
   (build-machine
-    (name "harbourfront.guixsd.org")
+    (name "harbourfront.guix.info")
     (system "x86_64-linux")
     (user "bayfront")
     (host-key "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIBfd3VZqyoKoZG3X772eDBrN2MPhnNDDnVA34hpf0f9b root@(none)")
@@ -13,7 +13,7 @@
 
 (define redhill
   (build-machine
-    (name "redhill.guixsd.org")
+    (name "redhill.guix.info")
     (port 9022)
     (system "armhf-linux")
     (user "bayfront")

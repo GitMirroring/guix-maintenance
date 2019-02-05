@@ -171,8 +171,8 @@ PublicKey: (public-key
 + 
 
 Nickname: redhill
-Hostname: redhill.guixsd.org
-Port: 9023
+Hostname: redhill.guix.info
+Port: 9022
 Physical: Yes
 Vendor: Novena
 Location: Bordeaux, France
@@ -186,7 +186,23 @@ PublicKey: (public-key
 +    (q #24A48D6C6E144A3B743A7EE6078CB8243BDA2702FD797779F67C172DDD2D89CF#)
 +    )
 +   )
-+
+
+Nickname: harbourfront
+Hostname: harbourfront.guix.info
+Port: 22
+Physical: Yes
+Vendor: ?
+Location: Bordeaux, France
+Contact: Andreas Enge <andreas@enge.fr>
+Cores: 8
+SystemType: x86_64-linux
+BaseSystem: GuixSD
+PublicKey: (public-key
++   (ecc
++    (curve Ed25519)
++    (q #ED463268B44B6DC421EA32DF111CBE6A00BC1B0F96071F26B40E695EF4EC8DCB#)
++    )
++   )
 
 Nickname: berlin
 Hostname: berlin.guixsd.org
