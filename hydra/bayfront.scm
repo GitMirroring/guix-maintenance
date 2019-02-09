@@ -120,7 +120,9 @@ Happy hacking!\n"))
                                        '((22 "127.0.0.1:22")
                                          (80 "127.0.0.1:80")
                                          (443 "127.0.0.1:443")))
-                   (tor-service)
+                   (service tor-service-type)
+
+                   (service ntp-service-type)
 
                    (frontend-services %sysadmins
                                       #:nar-ttl (* 45 24 3600)
