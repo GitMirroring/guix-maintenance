@@ -102,8 +102,6 @@
                                          (use-substitutes? #f)
                                          (max-silent-time 7200)
                                          (authorized-keys
-                                          %authorized-guix-keys)
-                                         (extra-options
-                                          '("--max-jobs=2" "--cores=3")))))))
+                                          %authorized-guix-keys))))))
 
   (packages (cons* btrfs-progs screen openssh vim %base-packages)))
