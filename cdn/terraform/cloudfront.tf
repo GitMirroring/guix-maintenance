@@ -63,7 +63,7 @@ locals {
 }
 
 resource "aws_cloudfront_distribution" "berlin-mirror" {
-  enabled = true
+  enabled = false
   comment = "Distributed caching proxy for berlin.guixsd.org"
   origin {
     domain_name = "berlin.guixsd.org"
