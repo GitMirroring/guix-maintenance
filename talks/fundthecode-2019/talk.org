@@ -1,0 +1,183 @@
+#+AUTHOR: Clément Lassieur & Mathieu Othacehe
+#+EMAIL: clement@lassieur.org, m.othacehe@gmail.com
+#+TITLE: GNU Guix
+#+OPTIONS: toc:nil
+
+#+REVEAL_ROOT: http://cdn.jsdelivr.net/reveal.js/3.0.0/
+#+REVEAL_TRANS: page
+#+REVEAL_PLUGINS: (highlight)
+#+REVEAL_THEME: night
+
+# https://video.fosdem.org/2019/K.3.401/gnu_guix_new_approach_to_software_distribution.webm
+
+* Gestion de paquets sous GNU/Linux
+** Un écosystème complexe
+#+ATTR_REVEAL: :frag (appear)
+- Les distributions historiques sont en perte de vitesse
+- Chaque language implémente son propre "package manager" : pip,
+  Cargo, Cabal, npm
+- D'autres types d'outils apparaissent
+#+ATTR_REVEAL: :frag (appear)
+   * Pour les développeurs : VirtualEnv, Spack, EasyBuild
+   * Pour les administrateurs : Ansible, Puppet, Propellor
+   * Pour tous : Flatpak, snap, Docker, Vagrant
+
+** Qui ne répond pas à tous les problèmes
+#+ATTR_REVEAL: :frag (appear)
+   - Tout conteneuriser ?
+	  #+begin_src bash
+  “Debian and other distributions
+  are going to be that thing you
+  run docker on, little more.”
+	Jos Poortvliet, développeur ownCloud
+	  #+end_src
+   - Qualité des paquets
+   - Opacité, manque de flexibilité
+   - Manque d'outils de développement
+** Sommes-nous fichus ?
+** Non !
+    :PROPERTIES:
+    :reveal_background: ./images/Guix_logo.svg.png
+    :reveal_background_size: 800px
+    :END:
+
+* Guix
+#+ATTR_REVEAL: :frag (appear)
+- Peut être vu comme un package manager
+- Ensemble d'outils pour faire du déploiement de logiciels et de systèmes
+
+** Paquets
+#+ATTR_REVEAL: :frag (appear)
+- Pas besoin d'être root
+  #+begin_src bash
+guix package -i gcc-toolchain openmpi hwloc
+  #+end_src
+- Transactionnel
+  #+begin_src bash
+guix package --roll-back
+  #+end_src
+- Permet d'expérimenter
+  #+begin_src bash
+guix package --profile=./experiment -i gcc-toolchain@5.5 hwloc@1
+  #+end_src
+- Gestion des paquets (version control)
+  #+begin_src bash
+guix package --manifest=my-packages.scm
+  #+end_src
+  #+begin_src scheme
+    (specifications->manifest
+     '("gcc-toolchain"
+       "emacs"
+       "guile"
+       "emacs-geiser"))
+  #+end_src
+  
+** Environnement
+*** Reproduction
+
+#+ATTR_REVEAL: :frag (appear)
+- Je me fais mon environnement de travail
+  #+begin_src bash
+bob@laptop$ guix package --manifest=my-packages.scm
+  #+end_src
+- Quelle version de Guix j'utilise ?
+  #+begin_src bash
+bob@laptop$ guix describe
+  guix cabba9e
+  repository URL: https://git.sv.gnu.org/git/guix.git
+  commit: cabba9e15900d20927c1f69c6c87d7d2a62040fe
+  #+end_src
+- Alice peut le reproduire exactement
+  #+begin_src bash
+alice@laptop$ guix pull --commit=cabba9e
+alice@laptop$ guix package --manifest=my-packages.scm
+  #+end_src
+
+*** Facile de hacker GNU hello
+
+#+ATTR_REVEAL: :frag (appear)
+- On le télécharge
+  #+begin_src bash
+guix build -S hello
+/gnu/store/...-hello-2.10.tar.gz
+  #+end_src
+- 'guix environment' donne tous les outils nécessaires pour le compiler (gcc, make...)
+  #+begin_src bash
+~/hello-2.10$ guix environment hello
+  #+end_src
+- On compile
+  #+begin_src bash
+~/hello-2.10$ ./configure && make
+  #+end_src
+
+*** Tester un paquet Python sans rien installer
+
+#+ATTR_REVEAL: :frag (appear)
+- On se met dans le bon environnement
+  #+begin_src bash
+~$ guix environment --ad-hoc python python-numpy
+  #+end_src
+- Et on fait notre test
+  #+begin_src bash
+~$ python3
+>>> import numpy
+  #+end_src
+  
+** Système
+#+ATTR_REVEAL: :frag (appear)
+- On déclare tout ce qu'on veut avoir dans notre système
+  #+begin_src scheme
+  (operating-system
+    (host-name "schememachine")
+    (timezone "Europe/Paris")
+    (locale "fr_FR.utf8")
+    (bootloader (\alert{bootloader-configuration}
+                 (bootloader grub-efi-bootloader)
+                 (target "/boot/efi")))
+    (file-systems (cons (\alert{file-system}
+                         (device (file-system-label "my-root"))
+                         (mount-point "/")
+                         (type "ext4"))
+                        %base-file-systems))
+    (users (cons (\alert{user-account}
+                  (name "charlie")
+                  (group "users")
+                  (home-directory "/home/charlie"))
+                 %base-user-accounts))
+    (services (cons* (\alert{service} dhcp-client-service-type)
+                     (\alert{service} openssh-service-type)
+                     %base-services)))
+  #+end_src
+- Et on instancie, un peu à la Ansible
+  #+begin_src bash
+guix system build config.scm
+guix system vm config.scm
+guix system container config.scm
+guix system reconfigure config.scm
+  #+end_src
+- On peut déployer ça n'importe où
+
+** Liberté, Sécurité
+#+ATTR_REVEAL: :frag (appear)
+- Builds reproductibles
+   * On veut que le binaire corresponde à sa source
+   * On veut pouvoir recompiler le logiciel
+   * Guix fournit des outils comme 'guix challenge'
+- Bootstrappable builds
+   * On évite de dépendre de gros binaires opaques
+
+* L'avenir de GNU Guix
+#+ATTR_REVEAL: :frag (appear)
+- Version 1.0
+- De nouveaux paquets, importeurs, updaters
+- Un installateur graphique
+- Un installateur vraiment graphique
+- Une interface utilisateur améliorée
+- La modification de paquets depuis l'interface en ligne de commande
+- Une ferme de compilation plus robuste
+- Un meilleur support d'ARM et d'autres architectures
+* Facilité de contribuer
+* Le financement de GNU Guix
+#+ATTR_REVEAL: :frag (appear)
+- Dons via la FSF
+- Hébergement, maintenance et amélioration de la ferme de compilation
