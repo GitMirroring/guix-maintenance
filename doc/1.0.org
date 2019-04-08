@@ -19,7 +19,7 @@
 ** TODO Hack something to display what needs to be built upfront (disable grafts)
 ** MAYBE Add ‘guix install’ alias
 ** DONE Add ‘guix system --delete-generations’
-** MAYBE Polish & merge ‘wip-installer’
+** DONE Polish & merge ‘wip-installer’
 * core
 ** TODO Update & merge ‘wip-build-systems-gexp’
 ** MAYBE Merge ‘wip-gexp-hygiene’ if we have a portable way to compute gensyms
@@ -40,9 +40,9 @@
 ** DONE berlin.guixsd.org has big storage, uses a TTL > 60 days
 ** TODO Nar bandwidth issues on berlin fixed (nginx misconfiguration?)
 * miscellaneous
-** TODO “GuixSD” renamed to “Guix System”?
+** DONE “GuixSD” renamed to “Guix System”?
 ** TODO “Cuirass” renamed to “Guix CI”?
-** TODO Use GDM in ‘%desktop-services’ (this will fix GNOME’s screen locker)
+** DONE Use GDM in ‘%desktop-services’ (this will fix GNOME’s screen locker)
 ** TODO 'static-networking-service' supports IPv6
 *** requires the use of the Netlink interface on the kernel Linux
 *** libnl provides an API for this, with [[https://github.com/mordae/racket-rtnl/blob/master/rtnl/main.rkt][Racket bindings]]
