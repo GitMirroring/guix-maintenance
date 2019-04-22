@@ -151,6 +151,9 @@ resource "aws_cloudfront_distribution" "berlin-mirror" {
 output "berlin-mirror-id" {
   value = "${aws_cloudfront_distribution.berlin-mirror.id}"
 }
+output "berlin-mirror-enabled" {
+  value = "${aws_cloudfront_distribution.berlin-mirror.enabled}"
+}
 output "berlin-mirror-status" {
   value = "${aws_cloudfront_distribution.berlin-mirror.status}"
 }
