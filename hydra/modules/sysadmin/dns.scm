@@ -16,7 +16,7 @@
 ;;; along with this program.  If not, see <http://www.gnu.org/licenses/>.
 
 (define-module (sysadmin dns)
-  #:use-module (gnu services knot)
+  #:use-module (gnu services dns)
   #:export (guix.gnu.org-zone
             berlin-ip4
             bayfront-ip4))
