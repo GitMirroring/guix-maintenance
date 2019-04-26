@@ -474,8 +474,9 @@ Before deploying, make sure the following has been done:
 
 Deploy as follows:
 
-- Send an email to guix-sysadmin@gnu.org and info@guix, and notify the
-  #guix chat room on Freenode, to let people know you are beginning.
+- Send an email to guix-sysadmin@gnu.org and info-guix@gnu.org, and
+  notify the #guix chat room on Freenode, to let people know you are
+  beginning.
 - Update DNS so ci.guix.info is a CNAME pointing to the CloudFront
   distribution's DNS name.
 
