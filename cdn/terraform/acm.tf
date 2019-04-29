@@ -35,3 +35,13 @@ resource "aws_acm_certificate" "berlin-mirror-certificate" {
     create_before_destroy = true
   }
 }
+
+# Like berlin-mirror-certificate, but for charlie distribution.  All
+# comments about berlin-mirror-certificate apply to this one, too.
+resource "aws_acm_certificate" "charlie-certificate" {
+  domain_name       = "ci.guix.gnu.org"
+  validation_method = "DNS"
+  lifecycle {
+    create_before_destroy = true
+  }
+}
