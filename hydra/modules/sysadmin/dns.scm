@@ -59,7 +59,12 @@
   ("hydra"    ""  "IN"  "A"      hydra-ip4)
   ("berlin"   ""  "IN"  "A"      berlin-ip4)
   ("bayfront" ""  "IN"  "A"      bayfront-ip4)
-  ("ci"       ""  "IN"  "CNAME"  "berlin"))
+
+  ;; ci. as an alias for berlin.
+  ;;("ci"       ""  "IN"  "CNAME"  "berlin")
+
+  ;; ci. as an alias for the Cloudfare CDN.
+  ("ci"       ""  "IN"  "CNAME"  "_9023f91de522527b4b669b841e4822fe.ltfvzjuylp.acm-validations.aws."))
 
 (define guix.gnu.org-zone
   (knot-zone-configuration
