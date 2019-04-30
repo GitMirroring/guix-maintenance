@@ -150,15 +150,9 @@ Happy hacking!\n"))
                                             (address (list gnu-ns1-ip4))
                                             (action '(transfer)))))
 
-                              ;; The 'secrets.conf' file is stored
-                              ;; out-of-band.  It contains the definition of
-                              ;; the "gnu-update-key" key.
-                              (includes '("/etc/knot/secrets.conf"))
-
                               (remotes (list (knot-remote-configuration
                                               (id "gnu-master")
-                                              (address (list gnu-ns1-ip4))
-                                              (key "gnu-update-key"))))))
+                                              (address (list gnu-ns1-ip4)))))))
 
                    (frontend-services %sysadmins
                                       #:nar-ttl (* 45 24 3600)
