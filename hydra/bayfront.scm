@@ -138,10 +138,16 @@ Happy hacking!\n"))
                                              (inherit guix.gnu.org-zone)
                                              (zonefile-load 'difference)
                                              (dnssec-policy "default")
-                                             (acl '("transfer-allow")))))
+                                             (acl '("transfer-allow"
+                                                    "gnu-transfer"))
+                                             (notify '("gnu-master")))))
                               (acls (list (knot-acl-configuration
                                             (id "transfer-allow")
                                             (address (list berlin-ip4))
+                                            (action '(transfer)))
+                                          (knot-acl-configuration
+                                            (id "gnu-transfer")
+                                            (address (list gnu-ns1-ip4))
                                             (action '(transfer)))))
 
                               ;; The 'secrets.conf' file is stored
