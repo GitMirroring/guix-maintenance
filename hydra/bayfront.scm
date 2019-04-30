@@ -70,6 +70,10 @@ Best practices:
 
 Happy hacking!\n"))
 
+(define gnu-ns1-ip4
+  ;; IPv4 address of "ns1.gnu.org".
+  "209.51.188.164")
+
 (operating-system
   (host-name "bayfront")
   (timezone "Europe/Paris")
@@ -138,7 +142,17 @@ Happy hacking!\n"))
                               (acls (list (knot-acl-configuration
                                             (id "transfer-allow")
                                             (address (list berlin-ip4))
-                                            (action '(transfer)))))))
+                                            (action '(transfer)))))
+
+                              ;; The 'secrets.conf' file is stored
+                              ;; out-of-band.  It contains the definition of
+                              ;; the "gnu-update-key" key.
+                              (includes '("/etc/knot/secrets.conf"))
+
+                              (remotes (list (knot-remote-configuration
+                                              (id "gnu-master")
+                                              (address (list gnu-ns1-ip4))
+                                              (key "gnu-update-key"))))))
 
                    (frontend-services %sysadmins
                                       #:nar-ttl (* 45 24 3600)
