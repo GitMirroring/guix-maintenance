@@ -72,4 +72,4 @@
     (zone (zone-file
             (origin "guix.gnu.org")
             (entries guix.gnu.org.zone)
-            (serial 1)))))
+            (serial 6)))))
