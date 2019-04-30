@@ -52,8 +52,6 @@
 ;; Name       TTL Class Type Data
   ("@"        ""  "IN"  "A"      gnu.org-ip4)
   ("@"        ""  "IN"  "AAAA"   gnu.org-ip6)
-  ("@"        ""  "IN"  "NS"     "ns1")
-  ("@"        ""  "IN"  "NS"     "ns2")
   ("ns1"      ""  "IN"  "A"      bayfront-ip4)
   ("ns2"      ""  "IN"  "A"      berlin-ip4)
   ("hydra"    ""  "IN"  "A"      hydra-ip4)
