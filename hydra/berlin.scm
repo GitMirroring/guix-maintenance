@@ -216,11 +216,10 @@ fastcgi_param PHP_VALUE \"post_max_size = 16M
                                    (443 "127.0.0.1:443")))
              (tor-service)
 
-             (modify-services
-                 (frontend-services %sysadmins
-                                    #:systems '("x86_64-linux" "i686-linux"
-                                                "aarch64-linux")
-                                    #:motd %motd
-                                    #:max-jobs 20)
-               (nginx-service-type
-                config => %nginx-configuration)))))
+             (service nginx-service-type %nginx-configuration)
+
+             (frontend-services %sysadmins
+                                #:systems '("x86_64-linux" "i686-linux"
+                                            "aarch64-linux")
+                                #:motd %motd
+                                #:max-jobs 20))))
