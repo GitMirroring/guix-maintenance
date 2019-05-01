@@ -136,7 +136,7 @@ Happy hacking!\n"))
                             (knot-configuration
                               (zones (list (knot-zone-configuration
                                              (inherit guix.gnu.org-zone)
-                                             (zonefile-load 'difference)
+                                             (zonefile-load 'difference-no-serial)
                                              (dnssec-policy "default")
                                              (acl '("transfer-allow"
                                                     "gnu-transfer"))
