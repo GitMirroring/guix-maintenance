@@ -61,8 +61,11 @@
   ;; ci. as an alias for berlin.
   ;;("ci"       ""  "IN"  "CNAME"  "berlin")
 
-  ;; ci. as an alias for the Cloudfare CDN.
-  ("ci"       ""  "IN"  "CNAME"  "_9023f91de522527b4b669b841e4822fe.ltfvzjuylp.acm-validations.aws."))
+  ;; This record is required in order to prove to Amazon ACM that we
+  ;; own the domain.  As long as it exists, ACM will automatically
+  ;; renew the TLS certificate for the CloudFront distribution we use
+  ;; as the CDN for ci.guix.gnu.org.  See cdn/README.org for details.
+  ("_82c0b5947777eb0bee604d5d2061d85f.ci"  ""  "IN"  "CNAME"  "_9023f91de522527b4b669b841e4822fe.ltfvzjuylp.acm-validations.aws."))
 
 (define guix.gnu.org-zone
   (knot-zone-configuration
