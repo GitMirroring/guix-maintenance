@@ -60,6 +60,28 @@
   ("ns1"      ""  "IN"  "A"      bayfront-ip4)
   ("ns2"      ""  "IN"  "A"      berlin-ip4)
 
+  ;; CAA records.  See:
+  ;; https://tools.ietf.org/html/rfc6844
+  ;; https://letsencrypt.org/docs/caa/
+  ;; https://docs.aws.amazon.com/acm/latest/userguide/setup-caa.html
+  ;;
+  ;; The gnu.org domain defines a CAA record which only includes
+  ;; letsencrypt.  To allow Amazon ACM to create a TLS certificate for
+  ;; ci.guix.gnu.org, we need to override this for our zone.
+  ("@"        ""  "IN"  "CAA"    "0 issue \"letsencrypt\"")
+  ;; The ACM docs suggest any one of these records may be sufficient,
+  ;; but to avoid any possibility of problems, let's include all four.
+  ("@"        ""  "IN"  "CAA"    "0 issue \"amazon.com\"")
+  ("@"        ""  "IN"  "CAA"    "0 issue \"amazontrust.com\"")
+  ("@"        ""  "IN"  "CAA"    "0 issue \"awstrust.com\"")
+  ("@"        ""  "IN"  "CAA"    "0 issue \"amazonaws.com\"")
+  ;; We might want to create wildcard certificates in the future.
+  ("@"        ""  "IN"  "CAA"    "0 issuewild \"letsencrypt\"")
+  ("@"        ""  "IN"  "CAA"    "0 issuewild \"amazon.com\"")
+  ("@"        ""  "IN"  "CAA"    "0 issuewild \"amazontrust.com\"")
+  ("@"        ""  "IN"  "CAA"    "0 issuewild \"awstrust.com\"")
+  ("@"        ""  "IN"  "CAA"    "0 issuewild \"amazonaws.com\"")
+
   ;; Machines.
   ("hydra"    ""  "IN"  "A"      hydra-ip4)
   ("berlin"   ""  "IN"  "A"      berlin-ip4)
