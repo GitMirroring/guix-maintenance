@@ -59,7 +59,7 @@
   ("bayfront" ""  "IN"  "A"      bayfront-ip4)
 
   ;; ci. as an alias for berlin.
-  ;;("ci"       ""  "IN"  "CNAME"  "berlin")
+  ("ci"       ""  "IN"  "CNAME"  "berlin")
 
   ;; This record is required in order to prove to Amazon ACM that we
   ;; own the domain.  As long as it exists, ACM will automatically
