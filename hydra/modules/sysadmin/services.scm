@@ -229,10 +229,6 @@
                    (compression-level 9)
                    (workers publish-workers)))
 
-         (service nginx-service-type
-                  (nginx-configuration
-                   (file nginx-config-file)))
-
          %nginx-mime-types
          %nginx-cache-activation
 
@@ -245,11 +241,16 @@
          (service openssh-service-type)
          (service sysadmin-service-type sysadmins)
 
-         (modify-services %base-services
-           (guix-service-type config =>
-                              (guix-daemon-config #:max-jobs max-jobs
+         (append (if nginx-config-file
+                     (list (service nginx-service-type
+                                    (nginx-configuration
+                                     (file nginx-config-file))))
+                     '())
+                 (modify-services %base-services
+                   (guix-service-type
+                    config => (guix-daemon-config #:max-jobs max-jobs
                                                   #:cores cores))
-           (login-service-type
-            config => (login-configuration
-                       (inherit config)
-                       (motd motd))))))
+                   (login-service-type
+                    config => (login-configuration
+                               (inherit config)
+                               (motd motd)))))))

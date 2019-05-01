@@ -221,9 +221,6 @@ fastcgi_param PHP_VALUE \"post_max_size = 16M
                                     #:systems '("x86_64-linux" "i686-linux"
                                                 "aarch64-linux")
                                     #:motd %motd
-                                    ;; We don't use this.
-                                    #:nginx-config-file
-                                    (file-append %nginx-config "/berlin.conf")
                                     #:max-jobs 20)
                (nginx-service-type
                 config => %nginx-configuration)))))
