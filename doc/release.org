@@ -74,7 +74,7 @@ If “make release” succeeded, push the branch and tag:
 
 ** Upload all the files
 
-  $ ./build-aux/gnupload --to alpha.gnu.org:guix \
+  $ ./build-aux/gnupload --to ftp.gnu.org:guix \
        release-X.Y.Z/*.[xlg]z
 
 You'll get an email soon after when the upload is complete.
@@ -114,7 +114,7 @@ Use Gnulib's `gendocs' script, add to the manual/ directory of the web site.
 
   $ build-aux/announce-gen --release-type=alpha --package-name=guix \
       --previous-version=A.B --current-version=X.Y \
-      --gpg-key-id=MY-KEY --url-directory=ftp://alpha.gnu.org/gnu/guix \
+      --gpg-key-id=MY-KEY --url-directory=https://ftp.gnu.org/gnu/guix \
       --bootstrap-tools=autoconf,automake,makeinfo,help2man
 
 The subject must be "GNU Guix X.Y released".  The text should remain
@@ -145,7 +145,7 @@ details.  Add the [[./announcements/savannah/about.txt]["About" footer]] at the 
 
 
 
-Copyright © 2014, 2018 Ludovic Courtès <ludo@gnu.org>
+Copyright © 2014, 2018, 2019 Ludovic Courtès <ludo@gnu.org>
 Copyright © 2011, 2012, 2013 Free Software Foundation, Inc.
 
   Copying and distribution of this file, with or without modification,
