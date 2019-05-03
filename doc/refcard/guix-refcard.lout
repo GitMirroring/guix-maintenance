@@ -208,12 +208,111 @@ manifest in @Var { file } }
 @End @Category
 
 @Footer
-@NP
+
+# ------------------------------------------------------------------------------
+@C { Managing the Operating System }
+@Begin
+@LEntry { guix system search @Var { regexp } }
+{ search for services matching @Var { regexp } }
+@LEntry { guix system reconfigure @Var { file } }
+{ reconfigure the OS according to the configuration in @Var { file } }
+@LEntry { guix system list-generations [@Var { pattern }] }
+{ list OS generations matching @Var { pattern }---e.g., @F { 1m } for one
+month }
+@LEntry { guix system roll-back }
+{ roll back to the previous system generation }
+@LEntry { guix system delete-generations @Var { pattern } }
+{ delete generations matching @Var { pattern } }
+@LEntry { guix system build @Var { file } }
+{ build the OS declared in @Var { file } }
+@End @Category
+
+@C { Building and Running Containers }
+@Begin
+@LEntry { guix system container @Var { file } }
+{ produce a script that runs the OS declared in @Var { file } in a
+container }
+@LEntry { guix system docker-image @Var { file } }
+{ build a Docker image of the OS declared in @Var { file } }
+@End @Category
+
+@C { Building Virtual Machines }
+@Begin
+@LEntry { guix system vm @Var { file } }
+{ produce a script that runs the OS declared in @Var { file } in a VM }
+@LEntry { guix system vm-image @Var { file } }
+{ produce a QCOW2 image of the OS in @Var { file } }
+@End @Category
+
+@C { Building Operating System Images }
+@Begin
+@LEntry { guix system disk-image @Var { file } }
+{ create a raw disk image for the OS declared in @Var { file } }
+@LEntry { guix system disk-image {-}{-}file-system-type=iso9660 @Var { file } }
+{ create an ISO CD"/"DVD image for the OS declared in @Var { file } }
+@End @Category
+
+@C { Inspecting an Operating System }
+@Begin
+@LEntry { guix system extension-graph @Var { file } }
+{ show the graph of services extensions for the OS in @Var {
+file } }
+@LEntry { guix system shepherd-graph @Var { file } }
+{ show the dependency graph of Shepherd services for @Var { file } }
+@End @Category
+
 @VExpand { }
 @LP
 0.5 @Scale { @IncludeGraphic { Guix-horizontal-print.eps } }
 
-@NP
+@C { Declaring an Operating System }
+@Begin
+@F { guix system } takes a configuration file that declares the @I {
+complete } configuration of an operating system, along these lines:
+
+@LP
+@ID 0.9f @Font 1.1fx @Break @F
+@Verbatim {
+(use-modules (gnu))
+(use-service-modules networking ssh)
+(use-package-modules certs screen)
+
+(operating-system
+  (host-name "gnu")
+  (timezone "Europe/Berlin")
+  (locale "en_US.utf8")
+  (keyboard-layout (keyboard-layout "us" "altgr-intl"))
+
+  (bootloader (bootloader-configuration
+                (bootloader grub-efi-bootloader)
+                (target "/boot/efi")
+                (keyboard-layout keyboard-layout)))
+  (file-systems (cons (file-system
+                        (device (file-system-label "my-root"))
+                        (mount-point "/")
+                        (type "ext4"))
+                      %base-file-systems))
+
+  (users (cons (user-account
+                (name "charlie")
+                (comment "Charlie Smith")
+                (group "users")
+                (supplementary-groups '("wheel"
+                                        "audio" "video")))
+               %base-user-accounts))
+
+  ;; Globally installed packages.
+  (packages (append (list screen nss-certs)
+                    %base-packages))
+
+  ;; System services: add sshd and DHCP to the base services.
+  (services (append (list (service dhcp-client-service-type)
+                          (service openssh-service-type
+                                   (openssh-configuration
+                                    (port-number 2222))))
+                    %base-services)))
+}
+@End @Category
 
 @NP
 @VExpand { }
