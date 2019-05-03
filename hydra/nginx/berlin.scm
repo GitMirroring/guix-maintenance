@@ -209,10 +209,6 @@
     (server-name '("bootstrappable.org"
                    "www.bootstrappable.org"))
     (root "/home/rekado/bootstrappable.org")
-    ;;(locations TODO) ; TODO
-    ;; location = / {
-    ;;   root /home/rekado/bootstrappable.org;
-    ;; }
     (raw-content
      (list
       "access_log /var/log/nginx/bootstrappable.access.log;")))
@@ -223,10 +219,6 @@
                    "www.guix.info"
                    "guix.gnu.org"))
     (root "/home/rekado/guix.info")
-    ;;(locations TODO) ; TODO
-    ;; location = / {
-    ;;   root /home/rekado/guix.info;
-    ;; }
     (raw-content
      (list
       "access_log /var/log/nginx/guix-info.access.log;")))
