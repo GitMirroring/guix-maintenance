@@ -144,7 +144,7 @@ from a user-supplied file that looks like this:
 @Entry {  guix gc  } {  collect all garbage  }
 @Entry {  guix gc -C {@Var{n}}G  } {  collect @Var{n} GB of garbage  }
 @Entry {  guix gc -F {@Var{n}}G  } {  ensure @Var{n} GB are available  }
-@Entry {  guix package -d @Var { duration }  } {  delete generations
+@Entry {  guix gc -d @Var { duration }  } {  delete generations
 older than @Var { duration }---e.g., @F { 1m } for one month }
 @Entry {  guix size @Var { spec } @Dots  } {  view package size  }
 @Entry {  guix gc -R "/gnu/store/"@Dots  } {  list run-time dependencies  }
