@@ -23,21 +23,6 @@
 # distribution, we must create it in the us-east-1 region.  See:
 # https://docs.aws.amazon.com/acm/latest/userguide/acm-services.html
 # https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/cnames-and-https-requirements.html
-resource "aws_acm_certificate" "berlin-mirror-certificate" {
-  domain_name       = "ci.guix.info"
-  validation_method = "DNS"
-  # The AWS provider documentation recommends setting
-  # create_before_destroy to true in a lifecycle block.  We probably
-  # won't need this, since we don't currently plan to replace the
-  # existing certificate using Terraform (ACM will just rotate it for
-  # us automatically), but it doesn't hurt to include this here.
-  lifecycle {
-    create_before_destroy = true
-  }
-}
-
-# Like berlin-mirror-certificate, but for charlie distribution.  All
-# comments about berlin-mirror-certificate apply to this one, too.
 resource "aws_acm_certificate" "charlie-certificate" {
   domain_name       = "ci.guix.gnu.org"
   validation_method = "DNS"
