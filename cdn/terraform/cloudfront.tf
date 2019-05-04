@@ -29,7 +29,7 @@ locals {
     # https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/Expiration.html
     max_ttl = 31536000 # 365 days
     min_ttl = 0
-    target_origin_id = "berlin.guixsd.org"
+    target_origin_id = "ci.guix.info"
     # Historically, the build farm has allowed both HTTP and HTTPS.
     # We choose to maintain that policy here.  In the future, we
     # should consider changing this to "https-only".
@@ -57,17 +57,17 @@ locals {
     default_ttl = 0
     max_ttl = 0
     min_ttl = 0
-    target_origin_id = "berlin.guixsd.org"
+    target_origin_id = "ci.guix.info"
     viewer_protocol_policy = "allow-all"
   }
 }
 
 resource "aws_cloudfront_distribution" "charlie-distribution" {
   enabled = true
-  comment = "Distributed caching proxy for berlin.guixsd.org"
+  comment = "Distributed caching proxy for ci.guix.info"
   origin {
-    domain_name = "berlin.guixsd.org"
-    origin_id = "berlin.guixsd.org"
+    domain_name = "ci.guix.info"
+    origin_id = "ci.guix.info"
     custom_origin_config {
       http_port = 80 # Required, but not used.
       https_port = 443
@@ -92,7 +92,7 @@ resource "aws_cloudfront_distribution" "charlie-distribution" {
   # https://www.terraform.io/docs/providers/aws/r/cloudfront_distribution.html#retain_on_delete
   retain_on_delete = false
   # By default, don't cache anything.  This is useful because on
-  # berlin.guixsd.org, we run Cuirass, which has many URLs we don't
+  # ci.guix.info, we run Cuirass, which has many URLs we don't
   # want to cache.
   default_cache_behavior = ["${local.do_not_cache_behavior}"]
   # Cache all the relevant paths published by "guix publish".  See
