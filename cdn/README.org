@@ -1415,8 +1415,8 @@ Some resources cannot currently be managed by Terraform.
 *** ACM Certificate Validation
 
 Initial validation of the ACM certificate requires manual creation of
-DNS records.  See the comment next to berlin-mirror-certificate in the
-file "main.tf" for details.
+DNS records.  See the comment next to charlie-certificate in the file
+"cloudfront.tf" for details.
 
 *** Alarm Notifications via Email (i.e., SNS Topic Email Subscriptions)
 
