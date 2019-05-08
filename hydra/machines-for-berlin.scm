@@ -141,6 +141,16 @@
          (parallel-builds 2))
 
         (build-machine
+         ;; 80.67.176.63
+         (name "dover.guix.info")
+         (port 9023)
+         (user "hydra")
+         (system "aarch64-linux")
+         (host-key
+          "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIJLRYD5RXZ3Espe+Kv1SzZl8Qc3NZ356Bq+cGjnKsDHY root@linux")
+         (parallel-builds 2))
+
+        (build-machine
          ;; 46.117.130.5
          (name "git.flashner.co.il")
          (port 52522)
