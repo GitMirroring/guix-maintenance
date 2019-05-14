@@ -235,6 +235,20 @@
     (raw-content
      (list
       "access_log /var/log/nginx/issues-guix-info.access.log;")))
+
+   (nginx-server-configuration
+    (listen '("80"))
+    (server-name '("workflows.guix.info"
+                   "guixwl.org"
+                   "www.guixwl.org"))
+    (root "/home/rekado/gwl/")
+    (locations
+     (list (nginx-location-configuration
+            (uri "/")
+            (body '("proxy_pass http://localhost:5000;")))))
+    (raw-content
+     (list
+      "access_log /var/log/nginx/workflows-guix-info.access.log;")))
         
    ;; HTTPS servers
    (nginx-server-configuration
@@ -303,7 +317,32 @@
        "proxy_send_timeout          600;"
        "proxy_read_timeout          600;"
        "send_timeout                600;"
-       "access_log /var/log/nginx/issues-guix-info.https.access.log;"))))))
+       "access_log /var/log/nginx/issues-guix-info.https.access.log;"))))
+
+   (nginx-server-configuration
+    (listen '("443 ssl"))
+    (server-name '("workflows.guix.info"
+                   "guixwl.org"
+                   "www.guixwl.org"))
+    (ssl-certificate (le "workflows.guix.info"))
+    (ssl-certificate-key (le "workflows.guix.info" 'key))
+    (root "/home/rekado/gwl/")
+    (locations
+     (list (nginx-location-configuration
+            (uri "/")
+            (body '("proxy_pass http://localhost:5000;")))))
+    (raw-content
+     (append
+      %tls-settings
+      (list
+       "proxy_set_header X-Forwarded-Host $host;"
+       "proxy_set_header X-Forwarded-Port $server_port;"
+       "proxy_set_header X-Forwarded-For  $proxy_add_x_forwarded_for;"
+       "proxy_connect_timeout       600;"
+       "proxy_send_timeout          600;"
+       "proxy_read_timeout          600;"
+       "send_timeout                600;"
+       "access_log /var/log/nginx/workflows-guix-info.https.access.log;"))))))
 
 (define %extra-content
   (list
