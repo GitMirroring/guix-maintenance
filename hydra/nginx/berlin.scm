@@ -239,6 +239,7 @@
    (nginx-server-configuration
     (listen '("80"))
     (server-name '("workflows.guix.info"
+                   "workflow.guix.info"
                    "guixwl.org"
                    "www.guixwl.org"))
     (root "/home/rekado/gwl/")
@@ -322,6 +323,7 @@
    (nginx-server-configuration
     (listen '("443 ssl"))
     (server-name '("workflows.guix.info"
+                   "workflow.guix.info"
                    "guixwl.org"
                    "www.guixwl.org"))
     (ssl-certificate (le "workflows.guix.info"))
