@@ -285,8 +285,7 @@
    (nginx-server-configuration
     (listen '("443 ssl"))
     (server-name '("guix.info"
-                   "www.guix.info"
-                   "guix.gnu.org"))
+                   "www.guix.info"))
     (ssl-certificate (le "guix.info"))
     (ssl-certificate-key (le "guix.info" 'key))
     (root "/home/rekado/guix.info")
@@ -295,6 +294,18 @@
       %tls-settings
       (list
        "access_log /var/log/nginx/guix-info.https.access.log;"))))
+
+   (nginx-server-configuration
+    (listen '("443 ssl"))
+    (server-name '("guix.gnu.org"))
+    (ssl-certificate (le "guix.gnu.org"))
+    (ssl-certificate-key (le "guix.gnu.org" 'key))
+    (root "/home/rekado/guix.info")
+    (raw-content
+     (append
+      %tls-settings
+      (list
+       "access_log /var/log/nginx/guix-gnu-org.https.access.log;"))))
 
    (nginx-server-configuration
     (listen '("443 ssl"))
