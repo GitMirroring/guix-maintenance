@@ -221,3 +221,22 @@ PublicKey: (public-key
 +   (q #8D156F295D24B0D9A86FA5741A840FF2D24F60F7B6C4134814AD55625971B394#)
 +   )
 +  )
+
+Nickname: milan-1
+Hostname: milano-guix-1.di.unimi.it
+Port: 22
+Physical: Yes
+Vendor: HP, ProLiant DL380p Gen8
+Location: Dipartimento di Informatica (DI) UNIMI, Milan, Italy
+Contact: Giovanni Biscuolo <g@xelera.eu>
+Contact: Andrea Trentini <andrea.trentini@unimi.it>
+Cores: 32
+SystemType: x86_64-linux
+BaseSystem: GuixSD, see milano-guix-1.scm
+PublicKey: (public-key
++  (ecc
++   (curve Ed25519)
++   (q #189EE297707E7FEBE2B8EF0FB0A5CCA724B4EF67EBA0384A283E60448981978C#)
++   )
++  )
+
