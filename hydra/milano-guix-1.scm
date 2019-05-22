@@ -23,6 +23,7 @@
 (define %accounts
   (list (sysadmin "ludo" "Ludovic Courtès")
         (sysadmin "rekado" "Ricardo Wurmus")
+	(sysadmin "andreas" "Andreas Enge")
         (sysadmin "degrees380" "Giovanni Biscuolo")
 	(sysadmin "atrent" "Andrea Trentini")
         (user-account
