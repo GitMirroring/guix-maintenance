@@ -96,6 +96,7 @@
                                     (port-number 22)
 				    (authorized-keys
 				     `(("degrees380" ,(local-file "keys/ssh/degrees380.pub"))
+				       ("bayfront" ,(local-file "keys/ssh/bayfront.pub"))
                                        ("atrent" ,(local-file "keys/ssh/atrent.pub"))
 				       ("ludo" ,(local-file "keys/ssh/ludo.pub"))
 				       ("rekado" ,(local-file "keys/ssh/rekado.pub"))))))
