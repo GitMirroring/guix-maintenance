@@ -24,6 +24,7 @@
   (list (sysadmin "ludo" "Ludovic Courtès")
         (sysadmin "rekado" "Ricardo Wurmus")
 	(sysadmin "andreas" "Andreas Enge")
+	(sysadmin "cbaines" "Christopher Baines")
         (sysadmin "degrees380" "Giovanni Biscuolo")
 	(sysadmin "atrent" "Andrea Trentini")
         (user-account
@@ -99,6 +100,7 @@
 				       ("bayfront" ,(local-file "keys/ssh/bayfront.pub"))
                                        ("atrent" ,(local-file "keys/ssh/atrent.pub"))
 				       ("ludo" ,(local-file "keys/ssh/ludo.pub"))
+				       ("cbaines" ,(local-file "keys/ssh/cbaines.pub"))
 				       ("rekado" ,(local-file "keys/ssh/rekado.pub"))))))
 			  
 			  (service ntp-service-type)
