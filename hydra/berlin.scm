@@ -207,14 +207,14 @@ fastcgi_param PHP_VALUE \"post_max_size = 16M
              ;; https://www.zabbix.com/documentation/3.0/manual/appendix/install/db_scripts
              (postgresql-service)
 
-             (ntp-service)
+             (service ntp-service-type)
 
              ;; Make SSH and HTTP/HTTPS available over Tor.
              (tor-hidden-service "http"
                                  '((22 "127.0.0.1:22")
                                    (80 "127.0.0.1:80")
                                    (443 "127.0.0.1:443")))
-             (tor-service)
+             (service tor-service-type)
 
              (service nginx-service-type %nginx-configuration)
 
