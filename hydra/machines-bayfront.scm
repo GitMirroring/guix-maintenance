@@ -11,6 +11,19 @@
   (build-machine (inherit harbourfront)
     (system "i686-linux")))
 
+(define milano
+  (build-machine
+    (name "milano-guix-1.di.unimi.it")
+    (system "x86_64-linux")
+    (user "bayfront")
+    (host-key "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIFhLx/6CGpD+vNEw/0IzoEDhjwSuqWQcwCHOqQRxqTnA root@(none)")
+    (parallel-builds 3)
+    (speed 1.0)))
+
+(define milano-i686
+  (build-machine (inherit milano)
+    (system "i686-linux")))
+
 (define dover
   (build-machine
     (name "dover.guix.info")
@@ -34,6 +47,8 @@
 (list
   harbourfront
   harbourfront-i686
+  milano
+  milano-i686
   dover
   redhill
 )
