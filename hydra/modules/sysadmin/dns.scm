@@ -106,4 +106,4 @@
     (zone (zone-file
             (origin "guix.gnu.org")
             (entries guix.gnu.org.zone)
-            (serial 2019060100)))))
+            (serial 2019060400)))))
