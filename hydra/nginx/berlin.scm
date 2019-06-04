@@ -209,6 +209,15 @@ PUBLISH-URL."
       "proxy_set_header X-Forwarded-Port $server_port;"
       "proxy_set_header X-Forwarded-For  $proxy_add_x_forwarded_for;")))
 
+   ;; Test instance of 'guix publish', not running as an actual Shepherd
+   ;; service.
+   (nginx-server-configuration
+    (listen '("80"))
+    (server-name '("qualif.ci.guix.gnu.org"))
+    (locations (berlin-locations "http://localhost:3003"))
+    (raw-content
+     '("access_log  /var/log/nginx/qualif.access.log;")))
+
    (nginx-server-configuration
     (listen '("80"))
     (server-name '("bootstrappable.org"
@@ -273,6 +282,14 @@ PUBLISH-URL."
        "proxy_set_header X-Forwarded-Host $host;"
        "proxy_set_header X-Forwarded-Port $server_port;"
        "proxy_set_header X-Forwarded-For  $proxy_add_x_forwarded_for;"))))
+
+   (nginx-server-configuration
+    (listen '("443 ssl"))
+    (server-name '("qualif.ci.guix.gnu.org"))
+    (locations (berlin-locations "http://localhost:3003"))
+    (raw-content
+     (append %tls-settings
+             '("access_log  /var/log/nginx/qualif.access.log;"))))
 
    (nginx-server-configuration
     (listen '("443 ssl"))
