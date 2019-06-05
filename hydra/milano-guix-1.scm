@@ -100,6 +100,7 @@
 				       ("bayfront" ,(local-file "keys/ssh/bayfront.pub"))
                                        ("atrent" ,(local-file "keys/ssh/atrent.pub"))
 				       ("ludo" ,(local-file "keys/ssh/ludo.pub"))
+				       ("andreas" ,(local-file "keys/ssh/andreas.pub"))
 				       ("cbaines" ,(local-file "keys/ssh/cbaines.pub"))
 				       ("rekado" ,(local-file "keys/ssh/rekado.pub"))))))
 			  
