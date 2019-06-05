@@ -4,7 +4,7 @@
 ;; Released under the GNU GPLv3 or any later version.
 
 (use-modules (gnu))
-(use-service-modules networking mcron ssh)
+(use-service-modules networking mcron ssh virtualization)
 (use-package-modules screen ssh linux)
 
 ;; The following definition are **almost** copied from dover.scm: a
@@ -106,6 +106,11 @@
 			  
 			  (service ntp-service-type)
 			  
+                          (service qemu-binfmt-service-type
+                                   (qemu-binfmt-configuration
+                                    (platforms (lookup-qemu-platforms "i686" "arm" "aarch64"))
+                                    (guix-support? #t)))
+
 			  (service mcron-service-type
                             (mcron-configuration
                              (jobs (list gc-job btrfs-job)))))
