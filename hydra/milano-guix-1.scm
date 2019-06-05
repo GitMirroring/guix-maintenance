@@ -108,7 +108,7 @@
 			  
                           (service qemu-binfmt-service-type
                                    (qemu-binfmt-configuration
-                                    (platforms (lookup-qemu-platforms "i686" "arm" "aarch64"))
+                                    (platforms (lookup-qemu-platforms "arm" "aarch64"))
                                     (guix-support? #t)))
 
 			  (service mcron-service-type
