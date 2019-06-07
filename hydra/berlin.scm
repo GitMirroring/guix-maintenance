@@ -17,7 +17,10 @@
                   (ssh-public-key (local-file "keys/ssh/rekado.pub")))
         (sysadmin (name "andreas")
                   (full-name "Andreas Enge")
-                  (ssh-public-key (local-file "keys/ssh/andreas.pub")))))
+                  (ssh-public-key (local-file "keys/ssh/andreas.pub")))
+        (sysadmin (name "mbakke")
+                  (full-name "Marius Bakke")
+                  (ssh-public-key (local-file "keys/ssh/mbakke.pub")))))
 
 ;; TODO: We don't use this any more.
 (define %nginx-config
