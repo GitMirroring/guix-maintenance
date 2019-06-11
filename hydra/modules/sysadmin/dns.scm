@@ -92,7 +92,6 @@
   ("issues"   ""  "IN"  "AAAA"   berlin-ip6)
   ;; charlie-distribution.  See: cdn/terraform/cloudfront.tf.
   ("ci"       ""  "IN"  "CNAME"  "d1aw3orh0yrgph.cloudfront.net.")
-  ("qualif.ci" ""  "IN"  "A"  berlin-ip4)
 
   ;; This record is required in order to prove to Amazon ACM that we
   ;; own the domain.  As long as it exists, ACM will automatically
@@ -106,4 +105,4 @@
     (zone (zone-file
             (origin "guix.gnu.org")
             (entries guix.gnu.org.zone)
-            (serial 2019060400)))))
+            (serial 2019061100)))))
