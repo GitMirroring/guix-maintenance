@@ -225,4 +225,5 @@ fastcgi_param PHP_VALUE \"post_max_size = 16M
                                 #:systems '("x86_64-linux" "i686-linux"
                                             "aarch64-linux")
                                 #:motd %motd
+                                #:publish-workers 8
                                 #:max-jobs 20))))

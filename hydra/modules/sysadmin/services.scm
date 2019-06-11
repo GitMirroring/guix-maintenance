@@ -226,7 +226,7 @@
                    (port 3000)
                    (cache "/var/cache/guix/publish")
                    (ttl nar-ttl)
-                   (compression-level 9)
+                   (compression '(("gzip" 9) ("lzip" 9)))
                    (workers publish-workers)))
 
          %nginx-mime-types
