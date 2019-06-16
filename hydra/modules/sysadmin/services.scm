@@ -77,7 +77,7 @@
 
 (define %gc-jobs
   ;; The garbage collection mcron jobs.
-  (list #~(job (next-hour '(3))
+  (list #~(job '(next-hour '(3))
                #$cleanup-cuirass-roots)
 
         #~(job '(next-hour '(4))
