@@ -90,6 +90,7 @@
   ;; Services.
   ("issues"   ""  "IN"  "A"      berlin-ip4)
   ("issues"   ""  "IN"  "AAAA"   berlin-ip6)
+  ("logs"     ""  "IN"  "A"      bayfront-ip4)
   ;; charlie-distribution.  See: cdn/terraform/cloudfront.tf.
   ("ci"       ""  "IN"  "CNAME"  "d1aw3orh0yrgph.cloudfront.net.")
 
