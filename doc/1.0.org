@@ -17,7 +17,7 @@
 ** DONE Hide build logs in some UIs, as in ‘wip-ui’ branch & Cuirass
 ** MAYBE Rework grafts and profile hooks to run as “build continuations” <https://bugs.gnu.org/28310>
 ** TODO Hack something to display what needs to be built upfront (disable grafts)
-** MAYBE Add ‘guix install’ alias
+** DONE Add ‘guix install’ alias
 ** DONE Add ‘guix system --delete-generations’
 ** DONE Polish & merge ‘wip-installer’
 * core
