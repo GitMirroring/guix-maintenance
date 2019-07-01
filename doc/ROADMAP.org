@@ -14,6 +14,7 @@ to discuss it on guix-devel@gnu.org!
 ** TODO grafts and profile hooks run as “build continuations” <https://bugs.gnu.org/28310>
 ** TODO ‘package-derivation’ made faster
 ** TODO (gnu installer) UI can be used to edit config.scm
+Maybe leave the possibility to specify a file, or even a URL?
 ** TODO ‘guix system status’ shows info about the current status
 ** TODO packages can be [[https://lists.gnu.org/archive/html/guix-devel/2019-05/msg00285.html][parameterized]]
 ** TODO web application to [re]configure a Guix System
