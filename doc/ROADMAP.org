@@ -19,8 +19,8 @@ Maybe leave the possibility to specify a file, or even a URL?
 ** TODO packages can be [[https://lists.gnu.org/archive/html/guix-devel/2019-05/msg00285.html][parameterized]]
 ** TODO web application to [re]configure a Guix System
 ** TODO ‘guix environment’ uses [[https://lists.gnu.org/archive/html/guix-devel/2017-08/msg00300.html][sane defaults and conventions]]
+** TODO GNOME Software backend written (or some other GUI implemented)
 ** TODO packages made more lightweight (only necessary files are included)
-
 * core
 
 ** TODO substitutes can be published and fetched over IPFS <https://issues.guix.gnu.org/issue/33899>
@@ -54,7 +54,6 @@ Maybe leave the possibility to specify a file, or even a URL?
 ** TODO ‘static-networking-service’ supports IPv6
 ** TODO Debian package for Guix is available
 ** TODO ‘--with-least-authority’ package transformation + ‘guix run’ added
-** TODO GNOME Software backend written
 ** TODO GTK+ can use Guix “powerbox” instead of Flatpak’s
 ** TODO unprivileged user services, managed declaratively by the user
 
