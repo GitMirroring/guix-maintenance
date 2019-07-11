@@ -17,10 +17,21 @@
 
 (define-module (sysadmin web)
   #:use-module (guix git)
+  #:use-module (guix gexp)
   #:use-module (guix packages)
+  #:use-module (guix records)
   #:use-module (gnu packages)
+  #:use-module (gnu services)
+  #:use-module (gnu services mcron)
+  #:use-module (gnu services web)
+  #:use-module (gnu system shadow)
   #:use-module (ice-9 match)
-  #:export (build-program))
+  #:export (build-program
+
+            static-web-site-configuration
+            static-web-site-configuration?
+
+            static-web-site-service-type))
 
 (define guix-extensions
   (match (package-transitive-propagated-inputs
@@ -28,9 +39,14 @@
     (((labels packages) ...)
      (cons (specification->package "guix") packages))))
 
-(define (build-program url root)
-  "Return a program that pulls code from URL, builds it using its 'guix.scm'
-file, and registers the result as ROOT (an indirect GC root) upon success.
+(define* (build-program url root
+                        #:key
+                        (file "guix.scm")
+                        (ref '(branch . "master"))
+                        (name "build-program"))
+  "Return a program that pulls code from URL, builds it by loading FILE from
+that checkout (usually a 'guix.scm' file), and registers the result as
+ROOT (an indirect GC root) upon success.
 
 The typical use case is polling from the source repository of a web site
 that's built with Haunt or similar."
@@ -49,10 +65,10 @@ that's built with Haunt or similar."
                 (return #t))))
 
           (define-values (checkout commit)
-            (update-cached-checkout #$url))
+            (update-cached-checkout #$url #:ref '#$ref))
 
           (define obj
-            (primitive-load (string-append checkout "/guix.scm")))
+            (primitive-load (string-append checkout "/" #$file)))
 
           (with-store store
             (run-with-store store
@@ -62,4 +78,69 @@ that's built with Haunt or similar."
                   (built-derivations (list drv))
                   (root-installed drv #$root))))))))
 
-  (program-file "build-program" build))
+  (program-file name build))
+
+
+;;;
+;;; Service.
+;;;
+
+(define-record-type* <static-web-site-configuration>
+  static-web-site-configuration make-static-web-site-configuration
+  static-web-site-configuration?
+  (git-url     static-web-site-configuration-git-url)
+  (git-ref     static-web-site-configuration-git-ref
+               (default '(branch . "master")))
+  (build-file  static-web-site-configuration-build-file
+               (default "guix.scm"))
+  (directory   static-web-site-configuration-directory
+               (default "/srv/www")))
+
+(define (static-web-site-mcron-jobs config)
+  (define update
+    (build-program (static-web-site-configuration-git-url config)
+                   (static-web-site-configuration-directory config)
+                   #:file (static-web-site-configuration-build-file config)
+                   #:ref (static-web-site-configuration-git-ref config)
+                   #:name (string-append
+                           "update-"
+                           (basename
+                            (static-web-site-configuration-directory config)))))
+
+  (list #~(job '(next-minute '(0)) #$update
+               #:user "static-web-site")))
+
+(define (static-web-site-activation config)
+  (with-imported-modules '((guix build utils))
+    #~(begin
+        (use-modules (guix build utils))
+
+        (let ((directory (dirname
+                          #$(static-web-site-configuration-directory config))))
+          (mkdir-p directory)
+          (chown directory
+                 (passwd:uid (getpw "static-web-site"))
+                 (group:gid (getgr "static-web-site")))))))
+
+(define (static-web-site-accounts config)
+  (list (user-account
+         (name "static-web-site")
+         (group "static-web-site")
+         (system? #t))
+        (user-group
+         (name "static-web-site")
+         (system? #t))))
+
+(define static-web-site-service-type
+  (service-type (name 'static-web-site)
+                (extensions
+                 ;; TODO: Extend nginx directly from here?
+                 (list (service-extension mcron-service-type
+                                          static-web-site-mcron-jobs)
+                       (service-extension account-service-type
+                                          static-web-site-accounts)
+                       (service-extension activation-service-type
+                                          static-web-site-activation)))
+                (description
+                 "Update and publish a web site that is built from source
+taken from a Git repository.")))
