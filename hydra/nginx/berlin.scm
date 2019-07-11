@@ -459,7 +459,15 @@ PUBLISH-URL."
     (server-name '("guix.info"
                    "www.guix.info"
                    "guix.gnu.org"))
-    (root "/home/rekado/guix.info")
+    (root "/srv/guix.gnu.org")
+    (locations
+      (list
+        (nginx-location-configuration
+          (uri "/manual/")
+          (body (list "alias /srv/guix-manual")))
+	(nginx-location-configuration
+	  (uri "~ ^.+\.pdf$")
+	  (body (list "root /srv/guix-pdfs")))))
     (raw-content
      (list
       "access_log /var/log/nginx/guix-info.access.log;")))
@@ -549,7 +557,15 @@ PUBLISH-URL."
     (server-name '("guix.gnu.org"))
     (ssl-certificate (le "guix.gnu.org"))
     (ssl-certificate-key (le "guix.gnu.org" 'key))
-    (root "/home/rekado/guix.info")
+    (root "/srv/guix.gnu.org")
+    (locations
+      (list
+        (nginx-location-configuration
+          (uri "/manual/")
+          (body (list "alias /srv/guix-manual")))
+	(nginx-location-configuration
+	  (uri "~ ^.+\.pdf$")
+	  (body (list "root /srv/guix-pdfs")))))
     (raw-content
      (append
       %tls-settings

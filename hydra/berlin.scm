@@ -1,7 +1,8 @@
 ;; OS configuration for "berlin", the frontend of the compile farm
 ;; hosted at the MDC.
 
-(use-modules (gnu) (guix) (sysadmin services) (sysadmin people) (sysadmin dns))
+(use-modules (gnu) (guix) (sysadmin services) (sysadmin people) (sysadmin dns)
+             (sysadmin web))
 (use-service-modules base databases dns monitoring networking admin shepherd)
 (use-package-modules admin certs emacs linux monitoring
                      ssh tls vim package-management
@@ -23,7 +24,6 @@
                   (ssh-public-key (local-file "keys/ssh/mbakke.pub")))))
 
 (include "nginx/berlin.scm")
-
 
 
 ;;;
@@ -200,6 +200,25 @@ fastcgi_param PHP_VALUE \"post_max_size = 16M
              (service tor-service-type)
 
              (service nginx-service-type %nginx-configuration)
+
+             ;; Runnning guix.gnu.org.
+
+             (service static-web-site-service-type
+                      (static-web-site-configuration
+                       (git-url
+                        "https://git.savannah.gnu.org/git/guix/guix-artwork.git")
+                       (directory "/srv/guix.gnu.org")
+                       (build-file "website/.guix.scm")))
+             
+             (service static-web-site-service-type
+                      (static-web-site-configuration
+                       (git-url "https://git.savannah.gnu.org/git/guix.git")
+                       (git-ref '(branch . "version-1.0.1"))
+                       (directory "/srv/guix-manual")
+                       (build-file "doc/build.scm")
+		       (environment-variables
+			 '(("GUIX_MANUAL_VERSION" . "1.0.1")
+                           ("GUIX_WEB_SITE_URL" . "/")))))
 
              (frontend-services %sysadmins
                                 #:systems '("x86_64-linux" "i686-linux"
