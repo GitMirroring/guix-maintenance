@@ -1,7 +1,8 @@
 ;; OS configuration for bayfront, the frontend of the compile farm.
 
-(use-modules (gnu) (guix) (sysadmin people) (sysadmin services) (sysadmin dns))
-(use-service-modules base dns networking admin shepherd)
+(use-modules (gnu) (guix) (sysadmin people) (sysadmin services)
+             (sysadmin dns) (sysadmin web))
+(use-service-modules admin base certbot dns networking shepherd web)
 (use-package-modules admin certs linux ssh tls vim package-management web wget)
 
 (define %sysadmins
@@ -43,9 +44,36 @@
                        (copy-file #$(local-file
                                      "nginx/bayfront-locations.conf")
                                   "bayfront-locations.conf")
+                       (copy-file #$(local-file
+                                     "nginx/guix-hpc-locations.conf")
+                                  "guix-hpc-locations.conf")
                        (substitute* "bayfront-locations.conf"
                          (("@WWWROOT@")
                           #$(local-file "nginx/html" #:recursive? #t)))))))
+
+(define %nginx-deploy-hook
+  ;; Hook that restarts nginx when a new certificate is deployed.
+  (program-file "nginx-deploy-hook"
+                #~(let ((pid (call-with-input-file "/var/run/nginx/pid"
+                               read)))
+                    (kill pid SIGHUP))))
+
+(define %certbot-configuration
+  (certbot-configuration
+   (webroot "/var/www")
+   (email "ludovic.courtes@inria.fr")
+   (certificates
+    (list (certificate-configuration
+           (domains '("hpc.guix.info"
+                      "hpc.guixsd.org"
+                      "guix-hpc.bordeaux.inria.fr"))
+           (deploy-hook %nginx-deploy-hook))))))
+
+(define guix-hpc-web-site
+  (static-web-site-configuration
+   (git-url "https://gitlab.inria.fr/guix-hpc/website.git")
+   (directory "/srv/guix-hpc-web")))
+
 (define %motd
   ;; Message of the day!  Libcaca's img2txt gives something that's not so
   ;; great.
@@ -156,6 +184,26 @@ Happy hacking!\n"))
                               (remotes (list (knot-remote-configuration
                                               (id "gnu-master")
                                               (address (list gnu-ns1-ip4)))))))
+
+                   ;; Runnning hpc.guix.info.
+                   (service static-web-site-service-type
+                            guix-hpc-web-site)
+
+                   ;; hpcguix-web as it can be seen at
+                   ;; <https://hpc.guix.info/browse>.
+                   (service hpcguix-web-service-type
+                            (hpcguix-web-configuration
+                             (specs
+                              #~(define site-config
+                                  (hpcweb-configuration
+                                   (title-prefix "Guix-HPC — ")
+                                   (package-filter-proc (const #t))
+                                   (package-page-extension-proc (const '()))
+                                   (menu '(("/about"  "ABOUT")
+                                           ("/browse" "BROWSE")
+                                           ("/blog"   "BLOG"))))))))
+
+                   (service certbot-service-type %certbot-configuration)
 
                    (frontend-services %sysadmins
                                       #:nar-ttl (* 45 24 3600)
