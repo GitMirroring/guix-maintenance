@@ -47,6 +47,9 @@
                        (copy-file #$(local-file
                                      "nginx/guix-hpc-locations.conf")
                                   "guix-hpc-locations.conf")
+                       (copy-file #$(local-file
+                                     "nginx/guix-hpc-inria-locations.conf")
+                                  "guix-hpc-inria-locations.conf")
                        (substitute* "bayfront-locations.conf"
                          (("@WWWROOT@")
                           #$(local-file "nginx/html" #:recursive? #t)))))))
