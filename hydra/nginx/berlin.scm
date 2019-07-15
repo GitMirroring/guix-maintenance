@@ -466,7 +466,7 @@ PUBLISH-URL."
           (uri "/manual/")
           (body (list "alias /srv/guix-manual")))
 	(nginx-location-configuration
-	  (uri "~ ^.+\.pdf$")
+	  (uri "~ ^.+\\.pdf$")
 	  (body (list "root /srv/guix-pdfs")))))
     (raw-content
      (list
@@ -564,7 +564,7 @@ PUBLISH-URL."
           (uri "/manual/")
           (body (list "alias /srv/guix-manual")))
 	(nginx-location-configuration
-	  (uri "~ ^.+\.pdf$")
+	  (uri "~ ^.+\\.pdf$")
 	  (body (list "root /srv/guix-pdfs")))))
     (raw-content
      (append
