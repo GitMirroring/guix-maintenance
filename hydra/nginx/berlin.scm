@@ -433,7 +433,7 @@ PUBLISH-URL."
     (uri "/manual")
     (body (list "alias /srv/guix-manual;")))
    (nginx-location-configuration
-    (uri "~ ^.+\\.pdf$")
+    (uri "~ ^[^/]+\\.pdf$")                       ;*.pdf at the top level
     (body (list "root /srv/guix-pdfs;")))
    (nginx-location-configuration                  ;certbot
     (uri "/.well-known")
