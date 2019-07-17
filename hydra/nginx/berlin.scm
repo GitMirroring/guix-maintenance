@@ -443,6 +443,14 @@ PUBLISH-URL."
     (uri "/.well-known")
     (body (list "root /var/www;")))))
 
+(define guix.info-locations
+  (list (nginx-location-configuration             ;certbot
+         (uri "~ ^/\\.well-known")
+         (body (list "root /var/www;")))
+        (nginx-location-configuration
+         (uri "~ /(.*)")
+         (body (list "return 301 $scheme://guix.gnu.org/$1;")))))
+
 (define %publish-url "http://localhost:3000")
 
 (define %berlin-servers
@@ -472,14 +480,23 @@ PUBLISH-URL."
 
    (nginx-server-configuration
     (listen '("80"))
-    (server-name '("guix.info"
-                   "www.guix.info"
-                   "guix.gnu.org"))
+    (server-name '("guix.gnu.org"))
     (root "/srv/guix.gnu.org")
     (locations guix.gnu.org-locations)
     (raw-content
      (list
       "access_log /var/log/nginx/guix-info.access.log;")))
+
+   (nginx-server-configuration
+    (listen '("80"))
+    (server-name '("guix.info"
+                   "www.guix.info"))
+    (locations guix.info-locations)
+    (raw-content
+     (append
+      %tls-settings
+      (list
+       "access_log /var/log/nginx/guix-info.https.access.log;"))))
 
    (nginx-server-configuration
     (listen '("80"))
@@ -554,7 +571,7 @@ PUBLISH-URL."
                    "www.guix.info"))
     (ssl-certificate (le "guix.info"))
     (ssl-certificate-key (le "guix.info" 'key))
-    (root "/home/rekado/guix.info")
+    (locations guix.info-locations)
     (raw-content
      (append
       %tls-settings
