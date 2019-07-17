@@ -424,6 +424,7 @@ PUBLISH-URL."
    (redirect "/manual/html_node/Scheduled-Job-Execution.html" "../en/html_node/Scheduled-Job-Execution.html")
    (redirect "/manual/html_node/Package-Management.html" "../en/html_node/Package-Management.html")
    (redirect "/manual/html_node/Networking-Services.html" "../en/html_node/Networking-Services.html")
+   (redirect "/manual/html_node" "../en/html_node")
    (redirect "/manual/guix.html" "en/guix.html")
    (redirect "/manual/en/html_node/Installing-GuixSD-in-a-VM.html" "Installing-Guix-in-a-VM.html")
    (redirect "/manual/en/html_node/Running-GuixSD-in-a-VM.html"
