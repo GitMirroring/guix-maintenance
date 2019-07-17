@@ -437,9 +437,20 @@ PUBLISH-URL."
    (nginx-location-configuration
     (uri "/manual")
     (body (list "alias /srv/guix-manual;")))
+
+   ;; We want a regexp to match *.pdf at the top level, but we also want
+   ;; /manual/*.pdf to go to a difference place; the latter needs to take
+   ;; precedence over the former, hence these location blocks.
    (nginx-location-configuration
-    (uri "~ ^[^/]+\\.pdf$")                       ;*.pdf at the top level
+    (uri "~ /manual/devel/(.*\\.pdf)$")
+    (body (list "alias /srv/guix-manual-devel/$1;")))
+   (nginx-location-configuration
+    (uri "~ /manual/(.*\\.pdf)$")
+    (body (list "alias /srv/guix-manual/$1;")))
+   (nginx-location-configuration
+    (uri "~ \\.pdf$")                             ;*.pdf at the top level
     (body (list "root /srv/guix-pdfs;")))
+
    (nginx-location-configuration                  ;certbot
     (uri "/.well-known")
     (body (list "root /var/www;")))))
