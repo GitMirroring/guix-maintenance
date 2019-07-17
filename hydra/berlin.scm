@@ -209,7 +209,8 @@ fastcgi_param PHP_VALUE \"post_max_size = 16M
                         "https://git.savannah.gnu.org/git/guix/guix-artwork.git")
                        (directory "/srv/guix.gnu.org")
                        (build-file "website/.guix.scm")))
-             
+
+             ;; Manual for the latest stable release.
              (service static-web-site-service-type
                       (static-web-site-configuration
                        (git-url "https://git.savannah.gnu.org/git/guix.git")
@@ -219,6 +220,15 @@ fastcgi_param PHP_VALUE \"post_max_size = 16M
 		       (environment-variables
 			 '(("GUIX_MANUAL_VERSION" . "1.0.1")
                            ("GUIX_WEB_SITE_URL" . "/")))))
+
+             ;; Manual for 'master'.
+             (service static-web-site-service-type
+                      (static-web-site-configuration
+                       (git-url "https://git.savannah.gnu.org/git/guix.git")
+                       (directory "/srv/guix-manual-devel")
+                       (build-file "doc/build.scm")
+		       (environment-variables
+                        '(("GUIX_WEB_SITE_URL" . "/")))))
 
              (frontend-services %sysadmins
                                 #:systems '("x86_64-linux" "i686-linux"
