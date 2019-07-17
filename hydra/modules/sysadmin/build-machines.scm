@@ -145,7 +145,9 @@ AUTHORIZED-GUIX-KEYS."
                               (zabbix-agent-configuration
                                (server '("141.80.167.131"))
                                (server-active '("141.80.167.131"))))
-                     (service mcron-service-type (list gc-job))
+                     (service mcron-service-type
+                              (mcron-configuration
+                               (jobs (list gc-job))))
                      (service qemu-binfmt-service-type
                               (qemu-binfmt-configuration
                                (platforms (lookup-qemu-platforms "arm" "aarch64"))
