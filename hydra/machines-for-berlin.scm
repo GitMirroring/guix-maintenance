@@ -183,13 +183,13 @@
          (parallel-builds 2))
 
         (build-machine
-         ;; 46.117.130.5
-         (name "git.flashner.co.il")
-         (port 52522)
+         ;; 89.92.10.229
+         (name "rennes.lepiller.eu")
+         (port 2222)
          (user "hydra")
          (system "aarch64-linux")
          (host-key
-          "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIBNEy1ons+3F17Oh7dVKAjdQ6Z11fG2IbhUu6FUs9DQB root@linux")
+          "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIIXfDYhBeVH0GenVp8PplaRF1jtNSOdLeNWf2k8G7K71 root@gnu")
          (parallel-builds 2))))
 
 (define armv7
