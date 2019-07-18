@@ -199,8 +199,31 @@
     (name "x15.sjd.se")
     (user "hydra")
     (system "armhf-linux")
-    (host-key
-     "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAILvy4tWBLfuBGB2Q8S5q0CeKLaD9w4hAG5PU/+nTD6e2 root@BeagleBoard-X15"))))
+    (host-key "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAILvy4tWBLfuBGB2Q8S5q0CeKLaD9w4hAG5PU/+nTD6e2 root@BeagleBoard-X15"))
+
+   (build-machine
+    ;; XXX: Temporary SSH tunnel follows.
+    ;; (name "hydra-slave1.netris.org")
+    ;; (port 7275)
+    (name "localhost")
+    (port 2223)
+    (user "hydra")
+    (system "armhf-linux")
+    (host-key "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIPDAe9mXufZXFfFlezafA/G2Nng66ssLLi5xPP+9NhGm root@hydra-slave1")
+    (speed 1.0)
+    (parallel-builds 2))
+
+   (build-machine
+    ;; XXX: Temporary SSH tunnel follows.
+    ;; (name "hydra-slave3.netris.org")
+    ;; (port 7274)
+    (name "localhost")
+    (port 2224)
+    (user "hydra")
+    (system "armhf-linux")
+    (host-key "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIBLOVhnS24E+Z1bXLUU4z4gE5+HsFxDxUPA6MbLHmnME root@hydra-slave3")
+    (speed 1.0)
+    (parallel-builds 2)))
 
 
 (let ((x86_64 (map template-x86_64 hosts)))
