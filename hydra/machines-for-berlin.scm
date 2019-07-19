@@ -215,6 +215,18 @@
 
    (build-machine
     ;; XXX: Temporary SSH tunnel follows.
+    ;; (name "hydra-slave2.netris.org")
+    ;; (port 7276)
+    (name "localhost")
+    (port 2225)
+    (user "hydra")
+    (system "armhf-linux")
+    (host-key "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIHzlJZzZfPiEcehmLFtQVYVt3j9w4DHPL6YgSC3EHJK+ root@hydra-slave2")
+    (speed 1.0)
+    (parallel-builds 2))
+
+   (build-machine
+    ;; XXX: Temporary SSH tunnel follows.
     ;; (name "hydra-slave3.netris.org")
     ;; (port 7274)
     (name "localhost")
