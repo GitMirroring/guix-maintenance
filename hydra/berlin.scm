@@ -224,7 +224,13 @@ fastcgi_param PHP_VALUE \"post_max_size = 16M
              ;; Manual for 'master'.
              (service static-web-site-service-type
                       (static-web-site-configuration
-                       (git-url "https://git.savannah.gnu.org/git/guix.git")
+                       ;; XXX: Use a different URL to work around the fact
+                       ;; that (guix git) would use a same-named checkout
+                       ;; directory for 'master' and for the branch above.
+                       ;; Since both mcron jobs run at the same time, they
+                       ;; would end up using one branch or the other, in a
+                       ;; non-deterministic way.
+                       (git-url "https://git.sv.gnu.org/git/guix.git")
                        (directory "/srv/guix-manual-devel")
                        (build-file "doc/build.scm")
 		       (environment-variables
