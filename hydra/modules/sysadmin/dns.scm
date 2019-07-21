@@ -68,7 +68,7 @@
   ;; The gnu.org domain defines a CAA record which only includes
   ;; letsencrypt.  To allow Amazon ACM to create a TLS certificate for
   ;; ci.guix.gnu.org, we need to override this for our zone.
-  ("@"        ""  "IN"  "CAA"    "0 issue \"letsencrypt\"")
+  ("@"        ""  "IN"  "CAA"    "0 issue \"letsencrypt.org\"")
   ;; The ACM docs suggest any one of these records may be sufficient,
   ;; but to avoid any possibility of problems, let's include all four.
   ("@"        ""  "IN"  "CAA"    "0 issue \"amazon.com\"")
@@ -76,7 +76,7 @@
   ("@"        ""  "IN"  "CAA"    "0 issue \"awstrust.com\"")
   ("@"        ""  "IN"  "CAA"    "0 issue \"amazonaws.com\"")
   ;; We might want to create wildcard certificates in the future.
-  ("@"        ""  "IN"  "CAA"    "0 issuewild \"letsencrypt\"")
+  ("@"        ""  "IN"  "CAA"    "0 issuewild \"letsencrypt.org\"")
   ("@"        ""  "IN"  "CAA"    "0 issuewild \"amazon.com\"")
   ("@"        ""  "IN"  "CAA"    "0 issuewild \"amazontrust.com\"")
   ("@"        ""  "IN"  "CAA"    "0 issuewild \"awstrust.com\"")
@@ -106,4 +106,4 @@
     (zone (zone-file
             (origin "guix.gnu.org")
             (entries guix.gnu.org.zone)
-            (serial 2019061100)))))
+            (serial 2019072122)))))
