@@ -661,8 +661,8 @@ PUBLISH-URL."
                    "workflow.guix.info"
                    "guixwl.org"
                    "www.guixwl.org"))
-    (ssl-certificate (le "workflows.guix.info"))
-    (ssl-certificate-key (le "workflows.guix.info" 'key))
+    (ssl-certificate (le "www.guixwl.org"))
+    (ssl-certificate-key (le "www.guixwl.org" 'key))
     (root "/home/rekado/gwl/")
     (locations
      (list (nginx-location-configuration
