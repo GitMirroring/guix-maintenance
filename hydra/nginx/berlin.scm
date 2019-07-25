@@ -516,7 +516,10 @@ PUBLISH-URL."
                    "issues.guix.gnu.org"))
     (root "/home/rekado/mumi/")
     (locations
-     (list (nginx-location-configuration
+     (list (nginx-location-configuration ;certbot
+            (uri "/.well-known")
+            (body (list "root /var/www;")))
+           (nginx-location-configuration
             (uri "/")
             (body '("proxy_pass http://localhost:1234;")))))
     (raw-content
@@ -531,7 +534,10 @@ PUBLISH-URL."
                    "www.guixwl.org"))
     (root "/home/rekado/gwl/")
     (locations
-     (list (nginx-location-configuration
+     (list (nginx-location-configuration ;certbot
+            (uri "/.well-known")
+            (body (list "root /var/www;")))
+           (nginx-location-configuration
             (uri "/")
             (body '("proxy_pass http://localhost:5000;")))))
     (raw-content
