@@ -63,7 +63,7 @@ locals {
 }
 
 resource "aws_cloudfront_distribution" "charlie-distribution" {
-  enabled = true
+  enabled = false
   comment = "Distributed caching proxy for ci.guix.info"
   origin {
     domain_name = "ci.guix.info"
