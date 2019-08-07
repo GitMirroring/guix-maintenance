@@ -80,10 +80,10 @@
     ("141.80.167.152"
      "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIMR7jHaV2iKH+nbzbmzXawvOCZEYbkQmU840GIDBrIQp"
      64)
-    ;; This one is unexpectedly no longer available -- Ricardo, 2019-06-28
-    ;; hydra-guix-22
-    ;; ("141.80.167.153"
-    ;;  "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIPNM1227zb06b+f7CaoswoqKVmsqhQbVqSxAmbV76kr6")
+    ;; hydra-guix-22 (slow disk)
+    ("141.80.167.153"
+     "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIPNM1227zb06b+f7CaoswoqKVmsqhQbVqSxAmbV76kr6"
+     64)
     ;; hydra-guix-23
     ("141.80.167.154"
      "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIJqq+CxIa2bVf7a9hGfyt3kQcEaZhumBa5nPnBq5vnnR"
