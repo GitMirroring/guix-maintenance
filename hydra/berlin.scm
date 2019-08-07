@@ -133,7 +133,13 @@ Happy hacking!\n"))
 
   (services (cons*
              ;; Connection to the DMZ for public access
+             ;; This is a 1G port only
              (static-networking-service "eno1"
+                                        "141.80.181.41"
+                                        #:netmask "255.255.255.0"
+                                        #:gateway "141.80.181.1")
+             ;; This is a 10G port.
+             (static-networking-service "enp129s0f0"
                                         "141.80.181.40"
                                         #:netmask "255.255.255.0"
                                         #:gateway "141.80.181.1")
