@@ -202,11 +202,8 @@
     (host-key "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAILvy4tWBLfuBGB2Q8S5q0CeKLaD9w4hAG5PU/+nTD6e2 root@BeagleBoard-X15"))
 
    (build-machine
-    ;; XXX: Temporary SSH tunnel follows.
-    ;; (name "hydra-slave1.netris.org")
-    ;; (port 7275)
-    (name "localhost")
-    (port 2223)
+    (name "hydra-slave1.netris.org")
+    (port 7275)
     (user "hydra")
     (system "armhf-linux")
     (host-key "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIPDAe9mXufZXFfFlezafA/G2Nng66ssLLi5xPP+9NhGm root@hydra-slave1")
@@ -214,11 +211,8 @@
     (parallel-builds 2))
 
    (build-machine
-    ;; XXX: Temporary SSH tunnel follows.
-    ;; (name "hydra-slave2.netris.org")
-    ;; (port 7276)
-    (name "localhost")
-    (port 2225)
+    (name "hydra-slave2.netris.org")
+    (port 7276)
     (user "hydra")
     (system "armhf-linux")
     (host-key "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIHzlJZzZfPiEcehmLFtQVYVt3j9w4DHPL6YgSC3EHJK+ root@hydra-slave2")
@@ -226,11 +220,8 @@
     (parallel-builds 2))
 
    (build-machine
-    ;; XXX: Temporary SSH tunnel follows.
-    ;; (name "hydra-slave3.netris.org")
-    ;; (port 7274)
-    (name "localhost")
-    (port 2224)
+    (name "hydra-slave3.netris.org")
+    (port 7274)
     (user "hydra")
     (system "armhf-linux")
     (host-key "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIBLOVhnS24E+Z1bXLUU4z4gE5+HsFxDxUPA6MbLHmnME root@hydra-slave3")
