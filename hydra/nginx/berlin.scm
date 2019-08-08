@@ -197,6 +197,8 @@ PUBLISH-URL."
 
 (define guix.gnu.org-locations
   (list
+   ;; Short URL for the installation script
+   (redirect "/install.sh" "https://git.savannah.gnu.org/cgit/guix.git/plain/etc/guix-install.sh")
    ;; What follows is a list of redirects for URLs that used to be
    ;; available at gnu.org/s/guix--e.g.,
    ;; <http://gnu.org/s/guix/news/porting-guix-and-guixsd.html>.
