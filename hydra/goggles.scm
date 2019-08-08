@@ -114,6 +114,9 @@ representation highlighting certain parts."
         (first colors)))
   (match-lambda
     (("") '(br))
+    ;; Filter noise.
+    ((time "***" (or "Joins:" "Parts:" "Quits:") . msg)
+     '())
     ((time "***" . msg)
      (let ((id (string-filter char-set:digit time)))
        `(div (@ (class "line") (id ,id))
