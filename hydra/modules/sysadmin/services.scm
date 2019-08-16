@@ -51,7 +51,7 @@
 
                     (define (old? stat)
                       (< (stat:mtime stat)
-                         (- now (* 7 3600 24))))
+                         (- now (* 5 3600 24))))
 
                     (define (handle-gc-root file stat _)
                       (when (and (string-suffix? "-disk-image" file)
@@ -81,11 +81,11 @@
                #$cleanup-cuirass-roots)
 
         #~(job '(next-hour '(4))
-               (string-append #$guix "/bin/guix gc -F80G"))
+               (string-append #$guix "/bin/guix gc -F800G"))
 
         ;; Half a day later, make sure half of our quota is available.
         #~(job '(next-hour '(16))
-               (string-append #$guix "/bin/guix gc -F40G"))))
+               (string-append #$guix "/bin/guix gc -F400G"))))
 
 (define* (guix-daemon-config #:key (max-jobs 5) (cores 4))
   (guix-configuration
