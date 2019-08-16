@@ -278,7 +278,7 @@
          (service cuirass-service-type
                   (cuirass-configuration
                    (interval (* 5 60))
-                   (ttl (quotient nar-ttl 3))
+                   (ttl (quotient nar-ttl 2))
                    (specifications (cuirass-specs systems))))
 
          (service openssh-service-type)
