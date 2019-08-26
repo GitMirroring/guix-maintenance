@@ -69,7 +69,7 @@ that's built with Haunt or similar."
 
           (define-values (checkout commit)
             (update-cached-checkout #$url #:ref '#$ref
-                                    #@$(if cache-directory
+                                    #$@(if cache-directory
                                            `(#:cache-directory ,cache-directory)
                                            '())))
 
