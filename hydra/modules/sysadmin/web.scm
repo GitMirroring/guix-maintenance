@@ -67,11 +67,18 @@ that's built with Haunt or similar."
                 (rename-file pivot root)
                 (return #t))))
 
+          (define cache
+            (and=> #$cache-directory
+                   (lambda (directory)
+                     ;; Interpret DIRECTORY as relative to $HOME/.cache.
+                     (string-append (%repository-cache-directory)
+                                    "/" directory))))
+
           (define-values (checkout commit)
-            (update-cached-checkout #$url #:ref '#$ref
-                                    #$@(if cache-directory
-                                           `(#:cache-directory ,cache-directory)
-                                           '())))
+            (apply update-cached-checkout #$url #:ref '#$ref
+                   (if cache
+                       `(#:cache-directory ,cache)
+                       '())))
 
           (define obj
             (let ((variables '#$environment-variables))

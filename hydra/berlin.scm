@@ -2,7 +2,7 @@
 ;; hosted at the MDC.
 
 (use-modules (gnu) (guix) (sysadmin services) (sysadmin people) (sysadmin dns)
-             (sysadmin web) (guix git))
+             (sysadmin web))
 (use-service-modules base databases dns monitoring networking admin shepherd)
 (use-package-modules admin certs emacs linux monitoring
                      ssh tls vim package-management
@@ -223,8 +223,6 @@ fastcgi_param PHP_VALUE \"post_max_size = 16M
                        (git-ref '(branch . "version-1.0.1"))
                        (directory "/srv/guix-manual")
                        (build-file "doc/build.scm")
-                       (cache-directory (string-append %repository-cache-directory
-                                                       "/guix-stable-manual"))
                        (environment-variables
                          '(("GUIX_MANUAL_VERSION" . "1.0.1")
                            ("GUIX_WEB_SITE_URL" . "/")))))
@@ -234,8 +232,15 @@ fastcgi_param PHP_VALUE \"post_max_size = 16M
                       (static-web-site-configuration
                        (git-url "https://git.savannah.gnu.org/git/guix.git")
                        (directory "/srv/guix-manual-devel")
-                       (cache-directory (string-append %repository-cache-directory
-                                                       "/guix-master-manual"))
+
+                       ;; XXX: Use a different cache directory to work around
+                       ;; the fact that (guix git) would use a same-named
+                       ;; checkout directory for 'master' and for the branch
+                       ;; above.  Since both mcron jobs run at the same time,
+                       ;; they would end up using one branch or the other, in
+                       ;; a non-deterministic way.
+                       (cache-directory "guix-master-manual")
+
                        (build-file "doc/build.scm")
                        (environment-variables
                         '(("GUIX_WEB_SITE_URL" . "/")))))
