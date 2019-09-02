@@ -539,6 +539,8 @@ PUBLISH-URL."
      (list (nginx-location-configuration ;certbot
             (uri "/.well-known")
             (body (list "root /var/www;")))
+
+           ;; Pass requests to 'guix workflow --web-interface'.
            (nginx-location-configuration
             (uri "/")
             (body '("proxy_pass http://localhost:5000;")))))
