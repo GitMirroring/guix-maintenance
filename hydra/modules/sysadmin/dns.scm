@@ -47,12 +47,10 @@
 (define hydra-ip4 "18.4.89.46")
 (define bayfront-ip4 "185.233.100.56")
 (define berlin-ip4 "141.80.181.40")
-(define berlin-ip6 "fe80::8218:44ff:fee8:f7e0")
 
 (define-zone-entries guix.gnu.org.zone
 ;; Name       TTL Class Type Data
   ("@"        ""  "IN"  "A"      berlin-ip4)
-  ("@"        ""  "IN"  "AAAA"   berlin-ip6)
   ("@"        ""  "IN"  "NS"     "ns1.gnu.org.")
   ("@"        ""  "IN"  "NS"     "ns2.gnu.org.")
   ("@"        ""  "IN"  "NS"     "ns3.gnu.org.")
@@ -89,7 +87,6 @@
 
   ;; Services.
   ("issues"   ""  "IN"  "A"      berlin-ip4)
-  ("issues"   ""  "IN"  "AAAA"   berlin-ip6)
   ("logs"     ""  "IN"  "A"      bayfront-ip4)
   ("ci"       ""  "IN"  "A"  berlin-ip4)
 
@@ -105,4 +102,4 @@
     (zone (zone-file
             (origin "guix.gnu.org")
             (entries guix.gnu.org.zone)
-            (serial 2019080102)))))
+            (serial 2019090201)))))
