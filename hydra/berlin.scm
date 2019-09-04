@@ -141,8 +141,7 @@ Happy hacking!\n"))
              ;; This is a 10G port.
              (static-networking-service "enp129s0f0"
                                         "141.80.181.40"
-                                        #:netmask "255.255.255.0"
-                                        #:gateway "141.80.181.1")
+                                        #:netmask "255.255.255.0")
              ;; Connection to build nodes
              (static-networking-service "eno3"
                                         "141.80.167.131"
