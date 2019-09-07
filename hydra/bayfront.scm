@@ -27,7 +27,10 @@
                   (ssh-public-key (local-file "keys/ssh/roptat.pub")))
         (sysadmin (name "marusich")
                   (full-name "Chris Marusich")
-                  (ssh-public-key (local-file "keys/ssh/marusich.pub")))))
+                  (ssh-public-key (local-file "keys/ssh/marusich.pub")))
+        (sysadmin (name "cbaines")
+                  (full-name "Christopher Baines")
+                  (ssh-public-key (local-file "keys/ssh/cbaines.pub")))))
 
 (define %nginx-config
   ;; Our nginx configuration directory.  It expects 'guix publish' to be
