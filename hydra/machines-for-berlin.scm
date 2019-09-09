@@ -192,10 +192,12 @@
           "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIIXfDYhBeVH0GenVp8PplaRF1jtNSOdLeNWf2k8G7K71 root@gnu")
          (parallel-builds 2))
 
+        ;; Note: Temporary SSH tunnel set up for {dmitri,sergei}.
         (build-machine
          ;; Dynamic IP.
-         (name "dmitri.tobias.gr")
-         (port 5551)
+         ;; (name "dmitri.tobias.gr")
+         ;; (port 5552)
+         (name "localhost") (port 2223)
          (user "hydra")
          (system "aarch64-linux")
          (host-key
@@ -204,8 +206,9 @@
 
         (build-machine
          ;; Dynamic IP.
-         (name "sergei.tobias.gr")
-         (port 5552)
+         ;; (name "sergei.tobias.gr")
+         ;; (port 5551)
+         (name "localhost") (port 2222)
          (user "hydra")
          (system "aarch64-linux")
          (host-key
