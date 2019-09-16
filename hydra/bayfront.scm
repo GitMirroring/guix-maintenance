@@ -60,7 +60,7 @@
 (define %nginx-deploy-hook
   ;; Hook that restarts nginx when a new certificate is deployed.
   (program-file "nginx-deploy-hook"
-                #~(let ((pid (call-with-input-file "/var/run/nginx/pid"
+                #~(let ((pid (call-with-input-file "/var/run/nginx.pid"
                                read)))
                     (kill pid SIGHUP))))
 
