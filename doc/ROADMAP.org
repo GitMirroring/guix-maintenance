@@ -62,9 +62,9 @@ See [[https://openwrt.org/docs/techref/uci][LuCI]], [[https://yunohost.org/][YuN
 
 * infrastructure
 
-** TODO web site officially available at https://guix.gnu.org
+** DONE web site officially available at https://guix.gnu.org
 ** TODO web site includes a package and service browser
-** TODO Guix Data Service deployed
+** DONE Guix Data Service deployed
 ** TODO code and services shared between Guix Data Service and Cuirass
 ** TODO package sources are always archived on Software Heritage
 ** TODO web site translated in other languages
