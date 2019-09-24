@@ -50,7 +50,7 @@ macro @Footer {
 @Text @Begin
 
 @Heading { 1.5f @Font { GNU Guix Reference Card } }
-//1.4fx { for version 1.0.0 }
+//1.4fx { for version 1.0.1 }
 //1.2fx 
 @URL{ "https://gnu.org/software/guix/" }
 //2fx
@@ -77,10 +77,10 @@ the sequel.  Here are some examples:
 @C { Managing Packages }
 @Begin
 @Entry {  guix search @Var { regexp } @Dots  } {  search for packages  }
-@Entry {  guix package "--"show=@Var { spec }  } {  show package info  }
-@Entry {  guix package -i @Var { spec }@Dots  } {  install packages  }
-@Entry {  guix package -u [@Var { regexp }]  } {  upgrade packages  }
-@Entry {  guix package -r @Var { name}@Dots  } {  remove packages  }
+@Entry {  guix show @Var { spec }  } {  show package info  }
+@Entry {  guix install @Var { spec }@Dots  } {  install packages  }
+@Entry {  guix upgrade [@Var { regexp }]  } {  upgrade packages  }
+@Entry {  guix remove @Var { name}@Dots  } {  remove packages  }
 @Entry {  guix package -m @Var { file } } { instantiate from manifest }
 @Entry {  guix package "--"roll-back  } {  roll back  }
 @Entry {  guix package -l  } {  list profile generations  }
