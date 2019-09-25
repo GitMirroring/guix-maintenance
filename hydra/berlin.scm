@@ -255,6 +255,9 @@ fastcgi_param PHP_VALUE \"post_max_size = 16M
                        (environment-variables
                         '(("GUIX_WEB_SITE_URL" . "/")))))
 
+             ;; GWL web site.
+             (service gwl-web-service-type)
+
              (frontend-services %sysadmins
                                 #:systems '("x86_64-linux" "i686-linux"
                                             "aarch64-linux")
