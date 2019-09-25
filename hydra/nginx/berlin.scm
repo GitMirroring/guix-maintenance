@@ -193,6 +193,11 @@ PUBLISH-URL."
            ;; For use by Certbot.
            (nginx-location-configuration
             (uri "/.well-known")
+            (body (list "root /var/www;")))
+
+           ;; For Hurd bootstrap binaries.
+           (nginx-location-configuration
+            (uri "/guix")
             (body (list "root /var/www;"))))))
 
 (define guix.gnu.org-locations
