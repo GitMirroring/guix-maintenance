@@ -190,6 +190,11 @@ PUBLISH-URL."
             (body
              (list "root /var/www/guix;")))
 
+           ;; Testing the i18n'd web site.
+           (nginx-location-configuration
+            (uri "/.i18n")
+            (body (list "root /srv/guix.gnu.org-i18n;")))
+
            ;; For use by Certbot.
            (nginx-location-configuration
             (uri "/.well-known")

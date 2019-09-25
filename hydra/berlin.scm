@@ -207,13 +207,24 @@ fastcgi_param PHP_VALUE \"post_max_size = 16M
              (service nginx-service-type %nginx-configuration)
 
              ;; Runnning guix.gnu.org.
-
              (service static-web-site-service-type
                       (static-web-site-configuration
                        (git-url
                         "https://git.savannah.gnu.org/git/guix/guix-artwork.git")
                        (directory "/srv/guix.gnu.org")
                        (build-file "website/.guix.scm")))
+
+             ;; 'wip-i18n' branch of guix.gnu.org.
+             (service static-web-site-service-type
+                      (static-web-site-configuration
+                       (git-url
+                        "https://git.savannah.gnu.org/git/guix/guix-artwork.git")
+                       (git-ref '(branch . "wip-i18n"))
+                       (directory "/srv/guix.gnu.org-i18n")
+                       (build-file "website/.guix.scm")
+                       (cache-directory "guix.gnu.org-i18n") ;avoid collision
+                       (environment-variables
+                        '(("GUIX_WEB_SITE_ROOT_PATH" . "/.i18n")))))
 
              ;; Manual for the latest stable release.
              (service static-web-site-service-type
