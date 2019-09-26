@@ -263,13 +263,14 @@ gwl/static/images/logo.png ")))))
     (list (shepherd-service
            (provision '(gwl-web))
            (requirement '(user-processes networking))
-           (documentation "Run the dicod daemon.")
+           (documentation "Run Guix Workflow Language web server.")
            (modules '((gnu build shepherd)
                       (gnu system file-systems)))
            (start #~(make-forkexec-constructor/container
                      (list #$wrapped-guix "workflow" "--web-interface")
                      #:user "gwl-web"
-                     #:group "gwl-web"))
+                     #:group "gwl-web"
+                     #:log-file "/var/log/gwl.log"))
            (stop #~(make-kill-destructor))))))
 
 (define %gwl-web-accounts
