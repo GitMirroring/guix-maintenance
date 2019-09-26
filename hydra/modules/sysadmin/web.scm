@@ -211,7 +211,10 @@ taken from a Git repository.")))
                  ;; "doc/examples".
                  '(substitute* "Makefile.am"
                     (("nobase_dist_examples_DATA")
-                     "dist_examples_DATA")))))
+                     "dist_examples_DATA")
+                    (("nobase_dist_assets_DATA =")
+                     "nobase_dist_assets_DATA = \
+gwl/static/images/logo.png ")))))
       (native-inputs
        `(("autoconf" ,autoconf)
          ("automake" ,automake)
