@@ -97,6 +97,7 @@
             (service openssh-service-type
                      (openssh-configuration
                       (port-number 22)
+		      (extra-content "ListenAddress 0.0.0.0")
                       (authorized-keys
                        `(("degrees380" ,(local-file "keys/ssh/degrees380.pub"))
                          ("bayfront" ,(local-file "keys/ssh/bayfront.pub"))
