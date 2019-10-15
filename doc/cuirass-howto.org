@@ -62,3 +62,13 @@ performed, here’s how you’d cancel them:
 
 The value 4 for =status= comes from the =build-status= enum in the
 =(cuirass database)= module.
+
+* Retrying an evaluation
+
+Support evaluation 8009 failed due to some transient error and you want
+to retry it:
+
+#+begin_src sh
+  sqlite> delete from checkouts where evaluation=8009;
+
+#+end_src
