@@ -255,6 +255,20 @@ fastcgi_param PHP_VALUE \"post_max_size = 16M
                        (environment-variables
                         '(("GUIX_WEB_SITE_URL" . "/")))))
 
+             ;; Cookbook for 'master'.
+             (service static-web-site-service-type
+                      (static-web-site-configuration
+                       (git-url "https://git.savannah.gnu.org/git/guix.git")
+                       (directory "/srv/guix-cookbook")
+
+                       ;; XXX: Use a different cache directory (see above).
+                       (cache-directory "guix-cookbook-master")
+
+                       (build-file "doc/build.scm")
+                       (environment-variables
+                        '(("GUIX_MANUAL" . "guix-cookbook")
+                          ("GUIX_WEB_SITE_URL" . "/")))))
+
              ;; GWL web site.
              (service gwl-web-service-type)
 

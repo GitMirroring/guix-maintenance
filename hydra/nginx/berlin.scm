@@ -434,6 +434,9 @@ PUBLISH-URL."
    (nginx-location-configuration
     (uri "/manual")
     (body (list "alias /srv/guix-manual;")))
+   (nginx-location-configuration
+    (uri "/cookbook")
+    (body (list "alias /srv/guix-cookbook;")))
 
    ;; We want a regexp to match *.pdf at the top level, but we also want
    ;; /manual/*.pdf to go to a difference place; the latter needs to take
@@ -444,6 +447,9 @@ PUBLISH-URL."
    (nginx-location-configuration
     (uri "~ /manual/(.*\\.pdf)$")
     (body (list "alias /srv/guix-manual/$1;")))
+   (nginx-location-configuration
+    (uri "~ /cookbook/(.*\\.pdf)$")
+    (body (list "alias /srv/guix-cookbook/$1;")))
    (nginx-location-configuration
     (uri "~ \\.pdf$")                             ;*.pdf at the top level
     (body (list "root /srv/guix-pdfs;")))
