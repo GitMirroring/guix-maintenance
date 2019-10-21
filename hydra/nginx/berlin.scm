@@ -188,22 +188,7 @@ PUBLISH-URL."
            (nginx-location-configuration
             (uri "/berlin.guixsd.org-export.pub")
             (body
-             (list "root /var/www/guix;")))
-
-           ;; Testing the i18n'd web site.
-           (nginx-location-configuration
-            (uri "/.i18n")
-            (body (list "root /srv/guix.gnu.org-i18n;")))
-
-           ;; For use by Certbot.
-           (nginx-location-configuration
-            (uri "/.well-known")
-            (body (list "root /var/www;")))
-
-           ;; For Hurd bootstrap binaries.
-           (nginx-location-configuration
-            (uri "/guix")
-            (body (list "root /var/www;"))))))
+             (list "root /var/www/guix;"))))))
 
 (define guix.gnu.org-locations
   (list
@@ -462,6 +447,16 @@ PUBLISH-URL."
    (nginx-location-configuration
     (uri "~ \\.pdf$")                             ;*.pdf at the top level
     (body (list "root /srv/guix-pdfs;")))
+
+   ;; Testing the i18n'd web site.
+   (nginx-location-configuration
+    (uri "/.i18n")
+    (body (list "alias /srv/guix.gnu.org-i18n;")))
+
+   ;; For Hurd bootstrap binaries.
+   (nginx-location-configuration
+    (uri "/guix")
+    (body (list "root /var/www;")))
 
    (nginx-location-configuration                  ;certbot
     (uri "/.well-known")
