@@ -190,8 +190,8 @@ taken from a Git repository.")))
 
 (define gwl-snapshot
   ;; GWL snapshot supposedly more recent than the latest release.
-  (let ((commit "e402b3afb3fcdba0b1c7cf2fa0b6d1bf62e7e49c")
-        (revision "1"))
+  (let ((commit "551ec2f23e5ac44455eeddc654c75181c8a2215d")
+        (revision "2"))
     (package
       (inherit gwl)
       (version (git-version (package-version gwl)
@@ -204,7 +204,7 @@ taken from a Git repository.")))
                 (file-name (git-file-name "gwl" version))
                 (sha256
                  (base32
-                  "1xa2hih2i30d1kj299bn6ym0yx223il7wdr7kca3ab63nl616bvh"))))
+                  "17sclvmc3x61hq4bqnll1zmb0d6wj784fa48c8mk2q0vivrjjg60"))))
       (native-inputs
        `(("autoconf" ,autoconf)
          ("automake" ,automake)
