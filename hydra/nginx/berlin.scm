@@ -171,6 +171,10 @@ PUBLISH-URL."
            (nginx-location-configuration
             (uri "/")
             (body (list "proxy_pass http://localhost:8081;")))
+           (nginx-location-configuration
+            (uri "~ ^/admin")
+            (body
+             (list "if ($ssl_client_verify != SUCCESS) { return 403; } proxy_pass http://localhost:8081;")))
 
            (nginx-location-configuration
             (uri "/static")
@@ -575,7 +579,11 @@ PUBLISH-URL."
        "access_log  /var/log/nginx/https.access.log;"
        "proxy_set_header X-Forwarded-Host $host;"
        "proxy_set_header X-Forwarded-Port $server_port;"
-       "proxy_set_header X-Forwarded-For  $proxy_add_x_forwarded_for;"))))
+       "proxy_set_header X-Forwarded-For  $proxy_add_x_forwarded_for;"
+       ;; For Cuirass admin interface authentication
+       "ssl_client_certificate /etc/ssl-ca/certs/ca.crt;"
+       "ssl_crl /etc/ssl-ca/private/ca.crl;"
+       "ssl_verify_client optional;"))))
 
    (nginx-server-configuration
     (listen '("443 ssl"))
