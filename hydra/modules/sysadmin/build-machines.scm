@@ -74,10 +74,13 @@ HOST-NAME and accessibly by SYSADMINS, with the given AUTHORIZED-GUIX-KEYS."
                                             authorized-guix-keys))))))))
 
 (define* (berlin-build-machine-os id
-                                  #:key (authorized-guix-keys '()))
+                                  #:key
+                                  (authorized-guix-keys '())
+                                  (emulated-architectures '()))
   "Return the <operating-system> declaration for a build machine for
 berlin.guixsd.org with integer ID, with the given
-AUTHORIZED-GUIX-KEYS."
+AUTHORIZED-GUIX-KEYS.  Add a 'qemu-binfmt-service' for
+EMULATED-ARCHITECTURES, unless it's empty."
 
   (define gc-job
     ;; Run 'guix gc' at 3AM and 3PM every day.
@@ -144,10 +147,6 @@ AUTHORIZED-GUIX-KEYS."
                      (service mcron-service-type
                               (mcron-configuration
                                (jobs (list gc-job))))
-                     (service qemu-binfmt-service-type
-                              (qemu-binfmt-configuration
-                               (platforms (lookup-qemu-platforms "arm" "aarch64"))
-                               (guix-support? #t)))
                      (service ntp-service-type
                               (ntp-configuration
                                (allow-large-adjustment? #t)))
@@ -157,12 +156,22 @@ AUTHORIZED-GUIX-KEYS."
                                (extra-content "\
 Match Address 141.80.167.131
   PermitRootLogin yes")))
-                     (modify-services %base-services
-                       (guix-service-type config =>
-                                          (guix-configuration
-                                           (inherit config)
-                                           (use-substitutes? #f)
-                                           (authorized-keys
-                                            authorized-guix-keys))))))))
+
+                     `(,@(if (null? emulated-architectures)
+                             '()
+                             (list (service qemu-binfmt-service-type
+                                            (qemu-binfmt-configuration
+                                             (platforms
+                                              (apply lookup-qemu-platforms
+                                                     emulated-architectures))
+                                             (guix-support? #t)))))
+
+                       (modify-services %base-services
+                         (guix-service-type config =>
+                                            (guix-configuration
+                                             (inherit config)
+                                             (use-substitutes? #f)
+                                             (authorized-keys
+                                              authorized-guix-keys)))))))))
 
 ;;; build-machines.scm end here

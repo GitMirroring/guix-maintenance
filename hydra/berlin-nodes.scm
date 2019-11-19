@@ -2,7 +2,8 @@
 ;; farm hosted at the MDC, Berlin.
 
 (use-modules (sysadmin build-machines)
-             (sysadmin people))
+             (sysadmin people)
+             (srfi srfi-1))
 
 (define %ids '(4 5 6 8 9 10 11 12 13 14 15
                  ;;16 -> asks for root password
@@ -14,7 +15,11 @@
                  ))
 
 (define (system-for id)
-  (berlin-build-machine-os id))
+  (berlin-build-machine-os id
+                           #:emulated-architectures
+                           (if (memv id (take %ids 10))
+                               `("arm" "aarch64")
+                               '())))
 
 (define (id->ip id)
   (format #f "141.80.167.~d" (+ 131 id)))
