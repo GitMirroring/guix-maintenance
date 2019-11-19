@@ -82,7 +82,7 @@ AUTHORIZED-GUIX-KEYS."
   (define gc-job
     ;; Run 'guix gc' at 3AM and 3PM every day.
     #~(job '(next-hour '(3 15))
-           "guix gc -F 60G"))
+           "guix gc -F 90G"))
 
   ;; TODO: this is ugly.
   (define hydra-dir "/root/maintenance/hydra/")
@@ -96,7 +96,7 @@ AUTHORIZED-GUIX-KEYS."
           (sysadmin (name "rekado")
                     (full-name "Ricardo Wurmus")
                     (ssh-public-key (maintenance-file "keys/ssh/rekado.pub")))
-          (sysadmin (name "hydra")      ;fake sysadmin
+          (sysadmin (name "hydra")                ;fake sysadmin
                     (full-name "Hydra User")
                     (restricted? #t)
                     (ssh-public-key
