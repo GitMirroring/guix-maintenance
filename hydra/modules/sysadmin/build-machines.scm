@@ -166,12 +166,12 @@ Match Address 141.80.167.131
                                                      emulated-architectures))
                                              (guix-support? #t)))))
 
-                       (modify-services %base-services
-                         (guix-service-type config =>
-                                            (guix-configuration
-                                             (inherit config)
-                                             (use-substitutes? #f)
-                                             (authorized-keys
-                                              authorized-guix-keys)))))))))
+                       ,@(modify-services %base-services
+                           (guix-service-type config =>
+                                              (guix-configuration
+                                               (inherit config)
+                                               (use-substitutes? #f)
+                                               (authorized-keys
+                                                authorized-guix-keys)))))))))
 
 ;;; build-machines.scm end here
