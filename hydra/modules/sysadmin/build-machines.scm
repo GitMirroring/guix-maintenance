@@ -84,23 +84,19 @@ AUTHORIZED-GUIX-KEYS."
     #~(job '(next-hour '(3 15))
            "guix gc -F 90G"))
 
-  ;; TODO: this is ugly.
-  (define hydra-dir "/root/maintenance/hydra/")
-  (define (maintenance-file name)
-    (local-file (string-append hydra-dir name)))
-
   (define sysadmins
     (list (sysadmin (name "ludo")
                     (full-name "Ludovic Courtès")
-                    (ssh-public-key (maintenance-file "keys/ssh/ludo.pub")))
+                    (ssh-public-key (local-file "../../keys/ssh/ludo.pub")))
           (sysadmin (name "rekado")
                     (full-name "Ricardo Wurmus")
-                    (ssh-public-key (maintenance-file "keys/ssh/rekado.pub")))
+                    (ssh-public-key (local-file "../../keys/ssh/rekado.pub")))
           (sysadmin (name "hydra")                ;fake sysadmin
                     (full-name "Hydra User")
                     (restricted? #t)
                     (ssh-public-key
-                     (maintenance-file "keys/ssh/hydra.gnu.org.pub")))))
+                     (local-file "../../keys/ssh/hydra.gnu.org.pub")))))
+
 
   (operating-system
     (host-name (format #f "hydra-guix-~2,'0d" id))
