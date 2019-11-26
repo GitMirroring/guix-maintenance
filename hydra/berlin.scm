@@ -21,7 +21,10 @@
                   (ssh-public-key (local-file "keys/ssh/andreas.pub")))
         (sysadmin (name "mbakke")
                   (full-name "Marius Bakke")
-                  (ssh-public-key (local-file "keys/ssh/mbakke.pub")))))
+                  (ssh-public-key (local-file "keys/ssh/mbakke.pub")))
+	(sysadmin (name "g_bor")
+		  (full-name "Gábor Boskovits")
+		  (ssh-public-key (local-file "keys/ssh/g_bor.pub")))))
 
 (include "nginx/berlin.scm")
 
