@@ -125,7 +125,7 @@
 
   (kernel-arguments '("vga=791"))
 
-  (initrd-modules (append (list "hpsa")
+  (initrd-modules (append (list "hpsa") ;; Smart Array P420i controller
                           %base-initrd-modules))
 
   (bootloader
