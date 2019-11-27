@@ -2,18 +2,6 @@
 
 (use-modules (gnu services web))
 
-;; TODO: these settings cannot currently expressed with Guix:
-
-;; # This is a 72-core machine, but let's not use all of them for nginx.
-;; worker_processes 32;
-;;
-;; error_log  /var/log/nginx/error.log error;
-;; pcre_jit   on;
-;;
-;; events {
-;;     worker_connections  1024;
-;; }
-
 
 
 (define* (le host #:optional privkey)
@@ -706,6 +694,12 @@ PUBLISH-URL."
 
 (define %extra-content
   (list
+   ;; This is a 72-core machine, but let's not use all of them for nginx.
+   "worker_processes 16";
+
+   ;; "pcre_jit on";
+   ;; "events { worker_connections  1024; }"
+
    "default_type  application/octet-stream;"
    "sendfile        on;"
 
