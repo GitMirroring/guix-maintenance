@@ -67,8 +67,8 @@
    (email "ludovic.courtes@inria.fr")
    (certificates
     (list (certificate-configuration
-           (domains '("hpc.guix.info"
-                      "hpc.guixsd.org"
+           (domains '("bayfront.guix.info"
+                      "hpc.guix.info"
                       "guix-hpc.bordeaux.inria.fr"))
            (deploy-hook %nginx-deploy-hook))))))
 
