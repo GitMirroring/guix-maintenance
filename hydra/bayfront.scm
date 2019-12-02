@@ -52,10 +52,7 @@
                                   "guix-hpc-locations.conf")
                        (copy-file #$(local-file
                                      "nginx/guix-hpc-inria-locations.conf")
-                                  "guix-hpc-inria-locations.conf")
-                       (substitute* "bayfront-locations.conf"
-                         (("@WWWROOT@")
-                          #$(local-file "nginx/html" #:recursive? #t)))))))
+                                  "guix-hpc-inria-locations.conf")))))
 
 (define %nginx-deploy-hook
   ;; Hook that restarts nginx when a new certificate is deployed.
