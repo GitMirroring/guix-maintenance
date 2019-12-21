@@ -68,6 +68,24 @@ Best practices:
 Happy hacking!\n"))
 
 
+(define %copy-kernel-and-initrd
+  ;; The storage device where the root file system is is invisible to GRUB.
+  ;; Thus, copy the kernel and initrd to /store, where GRUB will be able to
+  ;; find them.
+  (with-imported-modules '((guix build utils))
+    #~(begin
+        (use-modules (guix build utils))
+
+        (for-each (lambda (file)
+                    (let ((target (string-append "/store/" (basename file))))
+                      (unless (file-exists? target)
+                        (format #t "copying '~a' to /store...~%" file)
+                        (copy-recursively file target
+                                          #:log (%make-void-port "w")))))
+                  (list (readlink "/run/current-system/kernel")
+                        (dirname (readlink "/run/current-system/initrd")))))))
+
+
 (operating-system
   (host-name "berlin.guixsd.org")
   (timezone "Europe/Berlin")
@@ -138,6 +156,10 @@ Happy hacking!\n"))
                    %base-packages))
 
   (services (cons*
+             (simple-service 'copy-kernel+initrd-to-/store
+                             activation-service-type
+                             %copy-kernel-and-initrd)
+
              ;; Connection to the DMZ for public access
              ;; This is a 1G port only
              (static-networking-service "eno1"
