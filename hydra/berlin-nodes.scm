@@ -5,14 +5,9 @@
              (sysadmin people)
              (srfi srfi-1))
 
-(define %ids '(4 5 6 8 9 10 11 12 13 14 15
-                 ;;16 -> asks for root password
-                 ;;17 -> no route
-                 18
-                 ;;19, 20, 21, 22, 23, 24 -> asks for root password
-                 25
-                 ;;26 -> asks for root password
-                 ))
+(define %ids '(4 5 6 8 9 10 11 12 13 14 15 16
+               ;;17 -> no route
+               18 19 20 21 22 23 24 25 26))
 
 (define (system-for id)
   (berlin-build-machine-os id
