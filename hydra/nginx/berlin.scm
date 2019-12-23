@@ -1,6 +1,7 @@
 ;; Nginx configuration for ci.guix.info
 
-(use-modules (gnu services web))
+(use-modules (gnu services web)
+             (gnu services version-control))
 
 (define nginx-1.17.4
   (package
@@ -461,6 +462,9 @@ PUBLISH-URL."
    (nginx-location-configuration
     (uri "/.i18n")
     (body (list "alias /srv/guix.gnu.org-i18n;")))
+
+   (git-http-nginx-location-configuration
+    (git-http-configuration))
 
    ;; For Hurd bootstrap binaries.
    (nginx-location-configuration

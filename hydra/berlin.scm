@@ -6,6 +6,7 @@
 (use-service-modules base databases dns monitoring networking admin shepherd)
 (use-package-modules admin certs emacs linux monitoring
                      ssh tls vim package-management
+                     version-control
                      web wget ci rsync)
 
 (define %sysadmins
@@ -153,6 +154,8 @@ Happy hacking!\n"))
                    ;; This is needed to set GIT_SSL_CAINFO allowing
                    ;; Cuirass to fetch sources via HTTPS.
                    nss-certs
+                   ;; This is for git-receive-pack et al
+                   git-minimal
                    %base-packages))
 
   (services (cons*
