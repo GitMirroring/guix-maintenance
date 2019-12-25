@@ -3,17 +3,6 @@
 (use-modules (gnu services web)
              (gnu services version-control))
 
-(define nginx-1.17.4
-  (package
-    (inherit nginx)
-    (version "1.17.4")
-    (source (origin
-              (method url-fetch)
-              (uri (string-append "https://nginx.org/download/nginx-"
-                                  version ".tar.gz"))
-              (sha256
-               (base32
-                "0mg521bxh8pysmy20x599m252ici9w97kk7qy7s0wrv6bqv4p1b2"))))))
 
 
 (define* (le host #:optional privkey)
@@ -802,8 +791,4 @@ PUBLISH-URL."
 
 (define %nginx-configuration
   (nginx-configuration
-
-   ;; Work around <https://bugs.gnu.org/38411>.
-   (nginx nginx-1.17.4)
-
    (file %nginx-config-file)))
