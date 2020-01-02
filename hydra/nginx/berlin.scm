@@ -178,6 +178,10 @@ PUBLISH-URL."
               "proxy_cache_valid any 10m;"
               "proxy_ignore_client_abort on;")))
 
+           (nginx-location-configuration          ;certbot
+            (uri "/.well-known")
+            (body (list "root /var/www;")))
+
            (nginx-location-configuration
             (uri "/berlin.guixsd.org-export.pub")
             (body
