@@ -155,3 +155,15 @@ We don't want to include tags in a permanent databases:
 - Too subjective.
 - Evolves over time depending on the latest trends.
 #+end_notes
+
+* Current work
+
+For Guix:
+
+- File index
+- GUI
+- Smarter search
+- User services
+- Community contribution integration
+
+# TODO: Mention NLNet?
