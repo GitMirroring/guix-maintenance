@@ -21,11 +21,28 @@
 (define (id->ip id)
   (format #f "141.80.167.~d" (+ 131 id)))
 
-(map (lambda (id)
-       (machine
-        (operating-system (system-for id))
-        (environment managed-host-environment-type)
-        (configuration (machine-ssh-configuration
-                        (system "x86_64-linux")
-                        (host-name (id->ip id))))))
-     %ids)
+
+(define %new-ids
+ (delete 114 (iota 26 104 1)))
+(define (new-system-for id)
+  (berlin-new-build-machine-os id
+                               #:emulated-architectures
+                               '("arm" "aarch64")))
+
+(append
+ (map (lambda (id)
+        (machine
+         (operating-system (system-for id))
+         (environment managed-host-environment-type)
+         (configuration (machine-ssh-configuration
+                         (system "x86_64-linux")
+                         (host-name (id->ip id))))))
+      %ids)
+ (map (lambda (id)
+        (machine
+         (operating-system (new-system-for id))
+         (environment managed-host-environment-type)
+         (configuration (machine-ssh-configuration
+                         (system "x86_64-linux")
+                         (host-name (format #f "141.80.167.~d" (+ id 57)))))))
+      %new-ids))
