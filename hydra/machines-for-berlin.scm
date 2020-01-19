@@ -272,14 +272,18 @@
           "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIJLRYD5RXZ3Espe+Kv1SzZl8Qc3NZ356Bq+cGjnKsDHY root@linux")
          (parallel-builds 2))
 
+        ;; Note: Temporary SSH tunnel.
+        ;; Disabled 2019-12-08 as it moves elsewhere  -- Ludo'
+        #;
         (build-machine
-         ;; 89.92.10.229
-         (name "rennes.lepiller.eu")
-         (port 2222)
-         (user "hydra")
-         (system "aarch64-linux")
-         (host-key
-          "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIIXfDYhBeVH0GenVp8PplaRF1jtNSOdLeNWf2k8G7K71 root@gnu")
+         ;;(name "monokuma.lepiller.eu")
+         ;;(port 2222)
+	     (name "localhost")
+	     (port 2230)
+	     (user "hydra")
+	     (system "aarch64-linux")
+	     (host-key
+	      "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIIXfDYhBeVH0GenVp8PplaRF1jtNSOdLeNWf2k8G7K71 root@gnu")
          (parallel-builds 2))
 
         ;; Note: Temporary SSH tunnel set up for {dmitri,sergei}.
