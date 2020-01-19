@@ -341,11 +341,16 @@
     (speed 1.0)
     (parallel-builds 2)))
 
-
-(let ((x86_64 (map template-x86_64 hosts)))
+(let* ((x86_64 (map template-x86_64 hosts))
+       (fast   (filter-map (match-lambda
+			    ((name key 128)
+			     (find (lambda (machine)
+				     (string=? ((@@ (guix scripts offload) build-machine-name) machine) name))
+				   x86_64))
+			    (_ #f))
+			   hosts)))
   (append overdrive (map aarch64->armhf overdrive)
-          armv7
-          x86_64 (map x86_64->i686 x86_64)
-          (map x86_64->qemu-aarch64 (take (drop x86_64 5) 5))
-          (map x86_64->qemu-armhf (take x86_64 5))))
-
+	  armv7
+	  x86_64 (map x86_64->i686 x86_64)
+	  (map x86_64->qemu-aarch64 fast)
+	  (map x86_64->qemu-armhf fast)))
