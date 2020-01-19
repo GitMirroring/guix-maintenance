@@ -193,16 +193,14 @@
       (speed 3)                                   ;don't increase it too much
                                                   ;or everything goes there
       (parallel-builds 16)))
-
-    ;; Prefer building on the big node.
-    (("141.80.167.132" key _)
+    ((name key 192)
      (build-machine
-      (name "141.80.167.132")
+      (name name)
       (user "hydra")
       (system "x86_64-linux")
       (host-key key)
       (compression "no")
-      (speed 2.2)                                 ;don't increase it too much
+      (speed 3)                                   ;don't increase it too much
                                                   ;or everything goes there
       (parallel-builds 16)))
     ((ip key 16)
