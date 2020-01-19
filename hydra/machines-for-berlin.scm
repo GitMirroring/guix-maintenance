@@ -1,8 +1,8 @@
-;; Install this file as /etc/guix/machines.scm on berlin.guixsd.org
+;; Install this file as /etc/guix/machines.scm on berlin.guix.gnu.org
 (use-modules (ice-9 match) (srfi srfi-1))
 
 ;; These are all hosted at the MDC in rack A4.  They are connected to
-;; a dedicated VLAN and can only be accessed from berlin.guixsd.org.
+;; a dedicated VLAN and can only be accessed from berlin.guix.gnu.org.
 (define hosts
   '(;; hydra-guix-04
     ("141.80.167.135"
