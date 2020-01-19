@@ -5,7 +5,9 @@
              (sysadmin people)
              (srfi srfi-1))
 
-(define %ids '(4 5 6 8 9 10 11 12 13 14 15 16
+(define %ids '(4
+               ;; 5 -> dead
+               6 8 9 10 11 12 13 14 15 16
                ;;17 -> no route
                18 19 20 21 22 23 24 25 26))
 
