@@ -212,7 +212,7 @@ Happy hacking!\n"))
                    (frontend-services %sysadmins
                                       #:nar-ttl (* 45 24 3600)
                                       #:motd %motd
-                                      #:max-jobs 10
+                                      #:max-jobs 4
                                       #:cores 6
                                       #:systems '("x86_64-linux" "armhf-linux")
                                       #:nginx-config-file
