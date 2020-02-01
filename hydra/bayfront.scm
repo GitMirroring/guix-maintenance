@@ -210,7 +210,7 @@ Happy hacking!\n"))
                    (service certbot-service-type %certbot-configuration)
 
                    (frontend-services %sysadmins
-                                      #:nar-ttl (* 45 24 3600)
+                                      #:nar-ttl (* 15 24 3600)
                                       #:motd %motd
                                       #:max-jobs 4
                                       #:cores 6
