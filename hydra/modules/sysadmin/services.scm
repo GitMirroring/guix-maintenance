@@ -54,7 +54,10 @@
                          (- now (* 5 3600 24))))
 
                     (define (handle-gc-root file stat _)
-                      (when (and (string-suffix? "-disk-image" file)
+                      ;; Remove disk images, including *-installation (disk
+                      ;; images of the targets of installation tests.)
+                      (when (and (or (string-suffix? "-disk-image" file)
+                                     (string-suffix? "-installation" file))
                                  (old? stat))
                         (catch 'system-error
                           (lambda ()
