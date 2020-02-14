@@ -1,0 +1,75 @@
+* PowerPC notes
+
+** There is an old PowerPC architecture, and that is known to work
+
+** Modern day Power PC, big endian is problomatic, but modern day Power PC uses little endian
+
+** The big problem for PowerPC, is that the bootstrapping chain doesn't include a new enough version of GCC
+
+** Bootstrapping other architectures, might encounter similar issues, like RiscV
+
+** The hardware is quite fast
+
+** Power 9 is a Power architecture, this implements PowerPC little endian
+
+** The interest is Power PC little endian
+
+** For Power 8 and 9, you need GCC 6.2, as it requires float 128 support
+
+** The current bootstrap uses GCC 2.95 as a stepping stone
+
+** Find out if GCC 6 runs on Power 9
+
+** GCC knows big endian Power
+
+** Start by cheating, cross compile GCC 6 or GCC 7
+
+** Previously the Guix bootstrap binaries contained GCC 5
+
+** When you have a Guix system, work on reducing the bootstrap path
+
+** First get something to work, then make it maintainable
+
+** It'll be easier once you're running on a Power system
+
+** There's support QEMU
+
+** Guix itself works, and the guix-daemon works
+
+** glibc, and/or gcc requires float 128
+
+** We should have a stepwise recipe for getting architectures working
+
+** The reduced binary seed bootstrap is coming to ARM
+
+** Directly jumping to GCC 7 would be good
+
+** There will be hardware in the future where GCC 6 just doesn't run
+
+*** Maintaining GCC 4.7, to support new architectures
+
+*** If Mes could compile C++, then this could build newer GCCs
+
+** Start talking to the GCC maintainers
+
+** C++ compiler in Guile would be possible, but take work
+
+** Could you supervise University students to write a compiler in Guile
+
+*** TODO Andreas to reach out to academics
+
+** Mes is not fully Guile compataible, but that's the direction
+
+** Take to Mark Wetter about parsing C++
+
+** Someone has to dare to attempt this
+
+** TODO Open bugs to track the issues
+
+** Would the GCC maintainers be willing to restrict themselves to a strict subset of C++ (if they're not doing that already)
+
+** cfront, could you process C++ to C (transpile)
+
+** CentOS is supporting GCC 4.8.5, + patches
+
+*** It has float 128 support, as it builds for Power 9 (big and little endian)

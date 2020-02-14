@@ -1,0 +1,95 @@
+#+title: Growing Guix and Guix advocacy
+#+date: <2020-01-31 Fri>
+
+* Discussion
+
+The story of bitcoin: didn't know anything of Guix, he noticed a problem (bitcoin reproducibility) he found hex0, then Guix and he is now using it. We should be made it easier to let people find Guix. Stumble across it.  It's not something people ignore.
+
+HPC use case: Reaching out specific communities.  we have only two blog-posts  
+
+- Embedded: we have two people that have been working on it. But it's not really easy to install guix on embedded systems. With guix is still harder.  Including uboot configuration is difficult.  Pick a board that works (eg. raspberry pi uses blobs). Prepare a bootable image, ans how that it's possible to edit the configuration file and have it working.  With Yocto it's easy to start but then it get complicated.  You don't actually edit the image.  Not an use case yet.  Why didn't you have success when you talked about guix to people? Colleges: just a couple started using it.  If you invested 10 years in Yocto, it's difficult to get people move to Guix.  Nix seems very technical at first: store path, hashes, nix expresions.. it's something that does not seems to be easy.  Did they get the same impresion for Guix? Yes.  One config file -> system configuration they are impressed. Cross compilation is broken.  Difficult to get it on a raspberry pi (for obvious reasons).  Offloading:  are you using it in the traditional way? no.  Usually you cross-compile.  Cross-compile on other machines.  It's difficult to setup.  Offloading without Guix is more difficult. How difficult it is to setup Cuirass?  With Yocto you always rebuild everything.  Having a setup for a ci that you can use easily on a machine.
+- Experience on getting Guix on your company: worked, but it was a lot of work.  he promised something like "your builds will be reproducible" but he does not do it for you.. Guix helps you, its the toolbox that helps you archiving this, but if you use it bad he won't do it for you.  They did not want to learn how to use the tool.  Now everyone use it.  Once you know how to setup a
+- Using cuirass in stead of Jenkins.  Trying to make it independent from Guix (having jobs that aren't Guix jobs).
+
+Viral videos?  We are powering bitcoin!  Part of the appeal.  
+
+Not really advocacy, other company doing something similar to bitcoin might start using it.  Maybe even Mozilla.  Issue tracker that was "did you see the video from Carlos with bitcoin, we should do the same thing!".
+
+Do something to reach security people.  Target groups:
+1. Security Conscious people
+2. Embedded world (too soon)
+   1. maybe parameterized packages should help (lot of time you do not need some features. You could customize the build but...)
+3. Reduces the headache he had with all his machines to only a single config file he has on one machine.
+4. High Performance Computing -> Academia: many colleagues uses windows or mac. He provides docker images built with Guix (so they are reproducible) but always using docker.  When he said "containers are bad" this year for the first time they seems to know that he is correct.
+   1. Reproduce article results.  If the packages you use are in Guix, they are reproducible.  For this specific use case, we need to tell people why it solves reproduciblity problems.  We should keep doing that.  Time-machine is awesome.  We don't know for sure, we don not have the proves.  But the only piece missing is experience.
+
+Exploit people to work for us: the goal is that at first we do advocacy for us, but then other people should do it for us.  
+
+Competitions; contests with prices.  If more people are involved a competition could work.  eg. 10 years reproduciblity science challenge.  Reproduce an old paper results from 10+ years ago.
+
+Docker: how did they manage to get so popular?  It's solving some problems, but it's not the real solution.
+
+Is Guix more difficult to describe in stead of docker?  People might not think they have that problems.  Dockers let you move software easily.  People have this problem and docker solves that.
+
+VLC now is popular, but at the start Mplayer had more 
+
+GitlabCI: multiple backend to support your computation like docker. If instead of pulling 
+
+Gitlab-ci.yml file, specify the dependency. Better if you have Guix directly: We should make guix an executor for gitlab-ci.  Add an executor.
+
+Jupyter: binder -> docker image. Binder can call pip or apt .. if we had Guix backend we could make it easier for people to discover us. 
+
+Would be cool to have Guix working with "galaxy".  in galaxy you write your pipeline, how you process the data.  In each "box" of the pipeline you have binaries.  Now, galaxy works with docker or conda.  When you go to the hospital to reproduce 
+
+Galaxy is quite popular in bioinformatics. 
+
+We have a social problem: guix jupyter works fine, but if I wanted to modify gitlab-ci, that's ruby.
+
+Science and so on: really killer future is the integration is the software heritage: automatically archived, optimal for reproducibility in science.
+
+Add the package link to guix packages from each package page that guix provides.  Sometimes they are not included in ubuntu, but if you just add that they can run "guix install package" that would be free.  How to hack on this project:  guix environment package
+
+Just inform the software that the package is in guix.  Useful for security updates.  
+
+In the same way that sometimes we have a patch that submit upstream and is useful to let them know they have the package for guix.
+
+Marketing for software things: cool looking mascots.  Docker hired a cartoonist. Every week he did a small cartoon with the whale.  But it's expensive.  
+
+Racket manual is good to look at.  
+
+Pronounce geeks might help search.  
+
+Remo guix is a shop, catalan guix -> choke.  Also a closed source software company.
+
+One other idea that comes to mind is to promote guix to promote events: web eyecandy.  Looks very nice, web service that demonstrates specific aspect.  Website that builds you docker images given the dependencies you want.  Might not scale well.  If you do it in javascript on the client it would scale.  But it's better to be prepared to scale.
+
+guix import upstream -> detect cmake, pip or else.  Web service, takes the url of a package, import it, creates the package
+
+But for many packages that would not work.
+
+Guix webpage where you click and get the image of the arm board ready to use.  Alternative to raspbian and other distributions.
+
+Graphic designers at FOSDEM, they have a boot where you can ask to work for you.  We should get in touch with them.
+
+Competition for the mascot.
+
+Tradition of animal as a mascot:  we have the gnu, does it make sense for the communication point of view?  Does not need to be a gnu.  Iguana is already taken :D
+
+Pick an animal that have an history of why it is this kind of animal.  A chimera?
+
+Release more often. 
+* Recap
+
+1. How creator of Bitcoin had a problem (reproducibility of their software) and happened to find guix as the solution to his problem
+   - Could serve as an example to other security-focused communities
+   - We should be more easily discoverable, people should know about us, not find us by chance
+   - People should talk
+2. Reach specific communities:
+   - Embedded devices (but we are not ready yet)
+   - Academia (tell them about software heritage integration, integrate with galaxy (bioinformatics))
+   - Maybe Mozilla?
+3. Contact upstream to tell them that a Guix package is available
+4. How Docker became popular
+   - gitlab-ci backend, jupyter
+5. Web service to provide docker images prepared by Guix or a Guix import upstream that auto detects how to build a package
+6. Mascot: maybe contact somebody at FOSDEM

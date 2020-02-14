@@ -1,0 +1,29 @@
+* Guix on mobile
+1. a lot of options on software side (guix on top of android, etc)
+2. 2 big things we can target from hardware wise ()
+
+we have the toolchain, we have uboot support we have the parts
+
+We want to use GuixSD as a smartphone os
+
+1. ui issues -> kde mobile, phosh gui on phones, both are actual linux booting on phones, not android
+
+2. apps or programs to have a usefull phone (phone calls, sms, etc)
+
+3. proprietary drivers for modem, bluetooth, etc. In the meantime we could use the prioprietary blobs to actually boot as a proof of concept
+
+Target first pinephone and librem5 which actually have linux support, to test ui and app things and continue with other phones
+
+Suggestions:
+
+1. Start with packaging with phone apps (purism apps) while waiting for actual compatible phones to be released (top-bottom approach)
+2. Use usb modems to test that the apps work
+3. osmocom project to build free software modem
+4. Use gnuradio on a stronger hardware to emulate gsm modem, to develop the base apps
+5. We could also use lora via usb on a phone to communicate without the need the gsm, proprietary hardware patents will expire in 20 years
+6. We could use alternatives (ip based video/audio communication) if wifi works with free software
+
+tl;dr Most of the serious issues are because of the proprietary hardware, software work can already be done
+
+
+

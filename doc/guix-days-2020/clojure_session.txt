@@ -1,0 +1,11 @@
+## Intermediate step
+Deploy standalone jar in guix
+
+- We need Maven to actually build the clojure libraries
+- Write a importer to create the package importert
+- Leiningen keeps package description as xml
+- The maven works needs to be continued
+- `lein pom` produces xml, which can then be imported through maven
+- We need to create a light weight extractor that is able to create a plugin xml for maven plugin plugin
+- An alternative implementation to manager maven repositories
+boskovits@gmail.com
