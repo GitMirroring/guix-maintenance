@@ -551,6 +551,10 @@ PUBLISH-URL."
             (uri "/.well-known")
             (body (list "root /var/www;")))
 
+           (nginx-location-configuration
+            (uri "/manual")
+            (body (list "alias /srv/gwl-manual;")))
+
            ;; Pass requests to 'guix workflow --web-interface'.
            (nginx-location-configuration
             (uri "/")
@@ -684,9 +688,13 @@ PUBLISH-URL."
     (ssl-certificate-key (le "www.guixwl.org" 'key))
     (root "/home/rekado/gwl/")
     (locations
-     (list (nginx-location-configuration
-            (uri "/")
-            (body '("proxy_pass http://localhost:5000;")))))
+     (list
+      (nginx-location-configuration
+       (uri "/manual")
+       (body (list "alias /srv/gwl-manual;")))
+      (nginx-location-configuration
+       (uri "/")
+       (body '("proxy_pass http://localhost:5000;")))))
     (raw-content
      (append
       %tls-settings
