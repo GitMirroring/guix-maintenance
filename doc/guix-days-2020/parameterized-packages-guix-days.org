@@ -35,6 +35,10 @@ increased complexity. As the number of parameters grows, there is a
 explosion in the number of possible parameter combinations. This means
 that Guix may be unable to test all possibile parameter combinations
 available to the end user.
+*** Readability
+To apply a parameter to a package definition, we need a bunch of ~(if
+flag-is-set ...)~.  This can make the package definitions significantly more
+cumboersome to read.  Helper macros or functions could help to some extent.
 *** Substitutes
 When a user customizes their package parameters, they are creating a
 distinct version of the package that will have a unique store
