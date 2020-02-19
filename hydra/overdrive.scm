@@ -1,10 +1,10 @@
 ;; GuixSD configuration file for the SoftIron OverDrive 1000 build machines.
-;; Copyright © 2016, 2017, 2018 Ludovic Courtès <ludo@gnu.org>
+;; Copyright © 2016, 2017, 2018, 2020 Ludovic Courtès <ludo@gnu.org>
 ;; Released under the GNU GPLv3 or any later version.
 
 (use-modules (guix) (gnu))
 (use-service-modules networking mcron ssh)
-(use-package-modules screen ssh linux)
+(use-package-modules screen ssh linux certs)
 
 (define (sysadmin name full-name)
   (user-account
@@ -99,4 +99,5 @@
                                          (extra-options
                                           '("--max-jobs=2" "--cores=3")))))))
 
-  (packages (cons* btrfs-progs screen openssh strace %base-packages)))
+  (packages (cons* btrfs-progs screen openssh strace nss-certs
+                   %base-packages)))
