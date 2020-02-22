@@ -1,2 +1,62 @@
 This directory contains raw notes taken during the Guix Days 2020
 in Brussels, right before FOSDEM.  Enjoy!
+
+The following summarizes the programme, which was created on the spot with
+the participants in "unconference" style. It also gives the names of the
+corresponding notes file if available. Notes were not taken in all sessions,
+in particular not during the knowledge sharings, where participants talked
+in small rotating groups with four facilitators about different topics.
+
+January 30
+
+Knowledge sharing 1
+- G-expressions (Chris Marusich)
+- Rust packaging (Efraim Flashner)
+- Guix Data Service (Christopher Baines)
+- Guix bootstrapping (Janneke Nieuwenhuizen)
+
+Discussion session 1
+- Hurd
+  twt_notes-herd.txt
+- Guix deploy/devops
+- Parameterized packages
+  parameterized-packages-guix-days.org
+- Patch review
+  patch-review.md
+
+Discussion session 2
+- Secret management for Guix systems
+  guix-secrets.org
+- Bootstrapping for PowerPC
+  powerpc.org
+- Rust packaging
+- Clojure
+  clojure_session.txt
+
+Coding session 1
+
+
+January 31
+
+Knowledge sharing 2
+- Guix system on ARM (Danny Milosavljevic)
+- Outreachy/GSOC (Gábor Boskovits)
+- Guix services (Chris Marusich)
+- State of the union and funding (Ludovic Courtès, Tobias Geerinckx-Rice)
+
+Discussion session 3
+- Guix advocacy
+  growing-guix.org
+- Guix on mobile phones
+  guix_on_mobiles.txt
+- Guix environment
+- The perfect setup
+  perfect-setup.org
+
+Discussion session 4
+- Branches, releases, build farm
+  branches-releases-buildfarm.org
+There must have been three more topics, but their documentation is lost.
+
+Coding session 2
+
