@@ -227,7 +227,7 @@
 (define armv7
   (list
    ;; BeagleBoard (2 cores) kindly hosted by Simon Josefsson.
-   (build-machine
+   #;(build-machine
     (name "x15.sjd.se")
     (user "hydra")
     (system "armhf-linux")
@@ -242,7 +242,8 @@
     (speed 1.0)
     (parallel-builds 2))
 
-   (build-machine
+   ;; I/O errors as of 2020-02-27
+   #;(build-machine
     (name "hydra-slave2.netris.org")
     (port 7276)
     (user "hydra")
@@ -251,7 +252,8 @@
     (speed 1.0)
     (parallel-builds 2))
 
-   (build-machine
+   ;; Not responding as of 2020-02-27
+   #;(build-machine
     (name "hydra-slave3.netris.org")
     (port 7274)
     (user "hydra")
