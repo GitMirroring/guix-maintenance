@@ -1,83 +1,10 @@
 ;; Install this file as /etc/guix/machines.scm on berlin.guix.gnu.org
 (use-modules (ice-9 match) (srfi srfi-1))
 
-;; These are all hosted at the MDC in rack A4.  They are connected to
+;; These are all hosted at the MDC in Berlin Buch.  They are connected to                                                                                                                     
 ;; a dedicated VLAN and can only be accessed from berlin.guix.gnu.org.
 (define hosts
-  '(;; hydra-guix-04
-    ("141.80.167.135"
-     "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIIJBS5YOhjngLWE4LEQmsVQ0Oxidy3QfQlyxp+aK0cnf"
-     16)
-    ;; hydra-guix-06
-    ("141.80.167.137"
-     "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIGEvwgtlWCvtZb38cDgICAdIF8KojWCrMBKT2i3fKB+l"
-     16)
-    ;; hydra-guix-08
-    ("141.80.167.139"
-     "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIAcwpKSO33tqW5tnGyk8t0ZBiXqXQnbLqe++XYzpi+vC"
-     16)
-    ;; hydra-guix-09
-    ("141.80.167.140"
-     "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIDiPbdAAWc7YRiDORu4uSjjUXWmGbGwwhVMuclyfeRku"
-     64)
-    ;; hydra-guix-10
-    ("141.80.167.141"
-     "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIIyuS1MndiMbm3prey/2ccBidoz23nM6DAsurl9Yb7g6"
-     16)
-    ;; hydra-guix-11
-    ("141.80.167.142"
-     "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIEV/kwYw7DSs0SW+2ckl0nGjdOejcYNqx4nylz73DINp"
-     64)
-    ;; hydra-guix-12
-    ("141.80.167.143"
-     "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIFpNX9c3Gg2W0OHPC5HVPNQmYneve9dzJ2sNOLFVaE8A"
-     64)
-    ;; hydra-guix-13
-    ("141.80.167.144"
-     "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAICKjJaVpqc8gQ9mQaxR/q1mp8ph1Dhc3ppc9c0ndCxll"
-     64)
-    ;; hydra-guix-15
-    ("141.80.167.146"
-     "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIJZNXe33AmYuLYRj3l36ISOBARRwWPGmK8Z23Pthy5A+"
-     64)
-    ;; hydra-guix-16
-    ("141.80.167.147"
-     "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIFJCI6Q6Jj0Jgzg3EynK2udulD4ut7jOZd8io+PuNJed"
-     64)
-    ;; hydra-guix-18
-    ("141.80.167.149"
-     "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAICdg/NuiqdpbMW1y00AhyqhBr4J6SeVvDKXQ01m97kZj"
-     16)
-    ;; hydra-guix-19
-    ("141.80.167.150"
-     "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIBIWiJFShafxIcJV12OzzCUczrSD65ftTfFiLRkK188D"
-     64)
-    ;; hydra-guix-20
-    ("141.80.167.151"
-     "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIJBTH6H0vtjuNd6Zil9w9iPUbuCUDDd3ZPUQGy75oqE5"
-     16)
-    ;; hydra-guix-21
-    ("141.80.167.152"
-     "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIMR7jHaV2iKH+nbzbmzXawvOCZEYbkQmU840GIDBrIQp"
-     64)
-    ;; hydra-guix-22 (slow disk)
-    ("141.80.167.153"
-     "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIPNM1227zb06b+f7CaoswoqKVmsqhQbVqSxAmbV76kr6"
-     64)
-    ;; hydra-guix-23
-    ("141.80.167.154"
-     "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIJqq+CxIa2bVf7a9hGfyt3kQcEaZhumBa5nPnBq5vnnR"
-     64)
-    ;; hydra-guix-24
-    ("141.80.167.155"
-     "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIMV8v+fL04JUNJK5JLiXFwyFDiXyRkcBqJYCUgTAP0it"
-     64)
-    ;; hydra-guix-26
-    ("141.80.167.157"
-     "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIGquqUVY3cNMomwd4lfgXPRvxJZvvYa7ud67g01b/YTT"
-     64)
-
-    ;;; New machines.  We should use DNS for them in the future.
+  '(;;; New machines.  We should use DNS for them in the future.
     ;; hydra-guix-104
     ("141.80.167.161"
      "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAINuVkwaeU+ddDpDQoxyFboiBnRNyhGDT8yOy8VAyJxZ6"
@@ -203,15 +130,6 @@
       (speed 3)                                   ;don't increase it too much
                                                   ;or everything goes there
       (parallel-builds 16)))
-    ((ip key 16)
-     (build-machine
-      (name ip)
-      (user "hydra")
-      (system "x86_64-linux")
-      (host-key key)
-      (compression "no")
-      (speed 2)
-      (parallel-builds 2)))
     ((ip key ram)
      (build-machine
       (name ip)
