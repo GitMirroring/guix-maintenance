@@ -1,6 +1,7 @@
 ;;; GNU Guix system administration tools.
 ;;;
 ;;; Copyright © 2019 Julien Lepiller <julien@lepiller.eu>
+;;; Copyright © 2020 Tobias Geerinckx-Rice <me@tobias.gr>
 ;;;
 ;;; This program is free software: you can redistribute it and/or modify
 ;;; it under the terms of the GNU General Public License as published by
@@ -49,10 +50,13 @@
 (define berlin-ip4 "141.80.181.40")
 (define milano-guix-1-ip4 "159.149.133.203")
 
+;; The SOA MNAME and one NS record must always be consistent.
+(define primary-ns "ns1.gnu.org.")
+
 (define-zone-entries guix.gnu.org.zone
 ;; Name       TTL Class Type Data
   ("@"        ""  "IN"  "A"      berlin-ip4)
-  ("@"        ""  "IN"  "NS"     "ns1.gnu.org.")
+  ("@"        ""  "IN"  "NS"     primary-ns)
   ("@"        ""  "IN"  "NS"     "ns2.gnu.org.")
   ("@"        ""  "IN"  "NS"     "ns3.gnu.org.")
   ("@"        ""  "IN"  "NS"     "ns4.gnu.org.")
@@ -103,5 +107,6 @@
     (domain "guix.gnu.org")
     (zone (zone-file
             (origin "guix.gnu.org")
+            (ns primary-ns)
             (entries guix.gnu.org.zone)
-            (serial 2019121601)))))
+            (serial 2020022800)))))
