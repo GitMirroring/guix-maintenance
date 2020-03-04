@@ -233,7 +233,7 @@
     (system "armhf-linux")
     (host-key "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAILvy4tWBLfuBGB2Q8S5q0CeKLaD9w4hAG5PU/+nTD6e2 root@BeagleBoard-X15"))
 
-   (build-machine
+   #;(build-machine
     (name "hydra-slave1.netris.org")
     (port 7275)
     (user "hydra")
