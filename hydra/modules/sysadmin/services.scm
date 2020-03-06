@@ -1,7 +1,7 @@
 ;;; GNU Guix system administration tools.
 ;;;
 ;;; Copyright © 2016, 2017, 2018, 2019, 2020 Ludovic Courtès <ludo@gnu.org>
-;;; Copyright © 2017, 2018 Ricardo Wurmus <rekado@elephly.net>
+;;; Copyright © 2017, 2018, 2020 Ricardo Wurmus <rekado@elephly.net>
 ;;;
 ;;; This program is free software: you can redistribute it and/or modify
 ;;; it under the terms of the GNU General Public License as published by
@@ -26,6 +26,10 @@
   #:use-module (gnu services shepherd)
   #:use-module (gnu services ssh)
   #:use-module (gnu services web)
+  #:use-module (guix packages)
+  #:use-module (gnu packages)
+  #:use-module (gnu packages ci)
+  #:use-module (gnu packages guile-xyz)
   #:use-module (gnu packages linux)
   #:use-module (gnu packages package-management)
   #:use-module (gnu packages tls)
@@ -250,6 +254,17 @@
   (plain-file "motd"
               "Welcome to the Guix build frontend!\n\n"))
 
+(define cuirass-without-fiber-tests
+  (package
+   (inherit cuirass)
+   (inputs
+    `(("guile-fibers"
+       ,(package (inherit guile-fibers)
+                 (arguments
+                  `(#:tests? #f
+                    ,@(package-arguments guile-fibers)))))
+      ,@(alist-delete "guile-fibers" (package-inputs cuirass))))))
+
 (define* (frontend-services sysadmins #:key
                             nginx-config-file
                             (max-jobs 5)
@@ -280,6 +295,7 @@
 
          (service cuirass-service-type
                   (cuirass-configuration
+                   (cuirass cuirass-without-fiber-tests)
                    (interval (* 5 60))
                    (ttl (quotient nar-ttl 2))
                    (specifications (cuirass-specs systems))))
