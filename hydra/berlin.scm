@@ -302,6 +302,7 @@ fastcgi_param PHP_VALUE \"post_max_size = 16M
 
              ;; GWL web site.
              (service gwl-web-service-type)
+             (service mumi-service-type)
 
              (frontend-services %sysadmins
                                 #:systems '("x86_64-linux" "i686-linux"
