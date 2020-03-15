@@ -710,12 +710,6 @@ PUBLISH-URL."
 
 (define %extra-content
   (list
-   ;; This is a 72-core machine, but let's not use all of them for nginx.
-   "worker_processes 16;"
-
-   ;; "pcre_jit on;"
-   ;; "events { worker_connections  1024; }"
-
    "default_type  application/octet-stream;"
    "sendfile        on;"
 
@@ -777,5 +771,10 @@ PUBLISH-URL."
 (define %nginx-configuration
   (nginx-configuration
    (server-blocks %berlin-servers)
+   (global-directives
+    ;; This is a 72-core machine, but let's not use all of them for nginx.
+    '((worker_processes . 16)
+      (pcre_jit . on)
+      (events . ((worker_connections . 1024)))))
    (extra-content
     (string-join %extra-content "\n"))))
