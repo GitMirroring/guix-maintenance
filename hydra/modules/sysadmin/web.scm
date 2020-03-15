@@ -189,24 +189,6 @@ taken from a Git repository.")))
 ;;; Guix Worflow Language.
 ;;;
 
-(define gwl-snapshot
-  ;; GWL snapshot supposedly more recent than the latest release.
-  (let ((commit "bb85943b7fdcbce154e96c641480b80b07e0a624")
-        (revision "0"))
-    (package
-      (inherit gwl)
-      (version (git-version (package-version gwl)
-                            revision commit))
-      (source (origin
-                (method git-fetch)
-                (uri (git-reference
-                      (url "https://git.savannah.gnu.org/git/gwl.git")
-                      (commit commit)))
-                (file-name (git-file-name "gwl" version))
-                (sha256
-                 (base32
-                  "1qbf5vsv39dh5hri9pqn2i6mipqz7khr6cgy5v25v1g5hih844df")))))))
-
 (define (gwl-web-shepherd-service gwl)
   (define gwl+deps
     (match (package-transitive-propagated-inputs gwl)
@@ -267,7 +249,7 @@ taken from a Git repository.")))
                              gwl-web-shepherd-service)
           (service-extension account-service-type
                              (const %gwl-web-accounts))))
-   (default-value gwl-snapshot)
+   (default-value gwl)
    (description
     "Run @command{guix worflow --web}, which serves the Guix Workflow
 Language (GWL) web site.")))
