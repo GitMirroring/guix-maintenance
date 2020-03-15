@@ -1,4 +1,4 @@
-;; Nginx configuration for ci.guix.info
+;; Nginx configuration for ci.guix.gnu.org
 
 (use-modules (gnu services web)
              (gnu services version-control))
