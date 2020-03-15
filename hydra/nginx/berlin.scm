@@ -1,7 +1,8 @@
 ;; Nginx configuration for ci.guix.gnu.org
 
 (use-modules (gnu services web)
-             (gnu services version-control))
+             (gnu services version-control)
+             (gnu packages monitoring))
 
 
 
@@ -778,3 +779,34 @@ PUBLISH-URL."
       (events . ((worker_connections . 1024)))))
    (extra-content
     (string-join %extra-content "\n"))))
+
+(define %zabbix-nginx-server
+  (nginx-server-configuration
+   (root #~(string-append #$zabbix-server:front-end "/share/zabbix/php"))
+   (listen '("443 ssl"))
+   (server-name '("monitor.guix.gnu.org"))
+   (ssl-certificate (le "monitor.guix.gnu.org"))
+   (ssl-certificate-key (le "monitor.guix.gnu.org" 'key))
+   (index '("index.php"))
+   (raw-content
+    (append
+     %tls-settings
+     (list
+      "access_log  /var/log/nginx/https.access.log;"
+      "proxy_set_header X-Forwarded-Host $host;"
+      "proxy_set_header X-Forwarded-Port $server_port;"
+      "proxy_set_header X-Forwarded-For  $proxy_add_x_forwarded_for;"
+      ;; For client cert authentication
+      "ssl_client_certificate /etc/ssl-ca/certs/ca.crt;"
+      "ssl_crl /etc/ssl-ca/private/ca.crl;"
+      "ssl_verify_client on;")))
+   (locations
+    (let ((php-location (nginx-php-location)))
+      (list (nginx-location-configuration
+             (inherit php-location)
+             (body (cons "if ($ssl_client_verify != SUCCESS) { return 403; }"
+                         (append (nginx-location-configuration-body php-location)
+                                 (list "
+fastcgi_param PHP_VALUE \"post_max_size = 16M
+                          max_execution_time = 300\";
+"))))))))))
