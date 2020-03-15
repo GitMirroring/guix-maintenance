@@ -92,6 +92,7 @@
 
   ;; Services.
   ("issues"   ""  "IN"  "A"      berlin-ip4)
+  ("monitor"  ""  "IN"  "A"      berlin-ip4)
   ("logs"     ""  "IN"  "A"      bayfront-ip4)
   ("ci"       ""  "IN"  "A"  berlin-ip4)
   ("data"     ""  "IN"  "A"      "78.47.68.4")
