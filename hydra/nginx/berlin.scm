@@ -710,11 +710,8 @@ PUBLISH-URL."
 
 (define %extra-content
   (list
-   ;; FIXME: <nginx-configuration> doesn't currently provide a way to pass
-   ;; top-level directives like those below.
-
    ;; This is a 72-core machine, but let's not use all of them for nginx.
-   ;; "worker_processes 16;"
+   "worker_processes 16;"
 
    ;; "pcre_jit on;"
    ;; "events { worker_connections  1024; }"
@@ -777,30 +774,8 @@ PUBLISH-URL."
    ;; Cache timeouts for a little while to avoid increasing pressure.
    "proxy_cache_valid 504 30s;"))
 
-(define %nginx-configuration/intermediate
+(define %nginx-configuration
   (nginx-configuration
    (server-blocks %berlin-servers)
    (extra-content
     (string-join %extra-content "\n"))))
-
-(define %nginx-config-file
-  ;; XXX: This hack allows us to add a "worker_processes" directive at the
-  ;; top level.
-  (let ((generated ((@@ (gnu services web) default-nginx-config)
-                    %nginx-configuration/intermediate)))
-    (computed-file "nginx.conf"
-                   (with-imported-modules '((guix build utils))
-                     #~(begin
-                         (use-modules (guix build utils))
-
-                         (call-with-output-file #$output
-                           (lambda (port)
-                             (display "worker_processes 16;\n"
-                                      port)
-                             (call-with-input-file #$generated
-                               (lambda (input)
-                                 (dump-port input port))))))))))
-
-(define %nginx-configuration
-  (nginx-configuration
-   (file %nginx-config-file)))
