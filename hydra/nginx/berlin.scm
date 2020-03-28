@@ -427,6 +427,9 @@ PUBLISH-URL."
              "Running-Guix-in-a-VM.html")
 
    (nginx-location-configuration
+    (uri "/guix-videos")
+    (body (list "alias /srv/videos;")))
+   (nginx-location-configuration
     (uri "/manual/devel")
     (body (list "alias /srv/guix-manual-devel;")))
    (nginx-location-configuration
