@@ -202,7 +202,14 @@ Happy hacking!\n"))
                                   (hpcweb-configuration
                                    (title-prefix "Guix-HPC — ")
                                    (package-filter-proc (const #t))
-                                   (package-page-extension-proc (const '()))
+                                   (package-page-extension-proc
+                                    (lambda (path)
+                                      (let ((url (string-append
+                                                  "http://data.guix.gnu.org/repository/1/branch/master/package/"
+                                                  (basename path))))
+                                        `(div
+                                          (a (@ (href ,url))
+                                             "View package version history.")))))
                                    (menu '(("/about"  "ABOUT")
                                            ("/browse" "BROWSE")
                                            ("/blog"   "BLOG"))))))))
