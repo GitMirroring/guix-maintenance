@@ -157,7 +157,7 @@
   (build-machine
    (inherit machine)
    (system "armhf-linux")
-   (speed .9)
+   (speed .8)                       ;prefer the "native" AArch64 machines
    (parallel-builds 1)))
 
 (define (x86_64->qemu-aarch64 machine)
