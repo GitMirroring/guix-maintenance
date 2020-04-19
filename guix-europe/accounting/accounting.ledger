@@ -423,11 +423,27 @@
    Assets:Bank                     €10
    Income:Membership:2020
 
-2020-03-02 * Hosting Aquilenet February 2020
+2020-09-02 * Hosting Aquilenet February 2020
    Assets:Bank                     €-75
    Expenses:Hosting
 
 2020-03-31 * Hosting Aquilenet March 2020
+   Assets:Bank                     €-75
+   Expenses:Hosting
+
+2020-04-06 Membership fee
+   Assets:Bank                     €10
+   Income:Membership:2020
+
+2020-04-20 Membership fee
+   Assets:Bank                     €40
+   Income:Membership:2020
+
+2020-04-20 Domain guixsd.org
+   Assets:Bank                     €-18.79
+   Expenses:Services
+
+2020-04-30 Hosting Aquilenet April 2020
    Assets:Bank                     €-75
    Expenses:Hosting
 
