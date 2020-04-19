@@ -355,11 +355,36 @@
    Assets:Bank                     €-75
    Expenses:Hosting
 
-2019-11-14 Guix stickers
+2019-11-05 * Membership fee
+   Assets:Bank                     €10
+   Income:Membership:2020
+
+2019-11-05 * Membership fee
+   Assets:Bank                     €10
+   Income:Membership:2019
+2019-11-05 * Membership fee
+   Assets:Bank                     €10
+   Income:Donations
+
+2019-11-06 * Membership fee
+   Assets:Bank                     €10
+   Income:Membership:2019
+
+2019-11-14 * Guix stickers
    Assets:Bank                     €-60
    Expenses:Promotional material
 
-2019-11-26 Domain guix.info
+2019-11-25 * Domain guix.info
    Assets:Bank                     €-33.32
    Expenses:Services
+
+2019-11-29 * Reimbursement by FSF for hosting fees from December 2018 to October 2019
+   Assets:Bank                     €825
+   Income:Hosting
+2019-11-29 * Reimbursement by FSF for three Overdrive build servers
+   Assets:Bank                     €1736.92
+   Income:Purchases
+2019-11-29 * Reimbursement by FSF for Guix Days 2019
+   Assets:Bank                     €502.50
+   Income:Guix Day
 
