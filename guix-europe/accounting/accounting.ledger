@@ -411,3 +411,15 @@
    Assets:Bank                     €-75
    Expenses:Hosting
 
+2020-02-07 * Rent at ICAB Brussels
+   Assets:Bank                     €-2442
+   Expenses:Guix Day
+
+2020-02-10 * Lunch collection
+   Assets:Bank                     €720
+   Income:Guix Day
+
+2020-02-24 * Membership fee
+   Assets:Bank                     €10
+   Income:Membership:2020
+
