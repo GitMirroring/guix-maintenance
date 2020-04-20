@@ -1,9 +1,10 @@
 ;; OS configuration for bayfront, the frontend of the compile farm.
 
-(use-modules (gnu) (guix) (sysadmin people) (sysadmin services)
+(use-modules (gnu) (guix) (guix packages) (guix git)
+             (sysadmin people) (sysadmin services)
              (sysadmin dns) (sysadmin web))
-(use-service-modules admin base certbot dns networking shepherd web)
-(use-package-modules admin certs linux ssh tls vim package-management web wget)
+(use-service-modules admin base certbot cuirass dns networking shepherd web)
+(use-package-modules admin certs ci linux ssh tls vim package-management web wget)
 
 (define %sysadmins
   ;; The sysadmins.
@@ -72,6 +73,14 @@
                       "hpc.guix.info"
                       "guix-hpc.bordeaux.inria.fr"))
            (deploy-hook %nginx-deploy-hook))))))
+
+(define %custom-cuirass
+  (package
+    (inherit cuirass)
+    (version "dev")
+    (source (git-checkout
+             (commit "9559fd18d4b89bf797216fbe187f2b26b0a2d165")
+             (url "https://git.savannah.gnu.org/git/guix/guix-cuirass.git")))))
 
 (define guix-hpc-web-site
   (static-web-site-configuration
@@ -216,12 +225,17 @@ Happy hacking!\n"))
 
                    (service certbot-service-type %certbot-configuration)
 
-                   (frontend-services %sysadmins
-                                      #:nar-ttl (* 15 24 3600)
-                                      #:motd %motd
-                                      #:max-jobs 4
-                                      #:cores 6
-                                      #:systems '("x86_64-linux" "armhf-linux")
-                                      #:nginx-config-file
-                                      (file-append %nginx-config
-                                                   "/bayfront.conf")))))
+                   (modify-services
+                       (frontend-services %sysadmins
+                                          #:nar-ttl (* 15 24 3600)
+                                          #:motd %motd
+                                          #:max-jobs 4
+                                          #:cores 6
+                                          #:systems '("x86_64-linux" "armhf-linux")
+                                          #:nginx-config-file
+                                          (file-append %nginx-config
+                                                       "/bayfront.conf"))
+                     (cuirass-service-type
+                      config => (cuirass-configuration
+                                 (inherit config)
+                                 (cuirass %custom-cuirass)))))))
