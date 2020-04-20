@@ -168,7 +168,8 @@
         #~(job '(next-hour '(16))
                (string-append #$guix "/bin/guix gc -F400G"))))
 
-(define* (guix-daemon-config #:key (max-jobs 5) (cores 4))
+(define* (guix-daemon-config #:key (max-jobs 5) (cores 4)
+                             (build-accounts-to-max-jobs-ratio 4))
   (guix-configuration
    ;; Disable substitutes altogether.
    (use-substitutes? #f)
@@ -183,7 +184,7 @@
 
    (log-compression 'gzip)               ;be friendly to 'guix publish' users
 
-   (build-accounts (* 4 max-jobs))
+   (build-accounts (* build-accounts-to-max-jobs-ratio max-jobs))
    (extra-options (list "--max-jobs" (number->string max-jobs)
                         "--cores" (number->string cores)
                         "--cache-failures"
@@ -343,6 +344,7 @@
                             nginx-config-file
                             (max-jobs 5)
                             (cores 4)
+                            (build-accounts-to-max-jobs-ratio 4)
                             (systems '("x86_64-linux" "i686-linux"))
                             (motd %default-motd)
                             (nar-ttl (* 90 24 3600))
@@ -383,8 +385,11 @@
                      '())
                  (modify-services %base-services
                    (guix-service-type
-                    config => (guix-daemon-config #:max-jobs max-jobs
-                                                  #:cores cores))
+                    config => (guix-daemon-config
+                               #:max-jobs max-jobs
+                               #:cores cores
+                               #:build-accounts-to-max-jobs-ratio
+                               build-accounts-to-max-jobs-ratio))
                    (login-service-type
                     config => (login-configuration
                                (inherit config)
