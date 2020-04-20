@@ -231,6 +231,7 @@ Happy hacking!\n"))
                                           #:motd %motd
                                           #:max-jobs 4
                                           #:cores 6
+                                          #:build-accounts-to-max-jobs-ratio 16
                                           #:systems '("x86_64-linux" "armhf-linux")
                                           #:nginx-config-file
                                           (file-append %nginx-config
