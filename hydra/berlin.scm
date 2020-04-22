@@ -291,7 +291,12 @@ Happy hacking!\n"))
 
              ;; GWL web site.
              (service gwl-web-service-type)
-             (service mumi-service-type)
+             (service mumi-service-type
+                      (mumi-configuration
+                       (sender "issues.guix.gnu.org@elephly.net")
+                       (smtp "sendmail:///var/mumi/mumi-mailer")))
+             ;; For the Mumi mailer queue
+             (service redis-service-type)
 
              (frontend-services %sysadmins
                                 #:systems '("x86_64-linux" "i686-linux"
