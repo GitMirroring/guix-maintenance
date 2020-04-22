@@ -4,8 +4,8 @@
 (use-modules (gnu) (guix) (sysadmin services) (sysadmin people) (sysadmin dns)
              (sysadmin web))
 (use-service-modules base databases dns monitoring networking admin shepherd)
-(use-package-modules admin certs emacs linux monitoring
-                     ssh tls vim package-management
+(use-package-modules admin certs emacs linux mail monitoring
+                     ssh tls tor vim package-management
                      version-control
                      web wget ci rsync)
 
@@ -157,6 +157,10 @@ Happy hacking!\n"))
                    nss-certs
                    ;; This is for git-receive-pack et al
                    git-minimal
+                   ;; This is for the mumi mailer
+                   msmtp
+                   ;; This is for bypassing the firewall...
+                   torsocks
                    %base-packages))
 
   (services (cons*
