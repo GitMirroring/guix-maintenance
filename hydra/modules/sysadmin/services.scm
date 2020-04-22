@@ -71,22 +71,27 @@
                                  (old? stat))
                         (catch 'system-error
                           (lambda ()
-                            (delete-file file))
+                            (delete-file file)
+                            (display file (current-output-port))
+                            (newline (current-output-port)))
                           (lambda args
-                            (pk 'failed-to-delete file
-                                (system-error-errno args))))))
+                            (format (current-error-port)
+                                    "failed to delete ~a ~a~%" file
+                                    (system-error-errno args))))))
 
                     ;; Note: 'scandir' would introduce too much overhead due
                     ;; to the large number of entries that it would sort.
-                    (file-system-fold (const #t)  ;enter?
-                                      handle-gc-root
-                                      (const #t)  ;down
-                                      (const #t)  ;up
-                                      (const #t)  ;skip
-                                      (const #t)  ;error
-                                      #t
-                                      %roots-directory
-                                      lstat))))
+                    (with-output-to-file "/gnu/big-stuff"
+                      (lambda ()
+                        (file-system-fold (const #t)  ;enter?
+                                          handle-gc-root
+                                          (const #t)  ;down
+                                          (const #t)  ;up
+                                          (const #t)  ;skip
+                                          (const #t)  ;error
+                                          #t
+                                          %roots-directory
+                                          lstat))))))
 
 (define %gc-jobs
   ;; The garbage collection mcron jobs.
