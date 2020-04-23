@@ -17,7 +17,8 @@
 (define %log-root "/var/www/.well-known/all-logs/")
 (define %config
   '((host . "0.0.0.0")
-    (port . 3333)))
+    (port . 3333)
+    (channels . ("guix" "guile" "bootstrappable"))))
 
 (define file-mime-types
   '(("css" . (text/css))
@@ -190,18 +191,10 @@ freenode." channel))
   (match-lambda
     (('GET)
      (render-html (index "guix")))
-    (('GET "guix")
-     (render-html (index "guix")))
-    (('GET "guile")
-     (render-html (index "guile")))
-    (('GET "bootstrappable")
-     (render-html (index "bootstrappable")))
-    (('GET "guix" path ...)
-     (render-log (string-append %log-root "/#guix/") path))
-    (('GET "guile" path ...)
-     (render-log (string-append %log-root "/#guile/") path))
-    (('GET "bootstrappable" path ...)
-     (render-log (string-append %log-root "/#bootstrappable/") path))
+    (('GET (? (cut member <> (assoc-ref %config 'channels)) channel))
+     (render-html (index channel)))
+    (('GET (? (cut member <> (assoc-ref %config 'channels)) channel) path ...)
+     (render-log (string-append %log-root "/#" channel "/") path))
     (('GET path ...)
      (render-log (string-append %log-root "/#guix/") path))))
 
