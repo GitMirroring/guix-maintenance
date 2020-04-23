@@ -187,9 +187,7 @@ freenode." channel))
      (ul
       ,@(map (lambda (file)
                `(li (a (@ (href ,(string-append "/" channel "/" file))) ,file)))
-             (or (reverse (scandir (string-append %log-root "/#" channel "/")
-                                   (lambda (name)
-                                    (not (member name '("." ".." "index.html"))))))
+             (or (channel-files channel)
                  '()))))))
 
 (define %controller
