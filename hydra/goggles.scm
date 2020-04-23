@@ -29,6 +29,11 @@
     ("ttf"  . (application/octet-stream))
     ("html" . (text/html))))
 
+(define (channel-files channel)
+  (reverse (scandir (string-append %log-root "/#" channel "/")
+                    (lambda (name)
+                      (not (member name '("." ".." "index.html")))))))
+
 (define (render-html sxml)
   (list '((content-type . (text/html)))
         (lambda (port)
