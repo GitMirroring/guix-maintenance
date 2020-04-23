@@ -60,7 +60,9 @@
                     (define (handle-gc-root file stat _)
                       ;; Remove disk images, including *-installation (disk
                       ;; images of the targets of installation tests.)
-                      (when (and (or (string-suffix? "-disk-image" file)
+                      (when (and (or (string-suffix? "-test" file)
+                                     (string-suffix? "-run-vm.sh" file)
+                                     (string-suffix? "-disk-image" file)
                                      (string-suffix? "-qemu-image" file)
                                      (string-suffix? ".squashfs" file)
                                      (string-suffix? "docker-pack.tar.gz" file)
