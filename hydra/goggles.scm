@@ -47,6 +47,15 @@
 
 (define (index-channel-logs channel)
   "Index all messages in the logs for CHANNEL."
+  (define new?
+    (let* ((file (string-append %log-xapian-db "/postlist.glass"))
+           (reference
+            (and (file-exists? file)
+                 (and=> (stat file) stat:mtime))))
+      (lambda (file)
+        (if reference
+            (> (and=> (stat file) stat:mtime) reference)
+            #t))))
   (format (current-error-port) "Indexing ~a~%" channel)
   (call-with-writable-database %log-xapian-db
     (lambda (db)
@@ -84,8 +93,9 @@
                (unless (eof-object? line)
                  (index-message line count)
                  (loop (read-line) (1+ count)))))))
-       (map (cut string-append %log-root "/#" channel "/" <>)
-            (channel-files channel)))))
+       (filter new?
+               (map (cut string-append %log-root "/#" channel "/" <>)
+                    (channel-files channel))))))
   (format (current-error-port) "Indexing ~a complete!~%" channel))
 
 (define* (parse-query* querystring #:key stemmer stemming-strategy
