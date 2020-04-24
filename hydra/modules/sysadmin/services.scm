@@ -89,8 +89,8 @@
                           (string-suffix? ".squashfs" file)
                           (string-suffix? "docker-pack.tar.gz" file)
                           (string-suffix? "docker-image.tar.gz" file)
-                          (string-suffix? "-installed-os" file)
-                          (string-suffix? "-installed-os-encrypted" file)
+                          (string-suffix? "-os" file)
+                          (string-suffix? "-os-encrypted" file)
                           (string-suffix? "-installation" file))
                       (old? stat))
                  (catch 'system-error
