@@ -190,7 +190,7 @@ freenode." channel))
              (or (channel-files channel)
                  '()))))))
 
-(define %controller
+(define (%controller request)
   (match-lambda
     (('GET)
      (render-html (index "guix")))
@@ -205,7 +205,7 @@ freenode." channel))
   (split-and-decode-uri-path (uri-path (request-uri request))))
 
 (define (handler request . _)
-  (apply values (%controller
+  (apply values ((%controller request)
                  (cons (request-method request)
                        (request-path-components request)))))
 
