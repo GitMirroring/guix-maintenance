@@ -30,8 +30,7 @@
 		  (full-name "Tobias Geerinckx-Rice")
 		  (ssh-public-key (local-file "keys/ssh/nckx.pub")))))
 
-;;; XXX: relative includes don't seem to work with Guile 3.0
-(include "/root/maintenance/hydra/nginx/berlin.scm")
+(include "nginx/berlin.scm")
 
 
 ;;;
