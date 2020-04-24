@@ -124,15 +124,17 @@
                                   #:stemmer (make-stem "en")
                                   #:boolean-prefixes
                                   '(("channel" . "B")
-                                    ("nick"    . "A")))))
-        (mset-fold (lambda (item acc)
-                     (cons (call-with-input-string
-                               (document-data (mset-item-document item))
-                             read)
-                           acc))
-                   '()
-                   (enquire-mset (enquire db query)
-                                 #:maximum-items pagesize))))))
+                                    ("nick"    . "A"))))
+             (enq (enquire db query)))
+        (Enquire-set-sort-by-value enq 0 #f)
+        (reverse (mset-fold (lambda (item acc)
+                              (cons (call-with-input-string
+                                        (document-data (mset-item-document item))
+                                      read)
+                                    acc))
+                            '()
+                            (enquire-mset enq
+                                          #:maximum-items pagesize)))))))
 
 
 (define (render-html sxml)
@@ -323,10 +325,7 @@ freenode." channel))
                                                            (assoc-ref result 'id))))
                                   ,(assoc-ref result 'stamp)))
                               (td ,(assoc-ref result 'text))))
-                       (sort results
-                             (lambda (a b)
-                               (string< (assoc-ref a 'stamp)
-                                        (assoc-ref b 'stamp)))))))))
+                       results)))))
            '()))))
 
 (define-syntax-rule (-> target functions ...)
