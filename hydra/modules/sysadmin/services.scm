@@ -59,13 +59,15 @@
    "cleanup-cuirass-roots"
    (with-extensions (list guile-gcrypt)
      (with-imported-modules `(,@(source-module-closure
-                                 '((guix store))
+                                 '((guix store)
+                                   (guix derivations))
                                  #:select? not-config?)
                               ((guix config) => ,(make-config.scm)))
        #~(begin
            (use-modules (ice-9 ftw)
                         (srfi srfi-1)
-                        (guix store))
+                        (guix store)
+                        (guix derivations))
 
            (define %roots-directory
              "/var/guix/profiles/per-user/cuirass/cuirass")
