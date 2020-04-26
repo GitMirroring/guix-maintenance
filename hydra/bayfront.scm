@@ -3,7 +3,8 @@
 (use-modules (gnu) (guix) (guix packages) (guix git)
              (sysadmin people) (sysadmin services)
              (sysadmin dns) (sysadmin web))
-(use-service-modules admin base certbot cuirass dns networking shepherd web)
+(use-service-modules admin base certbot cuirass dns networking shepherd web
+                     monitoring)
 (use-package-modules admin certs ci linux ssh tls vim package-management web wget)
 
 (define %sysadmins
@@ -172,6 +173,8 @@ Happy hacking!\n"))
                                          (80 "127.0.0.1:80")
                                          (443 "127.0.0.1:443")))
                    (service tor-service-type)
+
+                   (service prometheus-node-exporter-service-type)
 
                    (service ntp-service-type)
 
