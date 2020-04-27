@@ -262,7 +262,7 @@ representation highlighting certain parts."
                                           (_ (cons chunk acc)))))) '()
                                           rest))))))))
 
-(define (render-log root path)
+(define (render-log channel root path)
   ;; PATH is a list of path components
   (let ((file-name (string-join (cons* root path) "/")))
     (if (and (not (any (cut string-contains <> "..") path))
@@ -279,7 +279,8 @@ representation highlighting certain parts."
              (body
               (h1 "IRC channel logs")
               (h2 ,path)
-              (p (a (@ (href "/")) "back to list of logs"))
+              (p (a (@ (href ,(string-append "/" channel)))
+                    "back to list of logs"))
               (div (@ (id "logs"))
                    ,@(map handle-line split-lines))))))
         (not-found (build-uri 'http
@@ -355,9 +356,9 @@ freenode." channel))
     (('GET (? (cut member <> (assoc-ref %config 'channels)) channel))
      (render-html (index channel)))
     (('GET (? (cut member <> (assoc-ref %config 'channels)) channel) path ...)
-     (render-log (string-append %log-root "/#" channel "/") path))
+     (render-log channel (string-append %log-root "/#" channel "/") path))
     (('GET path ...)
-     (render-log (string-append %log-root "/#guix/") path))))
+     (render-log "guix" (string-append %log-root "/#guix/") path))))
 
 (define (request-path-components request)
   (split-and-decode-uri-path (uri-path (request-uri request))))
