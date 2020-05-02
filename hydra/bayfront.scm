@@ -4,7 +4,7 @@
              (sysadmin people) (sysadmin services)
              (sysadmin dns) (sysadmin web))
 (use-service-modules admin base certbot cuirass dns networking shepherd web
-                     monitoring)
+                     monitoring ssh)
 (use-package-modules admin certs ci linux ssh tls vim package-management web wget)
 
 (define %sysadmins
@@ -239,6 +239,10 @@ Happy hacking!\n"))
                                           #:nginx-config-file
                                           (file-append %nginx-config
                                                        "/bayfront.conf"))
+                     (openssh-service-type
+                      config => (openssh-configuration
+                                 (inherit config)
+                                 (password-authentication? #f)))
                      (cuirass-service-type
                       config => (cuirass-configuration
                                  (inherit config)
