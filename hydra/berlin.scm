@@ -29,6 +29,9 @@
         (sysadmin (name "nckx")
                   (full-name "Tobias Geerinckx-Rice")
                   (ssh-public-key (local-file "keys/ssh/nckx.pub")))
+        (sysadmin (name "mathieu")
+                  (full-name "Mathieu Othacehe")
+                  (ssh-public-key (local-file "keys/ssh/mathieu.pub")))))
 
 (include "nginx/berlin.scm")
 
