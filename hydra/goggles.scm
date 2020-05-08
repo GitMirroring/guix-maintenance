@@ -233,6 +233,24 @@ ul {
 }
 ")
 
+(define looking-glass
+  ;; This SVG is part of Bootstrap and is available
+  ;; under the Expat license.
+  '(svg
+    (@ (class "bi bi-search")
+       (width "1em")
+       (height "1em")
+       (viewBox "0 0 16 16")
+       (fill "currentColor")
+       (xmlns "http://www.w3.org/2000/svg"))
+    (title "Search")
+    (path (@ (fill-rule "evenodd")
+             (d "M10.442 10.442a1 1 0 011.415 0l3.85 3.85a1 1 0 01-1.414 1.415l-3.85-3.85a1 1 0 010-1.415z")
+             (clip-rule "evenodd")) "")
+    (path (@ (fill-rule "evenodd")
+             (d "M6.5 12a5.5 5.5 0 100-11 5.5 5.5 0 000 11zM13 6.5a6.5 6.5 0 11-13 0 6.5 6.5 0 0113 0z")
+             (clip-rule "evenodd")) "")))
+
 (define colors
   (circular-list "#389600" "#8dd3c7" "#2e2a4a" "#6b8072"
                  "#80b1d3" "#6d2462" "#234e69" "#6c3d55"
@@ -352,7 +370,7 @@ freenode." channel))
       (@ (action ,(string-append channel "/search")))
       (input (@ (name "query")
                 (placeholder "nick:rekado frobnicate")) "")
-      (button (@ (type "submit")) "Search!"))
+      (button (@ (type "submit")) ,looking-glass))
      (div
       (@ (class "years"))
       ,@(map (lambda (files)
@@ -380,7 +398,7 @@ freenode." channel))
       (@ (action "search"))
       (input (@ (name "query")
                 (placeholder "nick:rekado frobnicate")) "")
-      (button (@ (type "submit")) "Search!"))
+      (button (@ (type "submit")) ,looking-glass))
      ,@(if (and query (not (string-null? query)))
            (let* ((results (search (format #f "channel:~a ~a" channel query))))
              `((p "These are the channel logs matching your query " (code ,query))
