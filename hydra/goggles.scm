@@ -399,7 +399,7 @@ freenode." channel))
      (form
       (@ (action ,(string-append channel "/search")))
       (input (@ (name "query")
-                (placeholder "nick:rekado frobnicate")) "")
+                (placeholder "nick:rekado frobnicate")))
       (button (@ (type "submit")) ,looking-glass))
      (div
       (@ (class "years"))
@@ -427,7 +427,7 @@ freenode." channel))
      (form
       (@ (action "search"))
       (input (@ (name "query")
-                (placeholder "nick:rekado frobnicate")) "")
+                (placeholder "nick:rekado frobnicate")))
       (button (@ (type "submit")) ,looking-glass))
      ,@(if (and query (not (string-null? query)))
            (let* ((results (search (format #f "channel:~a ~a" channel query))))
