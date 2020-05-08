@@ -348,6 +348,11 @@ representation highlighting certain parts."
      (h1 ,(string-append channel " IRC channel logs"))
      (p ,(format #f "These are the channel logs for the #~a IRC channel on
 freenode." channel))
+     (form
+      (@ (action ,(string-append channel "/search")))
+      (input (@ (name "query")
+                (placeholder "nick:rekado frobnicate")) "")
+      (button (@ (type "submit")) "Search!"))
      (div
       (@ (class "years"))
       ,@(map (lambda (files)
