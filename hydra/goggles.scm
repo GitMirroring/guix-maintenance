@@ -140,6 +140,7 @@
 (define (render-html sxml)
   (list '((content-type . (text/html)))
         (lambda (port)
+          (display "<!DOCTYPE html>" port)
           (sxml->xml sxml port))))
 
 (define css
