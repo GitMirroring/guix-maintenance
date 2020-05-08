@@ -40,8 +40,7 @@
                   (ssh-public-key (local-file "keys/ssh/ludo.pub")))
         (sysadmin (name "rekado")
                   (full-name "Ricardo Wurmus")
-                  (ssh-public-key (local-file "keys/ssh/rekado.pub"))
-                  (restricted? #t))))
+                  (ssh-public-key (local-file "keys/ssh/rekado.pub")))))
 
 (define %nginx-config
   ;; Our nginx configuration directory.  It expects 'guix publish' to be
