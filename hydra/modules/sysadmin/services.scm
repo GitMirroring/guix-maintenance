@@ -85,6 +85,7 @@
              (if (and (or (string-suffix? "-test" file)
                           (string-suffix? "-run-vm.sh" file)
                           (string-suffix? "-disk-image" file)
+                          (string-suffix? "-iso9660-image" file)
                           (string-suffix? "-qemu-image" file)
                           (string-suffix? ".squashfs" file)
                           (string-suffix? "docker-pack.tar.gz" file)
