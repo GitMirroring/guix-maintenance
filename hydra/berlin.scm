@@ -301,6 +301,7 @@ Happy hacking!\n"))
              (service redis-service-type)
 
              (frontend-services %sysadmins
+                                #:gc-threshold (* 3 TiB)
                                 #:systems '("x86_64-linux" "i686-linux"
                                             "aarch64-linux")
                                 #:motd %motd

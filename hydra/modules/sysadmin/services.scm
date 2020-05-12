@@ -41,7 +41,8 @@
   #:use-module (srfi srfi-1)
   #:use-module (ice-9 match)
   #:export (firewall-service
-            frontend-services))
+            frontend-services
+            KiB MiB GiB TiB))
 
 (define not-config?
   ;; Select (guix …) and (gnu …) modules, except (guix config).
@@ -157,17 +158,20 @@
                                       store (root-target root)))
                                    deleted))))))))
 
-(define %gc-jobs
-  ;; The garbage collection mcron jobs.
+(define (gc-jobs threshold)
+  "Return the garbage collection mcron jobs."
   (list #~(job '(next-hour '(3))
                #$cleanup-cuirass-roots)
 
         #~(job '(next-hour '(4))
-               (string-append #$guix "/bin/guix gc -F800G"))
+               (string-append #$guix "/bin/guix gc -F"
+                              #$(number->string threshold)))
 
         ;; Half a day later, make sure half of our quota is available.
         #~(job '(next-hour '(16))
-               (string-append #$guix "/bin/guix gc -F400G"))))
+               (string-append #$guix "/bin/guix gc -F"
+                              #$(number->string
+                                 (quotient threshold 2))))))
 
 (define* (guix-daemon-config #:key (max-jobs 5) (cores 4)
                              (build-accounts-to-max-jobs-ratio 4))
@@ -341,7 +345,13 @@
                     ,@(package-arguments guile-fibers)))))
       ,@(alist-delete "guile-fibers" (package-inputs cuirass))))))
 
+(define KiB (expt 2 10))
+(define MiB (* KiB KiB))
+(define GiB (* MiB KiB))
+(define TiB (* GiB KiB))
+
 (define* (frontend-services sysadmins #:key
+                            (gc-threshold (* 800 GiB))
                             nginx-config-file
                             (max-jobs 5)
                             (cores 4)
@@ -353,7 +363,8 @@
   "Return the list of services for the build farm frontend."
   (cons* (service mcron-service-type
                   (mcron-configuration
-                   (jobs (cons %certbot-job %gc-jobs))))
+                   (jobs (cons %certbot-job
+                               (gc-jobs gc-threshold)))))
 
          firewall-service
 
