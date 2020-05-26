@@ -89,8 +89,13 @@ Happy hacking!\n"))
                         (format #t "copying '~a' to /store...~%" file)
                         (copy-recursively file target
                                           #:log (%make-void-port "w")))))
-                  (list (readlink "/run/current-system/kernel")
-                        (dirname (readlink "/run/current-system/initrd")))))))
+
+                  ;; /run/current-system/kernel is a profile.  The trick
+                  ;; below allows us to get at its actual directory name,
+                  ;; which is what 'grub.cfg' refers to.
+                  (list (dirname
+                         (canonicalize-path "/run/current-system/kernel/bzImage"))
+                        (dirname (canonicalize-path "/run/current-system/initrd")))))))
 
 
 (operating-system
