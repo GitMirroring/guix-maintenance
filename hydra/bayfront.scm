@@ -243,7 +243,8 @@ Happy hacking!\n"))
                                           #:max-jobs 4
                                           #:cores 6
                                           #:build-accounts-to-max-jobs-ratio 16
-                                          #:systems '("x86_64-linux" "armhf-linux")
+                                          #:branches '("master")
+                                          #:systems '("x86_64-linux")
                                           #:nginx-config-file
                                           (file-append %nginx-config
                                                        "/bayfront.conf"))
