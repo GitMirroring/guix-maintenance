@@ -103,7 +103,7 @@ EMULATED-ARCHITECTURES, unless it's empty."
     (host-name (format #f "hydra-guix-~3,'0d" id))
     (timezone "Europe/Berlin")
     (locale "en_US.utf8")
-    (kernel-arguments '("console=tty0" "console=ttyS1,9600n8"))
+    (kernel-arguments '("console=tty0" "console=ttyS0,57600n8"))
     (keyboard-layout
      (keyboard-layout "us" "altgr-intl"))
     (bootloader
@@ -141,8 +141,8 @@ EMULATED-ARCHITECTURES, unless it's empty."
                                . ,(string-append "/run/current-system/profile/lib/guile/3.0/site-ccache:"
                                                  "/run/current-system/profile/share/guile/site/3.0"))))
             (agetty-service (agetty-configuration
-                             (tty "ttyS1")
-                             (baud-rate "9600")))
+                             (tty "ttyS0")
+                             (baud-rate "57600")))
             (service dhcp-client-service-type)
             (service zabbix-agent-service-type
                      (zabbix-agent-configuration
