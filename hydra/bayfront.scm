@@ -42,12 +42,15 @@
                   (full-name "Ricardo Wurmus")
                   (ssh-public-key (local-file "keys/ssh/rekado.pub")))
 
-        ;; Not a sysadmin in any sense, but has access for the length of
-        ;; their Outreachy internship to speed up their work.
+        ;; Not a sysadmin in any sense, but has access for the length of their
+        ;; Outreachy internship to speed up their work.  nckx will help them.
         (sysadmin (name "raghavgururajan")
                   (full-name "Raghav Gururajan")
                   (ssh-public-key (local-file "keys/ssh/raghavgururajan.pub"))
-                  (restricted? #t))))
+                  (restricted? #t))
+        (sysadmin (name "nckx")
+                  (full-name "Tobias Geerinckx-Rice")
+                  (ssh-public-key (local-file "keys/ssh/nckx.pub")))))
 
 (define %nginx-config
   ;; Our nginx configuration directory.  It expects 'guix publish' to be
