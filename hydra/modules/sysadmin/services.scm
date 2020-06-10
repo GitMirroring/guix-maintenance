@@ -218,7 +218,12 @@
                  (#:proc-file . "build-aux/cuirass/gnu-system.scm")
                  (#:proc . cuirass-jobs)
                  (#:proc-args (subset . "all") (systems #$@systems))
-                 (#:inputs . (#$(guix-input "guix" "master"))))
+                 (#:inputs . (#$(guix-input "guix" "master")))
+                 ;; Save the build output of the ISO9660-IMAGE job.
+                 (#:build-outputs . (((#:job . "iso9660-image*")
+                                      (#:type . "iso")
+                                      (#:output . "out")
+                                      (#:path . "")))))
                `((#:name . "guix-modular-master")
                  ;; Keep the load path empty: it uses the available Guix modules
                  ;; to build a trampoline.
@@ -228,7 +233,8 @@
                  (#:proc-file . "build-aux/cuirass/guix-modular.scm")
                  (#:proc . cuirass-jobs)
                  (#:proc-args (systems #$@systems))
-                 (#:inputs . (#$(guix-input "guix-modular" "master")))))
+                 (#:inputs . (#$(guix-input "guix-modular" "master")))
+                 (#:build-outputs . ())))
             #~())
      #$@(if (member "staging" branches)
             #~(`((#:name . "staging-staging")
@@ -238,7 +244,8 @@
                  (#:proc-file . "build-aux/cuirass/gnu-system.scm")
                  (#:proc . cuirass-jobs)
                  (#:proc-args (systems #$@systems))
-                 (#:inputs . (#$(guix-input "staging" "staging")))))
+                 (#:inputs . (#$(guix-input "staging" "staging")))
+                 (#:build-outputs . ())))
             #~())
      #$@(if (member "core-updates" branches)
             #~(`((#:name . "core-updates-core-updates")
@@ -248,7 +255,8 @@
                  (#:proc-file . "build-aux/cuirass/gnu-system.scm")
                  (#:proc . cuirass-jobs)
                  (#:proc-args (subset . core) (systems #$@systems))
-                 (#:inputs . (#$(guix-input "core-updates" "core-updates")))))
+                 (#:inputs . (#$(guix-input "core-updates" "core-updates")))
+                 (#:build-outputs . ())))
             #~())))
 
 
