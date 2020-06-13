@@ -41,6 +41,9 @@
         (sysadmin (name "rekado")
                   (full-name "Ricardo Wurmus")
                   (ssh-public-key (local-file "keys/ssh/rekado.pub")))
+        (sysadmin (name "mathieu")
+                  (full-name "Mathieu Othacehe")
+                  (ssh-public-key (local-file "keys/ssh/mathieu.pub")))
 
         ;; Not a sysadmin in any sense, but has access for the length of their
         ;; Outreachy internship to speed up their work.  nckx will help them.
