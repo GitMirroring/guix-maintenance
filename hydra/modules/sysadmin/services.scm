@@ -221,7 +221,7 @@
                  (#:inputs . (#$(guix-input "guix" "master")))
                  ;; Save the build output of the ISO9660-IMAGE job.
                  (#:build-outputs . (((#:job . "iso9660-image*")
-                                      (#:type . "iso")
+                                      (#:type . "ISO-9660")
                                       (#:output . "out")
                                       (#:path . "")))))
                `((#:name . "guix-modular-master")
