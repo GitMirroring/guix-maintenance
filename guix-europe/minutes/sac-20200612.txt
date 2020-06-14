@@ -1,0 +1,11 @@
+Minutes of the Solidary Administrative Council meeting of 2020-06-12
+
+
+Present: Ludovic Courtès, Andreas Enge, Ricardo Wurmus, Manolis Ragkousis
+
+
+1) Domain name
+
+It is decided unanimously to renew the domain guix.info for a price
+of 89.75€ for another five years.
+
