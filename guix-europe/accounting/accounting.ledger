@@ -54,7 +54,7 @@
 
 2017-04-01 * Domain guixsd.org
    Assets:Bank                     €-15.59
-   Expenses:Services
+   Expenses:Domains
 
 2017-04-07 * Membership fee
    Assets:Bank                     €10
@@ -150,7 +150,7 @@
 
 2018-01-22 * Domain registration guixsd.org
    Assets:Bank                     €-14.64
-   Expenses:Domain
+   Expenses:Domains
 
 2018-01-22 * Membership fee
    Assets:Bank                     €10
@@ -252,7 +252,7 @@
    Income:Hosting
 2018-12-27 * Banking fees for shared cost wire transfer
    Assets:Bank                     €-15
-   Expenses:Services
+   Expenses:Banking
 
 2018-12-31 * Hosting Aquilenet December 2018
    Assets:Bank                     €-75
@@ -268,7 +268,7 @@
 
 2019-01-27 * Domain guixsd.org
    Assets:Bank                     €-18.79
-   Expenses:Services
+   Expenses:Domains
 
 2019-01-30 * Hosting Aquilenet January 2019
    Assets:Bank                     €-75
@@ -376,7 +376,7 @@
 
 2019-11-25 * Domain guix.info
    Assets:Bank                     €-33.32
-   Expenses:Services
+   Expenses:Domains
 
 2019-11-29 * Reimbursement by FSF for hosting fees from December 2018 to October 2019
    Assets:Bank                     €825
@@ -390,7 +390,7 @@
 
 2019-12-02 * Three Overdrive build servers
    Assets:Bank                     €-1736.92
-   Income:Expenses
+   Expenses:Purchases
 
 2019-12-02 * Hosting Aquilenet November 2019
    Assets:Bank                     €-75
@@ -437,7 +437,7 @@
 
 2020-04-20 * Domain guixsd.org
    Assets:Bank                     €-18.79
-   Expenses:Services
+   Expenses:Domains
 
 2020-04-20 * Membership fee
    Assets:Bank                     €40
@@ -465,7 +465,7 @@
 
 2020-06-15 Domain guix.info
    Assets:Bank                     €-89.75
-   Expenses:Services
+   Expenses:Domains
 
 2020-06-30 Hosting Aquilenet June 2020
    Assets:Bank                     €-75
