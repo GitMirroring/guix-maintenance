@@ -1,6 +1,6 @@
 ;;; GNU Guix system administration tools.
 ;;;
-;;; Copyright © 2019 Ludovic Courtès <ludo@gnu.org>
+;;; Copyright © 2019, 2020 Ludovic Courtès <ludo@gnu.org>
 ;;; Copyright © 2020 Ricardo Wurmus <rekado@elephly.net>
 ;;;
 ;;; This program is free software: you can redistribute it and/or modify
@@ -87,7 +87,7 @@ that's built with Haunt or similar."
                      (string-append (%repository-cache-directory)
                                     "/" directory))))
 
-          (define-values (checkout commit)
+          (define-values (checkout commit relation)
             (apply update-cached-checkout #$url #:ref '#$ref
                    (if cache
                        `(#:cache-directory ,cache)
