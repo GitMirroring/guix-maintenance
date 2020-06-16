@@ -180,12 +180,12 @@ Happy hacking!\n"))
 
              ;; Connection to the DMZ for public access
              ;; This is a 10G port.
-             (static-networking-service "enp129s0f0"
+             (static-networking-service "eno2d1"
                                         "141.80.181.40"
                                         #:netmask "255.255.255.0"
                                         #:gateway "141.80.181.1")
              ;; Connection to build nodes
-             (static-networking-service "enp129s0f1"
+             (static-networking-service "eno1"
                                         "141.80.167.131"
                                         #:netmask "255.255.255.192")
 
