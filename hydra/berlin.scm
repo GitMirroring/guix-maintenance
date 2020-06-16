@@ -99,7 +99,7 @@ Happy hacking!\n"))
 
 
 (operating-system
-  (host-name "berlin.guixsd.org")
+  (host-name "berlin.guix.gnu.org")
   (timezone "Europe/Berlin")
   (locale "en_US.utf8")
 
