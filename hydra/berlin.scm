@@ -2,12 +2,15 @@
 ;; hosted at the MDC.
 
 (use-modules (gnu) (guix) (sysadmin services) (sysadmin people) (sysadmin dns)
-             (sysadmin web))
+             (sysadmin web)
+             (guix git-download)
+             (srfi srfi-1))
 (use-service-modules base databases dns monitoring networking admin shepherd)
 (use-package-modules admin certs emacs linux mail monitoring
                      ssh tls tor vim package-management
                      version-control
-                     web wget ci rsync)
+                     web wget ci rsync
+                     guile-xyz)
 
 (define %sysadmins
   ;; The sysadmins.
@@ -96,6 +99,29 @@ Happy hacking!\n"))
                   (list (dirname
                          (canonicalize-path "/run/current-system/kernel/bzImage"))
                         (dirname (canonicalize-path "/run/current-system/initrd")))))))
+
+
+(define-public mumi-devel
+  (let ((commit "f06b3d7de137b3b1bf95e02de747bdd663bb61bd")
+        (revision "6"))
+    (package (inherit mumi)
+             (name "mumi")
+             (version (git-version "0.0.1" revision commit))
+             (source (origin
+                       (method git-fetch)
+                       (uri (git-reference
+                             (url "https://git.elephly.net/software/mumi.git")
+                             (commit commit)))
+                       (file-name (git-file-name name version))
+                       (sha256
+                        (base32
+                         "0yn1ry2zl9s7cbaz1znnxhx4i3ja6bxw1qmmfbzajsj2zic7cxs8"))))
+             (inputs
+              `(("guile-fibers" ,(package (inherit guile-fibers)
+                                          (arguments (substitute-keyword-arguments
+                                                         (package-arguments guile-fibers)
+                                                       ((#:tests? _ #f) #f)))))
+                ,@(alist-delete "guile-fibers" (package-inputs mumi)))))))
 
 
 (operating-system
@@ -305,6 +331,7 @@ Happy hacking!\n"))
              (service gwl-web-service-type)
              (service mumi-service-type
                       (mumi-configuration
+                       (mumi mumi-devel)
                        (sender "issues.guix.gnu.org@elephly.net")
                        (smtp "sendmail:///var/mumi/mumi-mailer")))
              ;; For the Mumi mailer queue
