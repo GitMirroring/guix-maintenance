@@ -210,6 +210,8 @@ Happy hacking!\n"))
                                          (address (list bayfront-ip4)))))))
 
              ;; Monitoring
+			 (service prometheus-node-exporter-service-type)
+
              (service zabbix-agent-service-type)
              (service zabbix-server-service-type
                       (zabbix-server-configuration
