@@ -133,8 +133,9 @@
         (machine
          (operating-system
 		   (berlin-new-build-machine-os id
-										#:emulated-architectures
-										'("arm" "aarch64")))
+                                                #:emulated-architectures
+                                                `("arm" "aarch64")
+                                                #:childhurd? (childhurd-ip? ip)))
          (environment managed-host-environment-type)
          (configuration (machine-ssh-configuration
                          (system "x86_64-linux")

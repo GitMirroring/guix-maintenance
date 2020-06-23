@@ -184,6 +184,12 @@
    (speed .9)
    (parallel-builds 1)))
 
+(define (x86_64->childhurd machine)
+  (build-machine
+   (inherit machine)
+   (system "i586-gnu")
+   (parallel-builds 1)))
+
 (define overdrive
   ;; The SoftIron OverDrive 1000 donated by ARM:
   ;; <https://softiron.com/development-tools/overdrive-1000/>.
@@ -295,9 +301,11 @@
 				     (string=? ((@@ (guix scripts offload) build-machine-name) machine) name))
 				   x86_64))
 			    (_ #f))
-			   hosts)))
+			   hosts))
+       (fast/hurd (filter (compose childhurd-ip? build-machine-name) fast)))
   (append overdrive (map aarch64->armhf overdrive)
 	  armv7
 	  x86_64 (map x86_64->i686 x86_64)
 	  (map x86_64->qemu-aarch64 fast)
-	  (map x86_64->qemu-armhf fast)))
+	  (map x86_64->qemu-armhf fast)
+          (map x86_64->childhurd fast/hurd)))
