@@ -223,6 +223,10 @@
                  (#:build-outputs . (((#:job . "iso9660-image*")
                                       (#:type . "ISO-9660")
                                       (#:output . "out")
+                                      (#:path . ""))
+                                     ((#:job . "hurd-barebones-disk-image*")
+                                      (#:type . "image")
+                                      (#:output . "out")
                                       (#:path . "")))))
                `((#:name . "guix-modular-master")
                  ;; Keep the load path empty: it uses the available Guix modules
