@@ -28,8 +28,10 @@
   #:use-module (gnu services shepherd)
   #:use-module (gnu services ssh)
   #:use-module (gnu services web)
+  #:use-module (gnu system shadow)
   #:use-module (guix packages)
   #:use-module (gnu packages)
+  #:use-module (gnu packages admin)
   #:use-module (gnu packages ci)
   #:use-module (gnu packages gnupg)
   #:use-module (gnu packages guile-xyz)
@@ -42,7 +44,8 @@
   #:use-module (ice-9 match)
   #:export (firewall-service
             frontend-services
-            KiB MiB GiB TiB))
+            KiB MiB GiB TiB
+            goggles-service-type))
 
 (define not-config?
   ;; Select (guix …) and (gnu …) modules, except (guix config).
@@ -426,3 +429,64 @@
                     config => (login-configuration
                                (inherit config)
                                (motd motd)))))))
+
+
+;;;
+;;; Goggles, for IRC logs at http://logs.guix.gnu.org.
+;;;
+
+(define goggles
+  ;; The 'goggles' executable.
+  (program-file "goggles"
+                (with-extensions (list guile-xapian)
+                  #~(begin
+                      (setvbuf (current-output-port) 'line)
+                      (setvbuf (current-error-port) 'line)
+                      (format (current-error-port) "Starting Goggles...~%")
+
+                      (load-compiled
+                       #$(computed-file
+                          "goggles.go"
+                          #~(begin
+                              (use-modules (system base compile))
+
+                              (compile-file
+                               #$(local-file "../../goggles.scm")
+                               #:output-file #$output))))
+                      (main (command-line))))))
+
+(define (goggles-shepherd-services goggles)
+  (with-imported-modules (source-module-closure '((gnu build shepherd)))
+    (list (shepherd-service
+           (provision '(goggles))
+           (requirement '(user-processes loopback))
+           (documentation "Run Goggles, the web interface for IRC logs.")
+           (modules '((gnu build shepherd)))
+           (start #~(make-forkexec-constructor/container
+                     (list #$goggles)
+                     #:user "goggles" #:group "goggles"
+                     #:log-file "/var/log/goggles.log"))
+           (stop #~(make-kill-destructor))))))
+
+(define %goggles-accounts
+  (list (user-account
+         (name "goggles")
+         (group "goggles")
+         (home-directory "/var/empty")
+         (create-home-directory? #f)
+         (shell (file-append shadow "/sbin/nologin"))
+         (comment "The Goggles web interface")
+         (system? #t))
+        (user-group
+         (name "goggles")
+         (system? #t))))
+
+(define goggles-service-type
+  (service-type
+   (name 'goggles)
+   (extensions (list (service-extension account-service-type
+                                        (const %goggles-accounts))
+                     (service-extension shepherd-root-service-type
+                                        goggles-shepherd-services)))
+   (default-value goggles)
+   (description "Run Goggles, the IRC log web interface.")))
