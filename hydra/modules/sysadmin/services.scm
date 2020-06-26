@@ -455,17 +455,37 @@
                                #:output-file #$output))))
                       (main (command-line))))))
 
+(define %goggles-cache-directory
+  ;; Directory where Goggles stores its Xapian index.
+  "/var/cache/logs.xapian")
+
+(define %goggles-activation
+  (with-imported-modules '((guix build utils))
+    #~(begin
+        (use-modules (guix build utils))
+        (let ((user (getpwnam "goggles")))
+          (mkdir-p #$%goggles-cache-directory)
+          (chown #$%goggles-cache-directory
+                 (passwd:uid user) (passwd:gid user))))))
+
 (define (goggles-shepherd-services goggles)
-  (with-imported-modules (source-module-closure '((gnu build shepherd)))
+  (with-imported-modules (source-module-closure
+                          '((gnu build shepherd)
+                            (gnu system file-systems)))
     (list (shepherd-service
            (provision '(goggles))
            (requirement '(user-processes loopback))
            (documentation "Run Goggles, the web interface for IRC logs.")
-           (modules '((gnu build shepherd)))
+           (modules '((gnu build shepherd)
+                      (gnu system file-systems)))
            (start #~(make-forkexec-constructor/container
                      (list #$goggles)
                      #:user "goggles" #:group "goggles"
-                     #:log-file "/var/log/goggles.log"))
+                     #:log-file "/var/log/goggles.log"
+                     #:mappings (list (file-system-mapping
+                                       (source #$%goggles-cache-directory)
+                                       (target source)
+                                       (writable? #t)))))
            (stop #~(make-kill-destructor))))))
 
 (define %goggles-accounts
@@ -486,6 +506,8 @@
    (name 'goggles)
    (extensions (list (service-extension account-service-type
                                         (const %goggles-accounts))
+                     (service-extension activation-service-type
+                                        (const %goggles-activation))
                      (service-extension shepherd-root-service-type
                                         goggles-shepherd-services)))
    (default-value goggles)
