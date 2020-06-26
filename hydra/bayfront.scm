@@ -248,6 +248,7 @@ Happy hacking!\n"))
                                            ("/blog"   "BLOG"))))))))
 
                    (service certbot-service-type %certbot-configuration)
+                   (service goggles-service-type)
 
                    (modify-services
                        (frontend-services %sysadmins
