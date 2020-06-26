@@ -488,6 +488,11 @@
                                        (writable? #t)))))
            (stop #~(make-kill-destructor))))))
 
+(define (goggles-mcron-jobs goggles)
+  "Return mcron jobs to update the Xapian indexes by invoking GOGGLES."
+  (list #~(job '(next-minute '(0))
+               (string-append #$goggles " index"))))
+
 (define %goggles-accounts
   (list (user-account
          (name "goggles")
@@ -508,6 +513,8 @@
                                         (const %goggles-accounts))
                      (service-extension activation-service-type
                                         (const %goggles-activation))
+                     (service-extension mcron-service-type
+                                        goggles-mcron-jobs)
                      (service-extension shepherd-root-service-type
                                         goggles-shepherd-services)))
    (default-value goggles)
