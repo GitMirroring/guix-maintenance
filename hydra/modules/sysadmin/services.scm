@@ -32,6 +32,7 @@
   #:use-module (guix packages)
   #:use-module (gnu packages)
   #:use-module (gnu packages admin)
+  #:use-module (gnu packages base)
   #:use-module (gnu packages ci)
   #:use-module (gnu packages gnupg)
   #:use-module (gnu packages guile-xyz)
@@ -498,7 +499,14 @@
                                       (file-system-mapping
                                        (source #$%goggles-irc-log-directory)
                                        (target source)
-                                       (writable? #f)))))
+                                       (writable? #f)))
+
+                     ;; Run in a UTF-8 locale for proper rendering of the
+                     ;; logs.
+                     #:environment-variables
+                     (list (string-append "GUIX_LOCPATH=" #$glibc-utf8-locales
+                                          "/lib/locale")
+                           "LC_ALL=en_US.utf8")))
            (stop #~(make-kill-destructor))))))
 
 (define (goggles-mcron-jobs goggles)
