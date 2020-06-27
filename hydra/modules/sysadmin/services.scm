@@ -459,6 +459,10 @@
   ;; Directory where Goggles stores its Xapian index.
   "/var/cache/logs.xapian")
 
+(define %goggles-irc-log-directory
+  ;; Directory where IRC logs are stored (by a separate znc process).
+  "/var/www/.well-known/all-logs")
+
 (define %goggles-activation
   (with-imported-modules '((guix build utils))
     #~(begin
@@ -466,7 +470,12 @@
         (let ((user (getpwnam "goggles")))
           (mkdir-p #$%goggles-cache-directory)
           (chown #$%goggles-cache-directory
-                 (passwd:uid user) (passwd:gid user))))))
+                 (passwd:uid user) (passwd:gid user))
+
+          ;; FIXME: This is world-writable!  TODO: Write a service to start
+          ;; znc and run it as user "goggles".
+          (mkdir-p #$%goggles-irc-log-directory)
+          (chmod #$%goggles-irc-log-directory #o777)))))
 
 (define (goggles-shepherd-services goggles)
   (with-imported-modules (source-module-closure
@@ -485,7 +494,11 @@
                      #:mappings (list (file-system-mapping
                                        (source #$%goggles-cache-directory)
                                        (target source)
-                                       (writable? #t)))))
+                                       (writable? #t))
+                                      (file-system-mapping
+                                       (source #$%goggles-irc-log-directory)
+                                       (target source)
+                                       (writable? #f)))))
            (stop #~(make-kill-destructor))))))
 
 (define (goggles-mcron-jobs goggles)
