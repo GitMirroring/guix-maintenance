@@ -21,7 +21,7 @@
 (define %log-xapian-db "/var/cache/logs.xapian/")
 
 (define %config
-  '((host . "0.0.0.0")
+  '((host . "127.0.0.1")
     (port . 3333)
     (channels . ("guix" "guile" "bootstrappable"))))
 
@@ -491,8 +491,9 @@ freenode." channel))
                (assoc-ref %config 'channels))
      #t)
     (_
-     (let ((port (assoc-ref %config 'port)))
+     (let ((port (assoc-ref %config 'port))
+           (host (assoc-ref %config 'host)))
        (run-server handler
                    'http
-                   `(#:addr ,INADDR_ANY
+                   `(#:addr ,(inet-pton AF_INET host)
                      #:port ,port))))))
