@@ -491,7 +491,8 @@
 (define (goggles-mcron-jobs goggles)
   "Return mcron jobs to update the Xapian indexes by invoking GOGGLES."
   (list #~(job '(next-minute '(0))
-               (string-append #$goggles " index"))))
+               (string-append #$goggles " index")
+               #:user "goggles")))
 
 (define %goggles-accounts
   (list (user-account
