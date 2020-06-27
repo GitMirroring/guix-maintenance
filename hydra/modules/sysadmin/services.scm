@@ -520,6 +520,10 @@
          (name "goggles")
          (system? #t))))
 
+(define %goggles-log-rotations
+  (list (log-rotation
+         (files (list "/var/log/goggles.log")))))
+
 (define goggles-service-type
   (service-type
    (name 'goggles)
@@ -529,6 +533,8 @@
                                         (const %goggles-activation))
                      (service-extension mcron-service-type
                                         goggles-mcron-jobs)
+                     (service-extension rottlog-service-type
+                                        (const %goggles-log-rotations))
                      (service-extension shepherd-root-service-type
                                         goggles-shepherd-services)))
    (default-value goggles)
