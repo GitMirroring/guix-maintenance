@@ -85,7 +85,10 @@ nodes."
                                       #:key
                                       (authorized-guix-keys '())
                                       (emulated-architectures '())
-                                      childhurd?)
+                                      childhurd?
+                                      (max-jobs 5)
+                                      (max-cores 4)
+                                      (build-accounts-to-max-jobs-ratio 4))
   "Return the <operating-system> declaration for a build machine for
 berlin.guixsd.org with integer ID, with the given
 AUTHORIZED-GUIX-KEYS.  Add a 'qemu-binfmt-service' for
@@ -222,11 +225,19 @@ Match Address 141.80.167.131
                                      (childhurd-net-options this-record))))))
 
               ,@(modify-services %base-services
-                  (guix-service-type config =>
-                                     (guix-configuration
-                                      (inherit config)
-                                      (use-substitutes? #f)
-                                      (authorized-keys
-                                       authorized-guix-keys)))))))))
+                  (guix-service-type
+                   config =>
+                   (guix-configuration
+                    (inherit config)
+                    (use-substitutes? #f)
+                    (authorized-keys
+                     authorized-guix-keys)
+                    (build-accounts
+                     (* build-accounts-to-max-jobs-ratio max-jobs))
+                    (extra-options
+                     (list "--max-jobs"
+                           (number->string max-jobs)
+                           "--cores"
+                           (number->string max-cores)))))))))))
 
 ;;; build-machines.scm end here

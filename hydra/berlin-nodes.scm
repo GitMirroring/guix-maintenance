@@ -132,13 +132,14 @@
        ((id ip host-key memory)
         (machine
          (operating-system
-		   (berlin-new-build-machine-os id
-                                                #:emulated-architectures
-                                                `("arm" "aarch64")
-                                                #:childhurd? (childhurd-ip? ip)))
+           (berlin-new-build-machine-os id
+                                        #:emulated-architectures
+                                        '("arm" "aarch64")
+                                        #:childhurd? (childhurd-ip? ip)
+                                        #:max-jobs 20))
          (environment managed-host-environment-type)
          (configuration (machine-ssh-configuration
                          (system "x86_64-linux")
                          (host-name (format #f "141.80.167.~d" (+ id 57)))
                          (host-key host-key))))))
-	 nodes)
+     nodes)
