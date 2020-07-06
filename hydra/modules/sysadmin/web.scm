@@ -109,7 +109,8 @@ that's built with Haunt or similar."
                   (built-derivations (list drv))
                   (root-installed drv #$root))))))))
 
-  (program-file name build))
+  (program-file name build
+                #:guile guile-3.0-latest))
 
 
 ;;;
