@@ -16,7 +16,7 @@
     (name "milano-guix-1.di.unimi.it")
     (system "x86_64-linux")
     (user "bayfront")
-    (host-key "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIFhLx/6CGpD+vNEw/0IzoEDhjwSuqWQcwCHOqQRxqTnA root@(none)")
+    (host-key "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIPJFpBJSaOK2aDaR48Fm8udhLK9fl5YwNlq43uaLBeRv root@(none)")
     (parallel-builds 3)
     (speed 1.0)))
 
