@@ -725,11 +725,6 @@ PUBLISH-URL."
     (uri "~ \\.pdf$")                             ;*.pdf at the top level
     (body (list "root /srv/guix-pdfs;")))
 
-   ;; Testing the i18n'd web site.
-   (nginx-location-configuration
-    (uri "/.i18n")
-    (body (list "alias /srv/guix.gnu.org-i18n;")))
-
    (git-http-nginx-location-configuration
     (git-http-configuration))
 
