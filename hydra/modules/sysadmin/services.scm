@@ -98,6 +98,7 @@
                           (string-suffix? "docker-image.tar.gz" file)
                           (string-suffix? "guix-binary.tar.xz" file)
                           (string-suffix? "partition.img" file)
+                          (string-suffix? "genimage.cfg" file)
                           (string-suffix? "-os" file)
                           (string-suffix? "-os-encrypted" file)
                           (string-suffix? "-installation" file))
