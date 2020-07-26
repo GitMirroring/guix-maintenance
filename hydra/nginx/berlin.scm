@@ -699,27 +699,16 @@ PUBLISH-URL."
    (nginx-location-configuration
     (uri "/guix-videos")
     (body (list "alias /srv/videos;")))
-   (nginx-location-configuration
-    (uri "/manual/devel")
-    (body (list "alias /srv/guix-manual-devel;")))
-   (nginx-location-configuration
-    (uri "/manual")
-    (body (list "alias /srv/guix-manual;")))
-   (nginx-location-configuration
-    (uri "/cookbook")
-    (body (list "alias /srv/guix-cookbook;")))
 
-   ;; We want a regexp to match *.pdf at the top level, but we also want
-   ;; /manual/*.pdf to go to a difference place; the latter needs to take
-   ;; precedence over the former, hence these location blocks.
+   ;; These rules take precedence over the '.pdf' and '.html' rules below.
    (nginx-location-configuration
-    (uri "~ /manual/devel/(.*\\.pdf)$")
+    (uri "~ /manual/devel/(.*)$")
     (body (list "alias /srv/guix-manual-devel/$1;")))
    (nginx-location-configuration
-    (uri "~ /manual/(.*\\.pdf)$")
+    (uri "~ /manual/(.*)$")
     (body (list "alias /srv/guix-manual/$1;")))
    (nginx-location-configuration
-    (uri "~ /cookbook/(.*\\.pdf)$")
+    (uri "~ /cookbook/(.*)$")
     (body (list "alias /srv/guix-cookbook/$1;")))
    (nginx-location-configuration
     (uri "~ \\.pdf$")                             ;*.pdf at the top level
