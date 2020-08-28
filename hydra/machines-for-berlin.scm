@@ -133,7 +133,7 @@
      (build-machine
       (name name)
       (user "hydra")
-      (system "x86_64-linux")
+      (systems '("x86_64-linux" "i686-linux"))
       (host-key key)
       (compression "no")
       (speed 3)                                   ;don't increase it too much
@@ -143,7 +143,7 @@
      (build-machine
       (name name)
       (user "hydra")
-      (system "x86_64-linux")
+      (systems '("x86_64-linux" "i686-linux"))
       (host-key key)
       (compression "no")
       (speed 3)                                   ;don't increase it too much
@@ -153,41 +153,37 @@
      (build-machine
       (name ip)
       (user "hydra")
-      (system "x86_64-linux")
+      (systems '("x86_64-linux" "i686-linux"))
       (host-key key)
       (compression "no")
       (speed 2)
       (parallel-builds 2)))))
 
-(define (x86_64->i686 machine)
-  (build-machine (inherit machine)
-   (system "i686-linux")))
-
 (define (aarch64->armhf machine)
   (build-machine
    (inherit machine)
-   (system "armhf-linux")
+   (systems '("armhf-linux"))
    (speed .9)
    (parallel-builds 1)))            ;limit to favor the "real" ARMv7 machines
 
 (define (x86_64->qemu-armhf machine)
   (build-machine
    (inherit machine)
-   (system "armhf-linux")
+   (systems '("armhf-linux"))
    (speed .8)                       ;prefer the "native" AArch64 machines
    (parallel-builds 1)))
 
 (define (x86_64->qemu-aarch64 machine)
   (build-machine
    (inherit machine)
-   (system "aarch64-linux")
+   (systems '("aarch64-linux"))
    (speed .9)
    (parallel-builds 1)))
 
 (define (x86_64->childhurd machine)
   (build-machine
    (inherit machine)
-   (system "i586-gnu")
+   (systems '("i586-gnu"))
    (parallel-builds 1)))
 
 (define overdrive
@@ -198,7 +194,7 @@
          (name "overdrive1.guixsd.org")
          (port 52522)
          (user "hydra")
-         (system "aarch64-linux")
+         (systems '("aarch64-linux"))
          (host-key
           "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIPf2f93c90oi9s9qGVGWC3sDgG7kEBvIEwR021NsfG+z root@overdrive")
          (parallel-builds 2))
@@ -208,7 +204,7 @@
          (name "dover.guix.info")
          (port 9023)
          (user "hydra")
-         (system "aarch64-linux")
+         (systems '("aarch64-linux"))
          (host-key
           "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIJLRYD5RXZ3Espe+Kv1SzZl8Qc3NZ356Bq+cGjnKsDHY root@linux")
          (parallel-builds 2))
@@ -222,7 +218,7 @@
 	     (name "localhost")
 	     (port 2230)
 	     (user "hydra")
-	     (system "aarch64-linux")
+	     (systems '("aarch64-linux"))
 	     (host-key
 	      "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIIXfDYhBeVH0GenVp8PplaRF1jtNSOdLeNWf2k8G7K71 root@gnu")
          (parallel-builds 2))
@@ -234,7 +230,7 @@
          ;; (port 5552)
          (name "localhost") (port 2223)
          (user "hydra")
-         (system "aarch64-linux")
+         (systems '("aarch64-linux"))
          (host-key
           "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAICqbQjcGAlYRunem82lXhc0T0xWWQUh53UPXzZzBePVQ nckx@dmitri.tobias.gr")
          (parallel-builds 2))
@@ -245,7 +241,7 @@
          ;; (port 5551)
          (name "localhost") (port 2222)
          (user "hydra")
-         (system "aarch64-linux")
+         (systems '("aarch64-linux"))
          (host-key
           "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIMbnlRcOJwtlNVc3LcEgagqXNEWya666RiwBHImXtjUJ nckx@sergei.tobias.gr")
          (parallel-builds 2))))
@@ -256,20 +252,20 @@
    (build-machine
     (name "guix-x15.sjd.se")
     (user "hydra")
-    (system "armhf-linux")
+    (systems '("armhf-linux"))
     (host-key "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIOfXjwCAFWeGiUoOVXEgtIeXxbtymjOTg7ph1ObMAcJ0 root@beaglebone"))
 
    (build-machine
     (name "guix-x15b.sjd.se")
     (user "hydra")
-    (system "armhf-linux")
+    (systems '("armhf-linux"))
     (host-key "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIJEbCOTTg9Tl0E23Mnc0UA4Ib2W5oDqTukk6mT98tOph root@beaglebone"))
 
    #;(build-machine
     (name "hydra-slave1.netris.org")
     (port 7275)
     (user "hydra")
-    (system "armhf-linux")
+    (systems '("armhf-linux"))
     (host-key "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIPDAe9mXufZXFfFlezafA/G2Nng66ssLLi5xPP+9NhGm root@hydra-slave1")
     (speed 1.0)
     (parallel-builds 2))
@@ -279,7 +275,7 @@
     (name "hydra-slave2.netris.org")
     (port 7276)
     (user "hydra")
-    (system "armhf-linux")
+    (systems '("armhf-linux"))
     (host-key "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIHzlJZzZfPiEcehmLFtQVYVt3j9w4DHPL6YgSC3EHJK+ root@hydra-slave2")
     (speed 1.0)
     (parallel-builds 2))
@@ -289,7 +285,7 @@
     (name "hydra-slave3.netris.org")
     (port 7274)
     (user "hydra")
-    (system "armhf-linux")
+    (systems '("armhf-linux"))
     (host-key "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIBLOVhnS24E+Z1bXLUU4z4gE5+HsFxDxUPA6MbLHmnME root@hydra-slave3")
     (speed 1.0)
     (parallel-builds 2))))
@@ -305,7 +301,7 @@
        (fast/hurd (filter (compose childhurd-ip? build-machine-name) fast)))
   (append overdrive (map aarch64->armhf overdrive)
 	  armv7
-	  x86_64 (map x86_64->i686 x86_64)
+	  x86_64
 	  (map x86_64->qemu-aarch64 fast)
 	  (map x86_64->qemu-armhf fast)
           (map x86_64->childhurd fast/hurd)))
