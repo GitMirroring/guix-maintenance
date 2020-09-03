@@ -325,6 +325,10 @@ Happy hacking!\n"))
              ;; For the Mumi mailer queue
              (service redis-service-type)
 
+             ;; Stop Cuirass when disk space is low.
+             (service disk-space-watchdog-service-type
+                      (list (* 500 GiB) (* 50 GiB)))
+
              (frontend-services %sysadmins
                                 #:gc-threshold (* 3 TiB)
                                 #:systems '("x86_64-linux" "i686-linux"

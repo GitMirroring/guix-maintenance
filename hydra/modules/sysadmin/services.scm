@@ -20,6 +20,7 @@
   #:use-module (guix gexp)
   #:use-module (guix modules)
   #:use-module ((guix self) #:select (make-config.scm))
+  #:use-module ((guix store) #:select (%store-prefix))
   #:use-module (gnu services)
   #:use-module (gnu services admin)
   #:use-module (gnu services base)
@@ -44,6 +45,7 @@
   #:use-module (srfi srfi-1)
   #:use-module (ice-9 match)
   #:export (firewall-service
+            disk-space-watchdog-service-type
             frontend-services
             KiB MiB GiB TiB
             goggles-service-type))
@@ -307,6 +309,42 @@
                          (start #~(lambda ()
                                     #$start-firewall))
                          (respawn? #f)))))
+
+
+;;;
+;;; Disk space watchdog.
+;;;
+
+(define disk-space-check
+  ;; Check disk space on the store and on the root file system; stop the
+  ;; 'cuirass' service if disk space is too low.
+  (match-lambda
+    ((low-store low-root)
+     (program-file "check-disk-space"
+                   (with-imported-modules (source-module-closure
+                                           '((gnu services herd)
+                                             (guix build syscalls)))
+                     #~(begin
+                         (use-modules (gnu services herd)
+                                      (guix build syscalls))
+
+                         (when (or (< (free-disk-space #$(%store-prefix))
+                                      #$low-store)
+                                   (< (free-disk-space "/")
+                                      #$low-root))
+                           (format #t "Low disk space, stopping Cuirass!~%")
+                           (stop-service 'cuirass))))))))
+
+(define (disk-space-mcron-jobs thresholds)
+  (list #~(job '(next-hour)
+               #$(disk-space-check thresholds))))
+
+(define disk-space-watchdog-service-type
+  (service-type (name 'disk-space-watchdog)
+                (extensions
+                 (list (service-extension mcron-service-type
+                                          disk-space-mcron-jobs)))
+                (description "Stop Cuirass when disk space is too low.")))
 
 
 ;;;
