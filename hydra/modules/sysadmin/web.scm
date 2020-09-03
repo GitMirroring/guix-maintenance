@@ -212,8 +212,7 @@ taken from a Git repository.")))
                                             (effective-version)
                                             "/site-ccache:")
                                            'suffix))
-                      (apply execl
-                             #$(file-append guile3.0-guix "/bin/guix")
+                      (apply execl #$(file-append guix "/bin/guix")
                              (command-line)))))
 
   (with-imported-modules (source-module-closure
