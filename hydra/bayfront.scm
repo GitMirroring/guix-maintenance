@@ -101,7 +101,7 @@
     (inherit cuirass)
     (version "dev")
     (source (git-checkout
-             (commit "9559fd18d4b89bf797216fbe187f2b26b0a2d165")
+             (commit "b135a02bf22a59f5d8b916b5068961e774fb44b5")
              (url "https://git.savannah.gnu.org/git/guix/guix-cuirass.git")))))
 
 (define guix-hpc-web-site
