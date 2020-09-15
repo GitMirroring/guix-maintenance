@@ -37,7 +37,10 @@
                   (ssh-public-key (local-file "keys/ssh/mathieu.pub")))
         (sysadmin (name "pimi")
                   (full-name "Mădălin Patrascu")
-                  (ssh-public-key (local-file "keys/ssh/pimi.pub")))))
+                  (ssh-public-key (local-file "keys/ssh/pimi.pub")))
+        (sysadmin (name "janneke")
+                  (full-name  "Jan (janneke) Nieuwenhuizen")
+                  (ssh-public-key (local-file "keys/ssh/janneke.pub")))))
 
 (include "nginx/berlin.scm")
 
