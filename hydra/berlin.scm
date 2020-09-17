@@ -371,6 +371,7 @@ are 10022 and 15900."
 		       ;; 6G should be enough to build 'hello'
 		       (disk-size (* 12000 (expt 2 20))) ;12G
 		       (memory-size 1024)
+                       (options '("--cpu" "base" "--snapshot"))
 		       (net-options (childhurd-net-options 0))))
 
              (frontend-services %sysadmins
