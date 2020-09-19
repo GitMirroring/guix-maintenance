@@ -252,7 +252,7 @@ Happy hacking!\n"))
 
                    (modify-services
                        (frontend-services %sysadmins
-                                          #:nar-ttl (* 15 24 3600)
+                                          #:nar-ttl (* 7 24 3600)
                                           #:motd %motd
                                           #:max-jobs 4
                                           #:cores 6
