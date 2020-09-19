@@ -110,22 +110,21 @@
    (directory "/srv/guix-hpc-web")))
 
 (define %motd
-  ;; Message of the day!  Libcaca's img2txt gives something that's not so
-  ;; great.
   (plain-file "motd"
               "\
- :                               .
- S:                            S
-  : 8  . . :8         t . . .  ;
-     %888.   ;       :   SX8@
-          t 8       %  .
-           .8 8     .
-           .88     t  :     Welcome to bayfront!
-            .  t   .8
-             .  % .  8
-             8   8 8
-              .  X  8
-              8 8@8
+   ░░░                                     ░░░
+    ░░▒▒░░░░░░░░░               ░░░░░░░░░▒▒░░
+     ░░▒▒▒▒▒░░░░░░░           ░░░░░░░▒▒▒▒▒░
+         ░▒▒▒░░▒▒▒▒▒         ░░░░░░░▒▒░
+               ░▒▒▒▒░       ░░░░░░
+                ▒▒▒▒▒      ░░░░░░
+                 ▒▒▒▒▒     ░░░░░
+                 ░▒▒▒▒▒   ░░░░░    Welcome to bayfront!
+                  ▒▒▒▒▒   ░░░░░
+                   ▒▒▒▒▒ ░░░░░
+                   ░▒▒▒▒▒░░░░░
+                    ▒▒▒▒▒▒░░░
+                     ▒▒▒▒▒▒░
 
 Best practices:
 
