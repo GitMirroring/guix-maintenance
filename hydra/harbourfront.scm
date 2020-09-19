@@ -58,6 +58,7 @@
                    (service mcron-service-type
                             (mcron-configuration
                              (jobs (list gc-job))))
+                   (service ntp-service-type)
                    (modify-services %base-services
                      (guix-service-type config =>
                                         (guix-configuration
