@@ -93,6 +93,7 @@
                           (string-suffix? "-run-vm.sh" file)
                           (string-suffix? "-disk-image" file)
                           (string-suffix? "-iso9660-image" file)
+                          (string-suffix? ".iso" file)
                           (string-suffix? "-iso-image-installer" file)
                           (string-suffix? "-qemu-image" file)
                           (string-suffix? ".squashfs" file)
