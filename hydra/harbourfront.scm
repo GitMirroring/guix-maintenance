@@ -2,9 +2,9 @@
 (use-service-modules mcron networking ssh)
 (use-package-modules certs screen ssh vim)
 
-(define gc-job
-  ;; Run 'guix gc' at 3AM every day.
-  #~(job '(next-hour '(3)) "guix gc -F 50G"))
+(define gc-jobs
+  (list #~(job '(next-hour  '(3)) "guix gc -F 200G")
+        #~(job '(next-hour '(15)) "guix gc -F 100G")))
 
 (operating-system
   (host-name "harbourfront")
@@ -57,7 +57,7 @@
                            ("root" ,(local-file "keys/ssh/andreas.pub"))))))
                    (service mcron-service-type
                             (mcron-configuration
-                             (jobs (list gc-job))))
+                             (jobs gc-jobs)))
                    (service ntp-service-type)
                    (modify-services %base-services
                      (guix-service-type config =>
