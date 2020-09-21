@@ -184,6 +184,8 @@
   (build-machine
    (inherit machine)
    (systems '("i586-gnu"))
+   (host-key "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIMMrm7dgMwQnsUcP//JW7odl1z632urrew036qcqbxc4 root@berlin.guix.gnu.org")
+   (port 10022)
    (parallel-builds 1)))
 
 (define overdrive
