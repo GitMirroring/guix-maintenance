@@ -452,7 +452,9 @@
                    (cuirass cuirass-without-fiber-tests)
                    (interval (* 5 60))
                    (ttl (quotient nar-ttl 2))
-                   (specifications (cuirass-specs branches systems))))
+                   (specifications (cuirass-specs branches systems))
+                   (queries-log-file "/var/log/cuirass-sql.log")
+                   (web-queries-log-file "/var/log/cuirass-web-sql.log")))
 
          (service openssh-service-type)
          (service sysadmin-service-type sysadmins)
