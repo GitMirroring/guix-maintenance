@@ -123,8 +123,13 @@ EMULATED-ARCHITECTURES, unless it's empty."
        (cons* (service mcron-service-type
                        (mcron-configuration (jobs (list gc-job))))
               (modify-services
-                  (operating-system-user-services %hurd-vm-operating-system)
-                (openssh-service-type
+               (operating-system-user-services %hurd-vm-operating-system)
+               (guix-service-type
+                config =>
+                (guix-configuration
+                 (inherit config)
+                 (use-substitutes? #f)))
+               (openssh-service-type
                  config =>
                  (openssh-configuration
                   (inherit config)
