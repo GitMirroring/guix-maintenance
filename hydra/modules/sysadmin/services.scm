@@ -96,6 +96,7 @@
                           (string-suffix? ".iso" file)
                           (string-suffix? "-iso-image-installer" file)
                           (string-suffix? "-qemu-image" file)
+                          (string-suffix? "-image-dir" file)
                           (string-suffix? ".squashfs" file)
                           (string-suffix? "docker-pack.tar.gz" file)
                           (string-suffix? "docker-image.tar.gz" file)
