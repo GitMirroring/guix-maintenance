@@ -236,7 +236,7 @@
                                       (#:type . "ISO-9660")
                                       (#:output . "out")
                                       (#:path . ""))
-                                     ((#:job . "hurd-barebones-disk-image*")
+                                     ((#:job . "hurd-barebones.qcow2")
                                       (#:type . "image")
                                       (#:output . "out")
                                       (#:path . "")))))
