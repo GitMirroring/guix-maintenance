@@ -158,7 +158,7 @@ Happy hacking!\n"))
               (openssh-configuration
                (inherit config)
                (authorized-keys
-                `(("hydra" ,(local-file "keys/ssh/hydra.gnu.org.pub")))))))))))
+                `(("hydra" ,(local-file "keys/ssh/berlin.guixsd.org.pub")))))))))))
 
 (define (childhurd-net-options id)
   "Expose SSH and VNC ports on 0.0.0.0; for first Childhurd VM those

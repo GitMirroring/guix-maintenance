@@ -1,5 +1,5 @@
 ;; GuixSD configuration file for the build machines.
-;; Copyright © 2016, 2017 Ludovic Courtès <ludo@gnu.org>
+;; Copyright © 2016, 2017, 2020 Ludovic Courtès <ludo@gnu.org>
 ;; Released under the GNU GPLv3 or any later version.
 
 (use-modules (sysadmin people)
@@ -15,11 +15,11 @@
                   (full-name "Hydra User")
                   (restricted? #t)
                   (ssh-public-key
-                   (local-file "keys/ssh/hydra.gnu.org.pub")))))
+                   (local-file "keys/ssh/berlin.guixsd.org.pub")))))
 
 (define %authorized-guix-keys
   ;; List of authorized 'guix archive' keys.
-  (list (local-file "keys/guix/hydra.gnu.org-export.pub")))
+  (list (local-file "keys/guix/berlin.guixsd.org-export.pub")))
 
 ;; The actual machine.
 (build-machine-os "chapters" %sysadmins

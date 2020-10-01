@@ -136,7 +136,7 @@ EMULATED-ARCHITECTURES, unless it's empty."
                   (inherit config)
                   (authorized-keys
                    `(("hydra"
-                      ,(local-file "../../keys/ssh/hydra.gnu.org.pub")))))))))))
+                      ,(local-file "../../keys/ssh/berlin.guixsd.org.pub")))))))))))
 
   (define (childhurd-net-options config)
     "Expose SSH and VNC ports on 0.0.0.0; for first Childhurd VM those
@@ -174,7 +174,7 @@ are 10022 and 15900.  Keep secret-service port local."
                     (full-name "Hydra User")
                     (restricted? #t)
                     (ssh-public-key
-                     (local-file "../../keys/ssh/hydra.gnu.org.pub")))))
+                     (local-file "../../keys/ssh/berlin.guixsd.org.pub")))))
   (operating-system
     (host-name (format #f "hydra-guix-~3,'0d" id))
     (timezone "Europe/Berlin")
