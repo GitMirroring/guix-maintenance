@@ -1,6 +1,6 @@
 ;;; GNU Guix system administration tools.
 ;;;
-;;; Copyright © 2016, 2017, 2019 Ludovic Courtès <ludo@gnu.org>
+;;; Copyright © 2016, 2017, 2019, 2020 Ludovic Courtès <ludo@gnu.org>
 ;;; Copyright © 2017, 2018, 2019 Ricardo Wurmus <rekado@elephly.net>
 ;;; Copyright © 2020 Jan (janneke) Nieuwenhuizen <janneke@gnu.org>
 ;;;
@@ -31,6 +31,7 @@
   #:use-module (guix records)
   #:use-module (sysadmin people)
   #:use-module (gnu packages ssh)
+  #:use-module (ice-9 format)
   #:export (build-machine-os
             berlin-new-build-machine-os
             childhurd-ip?))
