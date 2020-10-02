@@ -101,8 +101,8 @@ EMULATED-ARCHITECTURES, unless it's empty."
            "guix gc -F 90G"))
 
   (define childhurd-gc-job
-    ;; Run 'guix gc' at 2AM every day.
-    #~(job '(next-hour '(2))
+    ;; Run 'guix gc' at 2AM and 2PM every day.
+    #~(job '(next-hour '(2 14))
            "guix gc -F 2G"))
 
   (define childhurd-os
@@ -122,7 +122,8 @@ EMULATED-ARCHITECTURES, unless it's empty."
                     %base-user-accounts))
       (services
        (cons* (service mcron-service-type
-                       (mcron-configuration (jobs (list gc-job))))
+                       (mcron-configuration
+                        (jobs (list childhurd-gc-job))))
               (modify-services
                (operating-system-user-services %hurd-vm-operating-system)
                (guix-service-type
