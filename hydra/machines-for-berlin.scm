@@ -301,9 +301,12 @@
 			    (_ #f))
 			   hosts))
        (fast/hurd (filter (compose childhurd-ip? build-machine-name) fast)))
-  (append overdrive (map aarch64->armhf overdrive)
-	  armv7
-	  x86_64
-	  (map x86_64->qemu-aarch64 fast)
-	  (map x86_64->qemu-armhf fast)
+  (append overdrive
+          ;; This has been disabled until bug# 43513 is fixed.
+          ;(map aarch64->armhf overdrive)
+          armv7
+          x86_64
+          (map x86_64->qemu-aarch64 fast)
+          ;; This has been disabled until bug# 43513 is fixed.
+          ;(map x86_64->qemu-armhf fast)
           (map x86_64->childhurd fast/hurd)))
