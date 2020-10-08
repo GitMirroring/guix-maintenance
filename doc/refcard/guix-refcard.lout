@@ -165,10 +165,10 @@ spec2}   }
 { graft @Var { spec2 } in lieu of @Var { spec1 } in @Var { spec } }
 @LEntry {  guix @Var { command } "--"with-git-url=@Var { spec }=@Var { URL }  }
 { build @Var { spec } from the given Git @Var { URL } }
-@LEntry {  guix @Var { command } @Var { spec } "--"with-branch=@Var { branch }  }
-{ build @Var { spec } from the given Git @Var { branch } }
-@LEntry {  guix @Var { command } @Var { spec } "--"with-commit=@Var { commit } }
-{ build @Var { spec } from the given Git @Var { commit } }
+@LEntry {  guix @Var { command } @Var { spec } "--"with-branch={ @Var { package }={ @Var { branch } } } }
+{ build @Var { spec } from the given Git @Var { branch } of @Var { package } }
+@LEntry {  guix @Var { command } @Var { spec } "--"with-commit={ @Var { package }={ @Var { commit } } } }
+{ build @Var { spec } from the given Git @Var { commit } of @Var { package } }
 @End @Category
 
 @C { Developing Packages }
