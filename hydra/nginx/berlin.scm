@@ -700,16 +700,27 @@ PUBLISH-URL."
     (uri "/guix-videos")
     (body (list "alias /srv/videos;")))
 
+   ;; Let browsers cache files under /static for a while.
+   ;; XXX: This is really a hack to work around the fact that we can't have
+   ;; 'If-Modified-Since' because timestamps are zeroed.
+   (nginx-location-configuration
+    (uri "/static")
+    (body (list "expires 1d;"
+                "alias /srv/guix.gnu.org/static;")))
+
    ;; These rules take precedence over the '.pdf' and '.html' rules below.
    (nginx-location-configuration
     (uri "~ /manual/devel/(.*)$")
-    (body (list "alias /srv/guix-manual-devel/$1;")))
+    (body (list "expires 4h;"
+                "alias /srv/guix-manual-devel/$1;")))
    (nginx-location-configuration
     (uri "~ /manual/(.*)$")
-    (body (list "alias /srv/guix-manual/$1;")))
+    (body (list "expires 1d;"
+                "alias /srv/guix-manual/$1;")))
    (nginx-location-configuration
     (uri "~ /cookbook/(.*)$")
-    (body (list "alias /srv/guix-cookbook/$1;")))
+    (body (list "expires 4h;"
+                "alias /srv/guix-cookbook/$1;")))
    (nginx-location-configuration
     (uri "~ \\.pdf$")                             ;*.pdf at the top level
     (body (list "root /srv/guix-pdfs;")))
