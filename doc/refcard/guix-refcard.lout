@@ -50,9 +50,9 @@ macro @Footer {
 @Text @Begin
 
 @Heading { 1.5f @Font { GNU Guix Reference Card } }
-//1.4fx { for version 1.0.1 }
+//1.4fx { for version 1.1.0 }
 //1.2fx 
-@URL{ "https://gnu.org/software/guix/" }
+@URL{ "https://guix.gnu.org/" }
 //2fx
 
 @C { Getting Started }
@@ -317,7 +317,7 @@ complete } configuration of an operating system, along these lines:
 @NP
 @VExpand { }
 @LP
-7p @Font 1fx @Break { Copyright @CopyRight 2018, 2019 Ludovic Courtès <@I{"ludo@gnu.org"}>
+7p @Font 1fx @Break { Copyright @CopyRight 2018, 2019, 2020 Ludovic Courtès <@I{"ludo@gnu.org"}>
 @LP
 Permission is granted to copy, distribute and"/"or modify this document
 under the terms of the GNU Free Documentation License, Version 1.3
