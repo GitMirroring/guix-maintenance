@@ -19,6 +19,7 @@
   (list (sysadmin "ludo" "Ludovic Courtès")
         (sysadmin "rekado" "Ricardo Wurmus")
         (sysadmin "andreas" "Andreas Enge")
+        (sysadmin "dannym" "Danny Milosavljevic")
         (user-account
          (name "hydra")
          (comment "Hydra User")
@@ -80,6 +81,7 @@
                               `(("ludo" ,(local-file "keys/ssh/ludo.pub"))
                                 ("rekado" ,(local-file "keys/ssh/rekado.pub"))
                                 ("andreas" ,(local-file "keys/ssh/andreas.pub"))
+                                ("dannym" ,(local-file "keys/ssh/dannym.pub"))
                                 ("root" ,(local-file "keys/ssh/andreas.pub"))))))
                    (service dhcp-client-service-type)
                    (service mcron-service-type
