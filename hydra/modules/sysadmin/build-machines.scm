@@ -27,7 +27,6 @@
   #:use-module (gnu services monitoring)
   #:use-module (gnu services networking)
   #:use-module (gnu services virtualization)
-  #:use-module (gnu packages guile)
   #:use-module (guix gexp)
   #:use-module (guix records)
   #:use-module (sysadmin people)
@@ -121,18 +120,6 @@ EMULATED-ARCHITECTURES, unless it's empty."
                      (home-directory "/home/hydra")
                      (comment "Hydra User -- for offloading"))
                     %base-user-accounts))
-
-      ;; Currently the 'guix' command runs on GUILE-3.0-LATEST (aka. 3.0.4).
-      ;; Make sure this is also the one in $PATH since it has incompatible
-      ;; bytecode and since 'guix offload' invokes both 'guile' and 'guix'.
-      ;; Not doing it is OK but it also means that 'guile' will end up
-      ;; recompiling all the Guix modules for which it only has incompatible
-      ;; .go files, which takes time.
-      (packages (cons guile-3.0-latest
-                      (delq guile-3.0
-                            (operating-system-packages
-                             %hurd-vm-operating-system))))
-
       (services
        (cons* (service mcron-service-type
                        (mcron-configuration
