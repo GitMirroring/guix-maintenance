@@ -58,7 +58,7 @@
   #~(job (lambda (now)
            (next-day-from now (range 1 31 3)))
          (string-append #$btrfs-progs "/bin/btrfs balance "
-                        "start -dusage=50 -musage=70 /")))
+                        "start -dusage=50 /")))
 
 (define %nginx-configuration
   (nginx-configuration
