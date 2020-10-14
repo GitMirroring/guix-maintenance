@@ -1043,7 +1043,7 @@ PUBLISH-URL."
 
    ;; If Hydra cannot honor these delays, then something is wrong and
    ;; we'd better drop the connection and return 504.
-   "proxy_connect_timeout 7s;"
+   "proxy_connect_timeout 10s;"
    "proxy_read_timeout 10s;"
    "proxy_send_timeout 10s;"
 
