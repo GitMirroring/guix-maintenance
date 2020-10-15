@@ -47,6 +47,7 @@
   #:use-module (ice-9 match)
   #:export (firewall-service
             disk-space-watchdog-service-type
+            cuirass-service
             frontend-services
             KiB MiB GiB TiB
             goggles-service-type))
@@ -420,6 +421,16 @@
 (define GiB (* MiB KiB))
 (define TiB (* GiB KiB))
 
+(define* (cuirass-service #:key branches systems nar-ttl)
+  (service cuirass-service-type
+           (cuirass-configuration
+            (cuirass cuirass-without-fiber-tests)
+            (interval (* 5 60))
+            (ttl (quotient nar-ttl 2))
+            (specifications (cuirass-specs branches systems))
+            (queries-log-file "/var/log/cuirass-sql.log")
+            (web-queries-log-file "/var/log/cuirass-web-sql.log"))))
+
 (define* (frontend-services sysadmins #:key
                             (gc-threshold (* 800 GiB))
                             nginx-config-file
@@ -451,14 +462,9 @@
          %nginx-mime-types
          %nginx-cache-activation
 
-         (service cuirass-service-type
-                  (cuirass-configuration
-                   (cuirass cuirass-without-fiber-tests)
-                   (interval (* 5 60))
-                   (ttl (quotient nar-ttl 2))
-                   (specifications (cuirass-specs branches systems))
-                   (queries-log-file "/var/log/cuirass-sql.log")
-                   (web-queries-log-file "/var/log/cuirass-web-sql.log")))
+         (cuirass-service #:branches branches
+                          #:systems systems
+                          #:nar-ttl nar-ttl)
 
          (service openssh-service-type)
          (service sysadmin-service-type sysadmins)
