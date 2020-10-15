@@ -36,6 +36,7 @@
   #:use-module (gnu packages base)
   #:use-module (gnu packages ci)
   #:use-module (gnu packages gnupg)
+  #:use-module (gnu packages guile)
   #:use-module (gnu packages guile-xyz)
   #:use-module (gnu packages linux)
   #:use-module (gnu packages package-management)
@@ -410,7 +411,9 @@
                  (arguments
                   `(#:tests? #f
                     ,@(package-arguments guile-fibers)))))
-      ,@(alist-delete "guile-fibers" (package-inputs cuirass))))))
+      ("guile" ,guile-3.0/libgc-7)
+      ,@(fold alist-delete (package-inputs cuirass)
+              '("guile-fibers" "guile"))))))
 
 (define KiB (expt 2 10))
 (define MiB (* KiB KiB))
