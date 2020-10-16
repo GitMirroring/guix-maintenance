@@ -335,6 +335,8 @@ Happy hacking!\n"))
                       (list (* 500 GiB) (* 50 GiB)))
 
              (frontend-services %sysadmins
+                                ;; Make sure we get enough build users.
+                                #:build-accounts-to-max-jobs-ratio 5
                                 #:gc-threshold (* 3 TiB)
                                 #:systems '("x86_64-linux" "i686-linux"
                                             "aarch64-linux")
