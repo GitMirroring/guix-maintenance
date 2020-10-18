@@ -138,7 +138,7 @@
       (compression "no")
       (speed 3)                                   ;don't increase it too much
                                         ;or everything goes there
-      (parallel-builds 16)))
+      (parallel-builds 4)))
     ((name key 192)
      (build-machine
       (name name)
@@ -148,7 +148,7 @@
       (compression "no")
       (speed 3)                                   ;don't increase it too much
                                         ;or everything goes there
-      (parallel-builds 16)))
+      (parallel-builds 4)))
     ((ip key ram)
      (build-machine
       (name ip)
