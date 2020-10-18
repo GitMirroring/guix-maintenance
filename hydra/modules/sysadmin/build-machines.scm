@@ -87,8 +87,8 @@ nodes."
                                       (authorized-guix-keys '())
                                       (emulated-architectures '())
                                       childhurd?
-                                      (max-jobs 5)
-                                      (max-cores 4)
+                                      (max-jobs 4)
+                                      (max-cores 16)
                                       (build-accounts-to-max-jobs-ratio 4))
   "Return the <operating-system> declaration for a build machine for
 berlin.guixsd.org with integer ID, with the given
