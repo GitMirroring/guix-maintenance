@@ -136,7 +136,11 @@
                                         #:emulated-architectures
                                         '("arm" "aarch64")
                                         #:childhurd? (childhurd-ip? ip)
-                                        #:max-jobs 20))
+                                        #:max-jobs 4
+                                        ;; The big-memory machines have 96
+                                        ;; logical cores, the others 64.
+                                        #:max-cores (if (> memory 128)
+                                                        24 16)))
          (environment managed-host-environment-type)
          (configuration (machine-ssh-configuration
                          (system "x86_64-linux")
