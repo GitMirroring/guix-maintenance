@@ -18,6 +18,7 @@
 
 (define-module (sysadmin services)
   #:use-module (guix gexp)
+  #:use-module (guix git-download)
   #:use-module (guix modules)
   #:use-module ((guix self) #:select (make-config.scm))
   #:use-module ((guix store) #:select (%store-prefix))
@@ -408,6 +409,7 @@
         (revision "54"))
     (package
       (inherit cuirass)
+      (name "cuirass")
       (version (git-version "0.0.1" revision commit))
       (source
        (origin
