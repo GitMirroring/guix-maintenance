@@ -404,17 +404,29 @@
               "Welcome to the Guix build frontend!\n\n"))
 
 (define cuirass-without-fiber-tests
-  (package
-   (inherit cuirass)
-   (inputs
-    `(("guile-fibers"
-       ,(package (inherit guile-fibers)
-                 (arguments
-                  `(#:tests? #f
-                    ,@(package-arguments guile-fibers)))))
-      ("guile" ,guile-3.0/libgc-7)
-      ,@(fold alist-delete (package-inputs cuirass)
-              '("guile-fibers" "guile"))))))
+  (let ((commit "3d76a43ebf746a475910eab36b2095b4f48ffdda")
+        (revision "54"))
+    (package
+      (inherit cuirass)
+      (version (git-version "0.0.1" revision commit))
+      (source
+       (origin
+         (method git-fetch)
+         (uri (git-reference
+               (url "https://git.savannah.gnu.org/git/guix/guix-cuirass.git")
+               (commit commit)))
+         (file-name (git-file-name name version))
+         (sha256
+          (base32 "09qaypgxg32cafnfichjdrcm57lnbf1ha9wriv8588cd3n62d3ay"))))
+      (inputs
+       `(("guile-fibers"
+          ,(package (inherit guile-fibers)
+                    (arguments
+                     `(#:tests? #f
+                       ,@(package-arguments guile-fibers)))))
+         ("guile" ,guile-3.0/libgc-7)
+         ,@(fold alist-delete (package-inputs cuirass)
+                 '("guile-fibers" "guile")))))))
 
 (define KiB (expt 2 10))
 (define MiB (* KiB KiB))
