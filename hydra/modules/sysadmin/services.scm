@@ -242,6 +242,10 @@
                                      ((#:job . "hurd-barebones.qcow2")
                                       (#:type . "image")
                                       (#:output . "out")
+                                      (#:path . ""))
+                                     ((#:job . "binary-tarball*")
+                                      (#:type . "")
+                                      (#:output . "out")
                                       (#:path . "")))))
                `((#:name . "guix-modular-master")
                  ;; Keep the load path empty: it uses the available Guix modules
