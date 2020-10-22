@@ -244,7 +244,7 @@
                                       (#:output . "out")
                                       (#:path . ""))
                                      ((#:job . "binary-tarball*")
-                                      (#:type . "")
+                                      (#:type . "archive")
                                       (#:output . "out")
                                       (#:path . "")))))
                `((#:name . "guix-modular-master")
