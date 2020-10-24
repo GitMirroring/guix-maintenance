@@ -4,7 +4,10 @@
 (use-modules (gnu) (guix) (sysadmin services) (sysadmin people) (sysadmin dns)
              (sysadmin web)
              (guix git-download)
-             (srfi srfi-1))
+             ((guix utils) #:select (current-source-directory))
+             ((guix build utils) #:select (find-files))
+             (srfi srfi-1)
+             (ice-9 match))
 (use-service-modules base databases dns monitoring networking admin shepherd
 		     ssh)
 (use-package-modules admin certs emacs linux mail monitoring
@@ -127,6 +130,19 @@ Happy hacking!\n"))
                                                        ((#:tests? _ #f) #f)))))
                 ,@(alist-delete "guile-fibers" (package-inputs mumi)))))))
 
+
+(define %build-node-key-directory
+  ;; Directory containing the signing keys of build nodes.
+  (string-append (current-source-directory) "/keys/guix/berlin"))
+
+(define %build-node-keys
+  ;; Signing keys of the build nodes.
+  (map (lambda (file)
+         (local-file file (string-map (match-lambda
+                                        (#\: #\-)
+                                        (chr chr))
+                                      (basename file))))
+       (find-files %build-node-key-directory "\\.pub$")))
 
 
 (operating-system
@@ -336,6 +352,7 @@ Happy hacking!\n"))
 
              (frontend-services %sysadmins
                                 ;; Make sure we get enough build users.
+                                #:authorized-keys %build-node-keys
                                 #:build-accounts-to-max-jobs-ratio 5
                                 #:gc-threshold (* 3 TiB)
                                 #:systems '("x86_64-linux" "i686-linux"
