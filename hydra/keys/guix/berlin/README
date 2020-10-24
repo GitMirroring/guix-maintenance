@@ -1,0 +1,3 @@
+This directory contains the Guix substitute signing keys of all the
+build machines of the build farm at berlin.guix.gnu.org.  The substitute
+ACL of the head node of the build farm is populated with these keys.
