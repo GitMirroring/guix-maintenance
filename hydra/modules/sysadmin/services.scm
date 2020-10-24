@@ -106,6 +106,7 @@
                           (string-suffix? "guix-binary.tar.xz" file)
                           (string-suffix? "partition.img" file)
                           (string-suffix? "genimage.cfg" file)
+                          (string-suffix? ".qcow2" file)
                           (string-suffix? "-os" file)
                           (string-suffix? "-os-encrypted" file)
                           (string-suffix? "-installation" file))
