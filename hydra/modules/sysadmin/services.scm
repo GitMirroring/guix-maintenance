@@ -190,12 +190,13 @@
                                  (quotient threshold 2))))))
 
 (define* (guix-daemon-config #:key (max-jobs 5) (cores 4)
-                             (build-accounts-to-max-jobs-ratio 4))
+                             (build-accounts-to-max-jobs-ratio 4)
+                             (authorized-keys '()))
   (guix-configuration
    ;; Disable substitutes altogether.
    (use-substitutes? #f)
    (substitute-urls '())
-   (authorized-keys '())
+   (authorized-keys authorized-keys)
 
    ;; We don't want to let builds get stuck for too long, but we still want
    ;; to allow building, say, Guile 2.2 on armhf-linux, which takes < 3h on
@@ -458,6 +459,7 @@
                             (build-accounts-to-max-jobs-ratio 4)
                             (branches '("master" "staging" "core-updates"))
                             (systems '("x86_64-linux" "i686-linux"))
+                            (authorized-keys authorized-keys)
                             (motd %default-motd)
                             (nar-ttl (* 90 24 3600))
                             (publish-workers 6))
@@ -498,6 +500,7 @@
                     config => (guix-daemon-config
                                #:max-jobs max-jobs
                                #:cores cores
+                               #:authorized-keys authorized-keys
                                #:build-accounts-to-max-jobs-ratio
                                build-accounts-to-max-jobs-ratio))
                    (login-service-type
