@@ -462,6 +462,7 @@
                             (authorized-keys authorized-keys)
                             (motd %default-motd)
                             (nar-ttl (* 90 24 3600))
+                            (cache-bypass-threshold (* 50 (expt 2 20))) ;50 MiB
                             (publish-workers 6))
   "Return the list of services for the build farm frontend."
   (cons* (service mcron-service-type
@@ -478,6 +479,7 @@
                    (cache "/var/cache/guix/publish")
                    (ttl nar-ttl)
                    (compression '(("gzip" 9) ("lzip" 9)))
+                   (cache-bypass-threshold cache-bypass-threshold)
                    (workers publish-workers)))
 
          %nginx-mime-types
