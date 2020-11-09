@@ -87,7 +87,7 @@
 
            (define (old? stat)
              (< (stat:mtime stat)
-                (- now (* 5 3600 24))))
+                (- now (* 2 3600 24))))
 
            (define (handle-gc-root file stat deleted)
              ;; Remove disk images, including *-installation (disk
