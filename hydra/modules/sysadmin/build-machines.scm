@@ -98,7 +98,7 @@ EMULATED-ARCHITECTURES, unless it's empty."
   (define gc-job
     ;; Run 'guix gc' at 3AM and 3PM every day.
     #~(job '(next-hour '(3 15))
-           "guix gc -F 90G"))
+           "guix gc -F 150G"))
 
   (define childhurd-gc-job
     ;; Run 'guix gc' at 2AM and 2PM every day.
