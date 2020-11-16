@@ -381,6 +381,11 @@ representation highlighting certain parts."
     (inner (proc (first files)) files))
 
 (define (index channel)
+  (define (drop-extension file-name)
+    (let ((dot (string-rindex file-name #\.)))
+      (if dot
+          (substring file-name 0 dot)
+          file-name)))
   (define (get-year file-name)
     (first (string-split file-name #\-)))
   (define (get-month file-name)
@@ -413,7 +418,8 @@ freenode." channel))
                               (h4 ,(get-month (first files)))
                               (ul
                                ,@(map (lambda (file)
-                                        `(li (a (@ (href ,(string-append "/" channel "/" file))) ,file)))
+                                        `(li (a (@ (href ,(string-append "/" channel "/" file)))
+                                                ,(drop-extension file))))
                                       files)))))
                          (group-by-month files)))))
              (group-by-year (channel-files channel)))))))
