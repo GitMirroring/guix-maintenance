@@ -140,6 +140,12 @@ Happy hacking!\n"))
   ;; IPv4 address of "ns1.gnu.org".
   "209.51.188.164")
 
+(define %build-node-keys
+  ;; Signing keys of the build nodes.
+  (list (local-file "keys/guix/harbourfront.guix.info-export.pub")
+        (local-file "keys/guix/milano-guix-1.di.unimi.it-export.pub")))
+
+
 (operating-system
   (host-name "bayfront")
   (timezone "Europe/Paris")
@@ -252,6 +258,7 @@ Happy hacking!\n"))
 
                    (modify-services
                        (frontend-services %sysadmins
+                                          #:authorized-keys %build-node-keys
                                           #:nar-ttl (* 7 24 3600)
                                           #:motd %motd
                                           #:max-jobs 4
