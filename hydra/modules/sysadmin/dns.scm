@@ -49,8 +49,8 @@
 (define bayfront-ip4 "185.233.100.56")
 (define berlin-ip4 "141.80.181.40")
 (define milano-guix-1-ip4 "159.149.133.203")
-(define fosshost-1-ipv4 "147.75.35.153")
-(define fosshost-2-ipv4 "147.75.35.155")
+(define fosshost-1-ip4 "147.75.35.153")
+(define fosshost-2-ip4 "147.75.35.155")
 
 ;; The SOA MNAME and one NS record must always be consistent.
 (define primary-ns "ns1.gnu.org.")
