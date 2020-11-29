@@ -886,6 +886,10 @@ PUBLISH-URL."
     (ssl-certificate (le "bootstrappable.org"))
     (ssl-certificate-key (le "bootstrappable.org" 'key))
     (root "/home/rekado/bootstrappable.org")
+    (locations
+     (list (nginx-location-configuration ;certbot
+            (uri "/.well-known")
+            (body (list "root /var/www;")))))
     (raw-content
      (append
       %tls-settings
@@ -934,7 +938,11 @@ PUBLISH-URL."
     (ssl-certificate-key (le "issues.guix.info" 'key))
     (root "/home/rekado/mumi/")
     (locations
-     (list (nginx-location-configuration
+     (list (locations
+            (list (nginx-location-configuration ;certbot
+                   (uri "/.well-known")
+                   (body (list "root /var/www;")))))
+           (nginx-location-configuration
             (uri "/")
             (body '("proxy_pass http://localhost:1234;")))))
     (raw-content
