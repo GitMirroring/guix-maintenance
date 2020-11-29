@@ -938,10 +938,9 @@ PUBLISH-URL."
     (ssl-certificate-key (le "issues.guix.info" 'key))
     (root "/home/rekado/mumi/")
     (locations
-     (list (locations
-            (list (nginx-location-configuration ;certbot
-                   (uri "/.well-known")
-                   (body (list "root /var/www;")))))
+     (list (nginx-location-configuration          ;certbot
+            (uri "/.well-known")
+            (body (list "root /var/www;")))
            (nginx-location-configuration
             (uri "/")
             (body '("proxy_pass http://localhost:1234;")))))
