@@ -270,7 +270,6 @@ Match Address 141.80.167.131
                    config =>
                    (guix-configuration
                     (inherit config)
-                    (use-substitutes? #f)
                     (authorized-keys
                      authorized-guix-keys)
                     (build-accounts
