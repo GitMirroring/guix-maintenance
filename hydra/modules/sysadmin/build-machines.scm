@@ -77,7 +77,6 @@ HOST-NAME and accessibly by SYSADMINS, with the given AUTHORIZED-GUIX-KEYS."
                        (guix-service-type config =>
                                           (guix-configuration
                                            (inherit config)
-                                           (use-substitutes? #f)
                                            (authorized-keys
                                             authorized-guix-keys))))))))
 
