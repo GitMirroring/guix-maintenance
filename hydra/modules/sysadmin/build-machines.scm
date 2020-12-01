@@ -21,6 +21,7 @@
   #:use-module (gnu)
   #:use-module (gnu bootloader)
   #:use-module (gnu bootloader grub)
+  #:use-module (gnu services avahi)
   #:use-module (gnu services base)
   #:use-module (gnu services ssh)
   #:use-module (gnu services mcron)
@@ -56,6 +57,7 @@ HOST-NAME and accessibly by SYSADMINS, with the given AUTHORIZED-GUIX-KEYS."
     (timezone "Europe/Paris")
     (locale "en_US.UTF-8")
 
+    (name-service-switch %mdns-host-lookup-nss)
     (bootloader (bootloader-configuration
                  (bootloader grub-bootloader)
                  (target "/dev/sda")))
@@ -68,6 +70,8 @@ HOST-NAME and accessibly by SYSADMINS, with the given AUTHORIZED-GUIX-KEYS."
     (services (cons* (service sysadmin-service-type sysadmins)
                      (service openssh-service-type)
                      (service dhcp-client-service-type)
+                     (service avahi-service-type
+                              (avahi-configuration (debug? #t)))
                      (service mcron-service-type (list gc-job))
                      (modify-services %base-services
                        (guix-service-type config =>
