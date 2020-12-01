@@ -183,6 +183,7 @@ are 10022 and 15900.  Keep secret-service port local."
     (host-name (format #f "hydra-guix-~3,'0d" id))
     (timezone "Europe/Berlin")
     (locale "en_US.utf8")
+    (name-service-switch %mdns-host-lookup-nss)
     (kernel-arguments '("console=tty0" "console=ttyS0,57600n8"))
     (keyboard-layout
      (keyboard-layout "us" "altgr-intl"))
@@ -228,6 +229,8 @@ are 10022 and 15900.  Keep secret-service port local."
                      (zabbix-agent-configuration
                       (server '("141.80.167.131"))
                       (server-active '("141.80.167.131"))))
+            (service avahi-service-type
+                     (avahi-configuration (debug? #t)))
             (service mcron-service-type
                      (mcron-configuration
                       (jobs (list gc-job))))
