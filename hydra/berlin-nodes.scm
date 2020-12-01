@@ -128,11 +128,17 @@
      "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAICBZkQ4ZQgMGs/3druNQLsyFWHVhjtmN/sj1fxrPeUqJ"
      192)))
 
+(define %authorized-guix-keys
+  ;; List of authorized 'guix archive' keys.
+  (list (local-file "keys/guix/berlin.guixsd.org-export.pub")))
+
 (map (match-lambda
        ((id ip host-key memory)
         (machine
          (operating-system
            (berlin-new-build-machine-os id
+                                        #:authorized-guix-keys
+                                        %authorized-guix-keys
                                         #:emulated-architectures
                                         '("arm" "aarch64")
                                         #:childhurd? (childhurd-ip? ip)
