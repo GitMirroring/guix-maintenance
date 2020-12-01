@@ -8,8 +8,8 @@
              ((guix build utils) #:select (find-files))
              (srfi srfi-1)
              (ice-9 match))
-(use-service-modules base databases dns monitoring networking admin shepherd
-		     ssh)
+(use-service-modules avahi base databases dns monitoring networking admin
+                     shepherd ssh)
 (use-package-modules admin certs emacs linux mail monitoring
                      ssh tls tor vim package-management
                      version-control
@@ -153,6 +153,7 @@ Happy hacking!\n"))
   (timezone "Europe/Berlin")
   (locale "en_US.utf8")
 
+  (name-service-switch %mdns-host-lookup-nss)
   ;; Allow access through the serial console at 141.80.167.201; the
   ;; management interface can only be accessed through selected
   ;; servers within the MDC campus network.
@@ -243,6 +244,10 @@ Happy hacking!\n"))
              (agetty-service (agetty-configuration
                               (tty "ttyS0")
                               (baud-rate "115200")))
+
+             ;; Discover substitute servers.
+             (service avahi-service-type
+                      (avahi-configuration (debug? #t)))
 
              ;; DNS
              (service knot-service-type
