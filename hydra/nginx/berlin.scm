@@ -948,6 +948,7 @@ PUBLISH-URL."
     (ssl-certificate (le "berlin.guixsd.org"))
     (ssl-certificate-key (le "berlin.guixsd.org" 'key))
     (server-name '("berlin.guixsd.org"
+		   "berlin.guix.info"
                    "ci.guix.info"))
     (locations
      (list
