@@ -402,7 +402,8 @@
   #~(job (lambda (now)
            (next-day-from (next-hour-from now '(3))
                           '(2 5)))
-         (string-append #$certbot "/bin/certbot renew")))
+         (string-append #$certbot "/bin/certbot renew \
+--webroot --webroot-path /var/www")))
 
 
 
