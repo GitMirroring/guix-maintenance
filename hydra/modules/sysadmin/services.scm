@@ -412,8 +412,8 @@
               "Welcome to the Guix build frontend!\n\n"))
 
 (define cuirass-without-fiber-tests
-  (let ((commit "38f48c80da14f651d07a9e7c060dc5d4159453f8")
-        (revision "56"))
+  (let ((commit "ab30c2284ff7d3d460628230f0a05e9af3b3842f")
+        (revision "57"))
     (package
       (inherit cuirass)
       (name "cuirass-dev")
@@ -426,7 +426,7 @@
                (commit commit)))
          (file-name (git-file-name name version))
          (sha256
-          (base32 "0x45kw8ykhhzbc68znnv1bzc7sv2719b2xyjkf6p349yl6hmmq80"))))
+          (base32 "1qpabhb4vc4cwgv7vvsk3h7w9jij70hnk29lqbqsbim5shgc29nn"))))
       (inputs
        `(("guile-fibers"
           ,(package (inherit guile-fibers)
