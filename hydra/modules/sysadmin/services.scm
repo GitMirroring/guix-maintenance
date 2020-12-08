@@ -447,6 +447,7 @@
            (cuirass-configuration
             (cuirass cuirass-without-fiber-tests)
             (interval (* 5 60))
+            (queue-size 100)
             (ttl (quotient nar-ttl 2))
             (specifications (cuirass-specs branches systems))
             (queries-log-file "/var/log/cuirass-sql.log")
