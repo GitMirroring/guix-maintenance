@@ -272,6 +272,8 @@ Match Address 141.80.167.131
                     (inherit config)
                     (authorized-keys
                      authorized-guix-keys)
+                    (max-silent-time 3600)
+                    (timeout (* 6 3600))
                     (build-accounts
                      (* build-accounts-to-max-jobs-ratio max-jobs))
                     (extra-options
