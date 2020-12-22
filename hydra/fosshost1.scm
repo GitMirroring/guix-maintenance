@@ -58,7 +58,7 @@
           (service mcron-service-type
                    (mcron-configuration
                     (jobs (list #~(job "0 1 * * *"
-                                       "guix gc -F 15G")))))
+                                       "guix gc -F 200G")))))
           (service guix-build-coordinator-agent-service-type
                    (guix-build-coordinator-agent-configuration
                     (coordinator "https://coordinator.guix-patches.cbaines.net")
