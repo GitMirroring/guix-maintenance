@@ -26,7 +26,7 @@
                (keyboard-layout keyboard-layout)))
   (initrd-modules (append '("virtio_scsi")
                           %base-initrd-modules))
-  (swap-devices (list "/dev/sda2"))
+  (swap-devices (list "/dev/sda2" "/swapfile"))
 
   (file-systems (cons* (file-system
                          (mount-point "/")
