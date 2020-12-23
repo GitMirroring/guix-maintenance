@@ -93,6 +93,15 @@
   )
  )")
                     (plain-file
+                     "bayfront.guix.gnu.org.pub"
+                     "
+(public-key
+ (ecc
+  (curve Ed25519)
+  (q #7D602902D3A2DBB83F8A0FB98602A754C5493B0B778C8D1DD4E0F41DE14DE34F#)
+  )
+ )")
+                    (plain-file
                      "data.guix-patches.cbaines.net.pub"
                      "
 (public-key
