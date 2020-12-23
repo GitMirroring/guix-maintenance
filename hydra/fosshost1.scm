@@ -64,7 +64,7 @@
                     (coordinator "https://coordinator.guix-patches.cbaines.net")
                     (uuid "b35e828a-0229-4cbc-9e41-cf78fe4116fb")
                     (password-file "/etc/guix-build-coordinator-agent-password")
-                    (max-parallel-builds 2)
+                    (max-parallel-builds 4)
                     (systems '("x86_64-linux" "i686-linux"))
                     (derivation-substitute-urls
                      (list "https://data.guix-patches.cbaines.net"))
