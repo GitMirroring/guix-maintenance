@@ -193,8 +193,6 @@
                              (build-accounts-to-max-jobs-ratio 4)
                              (authorized-keys '()))
   (guix-configuration
-   ;; Disable substitutes altogether.
-   (use-substitutes? #f)
    (substitute-urls '())
    (authorized-keys authorized-keys)
 
