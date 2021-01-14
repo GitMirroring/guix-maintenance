@@ -1,0 +1,77 @@
+#+TITLE: Declaratively Yours
+#+SUBTITLE: Composing system abstractions with GNU Guix
+
+* [[https://fosdem.org/2021/schedule/event/gnuguix/][Synopsis]]                                                          :noexport:
+
+GNU Guix builds is a software deployment tool that gives you what you declare.  It provides abstractions to declare software packages, profiles containing several packages, operating systems and software services, and even fleets of machines.
+
+Guix saw its 1.2.0 release in November 2020.  In this talk I will present some of the latest features added to Guix or still cooking, showing how they all follow the same declarative pattern and how that eases the assembly of complex software pieces.
+
+* Intro
+
+  - everyone likes declarative
+  - but:
+    + only for certain things: Ansible, Puppet
+      * see configmgmt track
+    + other things remain imperative: apt, pip, Dockerfile, etc.
+    + volatile Docker containers vs. imperative systems
+    + for Ansible & co.: declarations not quite honored (TODO: find
+      pix/citations)
+  - problem:
+    + we need declarations absolutely honored (devops)
+    + we need *structure*
+      * what's declarative? function vs. data
+      * to exploit it (examples will follow)
+      * to *discover*, explore, understand, and reason about systems
+
+* The model
+
+  [declaration] ----[ Guix ]----> [actual thing]
+
+  declaration = package, services, OS, etc.
+  actual thing = executables, Shepherd service, machine, VM, etc.
+
+* Packages
+
+  - guix graph -t ...
+  - guix package --search-paths
+  - guix package -m ...
+  - yet: guix install, etc.
+    + guix package --export-manifest (TODO)
+    + guix package --export-channels (TODO)
+
+* Declarative vs. procedural
+
+  - search paths
+    + Guix decl. vs. Nix setupHook
+  - package/origin objects vs. Nix derivation-returning functions
+  - package parameters vs. package-returning functions
+  - functions in the store monad vs. declarative file-like objects
+
+* Exploiting the structure
+
+  - package transformation options
+    + DEMO: guix build --with-input
+    + guix graph --with-input
+    + bonus: --with-latest
+    + declarative vs. function: parameters
+      + --with-parameter
+    + DEMO: guix install gettext --with-latest=gettext
+
+* Services
+
+  - DEMO: folding/unfolding (explorer)
+
+* OS
+
+  - check initrd modules
+  - check file system labels
+  - check accounts
+
+* Wrap-up
+
+* COMMENT Emacs
+
+Local Variables:
+ispell-local-dictionary: "american"
+End:
