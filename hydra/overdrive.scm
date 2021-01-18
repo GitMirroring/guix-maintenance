@@ -1,5 +1,5 @@
 ;; GuixSD configuration file for the SoftIron OverDrive 1000 build machines.
-;; Copyright © 2016, 2017, 2018, 2020 Ludovic Courtès <ludo@gnu.org>
+;; Copyright © 2016, 2017, 2018, 2020, 2021 Ludovic Courtès <ludo@gnu.org>
 ;; Released under the GNU GPLv3 or any later version.
 
 (use-modules (guix) (gnu))
@@ -28,7 +28,11 @@
 
 (define %authorized-guix-keys
   ;; List of authorized 'guix archive' keys.
-  (list (local-file "keys/guix/berlin.guixsd.org-export.pub")))
+  (list (local-file "keys/guix/berlin.guixsd.org-export.pub")
+
+        ;; Exceptionally, allow exports from Ludo's laptop.  This is
+        ;; necessary for the release process.
+        (local-file "keys/guix/ludo-laptop-export.pub")))
 
 (define gc-job
   ;; Run 'guix gc' at 3AM every day.
