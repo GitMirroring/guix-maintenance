@@ -57,6 +57,7 @@
                (target "/boot/efi")))
   (initrd-modules (cons* "xhci-pci" "ahci_platform" "sg" "sd_mod"
                          %base-initrd-modules))
+  (firmware '())
   (file-systems (cons* (file-system
                          (device "/dev/sda3")
                          (mount-point "/")
