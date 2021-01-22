@@ -246,7 +246,8 @@
                                      ((#:job . "binary-tarball*")
                                       (#:type . "archive")
                                       (#:output . "out")
-                                      (#:path . "")))))
+                                      (#:path . ""))))
+                 (#:priority . 2))
                `((#:name . "guix-modular-master")
                  ;; Keep the load path empty: it uses the available Guix modules
                  ;; to build a trampoline.
@@ -257,7 +258,8 @@
                  (#:proc . cuirass-jobs)
                  (#:proc-args (systems #$@systems))
                  (#:inputs . (#$(guix-input "guix-modular" "master")))
-                 (#:build-outputs . ())))
+                 (#:build-outputs . ())
+                 (#:priority . 1)))
             #~())
      #$@(if (member "staging" branches)
             #~(`((#:name . "staging-staging")
@@ -268,7 +270,8 @@
                  (#:proc . cuirass-jobs)
                  (#:proc-args (systems #$@systems))
                  (#:inputs . (#$(guix-input "staging" "staging")))
-                 (#:build-outputs . ())))
+                 (#:build-outputs . ())
+                 (#:priority . 3)))
             #~())
      #$@(if (member "core-updates" branches)
             #~(`((#:name . "core-updates-core-updates")
@@ -279,7 +282,8 @@
                  (#:proc . cuirass-jobs)
                  (#:proc-args (subset . core) (systems #$@systems))
                  (#:inputs . (#$(guix-input "core-updates" "core-updates")))
-                 (#:build-outputs . ())))
+                 (#:build-outputs . ())
+                 (#:priority . 4)))
             #~())))
 
 
