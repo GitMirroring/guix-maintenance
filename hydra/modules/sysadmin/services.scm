@@ -222,6 +222,14 @@
     (#:branch . ,branch)
     (#:no-compile? . #t)))
 
+(define (images-ouputs jobs)
+  (map (lambda (job)
+         `((#:job . ,job)
+           (#:type . "image")
+           (#:output . "out")
+           (#:path . "")))
+       jobs))
+
 (define (cuirass-specs branches systems)
   "Return the Cuirass specifications to build Guix for the given SYSTEMS."
   #~(list
@@ -239,10 +247,11 @@
                                       (#:type . "ISO-9660")
                                       (#:output . "out")
                                       (#:path . ""))
-                                     ((#:job . "hurd-barebones.qcow2")
-                                      (#:type . "image")
-                                      (#:output . "out")
-                                      (#:path . ""))
+                                     #$@(images-ouputs
+                                         (list
+                                          "hurd-barebones.qcow2"
+                                          "pine64-barebones-raw-image"
+                                          "pinebook-pro-barebones-raw-image"))
                                      ((#:job . "binary-tarball*")
                                       (#:type . "archive")
                                       (#:output . "out")
