@@ -422,32 +422,6 @@
   (plain-file "motd"
               "Welcome to the Guix build frontend!\n\n"))
 
-(define cuirass-without-fiber-tests
-  (let ((commit "697fa14584551d9595cd042f1ffeba240e45a127")
-        (revision "57"))
-    (package
-      (inherit cuirass)
-      (name "cuirass-dev")
-      (version (git-version "0.0.1" revision commit))
-      (source
-       (origin
-         (method git-fetch)
-         (uri (git-reference
-               (url "https://git.savannah.gnu.org/git/guix/guix-cuirass.git")
-               (commit commit)))
-         (file-name (git-file-name name version))
-         (sha256
-          (base32 "0gw9cja8fiyra9vnn3y384gwanvsqdq6gwjcvmz91sy5lvfwv34m"))))
-      (inputs
-       `(("guile-fibers"
-          ,(package (inherit guile-fibers)
-                    (arguments
-                     `(#:tests? #f
-                       ,@(package-arguments guile-fibers)))))
-         ("guile" ,guile-3.0/libgc-7)
-         ,@(fold alist-delete (package-inputs cuirass)
-                 '("guile-fibers" "guile")))))))
-
 (define KiB (expt 2 10))
 (define MiB (* KiB KiB))
 (define GiB (* MiB KiB))
@@ -456,13 +430,10 @@
 (define* (cuirass-service #:key branches systems nar-ttl)
   (service cuirass-service-type
            (cuirass-configuration
-            (cuirass cuirass-without-fiber-tests)
             (interval (* 5 60))
-            (queue-size 100)
-            (ttl (quotient nar-ttl 2))
-            (specifications (cuirass-specs branches systems))
-            (queries-log-file "/var/log/cuirass-sql.log")
-            (web-queries-log-file "/var/log/cuirass-web-sql.log"))))
+            (remote-server (cuirass-remote-server-configuration
+                            (trigger-url "http://127.0.0.1")))
+            (specifications (cuirass-specs branches systems)))))
 
 (define* (frontend-services sysadmins #:key
                             (gc-threshold (* 800 GiB))

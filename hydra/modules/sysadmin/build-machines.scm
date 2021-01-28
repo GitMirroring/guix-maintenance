@@ -23,6 +23,7 @@
   #:use-module (gnu bootloader grub)
   #:use-module (gnu services avahi)
   #:use-module (gnu services base)
+  #:use-module (gnu services cuirass)
   #:use-module (gnu services ssh)
   #:use-module (gnu services mcron)
   #:use-module (gnu services monitoring)
@@ -89,14 +90,17 @@ nodes."
                                       #:key
                                       (authorized-guix-keys '())
                                       (emulated-architectures '())
+                                      (systems
+                                       '("x86_64-linux" "i686-linux"
+                                         "aarch64-linux"))
                                       childhurd?
                                       (max-jobs 4)
                                       (max-cores 16)
                                       (build-accounts-to-max-jobs-ratio 4))
   "Return the <operating-system> declaration for a build machine for
-berlin.guixsd.org with integer ID, with the given
-AUTHORIZED-GUIX-KEYS.  Add a 'qemu-binfmt-service' for
-EMULATED-ARCHITECTURES, unless it's empty."
+berlin.guixsd.org with integer ID, with the given AUTHORIZED-GUIX-KEYS.  Add a
+'qemu-binfmt-service' for EMULATED-ARCHITECTURES, unless it's empty.  Start a
+Cuirass remote worker building substitutes for the given SYSTEMS."
 
   (define gc-job
     ;; Run 'guix gc' at 3AM and 3PM every day.
@@ -231,6 +235,10 @@ are 10022 and 15900.  Keep secret-service port local."
                       (server-active '("141.80.167.131"))))
             (service avahi-service-type
                      (avahi-configuration (debug? #t)))
+            (service cuirass-remote-worker-service-type
+                     (cuirass-remote-worker-configuration
+                      (workers 2)
+                      (systems systems)))
             (service mcron-service-type
                      (mcron-configuration
                       (jobs (list gc-job))))
