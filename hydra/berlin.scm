@@ -10,7 +10,7 @@
              (ice-9 match))
 (use-service-modules avahi base databases dns monitoring networking admin
                      shepherd ssh)
-(use-package-modules admin base certs emacs linux mail monitoring
+(use-package-modules admin base certs databases emacs linux mail monitoring
                      ssh tls tor vim package-management
                      version-control
                      web wget ci rsync
