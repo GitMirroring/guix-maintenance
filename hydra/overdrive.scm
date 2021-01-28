@@ -3,7 +3,7 @@
 ;; Released under the GNU GPLv3 or any later version.
 
 (use-modules (guix) (gnu))
-(use-service-modules networking mcron ssh)
+(use-service-modules cuirass networking mcron ssh)
 (use-package-modules screen ssh linux certs)
 
 (define (sysadmin name full-name)
@@ -93,6 +93,10 @@
                     (keep-baud? #t)
                     (term "vt220")
                     (baud-rate "115200,38400,9600")))
+          (service cuirass-remote-worker-service-type
+                   (cuirass-remote-worker-configuration
+                    (workers 2)
+                    (systems '("armhf-linux" "aarch64-linux"))))
 
           (service ntp-service-type)
 
