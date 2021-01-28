@@ -3,7 +3,7 @@
 ;; Released under the GNU GPLv3 or any later version.
 
 (use-modules (guix) (gnu))
-(use-service-modules cuirass networking mcron ssh)
+(use-service-modules avahi cuirass networking mcron ssh)
 (use-package-modules screen ssh linux certs)
 
 (define (sysadmin name full-name)
@@ -82,6 +82,7 @@
                        ("dannym" ,(local-file "keys/ssh/dannym.pub"))
                        ("janneke" ,(local-file "keys/ssh/janneke.pub"))
                        ("mathieu" ,(local-file "keys/ssh/mathieu.pub"))))))
+          (service avahi-service-type)
           (service dhcp-client-service-type)
           (service mcron-service-type
                    (mcron-configuration
