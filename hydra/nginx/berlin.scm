@@ -999,7 +999,7 @@ PUBLISH-URL."
    "default_type  application/octet-stream;"
    "sendfile        on;"
 
-   "set_from_accept_language $lang en de;"
+   "set_from_accept_language $lang en de es fr zh-CN;"
 
    ;; Maximum chunk size to send.  Partly this is a workaround for
    ;; <http://bugs.gnu.org/19939>, but also the nginx docs mention that
