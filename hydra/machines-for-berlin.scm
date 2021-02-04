@@ -194,7 +194,7 @@
   ;; <https://softiron.com/development-tools/overdrive-1000/>.
   (list (build-machine
          ;; 91.160.117.201 or 2a01:e0a:1d:7270:af76:b9b:ca24:c465
-         (name "overdrive1.guixsd.org")
+         (name "overdrive1.guix.gnu.org")
          (port 52522)
          (user "hydra")
          (systems '("aarch64-linux"))
