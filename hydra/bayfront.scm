@@ -3,9 +3,10 @@
 (use-modules (gnu) (guix) (guix packages) (guix git)
              (sysadmin people) (sysadmin services)
              (sysadmin dns) (sysadmin web))
-(use-service-modules admin base certbot cuirass dns networking shepherd web
-                     monitoring ssh)
-(use-package-modules admin certs ci linux ssh tls vim package-management web wget)
+(use-service-modules admin avahi base certbot cuirass databases dns
+                     monitoring networking shepherd ssh web)
+(use-package-modules admin certs ci databases linux ssh tls vim
+                     package-management web wget)
 
 (define %sysadmins
   ;; The sysadmins.
@@ -96,14 +97,6 @@
                       "hpc.guix.info"
                       "guix-hpc.bordeaux.inria.fr"))
            (deploy-hook %nginx-deploy-hook))))))
-
-(define %custom-cuirass
-  (package
-    (inherit cuirass)
-    (version "dev")
-    (source (git-checkout
-             (commit "cb2c4e3d8f7eda187adf6da1fc35aef838c49828")
-             (url "https://git.savannah.gnu.org/git/guix/guix-cuirass.git")))))
 
 (define guix-hpc-web-site
   (static-web-site-configuration
@@ -282,6 +275,15 @@ Happy hacking!\n"))
                    (service certbot-service-type %certbot-configuration)
                    (service goggles-service-type)
 
+                   ;; Cuirass needs PostgreSQL...
+                   (service postgresql-service-type
+                            (postgresql-configuration
+                             (postgresql postgresql-10)))
+                   (service postgresql-role-service-type)
+
+                   ;; ... and Avahi.
+                   (service avahi-service-type)
+
                    (modify-services
                        (frontend-services %sysadmins
                                           #:authorized-keys %build-node-keys
@@ -298,8 +300,4 @@ Happy hacking!\n"))
                      (openssh-service-type
                       config => (openssh-configuration
                                  (inherit config)
-                                 (password-authentication? #f)))
-                     (cuirass-service-type
-                      config => (cuirass-configuration
-                                 (inherit config)
-                                 (cuirass %custom-cuirass)))))))
+                                 (password-authentication? #f)))))))
