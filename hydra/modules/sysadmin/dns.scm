@@ -51,6 +51,9 @@
 (define milano-guix-1-ip4 "159.149.133.203")
 (define fosshost-1-ip4 "147.75.35.153")
 (define fosshost-2-ip4 "147.75.35.155")
+(define overdrive1-ip4 "91.160.117.201")
+(define overdrive1-ip6 "2a01:e0a:1d:7270:af76:b9b:ca24:c465")
+(define dover-ip4 "80.67.176.63")
 
 ;; The SOA MNAME and one NS record must always be consistent.
 (define primary-ns "ns1.gnu.org.")
@@ -93,6 +96,8 @@
   ("bayfront" ""  "IN"  "A"      bayfront-ip4)
   ("fosshost1" "" "IN"  "A"      fosshost-1-ip4)
   ("fosshost2" "" "IN"  "A"      fosshost-2-ip4)
+  ("overdrive1" ""  "IN"  "A"    overdrive1-ip4)
+  ("dover"      ""  "IN"  "A"    dover-ip4)
 
   ;; Services.
   ("issues"   ""  "IN"  "A"      berlin-ip4)
@@ -114,4 +119,4 @@
             (origin "guix.gnu.org")
             (ns primary-ns)
             (entries guix.gnu.org.zone)
-            (serial 2020112800)))))
+            (serial 2021020422)))))
