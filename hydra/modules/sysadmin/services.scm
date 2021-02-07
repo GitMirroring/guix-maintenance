@@ -289,7 +289,7 @@
                  (#:proc-input . "core-updates")
                  (#:proc-file . "build-aux/cuirass/gnu-system.scm")
                  (#:proc . cuirass-jobs)
-                 (#:proc-args (subset . core) (systems #$@systems))
+                 (#:proc-args (subset . "core") (systems #$@systems))
                  (#:inputs . (#$(guix-input "core-updates" "core-updates")))
                  (#:build-outputs . ())
                  (#:priority . 4)))
