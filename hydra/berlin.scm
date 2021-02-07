@@ -310,7 +310,8 @@ Happy hacking!\n"))
                        (extra-options "AlertScriptsPath=/root/zabbix-alert-scripts\n")))
              (service zabbix-front-end-service-type
                       (zabbix-front-end-configuration
-                       (nginx (list %zabbix-nginx-server))
+                       (nginx (list %zabbix-nginx-server
+                                    %zabbix-nginx-local-server))
                        (db-secret-file "/root/zabbix-front-end-secrets")))
 
              ;; For the Zabbix database.  It was created by manually

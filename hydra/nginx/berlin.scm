@@ -1102,3 +1102,8 @@ PUBLISH-URL."
 fastcgi_param PHP_VALUE \"post_max_size = 16M
                           max_execution_time = 300\";
 "))))))))))
+
+(define %zabbix-nginx-local-server
+  (nginx-server-configuration
+   (inherit %zabbix-front-end-configuration-nginx)
+   (listen '("127.0.0.1:15412"))))
