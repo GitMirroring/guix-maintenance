@@ -433,7 +433,8 @@
             (interval (* 5 60))
             (remote-server (cuirass-remote-server-configuration
                             (trigger-url "http://127.0.0.1")))
-            (specifications (cuirass-specs branches systems)))))
+            (specifications (cuirass-specs branches systems))
+            (zabbix-uri "http://127.0.0.1:15412/api_jsonrpc.php"))))
 
 (define* (frontend-services sysadmins #:key
                             (gc-threshold (* 800 GiB))
