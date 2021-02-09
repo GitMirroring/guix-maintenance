@@ -143,6 +143,13 @@
                                         #:emulated-architectures
                                         '("arm" "aarch64")
                                         #:childhurd? (childhurd-ip? ip)
+                                        ;; Emulate aarch64 builds on half of
+                                        ;; the build machines.
+                                        #:systems
+                                        `("x86_64-linux" "i686-linux"
+                                          ,@(if (odd? id)
+                                                '("aarch64-linux")
+                                                '()))
                                         #:max-jobs 4
                                         ;; The big-memory machines have 96
                                         ;; logical cores, the others 64.
