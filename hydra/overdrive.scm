@@ -3,7 +3,7 @@
 ;; Released under the GNU GPLv3 or any later version.
 
 (use-modules (guix) (gnu))
-(use-service-modules avahi cuirass networking mcron ssh)
+(use-service-modules avahi cuirass networking mcron ssh vpn)
 (use-package-modules screen ssh linux certs)
 
 (define (sysadmin name full-name)
@@ -44,6 +44,13 @@
            (next-day-from now (range 1 31 3)))
          (string-append #$btrfs-progs "/bin/btrfs balance "
                         "start -dusage=50 -musage=70 /")))
+
+(define berlin-peer
+  (wireguard-peer
+   (name "peer")
+   (endpoint "ci.guix.gnu.org:51820")
+   (public-key "wOIfhHqQ+JQmskRS2qSvNRgZGh33UxFDi8uuSXOltF0=")
+   (allowed-ips '("10.0.0.1/32"))))
 
 ;; The actual machine.
 
@@ -99,6 +106,11 @@
                     (workers 2)
                     (server "10.0.0.1:5555") ;berlin
                     (systems '("armhf-linux" "aarch64-linux"))))
+          (service wireguard-service-type
+                   (wireguard-configuration
+                    (addresses '("10.0.0.3/32"))
+                    (peers
+                     (list berlin-peer))))
 
           (service ntp-service-type)
 
