@@ -97,6 +97,7 @@
           (service cuirass-remote-worker-service-type
                    (cuirass-remote-worker-configuration
                     (workers 2)
+                    (server "10.0.0.1:5555") ;berlin
                     (systems '("armhf-linux" "aarch64-linux"))))
 
           (service ntp-service-type)
