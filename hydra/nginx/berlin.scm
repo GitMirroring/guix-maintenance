@@ -673,6 +673,7 @@ PUBLISH-URL."
    (redirect "/contact/irc" "/$lang/contact/irc/")
    (redirect "/contribute" "/$lang/contribute/")
    (redirect "/donate" "/$lang/donate/")
+   (redirect "/machines" "/$lang/donate/")
    (redirect "/download" "/$lang/download/")
    (redirect "/download/latest" "/$lang/download/latest/")
    (redirect "/graphics" "/$lang/graphics/")
