@@ -829,8 +829,8 @@ PUBLISH-URL."
    (nginx-server-configuration
     (listen '("443 ssl"))
     (server-name '("ci.guix.gnu.org"))
-    (ssl-certificate (le "berlin.guixsd.org"))
-    (ssl-certificate-key (le "berlin.guixsd.org" 'key))
+    (ssl-certificate (le "ci.guix.gnu.org"))
+    (ssl-certificate-key (le "ci.guix.gnu.org" 'key))
     (locations (berlin-locations %publish-url))
     (raw-content
      (append
