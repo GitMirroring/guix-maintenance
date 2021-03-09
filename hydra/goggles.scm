@@ -408,7 +408,7 @@ representation highlighting certain parts."
      (p ,(format #f "These are the channel logs for the #~a IRC channel on
 freenode." channel))
      (form
-      (@ (action ,(string-append channel "/search")))
+      (@ (action ,(string-append "/" channel "/search")))
       (input (@ (name "query")
                 (placeholder "nick:rekado frobnicate")))
       (button (@ (type "submit")) ,looking-glass))
@@ -437,7 +437,7 @@ freenode." channel))
     (body
      (h1 ,(string-append "Search " channel " IRC channel logs"))
      (form
-      (@ (action "search"))
+      (@ (action ,(string-append "/" channel "/search")))
       (input (@ (name "query")
                 (placeholder "nick:rekado frobnicate")))
       (button (@ (type "submit")) ,looking-glass))
