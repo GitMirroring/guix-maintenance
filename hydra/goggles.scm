@@ -1,6 +1,12 @@
 #!/run/current-system/profile/bin/guile \
 --no-auto-compile -e main -s
 !#
+;; IRC log viewer
+;; Copyright © 2019, 2020, 2021 Ricardo Wurmus <ludo@gnu.org>
+;; Copyright © 2020 Ludovic Courtès <ludo@gnu.org>
+;; Copyright © 2020 Andreas Enge <andreas@enge.fr>
+;; Released under the GNU GPLv3 or any later version.
+
 (use-modules (web http)
              (web request)
              (web response)
