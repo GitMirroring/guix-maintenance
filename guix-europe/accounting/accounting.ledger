@@ -510,7 +510,15 @@
    Assets:Bank                     €-75
    Expenses:Hosting
 
-2021-03-03 Hosting Hetzner December 2019 to January 2021
+2021-02-22 * Membership fee
+   Assets:Bank                     €20
+   Income:Membership:2021
+
+2021-03-01 * Hosting Aquilenet February 2021
+   Assets:Bank                     €-75
+   Expenses:Hosting
+
+2021-03-03 * Hosting Hetzner December 2019 to January 2021
    Assets:Bank                     €-414.23
    Expenses:Hosting
 
