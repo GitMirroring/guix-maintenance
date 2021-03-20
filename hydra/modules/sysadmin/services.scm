@@ -1,6 +1,6 @@
 ;;; GNU Guix system administration tools.
 ;;;
-;;; Copyright © 2016, 2017, 2018, 2019, 2020 Ludovic Courtès <ludo@gnu.org>
+;;; Copyright © 2016, 2017, 2018, 2019, 2020, 2021 Ludovic Courtès <ludo@gnu.org>
 ;;; Copyright © 2017, 2018, 2020 Ricardo Wurmus <rekado@elephly.net>
 ;;;
 ;;; This program is free software: you can redistribute it and/or modify
@@ -452,7 +452,13 @@
                    (port 3000)
                    (cache "/var/cache/guix/publish")
                    (ttl nar-ttl)
-                   (compression '(("gzip" 9) ("lzip" 9)))
+                   ;; See
+                   ;; <https://lists.gnu.org/archive/html/guix-devel/2021-01/msg00097.html>
+                   ;; for the compression ratio/decompression speed
+                   ;; tradeoffs.
+                   ;; TODO: Eventually, disable gzip, as discussed at
+                   ;; <https://lists.gnu.org/archive/html/guix-devel/2021-03/msg00333.html>.
+                   (compression '(("gzip" 9) ("lzip" 9) ("zstd" 19)))
                    (cache-bypass-threshold cache-bypass-threshold)
                    (workers publish-workers)))
 
