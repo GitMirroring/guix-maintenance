@@ -705,6 +705,10 @@ PUBLISH-URL."
     (uri "/audio")
     (body (list "alias /srv/audio;")))
 
+   (nginx-location-configuration
+    (uri "/cuirass/manual/")
+    (body (list "alias /srv/cuirass-manual;")))
+
    ;; Let browsers cache files under /static for a while.
    ;; XXX: This is really a hack to work around the fact that we can't have
    ;; 'If-Modified-Since' because timestamps are zeroed.
