@@ -318,7 +318,7 @@ access_log   /var/log/nginx/guix-hpc.access.log;"))
       (ssl-certificate
        "/etc/letsencrypt/live/guix-hpc.bordeaux.inria.fr/fullchain.pem")
       (ssl-certificate-key
-       "/etc/letsencrypt/live/=guix-hpc.bordeaux.inria.fr/privkey.pem")
+       "/etc/letsencrypt/live/guix-hpc.bordeaux.inria.fr/privkey.pem")
       (raw-content
        '("
 # Make sure SSL is disabled.
@@ -370,9 +370,9 @@ access_log   /var/log/nginx/logs.access.log;"))
 # Make sure SSL is disabled.
 ssl_protocols       TLSv1 TLSv1.1 TLSv1.2;
 
- Disable weak cipher suites.
-sl_ciphers         HIGH:!aNULL:!MD5;
-sl_prefer_server_ciphers on;
+# Disable weak cipher suites.
+ssl_ciphers         HIGH:!aNULL:!MD5;
+ssl_prefer_server_ciphers on;
 
 # Use our own DH parameters created with:
 #    openssl dhparam -out dhparams.pem 2048
