@@ -699,7 +699,9 @@ proxy_set_header X-Forwarded-For  $proxy_add_x_forwarded_for;"))
                   (substitute-urls
                    '("https://bayfront.guix.gnu.org"))
                   (authorized-keys
-                   '())
+                   (cons
+                    (local-file "keys/guix/bayfront.guix.info-export.pub")
+                    %build-node-keys))
 
                   (max-silent-time 3600)
                   (timeout (* 6 3600))
