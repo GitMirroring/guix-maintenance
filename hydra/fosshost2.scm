@@ -62,8 +62,11 @@
           (service guix-build-coordinator-agent-service-type
                    (guix-build-coordinator-agent-configuration
                     (coordinator "https://coordinator.guix-patches.cbaines.net")
-                    (uuid "4cf57366-6b43-487f-9ce1-863536f71186")
-                    (password-file "/etc/guix-build-coordinator-agent-password")
+                    (authentication
+                     (guix-build-coordinator-agent-password-file-auth
+                      (uuid "4cf57366-6b43-487f-9ce1-863536f71186")
+                      (password-file
+                       "/etc/guix-build-coordinator-agent-password")))
                     (max-parallel-builds 4)
                     (systems '("x86_64-linux" "i686-linux"))
                     (derivation-substitute-urls
