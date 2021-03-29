@@ -706,11 +706,11 @@ PUBLISH-URL."
     (body (list "alias /srv/audio;")))
 
    (nginx-location-configuration
-    (uri "^~ /cuirass/manual/")
+    (uri "^~ /cuirass/manual")
     (body (list "alias /srv/cuirass-manual;")))
 
    (nginx-location-configuration
-    (uri "^~ /cuirass/releases/")
+    (uri "^~ /cuirass/releases")
     (body (list "alias /srv/cuirass-releases;")))
 
    ;; Let browsers cache files under /static for a while.
