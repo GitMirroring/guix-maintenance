@@ -9,7 +9,7 @@
              (srfi srfi-1)
              (ice-9 match))
 (use-service-modules avahi base databases dns monitoring networking admin
-                     shepherd ssh)
+                     shepherd ssh vpn)
 (use-package-modules admin base certs databases emacs linux mail monitoring
                      ssh tls tor vim package-management
                      version-control
@@ -397,6 +397,17 @@ Happy hacking!\n"))
              ;; Stop Cuirass when disk space is low.
              (service disk-space-watchdog-service-type
                       (list (* 500 GiB) (* 50 GiB)))
+
+             ;; VPN connection to the remote build nodes.
+             (service wireguard-service-type
+                      (wireguard-configuration
+                       (addresses (list "10.0.0.1/32"))
+                       (peers
+                        (list
+                         (wireguard-peer
+                          (name "overdrive1")
+                          (public-key "m2qys8ATAKUTT8YNUM3OmnJnw1lYm5GHpUA42/l1Qz8=")
+                          (allowed-ips '("10.0.0.3/32")))))))
 
              (frontend-services %sysadmins
                                 ;; Make sure we get enough build users.
