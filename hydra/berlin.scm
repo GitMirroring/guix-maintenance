@@ -114,28 +114,6 @@ Happy hacking!\n"))
                         (dirname (canonicalize-path "/run/current-system/initrd")))))))
 
 
-(define-public mumi-devel
-  (let ((commit "f06b3d7de137b3b1bf95e02de747bdd663bb61bd")
-        (revision "6"))
-    (package (inherit mumi)
-             (name "mumi")
-             (version (git-version "0.0.1" revision commit))
-             (source (origin
-                       (method git-fetch)
-                       (uri (git-reference
-                             (url "https://git.elephly.net/software/mumi.git")
-                             (commit commit)))
-                       (file-name (git-file-name name version))
-                       (sha256
-                        (base32
-                         "0yn1ry2zl9s7cbaz1znnxhx4i3ja6bxw1qmmfbzajsj2zic7cxs8"))))
-             (inputs
-              `(("guile-fibers" ,(package (inherit guile-fibers)
-                                          (arguments (substitute-keyword-arguments
-                                                         (package-arguments guile-fibers)
-                                                       ((#:tests? _ #f) #f)))))
-                ,@(alist-delete "guile-fibers" (package-inputs mumi)))))))
-
 (define-public gwl-next
   (let ((commit "5b2f41a2c2e8163bba4551e8365b1268dfda3f01")
         (revision "1"))
@@ -388,7 +366,6 @@ Happy hacking!\n"))
              (service gwl-web-service-type gwl-next)
              (service mumi-service-type
                       (mumi-configuration
-                       (mumi mumi-devel)
                        (sender "issues.guix.gnu.org@elephly.net")
                        (smtp "sendmail:///var/mumi/mumi-mailer")))
              ;; For the Mumi mailer queue
