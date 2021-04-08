@@ -786,6 +786,8 @@ PUBLISH-URL."
     (locations guix.gnu.org-locations)
     (raw-content
      (list
+      "add_header Content-Security-Policy \"frame-ancestors 'none'\";"
+
       ;; TODO This works around NGinx using the epoch for the
       ;; Last-Modified date, as well as the etag.
       ;; See http://issues.guix.gnu.org/37207
@@ -889,6 +891,8 @@ PUBLISH-URL."
      (append
       %tls-settings
       (list
+       "add_header Content-Security-Policy \"frame-ancestors 'none'\";"
+
        ;; TODO This works around NGinx using the epoch for the
        ;; Last-Modified date, as well as the etag.
        ;; See http://issues.guix.gnu.org/37207
