@@ -234,13 +234,13 @@
   #~(list
      #$@(if (member "master" branches)
             #~((specification
-                (name "guix-modular-master")
+                (name "guix")
                 (build 'guix)
                 (notifications #$(cuirass-notifications))
                 (priority 1)
                 (systems '#$systems))
                (specification
-                (name "guix-master")
+                (name "master")
                 (build 'all)
                 (build-outputs
                  (list
