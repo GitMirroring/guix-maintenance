@@ -242,6 +242,12 @@
                (specification
                 (name "master")
                 (build 'all)
+                (notifications #$(cuirass-notifications))
+                (priority 2)
+                (systems '#$systems))
+               (specification
+                (name "images")
+                (build 'images)
                 (build-outputs
                  (list
                   (build-output
@@ -258,6 +264,21 @@
                        "pine64-barebones-raw-image"
                        "pinebook-pro-barebones-raw-image"))))
                 (notifications #$(cuirass-notifications))
+                (period 86400)
+                (priority 2)
+                (systems '#$systems))
+               (specification
+                (name "tarball")
+                (build 'tarball)
+                (notifications #$(cuirass-notifications))
+                (period 86400)
+                (priority 2)
+                (systems '#$systems))
+               (specification
+                (name "tests")
+                (build 'system-tests)
+                (notifications #$(cuirass-notifications))
+                (period 86400)
                 (priority 2)
                 (systems '#$systems)))
             #~())
