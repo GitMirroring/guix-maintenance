@@ -254,10 +254,6 @@
                    (job "iso9660-image*")
                    (type "ISO-9660")
                    (path ""))
-                  (build-output
-                   (job "binary-tarball*")
-                   (type "archive")
-                   (path ""))
                   #$@(images-outputs
                       (list
                        "hurd-barebones.qcow2"
@@ -270,6 +266,12 @@
                (specification
                 (name "tarball")
                 (build 'tarball)
+                (build-outputs
+                 (list
+                  (build-output
+                   (job "binary-tarball*")
+                   (type "archive")
+                   (path ""))))
                 (notifications #$(cuirass-notifications))
                 (period 86400)
                 (priority 2)
