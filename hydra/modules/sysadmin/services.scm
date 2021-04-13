@@ -282,7 +282,7 @@
                 (notifications #$(cuirass-notifications))
                 (period 86400)
                 (priority 2)
-                (systems '#$systems)))
+                (systems '("x86_64-linux"))))
             #~())
      #$@(if (member "staging" branches)
             #~((specification
