@@ -387,7 +387,11 @@ Happy hacking!\n"))
                          (wireguard-peer
                           (name "overdrive1")
                           (public-key "m2qys8ATAKUTT8YNUM3OmnJnw1lYm5GHpUA42/l1Qz8=")
-                          (allowed-ips '("10.0.0.3/32")))))))
+                          (allowed-ips '("10.0.0.3/32")))
+                         (wireguard-peer
+                          (name "dover")
+                          (public-key "b3D6Nv5X4npfko99HELdewtKL8LzbbeUAIFjpwU7HhA=")
+                          (allowed-ips '("10.0.0.4/32")))))))
 
              (frontend-services %sysadmins
                                 ;; Make sure we get enough build users.
