@@ -258,8 +258,7 @@ Match Address 141.80.167.131
                                    (qemu-binfmt-configuration
                                     (platforms
                                      (apply lookup-qemu-platforms
-                                            emulated-architectures))
-                                    (guix-support? #t)))))
+                                            emulated-architectures))))))
 
               ,@(if (not childhurd?)
                     '()
