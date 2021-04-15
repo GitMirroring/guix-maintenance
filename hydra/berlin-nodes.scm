@@ -143,12 +143,13 @@
                                         #:emulated-architectures
                                         '("arm" "aarch64" "ppc64le")
                                         #:childhurd? (childhurd-ip? ip)
-                                        ;; Emulate aarch64 builds on half of
-                                        ;; the build machines.
+                                        ;; Emulate foreign architectures on
+                                        ;; half of the build machines.
                                         #:systems
                                         `("x86_64-linux" "i686-linux"
                                           ,@(if (odd? id)
-                                                '("aarch64-linux"
+                                                '("armhf-linux"
+                                                  "aarch64-linux"
                                                   "powerpc64le-linux")
                                                 '()))
                                         #:max-jobs 4
