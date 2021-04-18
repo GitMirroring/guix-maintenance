@@ -65,6 +65,11 @@ if you haven't done so already:
   $ make download-po
   $ make doc-po-update
   $ git add po
+
+Then commit any newly added file in a first commit, after having
+registered them in the doc/local.mk and po/doc/local.mk files.  For
+the rest of the change, it's OK to simply do:
+
   $ git commit -m 'nls: Update translations.'
 
 The downloading and committing of the .po files is not automated as it
