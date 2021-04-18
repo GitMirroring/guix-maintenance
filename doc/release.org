@@ -19,6 +19,9 @@ This target needs requires a checkout of
 <git://git.savannah.gnu.org/guix/maintenance.git>, which is where we
 store the list of package/version pairs of each Guix release.
 
+The update-NEWS script expects some sections to already exist such as
+'*** new packages' and '*** package updates' that are to be updated.
+
 ** Commit the new list of packages in maintenance.git
 
 Running “make update-NEWS” creates a ‘data/packages-X.Y.Z.txt’ file in
