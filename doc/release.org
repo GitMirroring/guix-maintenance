@@ -42,12 +42,34 @@ your maintenance.git checkout.  Make sure to commit it:
 Create a signed Git tag, like this:
 
   $ git tag -s -u MY-KEY -m "GNU Guix X.YrcZ." vX.YrcZ
-  $ autoreconf -f  # to update $(PACKAGE_VERSION)
 
 Use “rcZ” for release candidates, drop it otherwise.
 
 The tag must be `vX.Y'.  For the sake of consistency, always use
 "GNU Guix X.Y." as the tag comment.
+
+** Updating the translation files
+
+If running from a pristine checkout, you'll need to run bootstrap and
+configure to have the 'release' target available in the Makefile.
+
+  $ ./bootstrap
+  $ ./configure --localstatedir=/var --sysconfdir=/etc
+
+If you already have the 'release' target available, invoking 'make
+release' will automatically invoke ./bootstrap.
+
+Next you will need to fetch, update and commit the translation files,
+if you haven't done so already:
+
+  $ make download-po
+  $ make doc-po-update
+  $ git add po
+  $ git commit -m 'nls: Update translations.'
+
+The downloading and committing of the .po files is not automated as it
+takes time (about 2 minutes), and all files are re-downloaded every
+time it runs.
 
 ** Run “make release” for one or several release candidates
 
