@@ -107,6 +107,13 @@ commits, so you need to keep an eye on it or to increase the
 time-to-live for cached passphrases in =~/.gnupg/gpg-agent.conf= (do
 that only if your machine is in a safe place!):
 
+Caveat: If the release target fails, you'll be left in the middle of
+something which cannot be resumed from where it stopped.  You can try
+to debug the underlying commands that failed, but after fixing the
+problem, you should restart the release process from the beginning,
+cleaning the tree and removing any automatic commits that were done to
+update the ~guix~ package.
+
 #+begin_example
   default-cache-ttl 36000
   max-cache-ttl 36000
