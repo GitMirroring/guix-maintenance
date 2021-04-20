@@ -393,11 +393,11 @@ Happy hacking!\n"))
                           (public-key "b3D6Nv5X4npfko99HELdewtKL8LzbbeUAIFjpwU7HhA=")
                           (allowed-ips '("10.0.0.4/32")))
                          (wireguard-peer
-                          (name "guix-x15.sjd.se")
+                          (name "guix-x15")
                           (public-key "pM7dAWXJ35isIDJA3OpbR2YG1Pk3MI9VTlP5ELAeQkM=")
                           (allowed-ips '("10.0.0.5/32")))
                          (wireguard-peer
-                          (name "guix-x15b.sjd.se")
+                          (name "guix-x15b")
                           (public-key "cwRqmMc8IPAHxFCGIt1WcnJnoWJcefcTXte2vMNi6Wo=")
                           (allowed-ips '("10.0.0.6/32")))))))
 
