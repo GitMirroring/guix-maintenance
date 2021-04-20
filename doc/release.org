@@ -148,7 +148,25 @@ to check the authenticity and integrity of the tarball.
 ** Add a Cuirass jobset for branch 'version-X.Y.Z'
 
 This jobset will have to be kept until the next release, so that
-substitutes remain available.
+substitutes remain available.  The easiest way to add a new jobset is
+directly via the web interface of Cuirass.  To be allowed to do so,
+you must authenticate with the Cuirass instance via a private TLS
+certificate imported into your browser.
+
+*** Generate a TLS user certificate for Cuirass
+
+On the Berlin machine, do the following:
+
+  $ sudo /root/maintenance/hydra/cuirass-client-certs/create.sh ${USER}
+
+Then retrieve the generated certificate from
+=/etc/ssl-ca/certs/users/${USER}.p12= to your personal device and
+import it into your browser.
+
+You can now navigate to https://ci.guix.gnu.org/ and click the =+=
+button to configure the new job specification.  For more information
+regarding specifications, see
+https://guix.gnu.org/cuirass/manual/cuirass.html#Specifications.
 
 * Announcements
 
