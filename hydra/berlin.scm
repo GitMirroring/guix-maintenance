@@ -391,7 +391,15 @@ Happy hacking!\n"))
                          (wireguard-peer
                           (name "dover")
                           (public-key "b3D6Nv5X4npfko99HELdewtKL8LzbbeUAIFjpwU7HhA=")
-                          (allowed-ips '("10.0.0.4/32")))))))
+                          (allowed-ips '("10.0.0.4/32")))
+                         (wireguard-peer
+                          (name "guix-x15.sjd.se")
+                          (public-key "pM7dAWXJ35isIDJA3OpbR2YG1Pk3MI9VTlP5ELAeQkM=")
+                          (allowed-ips '("10.0.0.5/32")))
+                         (wireguard-peer
+                          (name "guix-x15b.sjd.se")
+                          (public-key "cwRqmMc8IPAHxFCGIt1WcnJnoWJcefcTXte2vMNi6Wo=")
+                          (allowed-ips '("10.0.0.6/32")))))))
 
              (frontend-services %sysadmins
                                 ;; Make sure we get enough build users.

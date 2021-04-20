@@ -15,10 +15,12 @@ network. The next section describes how to add a new external machine.
 
 * External machines
 
-| Machine    |  Address | Location |
-|------------+----------+----------|
-| overdrive1 | 10.0.0.3 | Ludo's   |
-| dover      | 10.0.0.4 | Andreas' |
+| Machine          |  Address | Contact         |
+|------------------+----------+-----------------|
+| overdrive1       | 10.0.0.3 | Ludovic Courtès |
+| dover            | 10.0.0.4 | Andreas Enge    |
+| guix-x15.sjd.se  | 10.0.0.5 | Simon Josefsson |
+| guix-x15b.sjd.se | 10.0.0.6 | Simon Josefsson |
 
 * Connect an external machine
 
