@@ -53,13 +53,18 @@ network. The next section describes how to add a new external machine.
                     (name "peer")
                     (endpoint "ci.guix.gnu.org:51820")
                     (public-key "wOIfhHqQ+JQmskRS2qSvNRgZGh33UxFDi8uuSXOltF0=")
-                    (allowed-ips '("10.0.0.1/32")))))))
+                    (allowed-ips '("10.0.0.1/32"))
+                    (keep-alive 25)))))
 #+END_SRC
 
     The only field to be edited in the Wireguard service is the ~addresses~
     field.  It is the address of the new external machine on the Wireguard
     subnet.  An available address must be picked, see the *External machines*
     section above.  This section must be updated accordingly.
+
+    The keep-alive at 25 secondes is important if the remote machine is
+    sitting behind a NAT.  More details in the "NAT and Firewall Traversal
+    Persistence" section of the Wireguard [[https://www.wireguard.com/quickstart/][quick start]] guide.
 
  2. Add the external machine Wireguard public key on Berlin. The new external
     machine public key can be obtained this way:
