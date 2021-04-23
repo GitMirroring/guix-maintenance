@@ -643,6 +643,8 @@ proxy_set_header X-Forwarded-For  $proxy_add_x_forwarded_for;"))
                         (dependencies mapped-devices))
                       %base-file-systems))
 
+  (swap-devices '("/swap"))
+
   ;; Add a kernel module for RAID-10.
   (initrd-modules (cons "raid10" %base-initrd-modules))
 
@@ -776,6 +778,10 @@ proxy_set_header X-Forwarded-For  $proxy_add_x_forwarded_for;"))
     (service guix-build-coordinator-service-type
              %guix-build-coordinator-configuration)
 
+    (service guix-build-coordinator-queue-builds-service-type
+             (guix-build-coordinator-queue-builds-configuration
+              (systems '("x86_64-linux"))))
+
     (service guix-build-coordinator-agent-service-type
              (guix-build-coordinator-agent-configuration
               (coordinator "https://coordinator.bayfront.guix.gnu.org")
@@ -784,7 +790,8 @@ proxy_set_header X-Forwarded-For  $proxy_add_x_forwarded_for;"))
                 (uuid "0c973ac8-4e62-4889-87b4-31c9536641db")
                 (password-file
                  "/etc/guix-build-coordinator-agent-password")))
-              (max-parallel-builds 4)
+              (max-parallel-builds 8)
+              (max-1min-load-average 16)
               (systems '("x86_64-linux" "i686-linux"))
               (derivation-substitute-urls
                (list "https://data.guix.gnu.org"))
