@@ -148,6 +148,10 @@
                          (inherit config)
                          (substitute-urls
                           '("https://bayfront.guix.gnu.org"))
+
+                         (max-silent-time 3600)
+                         (timeout (* 12 3600))
+
                          (authorized-keys
                           (cons*
                            (local-file "keys/guix/bayfront.guix.info-export.pub")
