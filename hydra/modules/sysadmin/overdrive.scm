@@ -44,6 +44,7 @@
         (sysadmin "dannym" "Danny Milosavljevic")
         (sysadmin "janneke" "Jan Nieuwenhuizen")
         (sysadmin "mathieu" "Mathieu Othacehe")
+        (sysadmin "maxim" "Maxim Cournoyer")
         (user-account
          (name "hydra")
          (comment "Hydra User")
@@ -113,7 +114,8 @@
                    ("rekado" ,(local-file "../../keys/ssh/rekado.pub"))
                    ("dannym" ,(local-file "../../keys/ssh/dannym.pub"))
                    ("janneke" ,(local-file "../../keys/ssh/janneke.pub"))
-                   ("mathieu" ,(local-file "../../keys/ssh/mathieu.pub"))))))
+                   ("mathieu" ,(local-file "../../keys/ssh/mathieu.pub"))
+                   ("maxim" ,(local-file "../../keys/ssh/maxim.pub"))))))
       (service avahi-service-type)
       (service dhcp-client-service-type)
       (service mcron-service-type
