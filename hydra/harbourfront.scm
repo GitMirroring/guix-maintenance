@@ -33,6 +33,12 @@
                  (supplementary-groups '("wheel"))
                  (home-directory "/home/andreas"))
                 (user-account
+                 (name "cbaines")
+                 (comment "Christopher Baines")
+                 (group "users")
+                 (supplementary-groups '("wheel"))
+                 (home-directory "/home/cbaines"))
+                (user-account
                  (name "bayfront")
                  (comment "Bayfront Offload")
                  (group "users")
@@ -53,6 +59,7 @@
                        (permit-root-login 'without-password)
                        (authorized-keys
                          `(("andreas" ,(local-file "keys/ssh/andreas.pub"))
+                           ("cbaines" ,(local-file "keys/ssh/cbaines.pub"))
                            ("bayfront" ,(local-file "keys/ssh/bayfront.pub"))
                            ("root" ,(local-file "keys/ssh/andreas.pub"))))))
                    (service mcron-service-type
