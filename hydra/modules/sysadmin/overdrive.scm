@@ -57,7 +57,9 @@
 
         ;; Exceptionally, allow exports from Ludo's laptop.  This is
         ;; necessary for the release process.
-        (local-file "../../keys/guix/ludo-laptop-export.pub")))
+        (local-file "../../keys/guix/ludo-laptop-export.pub")
+        ;; Likewise for Maxim's desktop.
+        (local-file "../../keys/guix/maxim-desktop-export.pub")))
 
 (define gc-job
   ;; Run 'guix gc' at 3AM every day.
