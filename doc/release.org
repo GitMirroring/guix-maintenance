@@ -69,14 +69,7 @@ is important, and should be re-run anytime you create a new tag.
 
 ** Updating the translation files
 
-If running from a pristine checkout, you'll need to run bootstrap and
-configure to have the 'release' target available in the Makefile.
-
-If you already have the 'release' target available, invoking 'make
-release' will automatically invoke ./bootstrap.
-
-Next you will need to fetch, update and commit the translation files,
-if you haven't done so already:
+To fetch, update and commit the translation files, you can run:
 
   $ make download-po
   $ make doc-po-update
@@ -100,8 +93,9 @@ This will automatically build:
   2. The binary tarballs for each architecture, after first updating the
      ~guix~ package in (gnu packages package-management) so that it uses
      the commit above (we’re now at V + 1).
-  3. The GuixSD installation images, after first updating the ~guix~
-     package again to refer to the 2nd commit above (we’re now at V + 2).
+  3. The Guix System installation images, after first updating the
+     ~guix~ package again to refer to the 2nd commit above (we’re now
+     at V + 2).
 
 All these files will end up in a =release-X.Y.Z= sub-directory.
 
