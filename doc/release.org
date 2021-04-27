@@ -50,6 +50,10 @@ using:
 
   $ ./bootstrap && ./configure --localstatedir=/var --sysconfdir=/etc
 
+And the project should be built with something like:
+
+  $ make -j$(nproc)
+
 ** Add a Git tag
 
 Create a signed Git tag, like this:
