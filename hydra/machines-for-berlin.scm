@@ -191,7 +191,8 @@
 
 (define overdrive
   ;; The SoftIron OverDrive 1000 donated by ARM:
-  ;; <https://softiron.com/development-tools/overdrive-1000/>.
+  ;; CPU: AMD A1100 (4 Cortex A57 cores)
+  ;; RAM: 8 GB
   (list (build-machine
          ;; 91.160.117.201 or 2a01:e0a:1d:7270:af76:b9b:ca24:c465
          (name "overdrive1.guix.gnu.org")
@@ -253,7 +254,9 @@
 
 (define armv7
   (list
-   ;; BeagleBoard (2 cores) kindly hosted by Simon Josefsson.
+   ;; BeagleBoard X15 kindly hosted by Simon Josefsson.
+   ;; CPU: Cortex A15 (2 cores)
+   ;; RAM: 2 GB
    (build-machine
     (name "10.0.0.5")                   ;guix-x15
     (user "hydra")
