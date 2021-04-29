@@ -223,3 +223,10 @@ talk.vrb
 /doc/sif-2021/article-1024.bib
 /doc/sif-2021/article-1024.pdf
 /doc/sif-2021/article-1024.tex
+*.aux
+*.log
+*.out
+/doc/ccs-2021/supply-chain.tex
+/doc/ccs-2021/supply-chain.pdf
+/doc/ccs-2021/images/commit-graph-intro.pdf
+/doc/ccs-2021/images/commit-graph.pdf
