@@ -96,6 +96,22 @@
   (publisher "USENIX Association")
   (month "August"))
 
+(misc callas98:rfc2440-openpgp
+  (author "Jon Callas, Lutz Donnerhacke, Hal Finney, Rodney
+Thayer")
+  (title "OpenPGP Message Format (RFC 2440)")
+  (institution "Internet Engineering Task Force (IETF)")
+  (year "1998")
+  (month "November")
+  (url "https://tools.ietf.org/html/rfc2440"))
+
+(misc callas2007:rfc4880-openpgp
+  (author "Jon Callas, Lutz Donnerhacke, Hal Finney, Rodney Thayer")
+  (title "OpenPGP Message Format (RFC 4880)")
+  (institution "Internet Engineering Task Force (IETF)")
+  (year "2007")
+  (month "November")
+  (url "https://tools.ietf.org/html/rfc4880"))
 
 #|
 (defun skr-from-bibtex ()
