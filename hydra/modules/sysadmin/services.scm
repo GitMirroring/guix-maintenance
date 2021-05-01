@@ -207,7 +207,6 @@
    (build-accounts (* build-accounts-to-max-jobs-ratio max-jobs))
    (extra-options (list "--max-jobs" (number->string max-jobs)
                         "--cores" (number->string cores)
-                        "--cache-failures"
                         "--gc-keep-outputs" "--gc-keep-derivations"))))
 
 
