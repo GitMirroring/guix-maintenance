@@ -1040,6 +1040,7 @@ synonymous IETF language tags that should be mapped to the same $lang."
                        ("fr")
                        ("ko")
                        ("ru")
+                       ("sk")
                        ("zh-CN" "zh" "zh-Hans" "zh-Hans-CN")))
 
    ;; Maximum chunk size to send.  Partly this is a workaround for
