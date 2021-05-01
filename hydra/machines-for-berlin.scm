@@ -194,9 +194,8 @@
   ;; CPU: AMD A1100 (4 Cortex A57 cores)
   ;; RAM: 8 GB
   (list (build-machine
-         ;; 91.160.117.201 or 2a01:e0a:1d:7270:af76:b9b:ca24:c465
-         (name "overdrive1.guix.gnu.org")
-         (port 52522)
+         ;;overdrive1
+         (name "10.0.0.3")
          (user "hydra")
          (systems '("aarch64-linux"))
          (host-key
@@ -204,9 +203,8 @@
          (parallel-builds 2))
 
         (build-machine
-         ;; 80.67.176.63
-         (name "dover.guix.info")
-         (port 9023)
+         ;;dover
+         (name "10.0.0.4")
          (user "hydra")
          (systems '("aarch64-linux"))
          (host-key
