@@ -209,45 +209,6 @@
          (systems '("aarch64-linux"))
          (host-key
           "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIJLRYD5RXZ3Espe+Kv1SzZl8Qc3NZ356Bq+cGjnKsDHY root@linux")
-         (parallel-builds 2))
-
-        ;; Note: Temporary SSH tunnel.
-        ;; Disabled 2019-12-08 as it moves elsewhere  -- Ludo'
-        #;
-        (build-machine
-        ;;(name "monokuma.lepiller.eu")
-        ;;(port 2222)
-        (name "localhost")
-        (port 2230)
-        (user "hydra")
-        (systems '("aarch64-linux"))
-        (host-key
-        "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIIXfDYhBeVH0GenVp8PplaRF1jtNSOdLeNWf2k8G7K71 root@gnu")
-        (parallel-builds 2))
-
-        ;; Note: Temporary SSH tunnel set up for {dmitri,sergei}.  If you see
-        ;; offload errors, check whether there are multiple instances running.
-        ;; *Please ping* nckx in case of trouble!
-        (build-machine
-         ;; Dynamic IP.
-         ;; (name "dmitri.tobias.gr")
-         ;; (port 5552)
-         (name "localhost") (port 2223)
-         (user "hydra")
-         (systems '("aarch64-linux"))
-         (host-key
-          "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAICqbQjcGAlYRunem82lXhc0T0xWWQUh53UPXzZzBePVQ nckx@dmitri.tobias.gr")
-         (parallel-builds 2))
-
-        (build-machine
-         ;; Dynamic IP.
-         ;; (name "sergei.tobias.gr")
-         ;; (port 5551)
-         (name "localhost") (port 2222)
-         (user "hydra")
-         (systems '("aarch64-linux"))
-         (host-key
-          "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIMbnlRcOJwtlNVc3LcEgagqXNEWya666RiwBHImXtjUJ nckx@sergei.tobias.gr")
          (parallel-builds 2))))
 
 (define armv7
