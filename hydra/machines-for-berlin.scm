@@ -197,7 +197,7 @@
          ;;overdrive1
          (name "10.0.0.3")
          (user "hydra")
-         (systems '("aarch64-linux"))
+         (systems '("aarch64-linux" "armhf-linux"))
          (host-key
           "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIPf2f93c90oi9s9qGVGWC3sDgG7kEBvIEwR021NsfG+z root@overdrive")
          (parallel-builds 2))
@@ -206,7 +206,7 @@
          ;;dover
          (name "10.0.0.4")
          (user "hydra")
-         (systems '("aarch64-linux"))
+         (systems '("aarch64-linux" "armhf-linux"))
          (host-key
           "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIJLRYD5RXZ3Espe+Kv1SzZl8Qc3NZ356Bq+cGjnKsDHY root@linux")
          (parallel-builds 2))))
