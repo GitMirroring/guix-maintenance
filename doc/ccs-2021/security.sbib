@@ -7,6 +7,38 @@
   (doi "10.1109/MS.2021.3073045")
   (journal "IEEE Software"))
 
+(inproceedings samuel2010:survivable
+  (author "Justin Samuel and Nick Mathewson and Justin Cappos and Roger Dingledine")
+  (title "Survivable Key Compromise in Software Update Systems")  ;TUF
+  (year "2010")
+  (isbn "9781450302456")
+  (publisher "Association for Computing Machinery")
+  (address "New York, NY, USA")
+  (url "https://doi.org/10.1145/1866307.1866315")
+  (doi "10.1145/1866307.1866315")
+  (booktitle "Proceedings of the 17th ACM Conference on Computer and Communications Security")
+  (pages "61–72")
+  (numpages "12")
+  (keywords "authentication, revocation, software updates, key management, delegation, threshold signatures, key compromise")
+  (location "Chicago, Illinois, USA")
+  (series "CCS '10"))
+
+(misc cappos2020:tuf-spec
+  (author "Justin Cappos, Trishank Karthik Kuppusamy, Joshua Lock, Marina Moore, Lukas Pühringer")
+  (title "The Update Framework Specification")
+  (year "2020")
+  (month "December")
+  (url "https://github.com/theupdateframework/specification/"))
+
+(inproceedings mehnert2016:conex
+  (author "Hannes Mehnert and Louis Gesbert")
+  (title "Conex — establishing trust into data repositories")
+  (booktitle "Proceedings of the ACM OCaml 2016 Workshop")
+  (conf "OCaml 2016")
+  (year "2016")
+  (month "September")
+  (url "https://github.com/hannesm/conex-paper/raw/master/paper.pdf"))
+
 (inproceedings torresarias2016:omitting
 (author "Santiago Torres-Arias and Anil Kumar Ammula and Reza Curtmola and Justin Cappos")
 (title "On Omitting Commits and Committing Omissions: Preventing Git Metadata Tampering That (Re)introduces Software Vulnerabilities")
