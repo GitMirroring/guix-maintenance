@@ -120,8 +120,10 @@ update the ~guix~ package.
 
 Steps #2 and #3 require you to have [[info:guix#Daemon%20Offload%20Setup][offloading]] set up so you can build
 for all the supported architectures.  For instance, if you’re running
-this on an x86_64 machine, you should have an “armhf-linux” machine in
-=/etc/guix/machines.scm=.
+this on an x86_64 machine, you should have ~armhf-linux~,
+~aarch64-linux~ and ~powerpc64le-linux~ machines in your
+=/etc/guix/machines.scm=.  Transparent emulation via QEMU has shown
+limits (such as causing test suite failures); real hardware is a must.
 
 ** Push the branch
 
