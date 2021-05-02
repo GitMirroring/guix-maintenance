@@ -131,8 +131,18 @@ If “make release” succeeded, push the branch and tag:
 
 ** Upload all the files
 
-  $ ./build-aux/gnupload --to ftp.gnu.org:guix \
-       release-X.Y.Z/*.[xlg]z
+The ~gnupload~ script from [[https://www.gnu.org/software/gnulib/][Gnulib]] is used to upload the release
+artifacts to the GNU FTP.  It requires the ~ncftp~ package to be
+installed.  For a final release, the following should be used:
+
+  $ cd release-X.Y.Z
+  $ gnupload --to ftp.gnu.org:guix *.[xlg]z
+
+To uploading a release candidate (RC), the [[alpha.gnu.org]] URL should be
+used instead, like so:
+
+  $ cd release-X.Y.Z
+  $ gnupload --to alpha.gnu.org:guix *.[xlg]z
 
 You'll get an email soon after when the upload is complete.
 
