@@ -327,7 +327,7 @@ branch to an earlier revision, leading users to install outdated
 software with known vulnerabilities—a ,(emph [downgrade attack]).  These
 are the kind of attacks we want to protect against.]))
    
-   (chapter :title [Authenticating Git checkouts] 
+   (chapter :title [Authenticating Git Checkouts]
       :ident "authenticating"
       
       (p [If we take a step back, the problem we are trying to solve is
@@ -539,7 +539,7 @@ and ,(it [H]) cannot be authenticated because it starts from ,(it [A]), which la
 At this point you can take a break or continue with the next section on
 how ,(tt [guix pull]) prevents downgrade attacks.]))
    
-   (chapter :title [Downgrade attacks] :ident "downgrade"
+   (chapter :title [Downgrade Attacks] :ident "downgrade"
       
       (p [An important threat for software deployment tools is
 ,(emph [downgrade]) or ,(emph [roll-back]) attacks.  The attack consists in tricking
@@ -609,7 +609,7 @@ pull]), deploying a system with ,(tt [guix system reconfigure]) or ,(tt
 non-fast-forward update.  To our knowledge, this is the first time
 downgrade prevention is implemented at this level.]))
    
-   (chapter :title [Mirrors and the risk of staleness]
+   (chapter :title [Mirrors and the Risk of Staleness]
       :ident "mirrors"
 
       (p [Authentication and roll-back prevention allow users to safely
@@ -915,7 +915,7 @@ branch rather than the intended one.  The “secure push” operation and
 the associated ,(emph [reference state log]) (RSL) the authors propose
 would be an improvement.]))
 
-   (chapter :title [Conclusion and outlook]
+   (chapter :title [Conclusion and Outlook]
       :ident "conclusion"
       
       (p [Guix now has a mechanism that allows it to authenticate
