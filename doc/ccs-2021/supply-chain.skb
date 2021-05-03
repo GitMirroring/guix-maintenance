@@ -63,41 +63,39 @@
 				    "\\DeclareUnicodeCharacter{2026}{\\textrm{\\ldots}}\n"
 
 				    "\
-\\fancyhf{} % Remove fancy page headers 
-\\fancyhead[C]{Anonymous submission \\#9999 to ACM CCS 2021} % TODO: replace 9999 with your paper number
-\\fancyfoot[C]{\\thepage}
+%% \\fancyhf{} % Remove fancy page headers 
+%% \\fancyhead[C]{Anonymous submission \\#9999 to ACM CCS 2021} % TODO: replace 9999 with your paper number
+%% \\fancyfoot[C]{\\thepage}
 
 \\setcopyright{none} % No copyright notice required for submissions
 \\acmConference[Anonymous Submission to ACM CCS 2021]{ACM Conference on Computer and Communications Security}{Due 15 May 2021}{Seoul}
 \\acmYear{2021}
 
-\\settopmatter{printacmref=false, printccs=true, printfolios=true} % We want page numbers on submissions
-
 %%\\ccsPaper{9999} % TODO: replace with your paper number once obtained
 
-\\let\\oldthing\\footnotetextcopyrightpermission
-\\renewcommand\\footnotetextcopyrightpermission[1]{\\oldthing{
-  % Per
-  % <https://www.legifrance.gouv.fr/affichCodeArticle.do?cidTexte=LEGITEXT000006069414&idArticle=LEGIARTI000006278959&dateTexte=20170831>,
-  % the copyright holder is me personally, not Inria.
-  Copyright \\copyright 2021 Ludovic Courtès.\\
-
-  Permission is granted to copy, distribute and/or modify this document
-  under the terms of the GNU Free Documentation License, Version 1.3
-  or any later version published by the Free Software Foundation;
-  with no Invariant Sections, no Front-Cover Texts, and no Back-Cover Texts.
-  A copy of the license is
-  available at \\url{https://www.gnu.org/licenses/gfdl.html}.
-
-  % Give a link to the 'Transparent Copy', as per Section 3 of the GFDL.
-  The source of this document is available from
-  \\url{https://git.sv.gnu.org/cgit/guix/maintenance.git}.
-}}
+%% \\let\\oldthing\\footnotetextcopyrightpermission
+%% \\renewcommand\\footnotetextcopyrightpermission[1]{\\oldthing{
+%%   % Per
+%%   % <https://www.legifrance.gouv.fr/affichCodeArticle.do?cidTexte=LEGITEXT000006069414&idArticle=LEGIARTI000006278959&dateTexte=20170831>,
+%%   % the copyright holder is me personally, not Inria.
+%%   Copyright \\copyright 2021 Ludovic Courtès.\\
+%% 
+%%   Permission is granted to copy, distribute and/or modify this document
+%%   under the terms of the GNU Free Documentation License, Version 1.3
+%%   or any later version published by the Free Software Foundation;
+%%   with no Invariant Sections, no Front-Cover Texts, and no Back-Cover Texts.
+%%   A copy of the license is
+%%   available at \\url{https://www.gnu.org/licenses/gfdl.html}.
+%% 
+%%   % Give a link to the 'Transparent Copy', as per Section 3 of the GFDL.
+%%   The source of this document is available from
+%%   \\url{https://git.sv.gnu.org/cgit/guix/maintenance.git}.
+%% }}
 ")))
 
 (let ((latex (find-engine 'latex)))
    (engine-custom-set! latex 'documentclass
-		       "\\documentclass[sigplan]{acmart}")
+		       "\\documentclass[sigplan, anonymous, review]{acmart}")
 
    (engine-custom-set! latex 'maketitle #f)
 
