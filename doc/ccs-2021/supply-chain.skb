@@ -689,6 +689,35 @@ representing less than 2 MiB.  If needed, this could be reduced by
 removing unused OpenPGP packets from the keys, such as signature
 packets, and by storing them in binary format.]))
 
+     (section :title [Notes on SHA-1] :ident "sha1"
+
+	(p [We cannot really discuss Git commit signing without
+mentioning SHA-1.  The venerable crytographic hash function is
+approaching end of life, as evidenced by recent breakthroughs ,(ref :bib
+'(stevens2017:collision leurent2020:shambles)).  Signing a Git commit
+boils down to signing a SHA-1 hash, because all objects in the Git store
+are identified by their SHA-1 hash.])
+
+	(p [Git now relies on a collision attack detection library to
+mitigate practical attacks ,(ref :bib 'stevens2017:detection).
+Furthermore, the Git project is planning a hash function transition to
+address the problem ,(ref :bib 'git2021:hash-transition).])
+
+	(p [Some projects such as Bitcoin Core choose to not rely on
+SHA-1 at all.  Instead, for the commits they sign, they include in the
+commit log the SHA512 hash of the tree, which the verification scripts
+check ,(ref :bib 'bitcoin2021:verify-commits).  Computing a tree hash
+,(emph [for each commit]) in Guix would probably be prohibitively
+costly.  It also would not not address the fact that ,(emph [every]) Git
+object, not just trees but also commit objects and “blobs” (file
+contents), is SHA-1-addressed.  For now, for lack of a better solution,
+we rely on Git’s collision attack detection and look forward to Git’s
+transition to a more robust hash function.])
+
+	(p [As for SHA-1 in an OpenPGP context ,(ref :bib
+'callas2007:rfc4880-openpgp): our authentication code rejects SHA-1
+OpenPGP signatures, as recommended ,(ref :bib 'leurent2020:shambles).]))
+
       (section :title [Performance]
       
 	 (p [The core idea, the authorization invariant, is simple to
@@ -814,36 +843,7 @@ authentication support offered by ,(tt [guix git authenticate]) has seen
 use in a few repositories beside Guix channels.  We have yet to see
 broader adoption but we reckon that simplifying the interface may be a
 precondition, as explained above.])))
-   
-   (chapter :title [Notes on SHA-1] :ident "sha1"
       
-      (p [We can’t really discuss Git commit signing without mentioning
-SHA-1.  The venerable crytographic hash function is approaching end of
-life, as evidenced by recent breakthroughs ,(ref :bib
-'(stevens2017:collision leurent2020:shambles)).  Signing a Git commit
-boils down to signing a SHA-1 hash, because all objects in the Git store
-are identified by their SHA-1 hash.])
-
-      (p [Git now relies on a collision attack detection library ,(ref
-:bib 'stevens2017:detection) to mitigate practical attacks.
-Furthermore, the Git project is planning a hash function
-transition,(footnote
-[https://git-scm.com/docs/hash-function-transition/]) to address the
-problem.])
-
-      (p [Some projects such as Bitcoin Core choose to not rely on SHA-1
-at all.  Instead, for the commits they sign, they include in the commit
-log the SHA512 hash of the tree, which the verification scripts
-check,(footnote
-[https://github.com/bitcoin/bitcoin/tree/master/contrib/verify-commits]).
-Computing a tree hash ,(emph [for each commit]) in Guix would probably be
-prohibitively costly.  For now, for lack of a better solution, we rely
-on Git’s collision attack detection and look forward to a hash function
-transition.])
-
-      (p [As for SHA-1 in an OpenPGP context: our authentication code
-rejects SHA-1 OpenPGP signatures, as recommended.]))
-   
    (chapter :title [Related Work]
       :ident "related"
       

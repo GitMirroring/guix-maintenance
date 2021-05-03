@@ -145,6 +145,18 @@ Thayer")
   (month "November")
   (url "https://tools.ietf.org/html/rfc4880"))
 
+(misc git2021:hash-transition
+  (author "Git project")
+  (title "Hash Function Transition")
+  (year "2021")
+  (url "https://git-scm.com/docs/hash-function-transition/"))
+  
+(misc bitcoin2021:verify-commits
+  (author "BitCoin Core project")
+  (title "Tooling for verification of PGP signed commits")
+  (year "2021")
+  (url "https://github.com/bitcoin/bitcoin/tree/master/contrib/verify-commits"))
+
 #|
 (defun skr-from-bibtex ()
   "Vaguely convert the BibTeX snippets after POINT to SBibTeX."
