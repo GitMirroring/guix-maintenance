@@ -157,6 +157,12 @@ Thayer")
   (year "2021")
   (url "https://github.com/bitcoin/bitcoin/tree/master/contrib/verify-commits"))
 
+(misc fsf2010:compromise
+  (author "Free Software Foundation")
+  (title "Savannah and www.gnu.org Downtime")
+  (year "2010")
+  (url "https://www.fsf.org/blogs/sysadmin/savannah-and-www.gnu.org-downtime"))
+
 #|
 (defun skr-from-bibtex ()
   "Vaguely convert the BibTeX snippets after POINT to SBibTeX."
