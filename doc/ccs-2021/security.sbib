@@ -63,6 +63,16 @@
 (publisher "USENIX Association")
 (month "Aug"))
 
+(article hinsen2020:staged-computation
+  (author "Konrad Hinsen")
+  (journal "Computing in Science Engineering")
+  (title "Staged Computation: The Technique You Did Not Know You Were Using")
+  (year "2020")
+  (volume "22")
+  (number "4")
+  (pages "99--103")
+  (url "https://dx.doi.org/10.1109/MCSE.2020.2985508"))
+
 (misc janneke:mes-web
   (title "GNU Mes web site")
   (author "Jan Nieuwenhuizen")
