@@ -87,7 +87,7 @@
   (url "https://guix.gnu.org/en/blog/2020/guix-further-reduces-bootstrap-seed-to-25/"))
 
 (article thompson1984:trusting-trust
-  (author "Thompson, Ken")
+  (author "Ken Thompson")
   (title "Reflections on Trusting Trust")
   (year "1984")
   (issue_date "Aug 1984")
@@ -101,6 +101,18 @@
   (journal "Communications of the ACM")
   (month "August")
   (pages "761--763"))
+
+(inproceedings merkle1980:protocols
+  (author "Ralph C. Merkle")
+  (institution "ELXSi International")
+  (title "Protocols for Public Key Cryptosystems")
+  (booktitle "Proceedings of the IEEE Symposium on Security and
+Privacy")
+  (address "Oakland, CA")
+  (pages "122--134")
+  (month "April")
+  (year "1980")
+  (url "http://www.merkle.com"))
 
 (inproceedings stevens2017:detection
   (author "Stevens, Marc and Shumow, Daniel")
@@ -154,6 +166,12 @@ Thayer")
   (year "2007")
   (month "November")
   (url "https://tools.ietf.org/html/rfc4880"))
+
+(misc denis2021:minisign-web
+  (author "Frank Denis")
+  (title "Minisign — Simple tool to sign files and verify signatures")
+  (url "https://jedisct1.github.io/minisign")
+  (year "2021"))
 
 (misc git2021:hash-transition
   (author "Git project")
