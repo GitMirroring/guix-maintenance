@@ -831,7 +831,12 @@ the web of trust, and key expiration and revocation.  Timestamps in
 OpenPGP signatures and expiry dates are easily forged; what matters in
 our context is the causality of commits: that a signature on a commit is
 valid and authorized.  Likewise, revocation makes little sense in this
-context; what matters is whether the authorization invariant holds.]))
+context; what matters is whether the authorization invariant holds.])
+
+	 (p [As an indication, on a recent x86_64 laptop (Intel i7 CPU
+at 2.6 GHz with data stored on a solid state device, SSD), our code
+authenticates between 600 and 700 commits per second, which is fast
+enough to not be detrimental to the user experience.]))
       
       (section :title [Generalization]
 	 
