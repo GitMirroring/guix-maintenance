@@ -86,6 +86,13 @@
   (month "June")
   (url "https://guix.gnu.org/en/blog/2020/guix-further-reduces-bootstrap-seed-to-25/"))
 
+(misc janneke2021:full-source-bootstrap
+  (url "https://fosdem.org/2021/schedule/event/gnumes/")
+  (title "GNU Mes — the Full Source Bootstrap")
+  (author "Jan Nieuwenhuizen")
+  (year "2021")
+  (month "February"))
+
 (article thompson1984:trusting-trust
   (author "Ken Thompson")
   (title "Reflections on Trusting Trust")
