@@ -138,7 +138,7 @@ artifacts to the GNU FTP.  It requires the ~ncftp~ package to be
 installed.  For a final release, the following should be used:
 
   $ cd release-X.Y.Z
-  $ gnupload --to ftp.gnu.org:guix *.[xlg]z
+  $ gnupload --to ftp.gnu.org:guix *.[xlg]z *.qcow2 *.iso
 
 To uploading a release candidate (RC), the [[alpha.gnu.org]] URL should be
 used instead, like so:
