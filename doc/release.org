@@ -144,7 +144,7 @@ To uploading a release candidate (RC), the [[alpha.gnu.org]] URL should be
 used instead, like so:
 
   $ cd release-X.Y.Z
-  $ gnupload --to alpha.gnu.org:guix *.[xlg]z
+  $ gnupload --to alpha.gnu.org:guix *.[xlg]z *.qcow2 *.iso
 
 You'll get an email soon after when the upload is complete.
 
