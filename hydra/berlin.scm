@@ -292,11 +292,11 @@ Happy hacking!\n"))
              (service static-web-site-service-type
                       (static-web-site-configuration
                        (git-url "https://git.savannah.gnu.org/git/guix.git")
-                       (git-ref '(branch . "version-1.2.0"))
+                       (git-ref '(branch . "version-1.3.0"))
                        (directory "/srv/guix-manual")
                        (build-file "doc/build.scm")
                        (environment-variables
-                         '(("GUIX_MANUAL_VERSION" . "1.2.0")
+                         '(("GUIX_MANUAL_VERSION" . "1.3.0")
                            ("GUIX_WEB_SITE_URL" . "/")))))
 
              ;; Manual for 'master'.
