@@ -1,5 +1,5 @@
 #+TITLE: Release Process for GNU Guix
-#+AUTHOR: Ludovic Courtès
+#+AUTHOR: Ludovic Courtès, Maxim Cournoyer
 #+STARTUP: content hidestars
 #+EMAIL: ludo@gnu.org
 
@@ -197,14 +197,33 @@ The web site will be automatically rebuilt by an mcron job on berlin
 ** Update the on-line copy of the manual
 
 Change the ‘static-web-site’ service in hydra/berlin.scm
-(guix-maintenance.git) so that it builds the ‘version-X.Y.Z’ branch.
+(guix-maintenance.git) and reconfigure berlin, so that it builds the
+‘version-X.Y.Z’ branch.
+
+Note: Simply reconfiguring is *not* enough to ensure the new manual
+will be built.  You must also restart the mcron service for the update
+job to take effect.
 
 ** Prepare the email announcement
 
-  $ build-aux/announce-gen --release-type=alpha --package-name=guix \
-      --previous-version=X1.Y1.Z1 --current-version=X2.Y2.Z2 \
+The following command uses the =build-aux/announce-gen= script found
+in the ~gnulib~ sources.  By default, it will match only release
+artifacts named '${package-name}-${version}',
+e.g. 'guix-1.3.0.tar.gz'.  Since Guix includes various other artifacts
+such as ISO and QCOW2 images, it is useful to modify the script with
+the following command:
+
+  $ sed -E 's/(my @tarballs = ).*/\1glob("*.[xlg]z *.qcow2 *.iso");/' \
+      -i ~/.local/bin/announce-gen
+
+The script must run from the release sub-directory containing the
+release artifacts, like so:
+
+  $ cd release-X.Y.Z
+  $ announce-gen --release-type=stable --package-name=guix \
+      --previous-version=X1.Y1.Z1 --current-version=X.Y.Z \
       --gpg-key-id=MY-KEY --url-directory=https://ftp.gnu.org/gnu/guix \
-      --bootstrap-tools=autoconf,automake,makeinfo,help2man
+      --news=../NEWS
 
 The subject must be "GNU Guix X.Y.Z released".  The text should remain
 formal and impersonal (it is sent on behalf of the Guix and GNU
@@ -212,9 +231,9 @@ projects.)  It must include a description of what Guix is (not everyone
 reading info-gnu may know about it.)  Use the text of previous
 announcements as a template.
 
-Below the initial boilerplate that describes Guile should come the
-output of `announce-gen', and then the `NEWS' file excerpt in its
-entirety (don't call it a change log since that's not what it is.)
+Below the initial [[file:announcements/savannah/about.txt]["About" section boilerplate]] that describes Guix
+should come the output of ~announce-gen~, which should include the
+NEWS content for the release.
 
 ** Send the email announcement
 
