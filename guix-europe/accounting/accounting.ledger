@@ -522,3 +522,52 @@
    Assets:Bank                     €-414.23
    Expenses:Hosting
 
+2021-03-12 * Reimbursement by FSF for hosting fees from November 2019 to January 2021
+   Assets:Bank                     €1125
+   Income:Hosting
+2021-03-12 * Reimbursement by FSF for hosting Hetzner from December 2019 to January 2021
+   Assets:Bank                     €414.23
+   Income:Hosting
+2021-03-12 * Reimbursement by FSF for Guix Days 2020
+   Assets:Bank                     €1522
+   Income:Guix Day
+
+2021-03-18 * Membership fee
+   Assets:Bank                     €10
+   Income:Membership:2021
+
+2021-03-22 * Membership fee
+   Assets:Bank                     €20
+   Income:Membership:2021
+
+2021-03-29 * Membership fee
+   Assets:Bank                     €10
+   Income:Membership:2021
+
+2021-03-30 * Hosting Aquilenet March 2021
+   Assets:Bank                     €-75
+   Expenses:Hosting
+
+2021-03-31 * Membership fee
+   Assets:Bank                     €10
+   Income:Membership:2021
+2021-03-31 * Membership fee
+   Assets:Bank                     €10
+   Income:Membership:2022
+
+2021-04-06 * Membership fee
+   Assets:Bank                     €20
+   Income:Membership:2021
+
+2021-04-21 * Membership fee
+   Assets:Bank                     €10
+   Income:Membership:2021
+
+2021-04-30 * Hosting Aquilenet April 2021
+   Assets:Bank                     €-75
+   Expenses:Hosting
+
+2021-05-12 Membership fee
+   Assets:Bank                     €10
+   Income:Membership:2021
+
