@@ -406,7 +406,7 @@ representation highlighting certain parts."
     (body
      (h1 ,(string-append channel " IRC channel logs"))
      (p ,(format #f "These are the channel logs for the #~a IRC channel on
-freenode." channel))
+Libera.Chat." channel))
      (form
       (@ (action ,(string-append "/" channel "/search")))
       (input (@ (name "query")
