@@ -29,7 +29,7 @@
 (define %config
   '((host . "127.0.0.1")
     (port . 3333)
-    (channels . ("guix" "guix-hpc" "guile" "bootstrappable"))))
+    (channels . ("guix" "guix-hpc" "guile" "bootstrappable" "hurd"))))
 
 (define file-mime-types
   '(("css" . (text/css))
