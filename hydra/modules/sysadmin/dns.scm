@@ -107,6 +107,7 @@
   ("data"     ""  "IN"  "A"      "78.47.68.4")
   ("coordinator.bayfront"
               ""  "IN"  "A"      bayfront-ip4)
+  ("bordeaux" ""  "IN"  "A"      bayfront-ip4)
 
   ;; This record is required in order to prove to Amazon ACM that we
   ;; own the domain.  As long as it exists, ACM will automatically
@@ -121,4 +122,4 @@
             (origin "guix.gnu.org")
             (ns primary-ns)
             (entries guix.gnu.org.zone)
-            (serial 2021040909)))))
+            (serial 2021052619)))))
