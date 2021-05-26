@@ -70,6 +70,7 @@
    (certificates
     (list (certificate-configuration
            (domains '("bayfront.guix.gnu.org"
+                      "bordeaux.guix.gnu.org"
                       "logs.guix.gnu.org"
                       "bayfront.guix.info"
                       "hpc.guix.info"
