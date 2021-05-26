@@ -781,7 +781,9 @@ proxy_set_header X-Forwarded-For  $proxy_add_x_forwarded_for;"))
 
     (service guix-build-coordinator-queue-builds-service-type
              (guix-build-coordinator-queue-builds-configuration
-              (systems '("x86_64-linux"))))
+              (systems '("x86_64-linux" "i686-linux"
+                         "aarch64-linux"
+                         "powerpc64le-linux"))))
 
     (service guix-build-coordinator-agent-service-type
              (guix-build-coordinator-agent-configuration
