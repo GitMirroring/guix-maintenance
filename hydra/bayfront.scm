@@ -717,12 +717,19 @@ access_log  /var/log/nginx/bordeaux.access.log;"))
                          (source (list "/dev/sda2" "/dev/sdb2"))
                          (target "/dev/md0")
                          (type raid-device-mapping))))
-  (file-systems (cons (file-system
-                        (device "/dev/md0")
-                        (mount-point "/")
-                        (type "ext4")
-                        (dependencies mapped-devices))
-                      %base-file-systems))
+  (file-systems (cons* (file-system
+                         (device "/dev/md0")
+                         (mount-point "/")
+                         (type "ext4")
+                         (dependencies mapped-devices))
+                       (file-system
+                         ;; This is how Goggles' IRC network is currently configured :-)
+                         (device "/home/rekado/.znc/users/bayfront-log/networks/libera/moddata/log")
+                         (mount-point "/var/www/.well-known/all-logs")
+                         (type "none")
+                         (flags '(bind-mount))
+                         (check? #f))
+                       %base-file-systems))
 
   (swap-devices '("/swap"))
 
