@@ -85,9 +85,13 @@
             (device
              (uuid "5ec7b1a5-3db5-49d6-87d8-452931db91c4"))
             (type "btrfs"))
+          (file-system
+           (mount-point "/tmp")
+           (device "tmpfs")
+           (type "tmpfs"))
           %base-file-systems))
 
-  (swap-devices '("/dev/sda2"))
+  (swap-devices '("/dev/sda2" "/dev/sdb2"))
 
   (host-name "milano-guix-1")
 
@@ -104,6 +108,7 @@
             (service openssh-service-type
                      (openssh-configuration
                       (port-number 22)
+                      (password-authentication? #f)
                       (extra-content "ListenAddress 0.0.0.0")
                       (authorized-keys
                        `(("degrees380" ,(local-file "keys/ssh/degrees380.pub"))
@@ -140,14 +145,14 @@
                      (derivation-substitute-urls
                       (list "https://data.guix.gnu.org"))
                      (non-derivation-substitute-urls
-                      (list "https://bayfront.guix.gnu.org")))))
+                      (list "https://bordeaux.guix.gnu.org")))))
 
            (modify-services %base-services
              (guix-service-type
               config => (guix-configuration
                          (inherit config)
                          (substitute-urls
-                          '("https://bayfront.guix.gnu.org"))
+                          '("https://bordeaux.guix.gnu.org"))
 
                          (max-silent-time 3600)
                          (timeout (* 12 3600))
