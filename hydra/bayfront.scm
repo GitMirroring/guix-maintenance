@@ -733,6 +733,8 @@ access_log  /var/log/nginx/bordeaux.access.log;"))
 
   (swap-devices '("/swap"))
 
+  (kernel linux-libre-5.10)
+
   ;; Add a kernel module for RAID-10.
   (initrd-modules (cons "raid10" %base-initrd-modules))
 
