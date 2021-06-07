@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>bordeaux.guix.gnu.org</title>
+    <style type="text/css">
+     body {
+         margin: 0;
+         padding: 0 0 3em 1em;
+         font-family: sans-serif;
+     }
+    </style>
+  </head>
+  <body>
+    <h1>bordeaux.guix.gnu.org</h1>
+
+    <p>
+      This is a
+      <a href="https://guix.gnu.org/manual/en/html_node/Substitutes.html"
+         target="_blank">
+        substitute server
+      </a>
+      for <a href="https://guix.gnu.org/"
+             target="_blank">Guix</a>.
+    </p>
+
+    <p>
+      Availability for <b>x86_64-linux</b>, <b>i686-linux</b> and
+      <b>powerpc64le-linux</b> should be good.  <b>aarch64-linux</b>
+      is a work in progress, and availability for <b>armhf-linux</b>
+      plus <b>i586-gnu</b> is limited.
+    </p>
+
+    <p>
+      Cross built packages from x86_64-linux to <b>i586-pc-gnu</b> are
+      also available, <b>aarch64-linux-gnu</b>,
+      <b>arm-linux-gnueabihf</b> availability is limited.
+    </p>
+
+    <h2>Using these substiutes</h2>
+    <p>
+      The URL to use to fetch substitutes is <code>https://bordeaux.guix.gnu.org</code>,
+      and they're signed with the following key.
+      <pre>(public-key
+ (ecc
+  (curve Ed25519)
+  (q #7D602902D3A2DBB83F8A0FB98602A754C5493B0B778C8D1DD4E0F41DE14DE34F#)
+  )
+ )</pre>
+    </p>
+  </body>
+</html>

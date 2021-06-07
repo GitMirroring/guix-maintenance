@@ -190,15 +190,7 @@ proxy_cache_path /var/cache/nginx/static
                  inactive=10d          # inactive keys removed after 10d
                  keys_zone=static:1m   # nar cache meta data: ~8K keys
                  max_size=200m;        # total cache data size max
-
-# If Hydra cannot honor these delays, then something is wrong and
-# we'd better drop the connection and return 504.
-proxy_connect_timeout 7s;
-proxy_read_timeout 10s;
-proxy_send_timeout 10s;
-
-# Cache timeouts for a little while to avoid increasing pressure.
-proxy_cache_valid 504 30s;")
+")
 
 (define %hpc.guix.info-nginx-servers
   (let ((common-locations
@@ -567,12 +559,23 @@ add_header Content-Type text/plain;")))
 
     # Nars are already compressed.
     gzip off;
-"))))))
+")))
+          (nginx-location-configuration
+           (uri "~ \"\\/build\\/([a-z0-9-]{36})$\"")
+           ;; At some point a detailed page for each build would be
+           ;; nice, but for now, just show the log file.
+           (body '("rewrite /(.*) /$1/log last;")))
+          (nginx-location-configuration
+           (uri "~ /build/(.*)/log$")
+           (body '("alias /var/lib/guix-build-coordinator/build-logs/$1/log;"
+                   "gzip_static always;"
+                   "gunzip on;"))))))
 
     (list
      (nginx-server-configuration
       (server-name '("bordeaux.guix.gnu.org"))
       (listen '("80"))
+      (root (local-file "nginx/html/bordeaux" #:recursive? #t))
       (raw-content
        '("
 access_log  /var/log/nginx/bordeaux.access.log;"))
@@ -587,6 +590,7 @@ access_log  /var/log/nginx/bordeaux.access.log;"))
      (nginx-server-configuration
       (server-name '("bordeaux.guix.gnu.org"))
       (listen '("443 ssl"))
+      (root (local-file "nginx/html/bordeaux" #:recursive? #t))
       (ssl-certificate
        "/etc/letsencrypt/live/bayfront.guix.gnu.org/fullchain.pem")
       (ssl-certificate-key
@@ -871,6 +875,14 @@ access_log  /var/log/nginx/bordeaux.access.log;"))
 
     (service nginx-service-type
              (nginx-configuration
+              (nginx
+               (package
+                (inherit nginx)
+                (arguments
+                 (append
+                  '(#:configure-flags '("--with-http_gzip_static_module"
+                                        "--with-http_gunzip_module"))
+                  (package-arguments nginx)))))
               (extra-content %bayfront-nginx-service-extra-config)
               (upstream-blocks
                (list (nginx-upstream-configuration
