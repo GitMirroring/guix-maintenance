@@ -701,7 +701,25 @@ access_log  /var/log/nginx/bordeaux.access.log;"))
                    'build-canceled-send-event-to-guix-data-service-hook)
                 (apply (@ (guix-build-coordinator hooks)
                           default-build-canceled-hook)
-                       args))))))))
+                       args)))
+        (build-submit-outputs
+         . ,#~(begin
+                (use-modules (srfi srfi-1)
+                             (guix-build-coordinator coordinator)
+                             (guix-build-coordinator datastore))
+
+                (lambda (build-coordinator uuid)
+                  (any (lambda (output)
+                         (let* ((output-hash
+                                 (string-take
+                                  (string-drop (assq-ref output 'output) 11)
+                                  32))
+                                (narinfo
+                                 (string-append #$publish-directory "/"
+                                                output-hash ".narinfo")))
+                           (not (file-exists? narinfo))))
+                       (datastore-list-build-outputs
+                        (build-coordinator-datastore build-coordinator) uuid))))))))))
 
 (operating-system
   (host-name "bayfront")
