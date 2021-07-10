@@ -1,6 +1,6 @@
 ;;; GNU Guix system administration tools.
 ;;;
-;;; Copyright © 2016, 2017, 2019, 2020 Ludovic Courtès <ludo@gnu.org>
+;;; Copyright © 2016, 2017, 2019, 2020, 2021 Ludovic Courtès <ludo@gnu.org>
 ;;; Copyright © 2017, 2018, 2019 Ricardo Wurmus <rekado@elephly.net>
 ;;; Copyright © 2020 Jan (janneke) Nieuwenhuizen <janneke@gnu.org>
 ;;;
@@ -279,6 +279,11 @@ Match Address 141.80.167.131
                     (inherit config)
                     (authorized-keys
                      authorized-guix-keys)
+
+                    ;; Fetch only from berlin.guix.gnu.org, using its local
+                    ;; IP address.
+                    (substitute-urls '("http://141.80.167.131"))
+
                     (max-silent-time 3600)
                     (timeout (* 6 3600))
                     (build-accounts
