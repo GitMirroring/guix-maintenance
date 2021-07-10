@@ -237,7 +237,7 @@ are 10022 and 15900.  Keep secret-service port local."
                      (avahi-configuration (debug? #t)))
             (service cuirass-remote-worker-service-type
                      (cuirass-remote-worker-configuration
-                      (workers 4)
+                      (workers max-jobs)
                       (systems systems)))
             (service mcron-service-type
                      (mcron-configuration
