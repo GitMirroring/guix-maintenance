@@ -1,4 +1,11 @@
 ;; OS configuration for bayfront
+;; Copyright © 2016, 2017, 2018, 2019, 2020, 2021 Ludovic Courtès <ludo@gnu.org>
+;; Copyright © 2016, 2017, 2018, 2019, 2020 Andreas Enge <andreas@enge.fr>
+;; Copyright © 2017, 2019 Ricardo Wurmus <rekado@elephly.net>
+;; Copyright © 2019 Julien Lepiller <julien@lepiller.eu>
+;; Copyright © 2020, 2021 Christopher Baines <mail@cbaines.net>
+;; Copyright © 2020, 2021 Tobias Geerinckx-Rice <me@tobias.gr>
+;; Released under the GNU GPLv3 or any later version.
 
 (use-modules (gnu) (guix) (guix packages) (guix git)
              (sysadmin people) (sysadmin services)
