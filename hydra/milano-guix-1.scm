@@ -33,6 +33,7 @@
         (sysadmin "cbaines" "Christopher Baines")
         (sysadmin "degrees380" "Giovanni Biscuolo")
         (sysadmin "atrent" "Andrea Trentini")
+        (sysadmin "maxim" "Maxim Cournoyer")
         (user-account
          (name "hydra")
          (comment "Hydra User")
@@ -117,7 +118,8 @@
                          ("ludo" ,(local-file "keys/ssh/ludo.pub"))
                          ("andreas" ,(local-file "keys/ssh/andreas.pub"))
                          ("cbaines" ,(local-file "keys/ssh/cbaines.pub"))
-                         ("rekado" ,(local-file "keys/ssh/rekado.pub"))))))
+                         ("rekado" ,(local-file "keys/ssh/rekado.pub"))
+                         ("maxim" ,(local-file "keys/ssh/maxim.pub"))))))
 
             (service ntp-service-type)
 
