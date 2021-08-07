@@ -266,7 +266,7 @@ Happy hacking!\n"))
              ;; https://www.zabbix.com/documentation/3.0/manual/appendix/install/db_scripts
              (service postgresql-service-type
                       (postgresql-configuration
-                       (postgresql postgresql-10)))
+                       (postgresql postgresql-13)))
              (service postgresql-role-service-type)
 
              (service ntp-service-type)
