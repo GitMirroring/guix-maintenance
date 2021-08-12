@@ -457,7 +457,7 @@
                             (systems '("x86_64-linux" "i686-linux"))
                             (authorized-keys authorized-keys)
                             (motd %default-motd)
-                            (nar-ttl (* 90 24 3600))
+                            (nar-ttl (* 180 24 3600))
                             (cache-bypass-threshold (* 50 (expt 2 20))) ;50 MiB
                             (publish-workers 6))
   "Return the list of services for the build farm frontend."
