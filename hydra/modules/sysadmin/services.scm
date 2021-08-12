@@ -443,6 +443,7 @@
            (cuirass-configuration
             (interval (* 5 60))
             (remote-server (cuirass-remote-server-configuration
+                            (no-publish? #t)
                             (trigger-url "http://127.0.0.1")))
             (specifications (cuirass-specs branches systems))
             (parameters "/etc/cuirass.scm"))))
