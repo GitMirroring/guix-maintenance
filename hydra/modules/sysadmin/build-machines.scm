@@ -238,7 +238,8 @@ are 10022 and 15900.  Keep secret-service port local."
             (service cuirass-remote-worker-service-type
                      (cuirass-remote-worker-configuration
                       (workers max-jobs)
-                      (systems systems)))
+                      (systems systems)
+                      (substitute-urls '("http://141.80.167.131"))))
             (service mcron-service-type
                      (mcron-configuration
                       (jobs (list gc-job))))
