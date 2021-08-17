@@ -335,6 +335,11 @@ Happy hacking!\n"))
              (service gwl-web-service-type)
              (service mumi-service-type
                       (mumi-configuration
+                       ;; XXX Please do not re-enable the mailer lightly.  We've
+                       ;; lost months worth of contributions (hopefully not
+                       ;; contributors...) because all replies submitted through
+                       ;; it are lost, e.g. <http://issues.guix.gnu.org/22366#4>
+                       (mailer? #f)
                        (sender "issues.guix.gnu.org@elephly.net")
                        (smtp "sendmail:///var/mumi/mumi-mailer")))
              ;; For the Mumi mailer queue
