@@ -903,6 +903,7 @@ access_log  /var/log/nginx/bordeaux.access.log;"))
              (guix-build-coordinator-queue-builds-configuration
               (systems '("x86_64-linux" "i686-linux"
                          "aarch64-linux"
+                         "armhf-linux"
                          "powerpc64le-linux"
                          "i586-gnu"))
               (systems-and-targets
