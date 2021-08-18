@@ -917,7 +917,7 @@ access_log  /var/log/nginx/bordeaux.access.log;"))
                 (uuid "0c973ac8-4e62-4889-87b4-31c9536641db")
                 (password-file
                  "/etc/guix-build-coordinator-agent-password")))
-              (max-parallel-builds 4)
+              (max-parallel-builds 1)
               (max-1min-load-average 8)
               (systems '("x86_64-linux" "i686-linux"))
               (derivation-substitute-urls
@@ -945,15 +945,15 @@ access_log  /var/log/nginx/bordeaux.access.log;"))
  )")
                     %build-node-keys))
 
-                  (max-silent-time 3600)
-                  (timeout (* 12 3600))
+                  (max-silent-time (* 12 3600))
+                  (timeout (* 48 3600))
 
                   ;; be friendly to 'guix publish' users
                   (log-compression 'gzip)
 
                   (build-accounts 64)
                   (extra-options
-                   (list "--max-jobs" "2" "--cores" "24"))))
+                   (list "--max-jobs" "2" "--cores" "6"))))
       (login-service-type
        config => (login-configuration
                   (inherit config)
