@@ -377,7 +377,11 @@ Happy hacking!\n"))
                          (wireguard-peer
                           (name "guix-x15b")
                           (public-key "cwRqmMc8IPAHxFCGIt1WcnJnoWJcefcTXte2vMNi6Wo=")
-                          (allowed-ips '("10.0.0.6/32")))))))
+                          (allowed-ips '("10.0.0.6/32")))
+                        (wireguard-peer
+                         (name "guixp9")
+                         (public-key "4jflGVC+6ee1jsXR/6GgBKjxzw4T4WIwYiMhj/lYQTE=")
+                         (allowed-ips '("10.0.0.7/32")))))))
 
              (frontend-services %sysadmins
                                 ;; Make sure we get enough build users.
@@ -385,7 +389,8 @@ Happy hacking!\n"))
                                 #:build-accounts-to-max-jobs-ratio 5
                                 #:gc-threshold (* 10 TiB)
                                 #:systems '("x86_64-linux" "i686-linux"
-                                            "aarch64-linux")
+                                            "aarch64-linux"
+                                            "powerpc64le-linux")
                                 #:motd %motd
                                 #:publish-workers 8
                                 #:max-jobs 20))))
