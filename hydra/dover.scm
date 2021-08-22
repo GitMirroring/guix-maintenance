@@ -111,7 +111,8 @@
                             (cuirass-remote-worker-configuration
                              (workers 2)
                              (server "10.0.0.1:5555") ;berlin
-                             (systems '("armhf-linux" "aarch64-linux"))))
+                             (systems '("armhf-linux" "aarch64-linux"))
+                             (substitute-urls '("http://10.0.0.1"))))
                    (service wireguard-service-type
                             (wireguard-configuration
                              (addresses '("10.0.0.4/32"))
