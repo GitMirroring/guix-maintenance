@@ -567,7 +567,19 @@
    Assets:Bank                     €-75
    Expenses:Hosting
 
-2021-05-12 Membership fee
+2021-05-12 * Membership fee
    Assets:Bank                     €10
    Income:Membership:2021
+
+2021-05-31 * Hosting Aquilenet May 2021
+   Assets:Bank                     €-75
+   Expenses:Hosting
+
+2021-06-30 * Hosting Aquilenet June 2021
+   Assets:Bank                     €-75
+   Expenses:Hosting
+
+2021-07-30 * Hosting Aquilenet June 2021
+   Assets:Bank                     €-75
+   Expenses:Hosting
 
