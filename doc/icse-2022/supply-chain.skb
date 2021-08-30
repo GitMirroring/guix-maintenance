@@ -223,7 +223,15 @@ binaries users run, many things can go wrong: binaries can be
 compromised on their way to the user's machine, on the provider's
 servers, or possibly indirectly ,(it [via]) toolchain compromission
 ,(ref :bib "thompson1984:trusting-trust").  Every software installation
-and every upgrade can put users at risk.])
+and every upgrade can put users at risk.  Recent high-profile cases have
+reminded us that software supply chain attacks are a very real threat
+,(ref :bib '(lamb2021:reproducible peisert2021:solarwinds)).  This led,
+for example, the US Government to call for work in this area in its
+Executive Order on cybersecurity, explicitly mentioning actions such as
+“using administratively separate build environments” and “employing
+automated tools (…) to maintain trusted source code supply chains” ,(ref
+:bib 'biden2021:executive-order).  That there is room for improvement in
+current practices and tools is unquestioned.])
       
       (p [GNU Guix is a set of software deployment tools and a
 standalone GNU/Linux distribution; it includes a package manager similar
@@ -275,7 +283,7 @@ different hash.  Thus, each store file name uniquely identifies build
 results.  This model is the foundation of ,(emph [end-to-end provenance
 tracking]): Guix records and uniquely identifies the inputs leading to
 build results available in ,(tt [/gnu/store]).])
-      (p [Providing more than 17,000 software packages today, Guix is
+      (p [Providing more than 18,000 software packages today, Guix is
 used as a general purpose day-to-day GNU/Linux distribution that
 provides the additional safety net of ,(emph [transactional upgrades and
 rollbacks]): because build results are kept in the store by default, any
