@@ -968,13 +968,13 @@ containing “build recipe”.  To date, it appears that ,(tt [opam update])
 itself does not authenticate repositories though; it is up to users and
 developers to run Conex.])
       
-      (p [The in-toto framework can be thought of as a generalization of
-TUF; it aims at ensuring the integrity of complete software supply
-chains, taking into accounts the different steps that comprise software
-supply chains in widespread use such as Debian’s ,(ref :bib
-'torresarias2019:intoto).  In particular, it focuses on ,(emph [artifact
-flow integrity])—that artifacts created by a step cannot be altered
-before the next step.])
+      (p [The in-toto framework ,(ref :bib 'torresarias2019:intoto) and
+similarly sigstore ,(ref :bib 'sigstore2021:web) can be thought of as a
+generalization of TUF; it aims at ensuring the integrity of complete
+software supply chains, taking into accounts the different steps that
+comprise software supply chains in widespread use such as Debian’s.  In
+particular, it focuses on ,(emph [artifact flow integrity])—that
+artifacts created by a step cannot be altered before the next step.])
 
       (p [Thanks the functional deployment model, Guix has end-to-end
 control over artifact flow, from source code to binaries delivered to

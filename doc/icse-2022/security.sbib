@@ -198,6 +198,12 @@ Thayer")
   (year "2010")
   (url "https://www.fsf.org/blogs/sysadmin/savannah-and-www.gnu.org-downtime"))
 
+(misc sigstore2021:web
+  (author "The Linux Foundation")
+  (title "sigstore, a new standard for signing, verifying and protecting software")
+  (year "2021")
+  (url "https://www.sigstore.dev/"))
+
 #|
 (defun skr-from-bibtex ()
   "Vaguely convert the BibTeX snippets after POINT to SBibTeX."
