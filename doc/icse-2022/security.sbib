@@ -204,6 +204,13 @@ Thayer")
   (year "2021")
   (url "https://www.sigstore.dev/"))
 
+(misc huseby2021:git-crypto
+  (author "Dave Huseby et al.")
+  (title "Git Cryptography Protocol")
+  (year "2021")
+  (url "https://github.com/cryptidtech/git-cryptography-protocol"))
+
+
 #|
 (defun skr-from-bibtex ()
   "Vaguely convert the BibTeX snippets after POINT to SBibTeX."
