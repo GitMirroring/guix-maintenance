@@ -84,10 +84,8 @@
 %% \\fancyfoot[C]{\\thepage}
 
 \\setcopyright{none} % No copyright notice required for submissions
-\\acmConference[Anonymous Submission to ACM CCS 2021]{ACM Conference on Computer and Communications Security}{Due 15 May 2021}{Seoul}
-\\acmYear{2021}
-
-%%\\ccsPaper{9999} % TODO: replace with your paper number once obtained
+\\acmConference[ICSE 2022]{The 44th International Conference on Software Engineering}{May 21–29, 2022}{Pittsburgh, PA, USA}
+\\acmYear{2022}
 
 %% \\let\\oldthing\\footnotetextcopyrightpermission
 %% \\renewcommand\\footnotetextcopyrightpermission[1]{\\oldthing{
@@ -111,7 +109,7 @@
 
 (let ((latex (find-engine 'latex)))
    (engine-custom-set! latex 'documentclass
-		       "\\documentclass[sigplan, anonymous, review]{acmart}")
+		       "\\documentclass[sigconf,anonymous,review]{acmart}")
 
    (engine-custom-set! latex 'maketitle #f)
 
