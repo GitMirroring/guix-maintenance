@@ -231,6 +231,25 @@ Thayer")
   (title "Executive Order on Improving the Nation’s Cybersecurity")
   (url "https://www.whitehouse.gov/briefing-room/presidential-actions/2021/05/12/executive-order-on-improving-the-nations-cybersecurity/"))
 
+(misc google2021:slsa
+  (author "Google, Inc.")
+  (year "2021")
+  (month "June") ;see https://security.googleblog.com/2021/06/introducing-slsa-end-to-end-framework.html
+  (title "Supply-chain Levels for Software Artifacts (SLSA)")
+  (url "https://slsa.dev/"))
+
+(misc github2021:verify-commits
+  (author "GitHub, Inc.")
+  (year "2021")
+  (title "Managing commit signature verification")
+  (url "https://docs.github.com/en/github/authenticating-to-github/managing-commit-signature-verification"))
+
+(misc gitlab2021:verify-commits
+  (author "GitLab, Inc.")
+  (year "2021")
+  (title "Signing commits with GPG")
+  (url "https://docs.gitlab.com/ce/user/project/repository/gpg_signed_commits/"))
+
 #|
 (defun skr-from-bibtex ()
   "Vaguely convert the BibTeX snippets after POINT to SBibTeX."

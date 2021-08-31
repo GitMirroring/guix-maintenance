@@ -239,7 +239,7 @@ in spirit to Debian’s apt or Fedora’s yum.  Unlike those, Guix builds
 upon the ,(emph [functional deployment model]) pioneered by Nix ,(ref
 :bib "dolstra2004:nix"), a foundation for reproducible deployment,
 reproducible builds, and provenance tracking.  Guix is essentially a
-“source-based” deployment tools: the ,(emph [model]) is that of a system
+“source-based” deployment tool: the ,(emph [model]) is that of a system
 where every piece of software is built from source, and pre-built
 binaries are viewed as a mere optimization and not as a central aspect
 of its design.])
@@ -988,8 +988,7 @@ containing “build recipe”.  To date, it appears that ,(tt [opam update])
 itself does not authenticate repositories though; it is up to users and
 developers to run Conex.])
       
-      (p [The in-toto framework ,(ref :bib 'torresarias2019:intoto) and
-similarly sigstore ,(ref :bib 'sigstore2021:web) can be thought of as a
+      (p [The in-toto framework ,(ref :bib 'torresarias2019:intoto) can be thought of as a
 generalization of TUF; it aims at ensuring the integrity of complete
 software supply chains, taking into accounts the different steps that
 comprise software supply chains in widespread use such as Debian’s.  In
@@ -1004,7 +1003,23 @@ project’s official binaries, as discussed in ,(numref :text [Section]
 :ident "background").  Conversely, in-toto’s approach to artifact flow
 integrity assumes a relative disconnect between steps that makes
 verification hard in the first place.  In a sense, in-toto addresses
-non-verifiability through attestation.])
+non-verifiability through attestation.  SLSA ,(ref :bib
+'google2021:slsa) and sigstore ,(ref :bib 'sigstore2021:web) take a
+similar approach, insisting on certification rather than allowing
+independent verification of each step.])
+
+      (p [While signed Git commits (and tags) are becoming more common
+and generally seen as good practice, we are not aware of other tools or
+protocols to support off-line Git checkout authentication.  Recently,
+hosting platforms such as GitHub and GitLab started displaying a
+“verified” tag next to commits signed with the OpenPGP key of the person
+who pushed them or that of their author—a very limited verification
+,(ref :bib '(github2021:verify-commits gitlab2021:verify-commits)).
+This mechanism depends on out-of-band data (keys associated with user
+accounts) and does not permit off-line checks; it also lacks a notion of
+authorization.  Furthermore, commits made ,(it [via]) the web interface
+are signed by the platform itself, which makes it a single point of
+trust of every hosted project.])
 
       (p [Earlier work focuses on the impact of malicious modifications
 to Git repository meta-data ,(ref :bib "torresarias2016:omitting").  An
