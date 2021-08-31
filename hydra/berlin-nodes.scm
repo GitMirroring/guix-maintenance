@@ -142,8 +142,7 @@
                                         `("x86_64-linux" "i686-linux"
                                           ,@(if (odd? id)
                                                 '("armhf-linux"
-                                                  "aarch64-linux"
-                                                  "powerpc64le-linux")
+                                                  "aarch64-linux")
                                                 '()))
                                         #:max-jobs 4
                                         ;; The big-memory machines have 96
