@@ -708,7 +708,9 @@ PUBLISH-URL."
     ("ko")
     ("ru")
     ("sk")
-    ("zh-CN" "zh" "zh-Hans" "zh-Hans-CN")))
+    ("tr")
+    ("zh-CN" "zh" "zh-Hans" "zh-Hans-CN")
+    ("zh-TW" "zh-Hant" "zh-Hant-TW")))
 
 (define (guix.gnu.org-redirects-for-each-language)
   ;; These old URL request paths existed in many forms; without /LANG
