@@ -281,6 +281,18 @@
                 (notifications #$(cuirass-notifications))
                 (period 86400)
                 (priority 2)
+                (systems '("x86_64-linux")))
+               (specification
+                (name "source")
+                (build '(manifests "etc/source-manifest.scm"))
+                (period 7200)
+                (priority 3)
+                (systems '("x86_64-linux")))
+               (specification
+                (name "disarchive")
+                (build '(manifests "etc/disarchive-manifest.scm"))
+                (period 7200)
+                (priority 2)
                 (systems '("x86_64-linux"))))
             #~())
      #$@(if (member "staging" branches)
