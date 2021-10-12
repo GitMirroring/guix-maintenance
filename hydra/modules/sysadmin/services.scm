@@ -291,7 +291,12 @@
                (specification
                 (name "disarchive")
                 (build '(manifests "etc/disarchive-manifest.scm"))
-                (period 7200)
+                (build-outputs
+                 (list (build-output
+                        (job "disarchive-collection")
+                        (type "archive")
+                        (path ""))))
+                (period (* 12 3600))
                 (priority 2)
                 (systems '("x86_64-linux"))))
             #~())
