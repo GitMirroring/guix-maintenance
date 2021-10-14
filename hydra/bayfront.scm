@@ -808,6 +808,7 @@ access_log  /var/log/nginx/bordeaux.access.log;"))
               (zones (list (knot-zone-configuration
                             (inherit guix.gnu.org-zone)
                             (zonefile-load 'difference-no-serial)
+                            (journal-content ''all) ;XXX: needed for difference-no-serial
                             ;; (dnssec-policy "default")
                             (acl '("transfer-allow"
                                    "gnu-transfer"))
