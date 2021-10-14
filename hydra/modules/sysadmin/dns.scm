@@ -103,7 +103,8 @@
   ("issues"   ""  "IN"  "A"      berlin-ip4)
   ("monitor"  ""  "IN"  "A"      berlin-ip4)
   ("logs"     ""  "IN"  "A"      bayfront-ip4)
-  ("ci"       ""  "IN"  "A"  berlin-ip4)
+  ("ci"       ""  "IN"  "A"      berlin-ip4)
+  ("disarchive" ""  "IN"  "A"    berlin-ip4)
   ("data"     ""  "IN"  "A"      "78.47.68.4")
   ("coordinator.bayfront"
               ""  "IN"  "A"      bayfront-ip4)
@@ -122,4 +123,4 @@
             (origin "guix.gnu.org")
             (ns primary-ns)
             (entries guix.gnu.org.zone)
-            (serial 2021052619)))))
+            (serial 202110140820)))))
