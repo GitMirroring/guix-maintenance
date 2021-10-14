@@ -825,7 +825,7 @@ PUBLISH-URL."
     (listen '("80"))
     (server-name '("bootstrappable.org"
                    "www.bootstrappable.org"))
-    (root "/home/rekado/bootstrappable.org")
+    (root "/srv/bootstrappable.org")
     (raw-content
      (list
       "access_log /var/log/nginx/bootstrappable.access.log;")))
@@ -931,7 +931,7 @@ PUBLISH-URL."
                    "www.bootstrappable.org"))
     (ssl-certificate (le "bootstrappable.org"))
     (ssl-certificate-key (le "bootstrappable.org" 'key))
-    (root "/home/rekado/bootstrappable.org")
+    (root "/srv/bootstrappable.org")
     (locations
      (list (nginx-location-configuration ;certbot
             (uri "/.well-known")

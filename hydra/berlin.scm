@@ -346,6 +346,13 @@ Happy hacking!\n"))
                         '(("GUIX_MANUAL" . "guix-cookbook")
                           ("GUIX_WEB_SITE_URL" . "/")))))
 
+             ;; The bootstrappable.org web site.
+             (service static-web-site-service-type
+                      (static-web-site-configuration
+                       (git-url
+                        "https://git.savannah.gnu.org/git/guix/bootstrappable.git")
+                       (directory "/srv/bootstrappable.org")))
+
              ;; GWL web site.
              (service gwl-web-service-type)
              (service mumi-service-type
