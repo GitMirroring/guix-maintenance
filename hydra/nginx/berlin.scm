@@ -1,5 +1,5 @@
 ;; Nginx configuration for ci.guix.gnu.org
-;; Copyright © 2016, 2017, 2018, 2019, 2020 Ludovic Courtès <ludo@gnu.org>
+;; Copyright © 2016, 2017, 2018, 2019, 2020, 2021 Ludovic Courtès <ludo@gnu.org>
 ;; Copyright © 2017, 2018, 2019, 2020, 2021 Ricardo Wurmus <rekado@elephly.net>
 ;; Copyright © 2020 Christopher Baines <mail@cbaines.net>
 ;; Copyright © 2020, 2021 Florian Pelz <pelzflorian@pelzflorian.de>
@@ -832,6 +832,17 @@ PUBLISH-URL."
 
    (nginx-server-configuration
     (listen '("80"))
+    (server-name '("disarchive.guix.gnu.org"))
+    (root "/gnu/disarchive")
+    (raw-content
+     ;; Tell nginx to always read 'FILE.gz' when asked for 'FILE', and to
+     ;; gunzip it on the fly (because the client for this typically doesn't
+     ;; properly support gzip encoding).
+     (list "gzip_static always; gunzip on;\n"
+           "access_log /var/log/nginx/disarchive.access.log;")))
+
+   (nginx-server-configuration
+    (listen '("80"))
     (server-name '("guix.gnu.org"))
     (root "/srv/guix.gnu.org")
     (locations guix.gnu.org-locations)
@@ -930,6 +941,16 @@ PUBLISH-URL."
       %tls-settings
       (list
        "access_log /var/log/nginx/bootstrappable.https.access.log;"))))
+
+   (nginx-server-configuration
+    (listen '("443 ssl"))
+    (server-name '("disarchive.guix.gnu.org"))
+    (ssl-certificate (le "disarchive.guix.gnu.org"))
+    (ssl-certificate-key (le "disarchive.guix.gnu.org" 'key))
+    (root "/gnu/disarchive")
+    (raw-content
+     (list "gzip_static always; gunzip on;\n"
+           "access_log /var/log/nginx/disarchive.access.log;")))
 
    (nginx-server-configuration
     (listen '("443 ssl"))
