@@ -123,4 +123,4 @@
             (origin "guix.gnu.org")
             (ns primary-ns)
             (entries guix.gnu.org.zone)
-            (serial 202110140820)))))
+            (serial 2021101409)))))
