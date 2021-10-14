@@ -239,6 +239,14 @@ Happy hacking!\n"))
              (service avahi-service-type
                       (avahi-configuration (debug? #t)))
 
+             ;; Periodically populate the Disarchive database.  Store it
+             ;; under /gnu, which is the big drive; talk directly to the
+             ;; local Cuirass instance.
+             (service disarchive-service-type
+                      (disarchive-configuration
+                       (directory "/gnu/disarchive")
+                       (cuirass-url "http://localhost:8081")))
+
              ;; DNS
              (service knot-service-type
                       (knot-configuration

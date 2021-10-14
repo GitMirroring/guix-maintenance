@@ -20,6 +20,7 @@
   #:use-module (guix gexp)
   #:use-module (guix git-download)
   #:use-module (guix modules)
+  #:use-module (guix records)
   #:use-module ((guix self) #:select (make-config.scm))
   #:use-module ((guix store) #:select (%store-prefix))
   #:use-module (gnu services)
@@ -51,6 +52,8 @@
             cuirass-service
             frontend-services
             KiB MiB GiB TiB
+            disarchive-configuration
+            disarchive-service-type
             goggles-service-type))
 
 (define not-config?
@@ -395,6 +398,72 @@
                  (list (service-extension mcron-service-type
                                           disk-space-mcron-jobs)))
                 (description "Stop Cuirass when disk space is too low.")))
+
+
+;;;
+;;; Populating the Disarchive database.
+;;;
+
+(define-record-type* <disarchive-configuration>
+  disarchive-configuration make-disarchive-configuration
+  disarchive-configuration?
+  (cuirass-url   disarchive-configuration-cuirass-url
+                 (default "https://ci.guix.gnu.org"))
+  (directory     disarchive-configuration-directory
+                 (default "/var/cache/disarchive")))
+
+(define disarchive-accounts
+  ;; Account under which the Disarchive mcron job runs.
+  (list (user-account
+         (name "disarchive")
+         (group "disarchive")
+         (home-directory "/var/empty")
+         (create-home-directory? #f)
+         (shell (file-append shadow "/sbin/nologin"))
+         (comment "The Disarchive database user.")
+         (system? #t))
+        (user-group
+         (name "disarchive")
+         (system? #t))))
+
+(define (disarchive-activation config)
+  "Create the directory where the Disarchive database is to be stored."
+  (let ((directory (disarchive-configuration-directory config)))
+    (with-imported-modules '((guix build utils))
+      #~(begin
+          (use-modules (guix build utils))
+          (mkdir-p #$directory)
+          (let ((pw (getpw "disarchive")))
+            (chown #$directory
+                   (passwd:uid pw) (passwd:gid pw)))))))
+
+(define (disarchive-mcron-jobs config)
+  (define program
+    ;; Run 'sync-disarchive-db.scm'; the version of Guix used here doesn't
+    ;; matter since only core interfaces are used.
+    (program-file "populate-disarchive-database"
+                  #~(system* #$(file-append guix "/bin/guix")
+                             "repl" "--"
+                             #$(local-file "../../sync-disarchive-db.scm")
+                             #$(disarchive-configuration-directory config)
+                             #$(disarchive-configuration-cuirass-url config))))
+
+  (list #~(job '(next-hour '(23)) #$program
+               #:user "disarchive")))
+
+(define disarchive-service-type
+  (service-type
+   (name 'disarchive)
+   (extensions (list (service-extension mcron-service-type
+                                        disarchive-mcron-jobs)
+                     (service-extension activation-service-type
+                                        disarchive-activation)
+                     (service-extension account-service-type
+                                        (const disarchive-accounts))))
+   (description
+    "Periodically copy the latest Disarchive metadata obtained from Cuirass
+to a selected directory.")
+   (default-value (disarchive-configuration))))
 
 
 ;;;
