@@ -859,6 +859,12 @@ access_log  /var/log/nginx/bordeaux.access.log;"))
     (service certbot-service-type %certbot-configuration)
     (service goggles-service-type)
 
+    ;; Periodically populate the Disarchive database from ci.guix.gnu.org so
+    ;; we have a backup.
+    (service disarchive-service-type
+             (disarchive-configuration
+              (directory "/var/lib/disarchive")))
+
     (service mcron-service-type
              (mcron-configuration
               (jobs
