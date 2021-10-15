@@ -883,14 +883,6 @@ access_log  /var/log/nginx/bordeaux.access.log;"))
 
     (service nginx-service-type
              (nginx-configuration
-              (nginx
-               (package
-                (inherit nginx)
-                (arguments
-                 (append
-                  '(#:configure-flags '("--with-http_gzip_static_module"
-                                        "--with-http_gunzip_module"))
-                  (package-arguments nginx)))))
               (extra-content %bayfront-nginx-service-extra-config)
               (upstream-blocks
                (list (nginx-upstream-configuration
