@@ -153,8 +153,10 @@ that's built with Haunt or similar."
                            (basename
                             (static-web-site-configuration-directory config)))))
 
-  (list #~(job '(next-minute '(0)) #$update
-               #:user "static-web-site")))
+  ;; Spread web site updates over the hour to avoid I/O load peaks.
+  (let ((minutes (hash (static-web-site-configuration-git-url config) 60)))
+    (list #~(job '(next-minute '(#$minutes)) #$update
+                 #:user "static-web-site"))))
 
 (define (static-web-site-activation config)
   (with-imported-modules '((guix build utils))
