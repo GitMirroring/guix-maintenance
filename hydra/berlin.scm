@@ -308,6 +308,7 @@ Happy hacking!\n"))
                       (static-web-site-configuration
                        (git-url "https://git.savannah.gnu.org/git/guix.git")
                        (git-ref '(branch . "version-1.3.0"))
+                       (period (* 24 3600))       ;check once per day
                        (directory "/srv/guix-manual")
                        (build-file "doc/build.scm")
                        (environment-variables
@@ -351,6 +352,7 @@ Happy hacking!\n"))
                       (static-web-site-configuration
                        (git-url
                         "https://git.savannah.gnu.org/git/guix/bootstrappable.git")
+                       (period (* 24 3600))       ;check once per day
                        (directory "/srv/bootstrappable.org")))
 
              ;; GWL web site.
