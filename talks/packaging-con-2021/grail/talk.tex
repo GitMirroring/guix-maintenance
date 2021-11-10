@@ -145,6 +145,26 @@
   \end{tikzpicture}
 \end{frame}
 
+\begin{frame}[fragile]
+  \begin{tikzpicture}[overlay]
+    \node<1> at (current page.center) [anchor=center,
+           inner sep=0mm, shape=star,
+           fill=guixorange1, text=white] {
+      \LARGE{\textbf{Free!}}
+    };
+    \node<2> at (current page.center) [anchor=center,
+           inner sep=0mm, shape=star,
+           fill=guixorange2, text=white] {
+      \LARGE{\textbf{Universal!}}
+    };
+    \node<3> at (current page.center) [anchor=center,
+           inner sep=0mm, shape=star,
+           fill=guixred1, text=white] {
+      \LARGE{\textbf{Transparent!}}
+    };
+  \end{tikzpicture}
+\end{frame}
+
 \setbeamercolor{normal text}{bg=white}
 \begin{frame}[plain, fragile]
   \begin{tikzpicture}[overlay]
@@ -156,15 +176,26 @@
     };
   \end{tikzpicture}
 \end{frame}
-\setbeamercolor{normal text}{bg=black}
 
-% TODO: Add snap bitcoin miner
+%% \begin{frame}[fragile]
+%%   \vspace{2.5cm}
+%%   \begin{tikzpicture}[remember picture, overlay]
+%%     \node [at=(current page.center), inner sep=0pt, rotate=4,
+%%     drop shadow={opacity=0.5}, draw, color=guixgrey, line width=1pt]
+%%     {\includegraphics[width=0.9\paperwidth]{images/snap-crypto-miner}};
+%%     \node<1> [at=(current page.south), anchor=south, color=guixgrey,
+%%       fill=white, opacity=.5, text opacity=1]
+%%     {\url{https://github.com/canonical-websites/snapcraft.io/issues/651}};
+%%   \end{tikzpicture}
+%% \end{frame}
+
 
 \setbeamercolor{normal text}{bg=guixblue2}
 \begin{frame}[fragile]
   \begin{semiverbatim}
-$ \alert{guix challenge} --substitute-urls="https://ci.guix.gnu.org https://example.org"
-\alert{/gnu/store/\dots{}-openssl-1.0.2d contents differ}:
+$ \alert{guix challenge} \\
+    --substitute-urls="https://ci.guix.gnu.org https://example.org"
+\uncover<2->{\alert{/gnu/store/\dots{}-openssl-1.0.2d contents differ}:
   local hash: 0725l22\dots{}
   http://ci.guix.gnu.org/\dots{}-openssl-1.0.2d: 0725l22\dots{}
   http://example.org/\dots{}-openssl-1.0.2d: 1zy4fma\dots{}
@@ -175,7 +206,7 @@ $ \alert{guix challenge} --substitute-urls="https://ci.guix.gnu.org https://exam
 \alert{/gnu/store/\dots{}-pius-2.1.1 contents differ}:
   local hash: 0k4v3m9\dots{}
   http://ci.guix.gnu.org/\dots{}-pius-2.1.1: 0k4v3m9\dots{}
-  http://example.org/\dots{}-pius-2.1.1: 1cy25x1\dots{}
+  http://example.org/\dots{}-pius-2.1.1: 1cy25x1\dots{}}
   \end{semiverbatim}
 \end{frame}
 \setbeamercolor{normal text}{bg=black}
@@ -218,7 +249,7 @@ $ \alert{guix challenge} --substitute-urls="https://ci.guix.gnu.org https://exam
 %%     };
 %%   \end{tikzpicture}
 %% \end{frame}
-\setbeamercolor{normal text}{bg=black}
+%% \setbeamercolor{normal text}{bg=black}
 
 \begin{frame}[fragile]
   %% \frametitle{Bit-Reproducible Builds$^*$}
@@ -283,6 +314,24 @@ $ \alert{guix challenge} --substitute-urls="https://ci.guix.gnu.org https://exam
     \node [at=(current page.center), inner sep=0pt, rotate=8,
     drop shadow={opacity=0.5}, draw, color=guixgrey, line width=1pt]
     {\includegraphics[width=0.9\paperwidth]{images/strawhorse-attack}};
+    \node<1> [at=(current page.south), anchor=south, color=guixgrey,
+      fill=white, opacity=.5, text opacity=1]
+    {\url{https://theintercept.com/2015/03/10/ispy-cia-campaign-steal-apples-secrets/}};
+    % https://theintercept.com/document/2015/03/10/strawhorse-attacking-macos-ios-software-development-kit/
+
+    \node<2-> [at=(current page.center), inner sep=0pt, rotate=-4,
+    drop shadow={opacity=0.5}, draw, color=guixgrey, line width=1pt]
+    {\includegraphics[width=0.8\paperwidth]{images/rusting-trust}};
+    \node<2> [at=(current page.south), anchor=south, color=guixgrey,
+      fill=white, opacity=.5, text opacity=1]
+    {\url{https://manishearth.github.io/blog/2016/12/02/reflections-on-rusting-trust/}};
+
+    \node<3-> [at=(current page.center), inner sep=0pt, rotate=2,
+    drop shadow={opacity=0.5}, draw, color=guixgrey, line width=1pt]
+    {\includegraphics[width=0.9\paperwidth]{images/deniable-compiler-backdoors}};
+    \node<3> [at=(current page.south), anchor=south, color=guixgrey,
+      fill=white, opacity=.5, text opacity=1]
+    {\url{https://www.alchemistowl.org/pocorgtfo/pocorgtfo08.pdf}};
     % TODO: SolarWinds
   \end{tikzpicture}
 \end{frame}
@@ -325,29 +374,357 @@ $ \alert{guix challenge} --substitute-urls="https://ci.guix.gnu.org https://exam
   \end{tikzpicture}
 \end{frame}
 
-\setbeamercolor{normal text}{fg=white,bg=black}
+\begin{frame}[plain]
+  \begin{tikzpicture}[remember picture, overlay]
+    \node [at=(current page.center), fill=guixorange1, rounded corners=10pt,
+               inner sep=10pt, opacity=.8, text opacity=1]
+      {\Large{\textbf{60 MiB $\rightarrow$ 0.5 MiB of binary blobs?}}};
+    \node [at=(current page.south), anchor=south,
+               inner sep=2mm, outer sep=3mm, rounded corners,
+               fill=white, opacity=.7, text opacity=1, text=black]
+      {\url{https://archive.fosdem.org/2021/schedule/event/gnumes/}};
+  \end{tikzpicture}
+\end{frame}
+
+\begin{frame}[plain]
+  \center{\includegraphics[height=.9\paperheight]{images/1f642-smiling-face}};
+\end{frame}
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 % Part 2: The mess we're in
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
+\begin{frame}[plain]
+  \begin{tikzpicture}[remember picture, overlay]
+    % https://raw.githubusercontent.com/pytorch/pytorch/master/docs/source/_static/img/pytorch-logo-dark.svg
+    \node<2-> [at=(current page.center), text width=\paperwidth, text
+      height=\paperheight, fill=red] {};
+    \node [at=(current page.center), shape=star, star points=9, fill=white, inner sep=-35pt]
+          {\includegraphics[width=.4\paperwidth]{images/pytorch-logo-dark}};
+    \node<3> [at=(current page.center), text width=\paperwidth, text
+      height=\paperheight, fill=black, opacity=.6] {};
+  \end{tikzpicture}
+
+  \LARGE{
+  \begin{itemize}
+  \item<3-> on PyPI but \textbf{mostly C++ code}
+  \item<3-> \textbf{41 bundled dependencies}
+  \item<3-> build system makes \textbf{``unbundling'' hard}
+  \item<3-> some builds \textbf{non-deterministic}
+  \item<3-> key dependencies have \textbf{no releases, no tags}
+  \item<3-> ...
+  \end{itemize}
+  }
+\end{frame}
+
+\begin{frame}[plain]
+  \begin{tikzpicture}[remember picture, overlay]
+    \node [at=(current page.west), anchor=north, inner sep=10pt, rotate=90, text=guixdarkgrey]{
+      \texttt{guix install python-pytorch}
+    };
+  \end{tikzpicture}
+  \center{\includegraphics[height=\paperheight]{images/pytorch-graph}}
+\end{frame}
+
 \setbeamercolor{normal text}{fg=white,bg=black}
 
-% pytorch (image with logo; first white background, then red one)
-% link to https://hpc.guix.info/blog/2021/09/whats-in-a-package/
-% dependency graph
-% pip install screenshot ("went to my colleague next door: they use pip")
-% unzip -l ...
+\begin{frame}[plain, fragile]
+  \begin{semiverbatim}
+$ \alert{pip install torch}
+\uncover<2->{Collecting torch
+  Downloading https://files.pythonhosted.org/packages/69/f2/2c0114a3ba44445de3e6a45c4a2bf33c7f6711774adece8627746380780c/torch-1.9.0-cp38-cp38-manylinux1_x86_64.whl (831.4MB)
+     |################################| 831.4MB 91kB/s 
+Collecting typing-extensions (from torch)
+  Downloading https://files.pythonhosted.org/packages/74/60/18783336cc7fcdd95dae91d73477830aa53f5d3181ae4fe20491d7fc3199/typing_extensions-3.10.0.2-py3-none-any.whl
+Installing collected packages: typing-extensions, torch}
+  \end{semiverbatim}
+\end{frame}
 
 \begin{frame}[plain, fragile]
-  \Huge{curated → ``community (mis)managed''}
+  \begin{semiverbatim}
+$ \alert{wget} -qO /tmp/pytorch.zip \\
+   https://files.pythonhosted.org/packages/69/f2/2c\textrm{\dots{}}/torch-1.9.0-cp38-cp38-manylinux1_x86_64.whl
+$ \alert{unzip} -l /tmp/pytorch.zip | grep '\\.so'
+    29832  06-12-2021 00:37   torch/_dl.cpython-38-x86_64-linux-gnu.so
+    29296  06-12-2021 00:37   torch/_C.cpython-38-x86_64-linux-gnu.so
+372539384  06-12-2021 00:37   torch/lib/libtorch_cpu.so
+    43520  06-12-2021 00:37   torch/lib/\alert<2>{libnvToolsExt}-3965bdd0.so.1
+ 28964064  06-12-2021 00:37   torch/lib/libtorch_python.so
+ 46351784  06-12-2021 00:37   torch/lib/libcaffe2_detectron_ops_gpu.so
+1159370040  06-12-2021 00:37   torch/lib/libtorch_\alert<2>{cuda}.so
+  4862944  06-12-2021 00:37   torch/lib/libnvrtc-builtins.so
+   168720  06-12-2021 00:37   torch/lib/\alert<2>{libgomp}-a34b3233.so.1
+\textrm{\dots{}}
+  \end{semiverbatim}
+\end{frame}
+
+\setbeamercolor{normal text}{fg=white,bg=guixred3}
+\begin{frame}[plain]
+  \Large{
+  \begin{itemize}
+  \item includes \textbf{non-free software} without telling you
+  \item ``\textbf{random binaries}'': non-verifiable
+  \item \textbf{no ``Corresponding Source''} as required by libgomp's LGPLv3
+  \item \textbf{developer-uploaded binaries}
+  \item \textbf{brittle} (ABI? RUNPATHs? FHS assumptions?)
+  \item \dots{}
+  \item ... but very convenient
+  \end{itemize}
+  }
+
+  \begin{tikzpicture}[remember picture, overlay]
+    \node [at=(current page.south), anchor=south, text=white] {
+      \url{https://hpc.guix.info/blog/2021/09/whats-in-a-package/}
+    };
+
+  \end{tikzpicture}
+\end{frame}
+
+\setbeamercolor{normal text}{fg=white,bg=white}
+
+\begin{frame}[plain]
+  \begin{tikzpicture}[overlay]
+    \node<1> [at=(current page.center)]{
+      \includegraphics[width=.9\paperwidth]{images/lastpymile}
+    };
+    \node<1> [at=(current page.south), anchor=south, text=guixdarkgrey]{
+      \url{https://doi.org/10.5281/zenodo.4899935}
+    };
+  \end{tikzpicture}
+\end{frame}
+
+\begin{frame}[plain]
+  \begin{tikzpicture}[remember picture, overlay]
+    \node [at=(current page.center), inner sep=0pt, rotate=8,
+    drop shadow={opacity=0.5}, draw, color=guixgrey, line width=1pt]
+    {\includegraphics[width=0.9\paperwidth]{images/npm-left-pad-2016}};
+    \node<1> [at=(current page.south), anchor=south, color=guixgrey,
+      fill=white, opacity=.5, text opacity=1]
+    {\url{https://www.theregister.co.uk/2016/03/23/npm_left_pad_chaos}};
+
+    \node<2-> [at=(current page.center), inner sep=0pt, rotate=-2,
+    drop shadow={opacity=0.5}, draw, color=guixgrey, line width=1pt]
+    {\includegraphics[width=0.9\paperwidth]{images/npm-ua-parser}};
+    \node<2> [at=(current page.south), anchor=south, color=guixgrey,
+      fill=white, opacity=.5, text opacity=1]
+    {\url{https://github.com/faisalman/ua-parser-js/issues/536}};
+
+    \node<3-> [at=(current page.center), inner sep=0pt, rotate=0,
+    drop shadow={opacity=0.5}, draw, color=guixgrey, line width=1pt]
+    {\includegraphics[width=0.9\paperwidth]{images/npm-curl-bash}};
+    \node<3> [at=(current page.south), anchor=south, color=guixgrey,
+      fill=white, opacity=.5, text opacity=1]
+    {\url{https://btao.org/2021/09/09/npm-install-is-curl-bash/}};
+
+    %% \node [at=(current page.center), inner sep=0pt, rotate=0,
+    %% drop shadow={opacity=0.5}, draw, color=guixgrey, line width=1pt]
+    %% {\includegraphics[width=0.9\paperwidth]{images/
+    %% \node<3> [at=(current page.south), anchor=south, color=guixgrey,
+    %%   fill=white, opacity=.5, text opacity=1]
+    %% {\url{https://btao.org/2021/09/09/npm-install-is-curl-bash/}};
+
+    \node<4> [at=(current page.center)] {
+      {\includegraphics[height=.9\paperheight]{images/1f641-worried-face}}
+    };
+
+  \end{tikzpicture}
+\end{frame}
+
+% TODO: Kubernetes
+% TODO: npm
+% 
+% 
+
+\setbeamercolor{normal text}{fg=white,bg=guixred3}
+\begin{frame}[plain, fragile]
+  \LARGE{Thesis: \\
+    \highlight{packaging practices mirror isolation.}
+    \\[10mm]
+    (Corollary of Conway's law.)}
 \end{frame}
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 % Part 3: The way forward
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
+\setbeamercolor{normal text}{fg=blue,bg=guixblue1}
+\begin{frame}[plain]
+  \Huge{\textbf{From isolated islands \\ to archipelagos?}}
+\end{frame}
 
+\begin{frame}[plain]
+  \begin{tikzpicture}[overlay]
+    % https://upload.wikimedia.org/wikipedia/commons/d/d5/%27The_Children_of_Captain_Grant%27_by_%C3%89douard_Riou_004.jpg
+    \node [at=(current page.center)]{
+      \includegraphics[width=1\paperwidth]{images/message-in-a-bottle}
+    };
+    \node [at=(current page.center), text width=\paperwidth, text
+      height=\paperheight, fill=white, opacity=.3]{};
+    \node [at=(current page.south), color=guixred2, anchor=south, inner sep=5mm]{
+      \Huge{\textbf{Message to repository maintainers.}}
+    };
+  \end{tikzpicture}
+\end{frame}
+
+
+\setbeamercolor{normal text}{fg=black,bg=guixdarkgrey}
+
+\begin{frame}
+  \LARGE{\textbf{Wish list for repo maintainers:}}
+
+  \begin{enumerate}
+    \item (re)move \textbf{non-free software}
+    \item \textbf{always provide source}
+    \item disallow \textbf{developer-uploaded binaries} % Debian's dirtiest secrets
+    \item ensure \textbf{reproducible/verifiable builds}
+    \item<2-> \textit{anything else?}  :-)
+  \end{enumerate}
+\end{frame}
+
+\begin{frame}[plain, fragile]
+
+  \large{
+  % Generated by package-breakdown.scm.
+  \begin{tabular}{lrr}
+    \textbf{Guix packages} (commit bd41e59) & 19,291 & \\
+\\
+    other & 8,491 & 44\% \\
+    Rust (Crates) & 2,608 & 14\% \\
+    Python (PyPI) & 2,280 & 12\% \\
+    R (CRAN, Bioconductor) & 1,860 & 10\% \\
+    Emacs Lisp (ELPA, MELPA) & 1,084 & 6\% \\
+    Perl (CPAN) & 778 & 4\% \\
+    Haskell (Hackage, Stackage) & 683 & 4\% \\
+    Ruby (Gems) & 413 & 2\% \\
+    Go & 337 & 2\% \\
+    \TeX{} Live & 288 & 1\% \\
+    Julia & 248 & 1\% \\
+    OCaml + Coq (OPAM) & 221 & 1\% \\
+  \end{tabular}
+
+  }
+\end{frame}
+
+\begin{frame}[plain, fragile]
+  \begin{semiverbatim}
+\uncover<1-2>{$ \alert{guix import pypi} webasset}
+\uncover<2->{(\alert{package}
+  (name "python-webassets")
+  (version "2.0")
+  (source
+    (origin
+      (method url-fetch)
+      (uri (pypi-uri "webassets" version))
+      (sha256
+        (base32 "1kc1042jydgk54xpgcp0r1ib4gys91nhy285jzfcxj3pfqrk4w8n"))))
+  (build-system python-build-system)
+  (home-page "http://github.com/miracle2k/webassets/")\only<3->{
+  (\alert{native-inputs} (list python-jinja2 python-mock
+                       python-nose python-pytest))
+  (\alert{arguments} \textrm{\dots{}})  ;\textit{actually run tests}}
+  (synopsis
+    "Media asset management for Python, with glue code for various web frameworks")
+  (description
+    "Media asset management for Python, with glue code for various web frameworks")
+  (license license:bsd-3))}
+  \end{semiverbatim}
+\end{frame}
+
+\setbeamercolor{normal text}{fg=blue,bg=guixblue1}
+\begin{frame}[plain]
+  \Huge{\textbf{How ``good''\\is package repository data?}}
+\end{frame}
+\setbeamercolor{normal text}{fg=blue,bg=guixdarkgrey}
+
+\begin{frame}[plain]
+  \begin{tikzpicture}[overlay]
+    \node (url) [at=(current page.south), anchor=south, text=white]{
+      \url{https://lists.gnu.org/archive/html/guix-devel/2021-10/msg00297.html}
+    };
+    \node [at=(url.north), anchor=south, text=white]{
+      $^*$ obtained by re-running \texttt{guix import} and comparing the output
+    };
+  \end{tikzpicture}
+
+  \Large{
+    \begin{tabular}{lr}
+      \textbf{Repository} & \textbf{Accurate} package data \\
+      \\
+      CRAN & 85\%$^*$ \\
+      Crates & 81\%$^*$ \\
+      PyPI & 31\%$^*$ \\
+      \textit{ELPA} & \textit{(80\%?)} \\
+    \end{tabular}
+  }
+\end{frame}
+
+\begin{frame}
+  \LARGE{\textbf{Common repository issues:}}
+
+  \begin{itemize}
+    \item \textbf{hosted source differs} from upstream source
+    \item \textbf{missing foreign-language dependencies}
+    \item \textbf{missing test dependencies} (PyTest, etc.)
+    \item \textbf{unknown test procedure} (\texttt{pytest xyz},
+      etc.)
+    \item ...
+  \end{itemize}
+\end{frame}
+
+\begin{frame}
+  \LARGE{\textbf{Wish list for repo maintainers:}}
+
+  \begin{enumerate}
+    \item (re)move \textbf{non-free software}
+    \item \textbf{always provide source}
+    \item disallow \textbf{developer-uploaded binaries} % Debian's dirtiest secrets
+    \item ensure \textbf{reproducible/verifiable builds}
+    \item<2-> \textbf{accurate} package data (dependencies, etc.)
+    \item<3-> accurate \textbf{licensing info}
+    \item<3-> nice descriptions/synopses :-)
+  \end{enumerate}
+\end{frame}
+
+\setbeamercolor{normal text}{bg=white}
+\begin{frame}[plain]
+  \begin{tikzpicture}[overlay]
+    \node<1> [at=(current page.center)]{
+      \includegraphics[width=.8\paperwidth]{images/microsoft-supply-chain}
+    };
+    \node<1> [at=(current page.south), anchor=south, text=guixdarkgrey]{
+      \url{https://github.com/microsoft/Secure-Supply-Chain}
+    };
+
+    \node<2> [at=(current page.center)]{
+      \includegraphics[width=.8\paperwidth]{images/executive-order-1}
+    };
+    \node<3> [at=(current page.center)]{
+      \includegraphics[height=.8\paperheight]{images/executive-order-2}
+    };
+    \node<2-3> [at=(current page.south), anchor=south,
+      text=guixdarkgrey, text width=0.9\paperwidth]{
+      \url{https://www.whitehouse.gov/briefing-room/presidential-actions/2021/05/12/executive-order-on-improving-the-nations-cybersecurity/}
+    };
+  \end{tikzpicture}
+\end{frame}
+
+\setbeamercolor{normal text}{fg=blue,bg=guixblue1}
+\begin{frame}[plain]
+  \Huge{\textbf{Package managers \\
+      are the source \emph{and} solution \\
+      to supply chain issues.}}
+\end{frame}
+
+\setbeamercolor{normal text}{bg=black}
+\begin{frame}[plain]
+
+\vfill{
+  \vspace{1.5cm}
+  \center{\includegraphics[width=0.3\textwidth]{images/Guix-white}}\\[1.0cm]
+  {\alert{\url{https://guix.gnu.org/}}}\hfill{\texttt{ludo@gnu.org}}
+}
+
+\end{frame}
 
 \begin{frame}{}
   \begin{textblock}{12}(2, 6)
@@ -355,17 +732,12 @@ $ \alert{guix challenge} --substitute-urls="https://ci.guix.gnu.org https://exam
       Copyright \copyright{} 2010, 2012--2021 Ludovic Courtès \texttt{ludo@gnu.org}.\\[3.0mm]
       GNU Guix logo, CC-BY-SA 4.0, \url{https://gnu.org/s/guix/graphics}.
       \\[1.5mm]
-      Smoothie image and hexagon image \copyright{} 2019 Ricardo Wurmus,
-      CC-BY-SA 4.0.
+      Parcel image from
+      \url{https://thumbs.dreamstime.com/z/parcel-illustration-drawing-engraving-ink-line-art-vector-what-made-pencil-paper-then-was-digitalized-143335396.jpg}
       \\[1.5mm]
-      Hand-drawn arrows by Freepik from flaticon.com.
-      \\[1.5mm]
-      DeLorean time machine picture \copyright{} 2014 Oto Godfrey and
-      Justin Morton, CC-BY-SA 4.0,
-      \url{https://commons.wikimedia.org/wiki/File:TeamTimeCar.com-BTTF_DeLorean_Time_Machine-OtoGodfrey.com-JMortonPhoto.com-07.jpg}.
-      \\[1.5mm]
-      Whale engraving in the public domain,
-      \url{https://publicdomainreview.org/essay/a-bestiary-of-sir-thomas-browne}
+      % https://commons.wikimedia.org/wiki/File:%27The_Children_of_Captain_Grant%27_by_%C3%89douard_Riou_004.jpg
+      Message-in-a-bottle picture by Édouard Riou, public domain
+      (Wikimedia Commons).
       \\[1.5mm]
       Copyright of other images included in this document is held by
       their respective owners.
@@ -398,7 +770,7 @@ $ \alert{guix challenge} --substitute-urls="https://ci.guix.gnu.org https://exam
 % comment-start: "%"
 % comment-end: ""
 % ispell-local-dictionary: "francais"
-% compile-command: "guix time-machine --commit=c81457a5883ea43950eb2ecdcbb58a5b144bcd11 -- environment --ad-hoc texlive rubber -- rubber --pdf talk.pdf"
+% compile-command: "guix time-machine --commit=c81457a5883ea43950eb2ecdcbb58a5b144bcd11 -- environment --ad-hoc texlive rubber -- rubber --pdf talk.tex"
 % End:
 
 %%  LocalWords:  Reproducibility
