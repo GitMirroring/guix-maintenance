@@ -820,7 +820,7 @@ PUBLISH-URL."
     (listen '("80"))
     (server-name '("ci.guix.gnu.org"
 		   ;; <https://logs.guix.gnu.org/guix/2021-11-20.log#155427>
-		   "141.80.167.131"))
+		   "~[0-9]$"))
     (locations (berlin-locations %publish-url))
     (raw-content
      (list
