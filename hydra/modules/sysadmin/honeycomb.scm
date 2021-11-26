@@ -148,7 +148,8 @@
    (name "peer")
    (endpoint "ci.guix.gnu.org:51820")
    (public-key "wOIfhHqQ+JQmskRS2qSvNRgZGh33UxFDi8uuSXOltF0=")
-   (allowed-ips '("10.0.0.1/32"))))
+   (allowed-ips '("10.0.0.1/32"))
+   (keep-alive 25)))
 
 (define* (honeycomb-system name #:key wireguard-ip)
   (operating-system
