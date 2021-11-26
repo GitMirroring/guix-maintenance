@@ -557,7 +557,11 @@
  #+BEGIN_QUOTE
  Cet article est mis à disposition suivant les termes de la licence
  Creative Commons Attribution – Partage dans les Mêmes Conditions 4.0
- International ([[https://creativecommons.org/licenses/by-sa/4.0/deed.fr][CC BY-SA 4.0]]).
+ International ([[https://creativecommons.org/licenses/by-sa/4.0/deed.fr][CC BY-SA 4.0]]).  Source disponible à
+ https://git.savannah.gnu.org/cgit/guix/maintenance.git/tree/doc/sif-2021.
+
+ Cet article est initialement paru dans le numéro de novembre 2021 de
+ /1024/, le bulletin de la Société Informatique de France.
  #+END_QUOTE
 
 * Footnotes
