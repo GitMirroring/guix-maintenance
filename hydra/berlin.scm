@@ -395,10 +395,14 @@ Happy hacking!\n"))
                           (name "guix-x15b")
                           (public-key "cwRqmMc8IPAHxFCGIt1WcnJnoWJcefcTXte2vMNi6Wo=")
                           (allowed-ips '("10.0.0.6/32")))
-                        (wireguard-peer
-                         (name "guixp9")
-                         (public-key "4jflGVC+6ee1jsXR/6GgBKjxzw4T4WIwYiMhj/lYQTE=")
-                         (allowed-ips '("10.0.0.7/32")))))))
+                         (wireguard-peer
+                          (name "guixp9")
+                          (public-key "4jflGVC+6ee1jsXR/6GgBKjxzw4T4WIwYiMhj/lYQTE=")
+                          (allowed-ips '("10.0.0.7/32")))
+                         (wireguard-peer
+                          (name "pankow")
+                          (public-key "zIrwnSjLegW0EpgiHlpLcZBU51nST1oGuRJGeOxwTWo=")
+                          (allowed-ips '("10.0.0.8/32")))))))
 
              (frontend-services %sysadmins
                                 ;; Make sure we get enough build users.
