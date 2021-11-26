@@ -402,7 +402,11 @@ Happy hacking!\n"))
                          (wireguard-peer
                           (name "pankow")
                           (public-key "zIrwnSjLegW0EpgiHlpLcZBU51nST1oGuRJGeOxwTWo=")
-                          (allowed-ips '("10.0.0.8/32")))))))
+                          (allowed-ips '("10.0.0.8/32")))
+                         (wireguard-peer
+                          (name "kreuzberg")
+                          (public-key "f9WGJTXp8bozJb0KxePjkOclF5pJUy1AomHWJHy80y4=")
+                          (allowed-ips '("10.0.0.9/32")))))))
 
              (frontend-services %sysadmins
                                 ;; Make sure we get enough build users.
