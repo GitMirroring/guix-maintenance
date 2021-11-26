@@ -200,7 +200,7 @@
                                (baud-rate "115200,38400,9600")))
                      (service cuirass-remote-worker-service-type
                               (cuirass-remote-worker-configuration
-                               (workers 2)
+                               (workers 4)
                                (server "10.0.0.1:5555") ;berlin
                                (systems '("armhf-linux" "aarch64-linux"))))
                      (service wireguard-service-type
