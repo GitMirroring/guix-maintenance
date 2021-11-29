@@ -216,6 +216,7 @@
                                            (inherit config)
                                            (max-silent-time (* 12 3600))
                                            (timeout (* 24 3600))
+                                           (build-accounts 50)
                                            (authorized-keys
                                             %authorized-guix-keys)
                                            (extra-options
