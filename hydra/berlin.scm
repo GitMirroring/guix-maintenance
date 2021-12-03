@@ -416,7 +416,7 @@ Happy hacking!\n"))
                                 ;; Make sure we get enough build users.
                                 #:authorized-keys %build-node-keys
                                 #:build-accounts-to-max-jobs-ratio 5
-                                #:gc-threshold (* 10 TiB)
+                                #:gc-threshold (* 15 TiB)
                                 #:systems '("x86_64-linux" "i686-linux"
                                             "aarch64-linux"
                                             "powerpc64le-linux")
