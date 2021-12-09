@@ -1,0 +1,15 @@
+digraph "Guix package" {
+  "140705220869744" [label = "openmpi@4.1.1", shape = box, fontname = sans];
+  "140705220869744" -> "140705218971888" [color = magenta];
+  "140705220869744" -> "140705220694720" [color = magenta];
+  "140705220869744" -> "140705218971712" [color = magenta];
+  "140705220869744" -> "140705218970832" [color = magenta];
+  "140705220869744" -> "140705220694192" [color = magenta];
+  "140705220869744" -> "140705218952288" [color = magenta];
+  "140705218971888" [label = "libfabric@1.11.2", shape = box, fontname = sans];
+  "140705220694720" [label = "opensm@3.3.22", shape = box, fontname = sans];
+  "140705218971712" [label = "psm@3.3.20170428", shape = box, fontname = sans];
+  "140705218970832" [label = "psm2@11.2.185", shape = box, fontname = sans];
+  "140705220694192" [label = "ucx@1.9.0", shape = box, fontname = sans];
+  "140705218952288" [label = "rdma-core@33.1", shape = box, fontname = sans];
+}
