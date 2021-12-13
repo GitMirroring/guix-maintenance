@@ -935,7 +935,7 @@ access_log  /var/log/nginx/bordeaux.access.log;"))
       (guix-service-type
        config => (guix-configuration
                   (substitute-urls
-                   '("https://bayfront.guix.gnu.org"))
+                   '("https://bordeaux.guix.gnu.org"))
                   (authorized-keys
                    (cons*
                     (local-file "keys/guix/bayfront.guix.info-export.pub")
