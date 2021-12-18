@@ -134,7 +134,7 @@
                                         #:authorized-guix-keys
                                         %authorized-guix-keys
                                         #:emulated-architectures
-                                        '("arm" "aarch64" "ppc64le")
+                                        '("ppc64le")
                                         #:childhurd? (childhurd-ip? ip)
                                         #:systems
                                         `("x86_64-linux" "i686-linux")
