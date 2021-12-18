@@ -15,13 +15,16 @@ network. The next section describes how to add a new external machine.
 
 * External machines
 
-| Machine    |  Address | Contact               |
-|------------+----------+-----------------------|
-| overdrive1 | 10.0.0.3 | Ludovic Courtès       |
-| dover      | 10.0.0.4 | Andreas Enge          |
-| guix-x15   | 10.0.0.5 | Simon Josefsson       |
-| guix-x15b  | 10.0.0.6 | Simon Josefsson       |
-| guixp9     | 10.0.0.7 | Tobias Geerinckx-Rice |
+| Machine    |   Address | Contact               |
+|------------+-----------+-----------------------|
+| overdrive1 |  10.0.0.3 | Ludovic Courtès       |
+| dover      |  10.0.0.4 | Andreas Enge          |
+| guix-x15   |  10.0.0.5 | Simon Josefsson       |
+| guix-x15b  |  10.0.0.6 | Simon Josefsson       |
+| guixp9     |  10.0.0.7 | Tobias Geerinckx-Rice |
+| pankow     |  10.0.0.8 | Ricardo Wurmus        |
+| kreuzberg  |  10.0.0.9 | Ricardo Wurmus        |
+| grunewald  | 10.0.0.10 | Ricardo Wurmus        |
 
 * Connect an external machine
 
