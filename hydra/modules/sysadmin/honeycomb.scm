@@ -191,7 +191,10 @@
                                 `(("ludo" ,(local-file "../../keys/ssh/ludo.pub"))
                                   ("rekado" ,(local-file "../../keys/ssh/rekado.pub"))
                                   ("mathieu" ,(local-file "../../keys/ssh/mathieu.pub"))
-                                  ("maxim" ,(local-file "../../keys/ssh/maxim.pub"))))))
+                                  ("maxim" ,(local-file "../../keys/ssh/maxim.pub"))))
+                               (extra-content "\
+Match Address 141.80.167.131
+  PermitRootLogin yes")))
                      (service agetty-service-type
                               (agetty-configuration
                                (tty "ttyAMA0")
