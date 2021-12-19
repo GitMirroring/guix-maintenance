@@ -578,7 +578,9 @@ to a selected directory.")
                           #:systems systems
                           #:nar-ttl nar-ttl)
 
-         (service openssh-service-type)
+         (service openssh-service-type
+                  (openssh-configuration
+                   (password-authentication? #f)))
          (service sysadmin-service-type sysadmins)
 
          (append (if nginx-config-file
