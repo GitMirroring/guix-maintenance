@@ -776,8 +776,8 @@ access_log  /var/log/nginx/bordeaux.access.log;"))
    (cons*
     ;; TODO: create a bonding interface over ens9 + ens10
     ;; TODO: configure ens10 as with:
-    ;;   ip a add dev ens10 2a01:474:0::56/48
-    ;;   ip -6 route add default via 2a01:474:0::126
+    ;;   ip a add dev ens10 2a0c:e300::58/48
+    ;;   ip route add default via inet6 2a0c:e300::126
     (static-networking-service
      "ens10" "185.233.100.56"
      #:netmask "255.255.255.128"
