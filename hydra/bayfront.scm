@@ -1035,12 +1035,10 @@ access_log  /var/log/nginx/bordeaux.access.log;"))
        (guix-service-type
         config => (guix-configuration
                    (substitute-urls
-                    '("https://bordeaux.guix.gnu.org"
-                      "https://ci.guix.gnu.org"))
+                    '("https://bordeaux.guix.gnu.org"))
                    (authorized-keys
                     (cons*
                      (local-file "keys/guix/bayfront.guix.info-export.pub")
-                     (local-file "keys/guix/berlin.guixsd.org-export.pub")
                      ;; for substituting derivations
                      (plain-file
                       "data.guix.gnu.org.pub"
