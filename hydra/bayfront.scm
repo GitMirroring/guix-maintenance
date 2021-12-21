@@ -905,14 +905,7 @@ access_log  /var/log/nginx/bordeaux.access.log;"))
     (service wireguard-service-type
              (wireguard-configuration
               (addresses '("10.0.0.11/32"))
-              (peers
-               (list
-                (wireguard-peer
-                 (name "peer")
-                 (endpoint "ci.guix.gnu.org:51820")
-                 (public-key "wOIfhHqQ+JQmskRS2qSvNRgZGh33UxFDi8uuSXOltF0=")
-                 (allowed-ips '("10.0.0.1/32"))
-                 (keep-alive 25))))))
+              (peers (list berlin-wireguard-peer))))
 
     (service openssh-service-type)
     (service sysadmin-service-type %sysadmins)

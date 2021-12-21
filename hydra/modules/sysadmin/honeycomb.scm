@@ -31,6 +31,7 @@
   #:use-module (gnu services mcron)
   #:use-module (gnu services ssh)
   #:use-module (gnu services vpn)
+  #:use-module ((sysadmin services) #:select (berlin-wireguard-peer))
   #:use-module (guix base32)
   #:use-module (guix packages)
   #:use-module (guix utils)
@@ -143,14 +144,6 @@
   ;; Run 'guix gc' at 3AM every day.
   #~(job '(next-hour '(3)) "guix gc -F 50G"))
 
-(define berlin-peer
-  (wireguard-peer
-   (name "peer")
-   (endpoint "ci.guix.gnu.org:51820")
-   (public-key "wOIfhHqQ+JQmskRS2qSvNRgZGh33UxFDi8uuSXOltF0=")
-   (allowed-ips '("10.0.0.1/32"))
-   (keep-alive 25)))
-
 (define* (honeycomb-system name #:key wireguard-ip)
   (operating-system
     (host-name name)
@@ -210,7 +203,7 @@ Match Address 141.80.167.131
                               (wireguard-configuration
                                (addresses (list wireguard-ip))
                                (peers
-                                (list berlin-peer))))
+                                (list berlin-wireguard-peer))))
 
                      (service ntp-service-type)
                      (modify-services %base-services

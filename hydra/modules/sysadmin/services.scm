@@ -30,6 +30,7 @@
   #:use-module (gnu services mcron)
   #:use-module (gnu services shepherd)
   #:use-module (gnu services ssh)
+  #:use-module (gnu services vpn)
   #:use-module (gnu services web)
   #:use-module (gnu system shadow)
   #:use-module (guix packages)
@@ -48,6 +49,7 @@
   #:use-module (srfi srfi-1)
   #:use-module (ice-9 match)
   #:export (firewall-service
+            berlin-wireguard-peer
             disk-space-watchdog-service-type
             cuirass-service
             frontend-services
@@ -362,6 +364,19 @@
                          (start #~(lambda ()
                                     #$start-firewall))
                          (respawn? #f)))))
+
+
+;;;
+;;; Wireguard VPN.
+;;;
+
+(define berlin-wireguard-peer
+  (wireguard-peer
+   (name "peer")
+   (endpoint "ci.guix.gnu.org:51820")
+   (public-key "wOIfhHqQ+JQmskRS2qSvNRgZGh33UxFDi8uuSXOltF0=")
+   (allowed-ips '("10.0.0.1/32"))
+   (keep-alive 25)))
 
 
 ;;;

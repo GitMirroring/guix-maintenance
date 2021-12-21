@@ -28,6 +28,7 @@
   #:use-module (gnu services mcron)
   #:use-module (gnu services ssh)
   #:use-module (gnu services vpn)
+  #:use-module ((sysadmin services) #:select (berlin-wireguard-peer))
   #:export (overdrive-system))
 
 (define (sysadmin name full-name)
@@ -71,15 +72,6 @@
            (next-day-from now (range 1 31 3)))
          (string-append #$btrfs-progs "/bin/btrfs balance "
                         "start -dusage=50 -musage=70 /")))
-
-(define berlin-peer
-  (wireguard-peer
-   (name "peer")
-   (endpoint "ci.guix.gnu.org:51820")
-   (public-key "wOIfhHqQ+JQmskRS2qSvNRgZGh33UxFDi8uuSXOltF0=")
-   (allowed-ips '("10.0.0.1/32"))
-   (keep-alive 25)))
-
 
 (define* (overdrive-system name #:key wireguard-ip)
   (operating-system
@@ -141,7 +133,7 @@
                (wireguard-configuration
                 (addresses (list wireguard-ip))
                 (peers
-                 (list berlin-peer))))
+                 (list berlin-wireguard-peer))))
 
       (service ntp-service-type)
 

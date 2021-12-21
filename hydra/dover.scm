@@ -1,9 +1,10 @@
 ;; GuixSD configuration file for the SoftIron OverDrive 1000 build machines.
-;; Copyright © 2016, 2017, 2018 Ludovic Courtès <ludo@gnu.org>
-;; Copyright © 2019, 2021 Andreas Enge <andreas@enge.fr`
+;; Copyright © 2016, 2017, 2018, 2021 Ludovic Courtès <ludo@gnu.org>
+;; Copyright © 2019, 2021 Andreas Enge <andreas@enge.fr>
 ;; Released under the GNU GPLv3 or any later version.
 
-(use-modules (guix) (gnu))
+(use-modules (guix) (gnu)
+             ((sysadmin services) #:select (berlin-wireguard-peer)))
 (use-service-modules networking mcron ssh avahi cuirass vpn)
 (use-package-modules screen ssh linux vim)
 
@@ -46,14 +47,6 @@
            (next-day-from now (range 1 31 3)))
          (string-append #$btrfs-progs "/bin/btrfs balance "
                         "start -dusage=50 -musage=70 /")))
-
-(define berlin-peer
-  (wireguard-peer
-   (name "peer")
-   (endpoint "ci.guix.gnu.org:51820")
-   (public-key "wOIfhHqQ+JQmskRS2qSvNRgZGh33UxFDi8uuSXOltF0=")
-   (allowed-ips '("10.0.0.1/32"))
-   (keep-alive 25)))
 
 ;; The actual machine.
 
@@ -116,7 +109,7 @@
                    (service wireguard-service-type
                             (wireguard-configuration
                              (addresses '("10.0.0.4/32"))
-                             (peers (list berlin-peer))))
+                             (peers (list berlin-wireguard-peer))))
 
                    (modify-services %base-services
                      (guix-service-type config =>
