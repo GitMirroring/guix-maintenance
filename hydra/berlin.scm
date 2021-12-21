@@ -16,7 +16,7 @@
              (srfi srfi-1)
              (ice-9 match))
 (use-service-modules avahi base databases dns monitoring networking admin
-                     shepherd ssh vpn)
+                     rsync shepherd ssh vpn)
 (use-package-modules admin base certs databases emacs linux mail monitoring
                      ssh tls tor vim package-management
                      version-control
@@ -139,6 +139,33 @@ Happy hacking!\n"))
        (find-files %build-node-key-directory "\\.pub$")))
 
 
+;;;
+;;; Backups.
+;;;
+
+(define %rsync-modules-for-backup
+  ;; Directories exported so they can be backed up on another machine on the
+  ;; project's VPN.
+  (list (rsync-module
+         (name "web-pdf")
+         (file-name "/srv/guix-pdfs"))
+        (rsync-module
+         (name "web-video")
+         (file-name "/srv/videos"))
+        (rsync-module
+         (name "web-audio")
+         (file-name "/srv/audio"))
+        (rsync-module
+         (name "web-cuirass")
+         (file-name "/src/cuirass-releases"))
+        (rsync-module
+         (name "disarchive")
+         (file-name "/gnu/disarchive"))
+        (rsync-module
+         (name "substitutes")
+         (file-name "/var/cache/guix/publish"))))
+
+
 (operating-system
   (host-name "berlin.guix.gnu.org")
   (timezone "Europe/Berlin")
@@ -254,6 +281,13 @@ Happy hacking!\n"))
                       (disarchive-configuration
                        (directory "/gnu/disarchive")
                        (cuirass-url "http://localhost:8081")))
+
+             ;; Rsync service for backup purposes.  Listen only the VPN
+             ;; address.
+             (service rsync-service-type
+                      (rsync-configuration
+                       (address "10.0.0.1")
+                       (modules %rsync-modules-for-backup)))
 
              ;; DNS
              (service knot-service-type

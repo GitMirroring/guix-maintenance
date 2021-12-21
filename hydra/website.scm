@@ -53,6 +53,8 @@
               '(("GUIX_MANUAL" . "guix-cookbook")
                 ("GUIX_WEB_SITE_URL" . "/")))))
 
+   ;; TODO: Add the manuals of Cuirass and GWL.
+
    ;; The bootstrappable.org web site.
    (service static-web-site-service-type
             (static-web-site-configuration
