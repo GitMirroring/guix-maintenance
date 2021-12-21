@@ -929,7 +929,7 @@ access_log  /var/log/nginx/bordeaux.access.log;"))
               (derivation-substitute-urls
                (list "https://data.guix.gnu.org"))
               (non-derivation-substitute-urls
-               (list "https://bayfront.guix.gnu.org"))))
+               (list "https://bordeaux.guix.gnu.org"))))
 
     (modify-services %base-services
       (guix-service-type
