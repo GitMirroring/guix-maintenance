@@ -959,7 +959,7 @@ access_log  /var/log/nginx/bordeaux.access.log;"))
 
                   (build-accounts 64)
                   (extra-options
-                   (list "--max-jobs" "2" "--cores" "6"))))
+                   (list "--max-jobs" "1" "--cores" "16"))))
       (login-service-type
        config => (login-configuration
                   (inherit config)
