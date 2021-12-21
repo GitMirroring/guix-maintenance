@@ -817,7 +817,7 @@ access_log  /var/log/nginx/bordeaux.access.log;"))
 
   (bootloader (bootloader-configuration
                (bootloader grub-bootloader)
-               (target "/dev/sda")
+               (targets '("/dev/sda"))
                (terminal-outputs '(console))))
 
   (mapped-devices (list (mapped-device
