@@ -933,7 +933,7 @@ access_log  /var/log/nginx/bordeaux.access.log;"))
                       (package-page-extension-proc
                        (lambda (path)
                          (let ((url (string-append
-                                     "http://data.guix.gnu.org"
+                                     "https://data.guix.gnu.org"
                                      "/repository/1/branch/master/package/"
                                      (basename path))))
                            `(div
