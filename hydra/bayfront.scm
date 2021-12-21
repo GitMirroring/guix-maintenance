@@ -5,13 +5,14 @@
 ;; Copyright © 2019 Julien Lepiller <julien@lepiller.eu>
 ;; Copyright © 2020, 2021 Christopher Baines <mail@cbaines.net>
 ;; Copyright © 2020, 2021 Tobias Geerinckx-Rice <me@tobias.gr>
+;; Copyright © 2021 Mathieu Othacehe <othacehe@gnu.org>
 ;; Released under the GNU GPLv3 or any later version.
 
 (use-modules (gnu) (guix) (guix packages) (guix git)
              (sysadmin people) (sysadmin services)
              (sysadmin dns) (sysadmin web))
 (use-service-modules admin avahi base certbot databases dns
-                     monitoring networking shepherd ssh web mcron guix)
+                     monitoring networking shepherd ssh vpn web mcron guix)
 (use-package-modules admin certs ci databases linux ssh tls vim
                      package-management web wget)
 
@@ -900,6 +901,18 @@ access_log  /var/log/nginx/bordeaux.access.log;"))
                                   (quotient threshold 2)))))))))
 
     firewall-service
+
+    (service wireguard-service-type
+             (wireguard-configuration
+              (addresses '("10.0.0.11/32"))
+              (peers
+               (list
+                (wireguard-peer
+                 (name "peer")
+                 (endpoint "ci.guix.gnu.org:51820")
+                 (public-key "wOIfhHqQ+JQmskRS2qSvNRgZGh33UxFDi8uuSXOltF0=")
+                 (allowed-ips '("10.0.0.1/32"))
+                 (keep-alive 25))))))
 
     (service openssh-service-type)
     (service sysadmin-service-type %sysadmins)
