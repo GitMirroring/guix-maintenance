@@ -194,7 +194,7 @@ are 10022 and 15900.  Keep secret-service port local."
     (bootloader
      (bootloader-configuration
       (bootloader grub-efi-bootloader)
-      (target "/boot/efi")
+      (targets (list "/boot/efi"))
       (keyboard-layout keyboard-layout)
       (terminal-inputs '(serial))
       (terminal-outputs '(serial))))
