@@ -295,8 +295,6 @@ PUBLISH-URL."
      (list "gzip_static always; gunzip on;\n"
            "access_log /var/log/nginx/disarchive.access.log;")))
 
-   guix.gnu.org-nginx-server
-
    (nginx-server-configuration
     (listen '("443 ssl"))
     (server-name '("issues.guix.gnu.org"))

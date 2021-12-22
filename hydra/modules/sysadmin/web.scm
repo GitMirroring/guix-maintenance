@@ -37,6 +37,7 @@
   #:use-module (gnu services shepherd)
   #:use-module (gnu services web)
   #:use-module (gnu system shadow)
+  #:use-module (sysadmin nginx)
   #:use-module (srfi srfi-1)
   #:use-module (ice-9 match)
   #:export (build-program
@@ -46,6 +47,7 @@
 
             static-web-site-service-type
 
+            guix-web-site-service-type
             gwl-web-service-type))
 
 (define guix-extensions
@@ -219,7 +221,6 @@ that's built with Haunt or similar."
                 (compose concatenate)
                 (extend append)
                 (extensions
-                 ;; TODO: Extend nginx directly from here?
                  (list (service-extension mcron-service-type
                                           static-web-site-mcron-jobs)
                        (service-extension account-service-type
@@ -230,6 +231,68 @@ that's built with Haunt or similar."
                  "Update and publish a web site that is built from source
 taken from a Git repository.")
                 (default-value '())))
+
+
+;;;
+;;; GNU Guix web site at guix.gnu.org.
+;;;
+
+(define guix-static-web-sites
+  ;; TODO: Add the manual of Cuirass.
+  (list (static-web-site-configuration
+         (git-url
+          "https://git.savannah.gnu.org/git/guix/guix-artwork.git")
+         (directory "/srv/guix.gnu.org")
+         (build-file "website/.guix.scm"))
+
+        ;; Manual for the latest stable release.
+        (static-web-site-configuration
+         (git-url "https://git.savannah.gnu.org/git/guix.git")
+         (git-ref '(branch . "version-1.3.0"))
+         (period (* 24 3600))                     ;check once per day
+         (directory "/srv/guix-manual")
+         (build-file "doc/build.scm")
+         (environment-variables '(("GUIX_MANUAL_VERSION" . "1.3.0")
+                                  ("GUIX_WEB_SITE_URL" . "/"))))
+
+        ;; Manual for 'master'.
+        (static-web-site-configuration
+         (git-url "https://git.savannah.gnu.org/git/guix.git")
+         (directory "/srv/guix-manual-devel")
+
+         ;; XXX: Use a different cache directory to work around the fact that
+         ;; (guix git) would use a same-named checkout directory for 'master'
+         ;; and for the branch above.  Since both mcron jobs run at the same
+         ;; time, they would end up using one branch or the other, in a
+         ;; non-deterministic way.
+         (cache-directory "guix-master-manual")
+
+         (build-file "doc/build.scm")
+         (environment-variables '(("GUIX_WEB_SITE_URL" . "/"))))
+
+        ;; Cookbook for 'master'.
+        (static-web-site-configuration
+         (git-url "https://git.savannah.gnu.org/git/guix.git")
+         (directory "/srv/guix-cookbook")
+
+         ;; XXX: Use a different cache directory (see above).
+         (cache-directory "guix-cookbook-master")
+
+         (build-file "doc/build.scm")
+         (environment-variables '(("GUIX_MANUAL" . "guix-cookbook")
+                                  ("GUIX_WEB_SITE_URL" . "/"))))))
+
+(define guix-web-site-service-type
+  (service-type
+   (name 'guix-web-site)
+   (extensions
+    (list (service-extension static-web-site-service-type
+                             (const guix-static-web-sites))
+          (service-extension nginx-service-type
+                             (const (list guix.gnu.org-nginx-server)))))
+   (description
+    "This service provides the web site of the GNU Guix project.")
+   (default-value #t)))
 
 
 ;;;

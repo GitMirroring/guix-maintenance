@@ -915,8 +915,9 @@ access_log  /var/log/nginx/bordeaux.access.log;"))
                               (address (list gnu-ns1-ip4)))))))
 
     ;; Runnning hpc.guix.info.
-    (service static-web-site-service-type
-             (list guix-hpc-web-site))
+    (simple-service 'guix-hpc-web-site
+                    static-web-site-service-type
+                    (list guix-hpc-web-site))
 
     ;; hpcguix-web as it can be seen at
     ;; <https://hpc.guix.info/browse>.
