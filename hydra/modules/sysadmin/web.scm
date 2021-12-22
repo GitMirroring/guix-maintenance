@@ -160,8 +160,8 @@ that's built with Haunt or similar."
   (directory   static-web-site-configuration-directory
                (default "/srv/www")))
 
-(define (static-web-site-mcron-jobs config)
-  (define update
+(define (static-web-site-mcron-jobs sites)
+  (define (update config)
     (build-program (static-web-site-configuration-git-url config)
                    (static-web-site-configuration-directory config)
                    #:max-duration (static-web-site-configuration-period config)
@@ -176,36 +176,40 @@ that's built with Haunt or similar."
                            (basename
                             (static-web-site-configuration-directory config)))))
 
-  ;; Add an offset to spread web site updates over the period to avoid I/O
-  ;; load peaks when there are several such jobs.
-  (let* ((period (static-web-site-configuration-period config))
-         (offset (hash config period)))
-    (list #~(job (lambda (now)
-                   (let ((elapsed (modulo now #$period)))
-                     (+ now (- #$period elapsed) #$offset)))
-                 #$update
-                 #:user "static-web-site"))))
+  (map (lambda (config)
+         ;; Add an offset to spread web site updates over the period to avoid I/O
+         ;; load peaks when there are several such jobs.
+         (let* ((period (static-web-site-configuration-period config))
+                (offset (hash config period)))
+           #~(job (lambda (now)
+                    (let ((elapsed (modulo now #$period)))
+                      (+ now (- #$period elapsed) #$offset)))
+                  #$(update config)
+                  #:user "static-web-site")))
+       sites))
 
-(define (static-web-site-activation config)
+(define (static-web-site-activation sites)
   (with-imported-modules '((guix build utils))
     #~(begin
         (use-modules (guix build utils))
 
-        (let ((directory (dirname
-                          #$(static-web-site-configuration-directory config))))
-          (mkdir-p directory)
-          (chown directory
-                 (passwd:uid (getpw "static-web-site"))
-                 (group:gid (getgr "static-web-site")))))))
+        (for-each (lambda (directory)
+                    (let ((directory (dirname directory)))
+                      (mkdir-p directory)
+                      (chown directory
+                             (passwd:uid (getpw "static-web-site"))
+                             (group:gid (getgr "static-web-site")))))
+                  '#$(map static-web-site-configuration-directory
+                          sites)))))
 
-(define (static-web-site-accounts config)
-  (list (user-account
-         (name "static-web-site")
-         (group "static-web-site")
-         (system? #t))
-        (user-group
-         (name "static-web-site")
-         (system? #t))))
+(define static-web-site-accounts
+  (const (list (user-account
+                (name "static-web-site")
+                (group "static-web-site")
+                (system? #t))
+               (user-group
+                (name "static-web-site")
+                (system? #t)))))
 
 (define static-web-site-service-type
   (service-type (name 'static-web-site)

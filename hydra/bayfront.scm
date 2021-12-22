@@ -916,7 +916,7 @@ access_log  /var/log/nginx/bordeaux.access.log;"))
 
     ;; Runnning hpc.guix.info.
     (service static-web-site-service-type
-             guix-hpc-web-site)
+             (list guix-hpc-web-site))
 
     ;; hpcguix-web as it can be seen at
     ;; <https://hpc.guix.info/browse>.
