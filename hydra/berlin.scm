@@ -323,7 +323,11 @@ Happy hacking!\n"))
              ;; https://www.zabbix.com/documentation/3.0/manual/appendix/install/db_scripts
              (service postgresql-service-type
                       (postgresql-configuration
-                       (postgresql postgresql-13)))
+                       (postgresql postgresql-13)
+                       (config-file
+                        (postgresql-config-file
+                         (extra-config
+                          '(("max_connections" 300)))))))
              (service postgresql-role-service-type)
 
              (service ntp-service-type)
