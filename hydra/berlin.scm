@@ -425,7 +425,11 @@ Happy hacking!\n"))
                          (wireguard-peer
                           (name "bayfront")
                           (public-key "/oydkAV1bep1JRQ/JRO+tEuybwtwczYlidSP97CnDwI=")
-                          (allowed-ips '("10.0.0.11/32"))) ))))
+                          (allowed-ips '("10.0.0.11/32")))
+                         (wireguard-peer
+                          (name "jade")
+                          (public-key "FEFR3NX+DfkrsTHpgECvzW/M/0D8V4bVtCEEzQ5naww=")
+                          (allowed-ips '("10.0.0.12/32")))))))
 
              (append
                  (website-services)
