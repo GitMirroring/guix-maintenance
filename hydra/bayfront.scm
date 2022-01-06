@@ -11,7 +11,7 @@
 (use-modules (gnu) (guix) (guix packages) (guix git)
              (guix modules)
              (sysadmin people) (sysadmin services)
-             (sysadmin dns) (sysadmin web))
+             (sysadmin dns) (sysadmin web) (sysadmin nginx))
 (use-service-modules admin avahi base certbot databases dns
                      monitoring networking shepherd ssh vpn web mcron guix)
 (use-package-modules admin certs ci databases linux ssh tls vim
@@ -214,7 +214,8 @@ Happy hacking!\n"))
 ;;;
 
 (define %bayfront-nginx-service-extra-config
-  "
+  (list (accept-languages)
+        "
 sendfile        on;
 
 # Maximum chunk size to send.  Partly this is a workaround
@@ -268,7 +269,7 @@ proxy_cache_path /var/cache/nginx/bordeaux/nar
                  inactive=28d          # inactive keys removed after 28d
                  keys_zone=bordeaux-nar:64m
                  max_size=2048g;       # total cache data size max
-")
+"))
 
 (define %hpc.guix.info-nginx-servers
   (let ((common-locations
@@ -980,6 +981,12 @@ access_log  /var/log/nginx/bordeaux.access.log;"))
               (global-directives
                '((events . ())
                  (worker_processes . 8)))
+              (modules
+               (list
+                ;; Module to redirect users to the localized pages of their choice.
+                (file-append
+                 nginx-accept-language-module
+                 "/etc/nginx/modules/ngx_http_accept_language_module.so")))
               (extra-content %bayfront-nginx-service-extra-config)
               (upstream-blocks
                (list (nginx-upstream-configuration
