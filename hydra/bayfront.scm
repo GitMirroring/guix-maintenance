@@ -999,7 +999,7 @@ access_log  /var/log/nginx/bordeaux.access.log;"))
                       (servers '("localhost:8080")))
                      (nginx-upstream-configuration
                       (name "nar-storage")
-                      (servers '("lakefront.cbaines.net:443")))))
+                      (servers '("lakeside.cbaines.net:443")))))
               (server-blocks
                (append %hpc.guix.info-nginx-servers
                        %guix-hpc.bordeaux.inria.fr-nginx-servers
