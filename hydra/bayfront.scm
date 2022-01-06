@@ -631,6 +631,7 @@ add_header Content-Type text/plain;")))
           (nginx-location-configuration
            (uri "~ /build/(.*)/log$")
            (body '("alias /var/lib/guix-build-coordinator/build-logs/$1/log;"
+                   "add_header Content-Type 'text/plain; charset=UTF-8';"
                    "gzip_static always;"
                    "gunzip on;"))))))
 
