@@ -209,17 +209,6 @@ PUBLISH-URL."
 
    (nginx-server-configuration
     (listen '("80"))
-    (server-name '("disarchive.guix.gnu.org"))
-    (root "/gnu/disarchive")
-    (raw-content
-     ;; Tell nginx to always read 'FILE.gz' when asked for 'FILE', and to
-     ;; gunzip it on the fly (because the client for this typically doesn't
-     ;; properly support gzip encoding).
-     (list "gzip_static always; gunzip on;\n"
-           "access_log /var/log/nginx/disarchive.access.log;")))
-
-   (nginx-server-configuration
-    (listen '("80"))
     (server-name '("guixwl.org"
                    "www.guixwl.org"))
     (root "/home/rekado/gwl/")
