@@ -66,51 +66,16 @@
 		      ;; See <https://en.wikibooks.org/wiki/LaTeX/Labels_and_Cross-referencing>
 		      ;; and <http://tug.org/pipermail/texhax/2010-September/015596.html>.
 		      (string-append u "\n" 
-		                    "\\usepackage{microtype}\n"
-		                    ;; "\\usepackage[hypcap]{caption}\n"
-				    ;; "\\DeclareCaptionType{copyrightbox}\n"
-				    "\\usepackage{balance}\n"
-				    
 				    ;; Trick so that ‘…’ is properly
 				    ;; typeset inside teletype text.
 				    "\\DeclareUnicodeCharacter{2026}{\\textrm{\\ldots}}\n"
 
 				    ;; Improve hyphenation.
-				    "\\hyphenation{Open-PGP}\n"
-
-				    "\
-%% \\fancyhf{} % Remove fancy page headers 
-%% \\fancyhead[C]{Anonymous submission \\#9999 to ACM CCS 2021} % TODO: replace 9999 with your paper number
-%% \\fancyfoot[C]{\\thepage}
-
-\\setcopyright{none} % No copyright notice required for submissions
-\\acmYear{2022}
-
-%% \\let\\oldthing\\footnotetextcopyrightpermission
-%% \\renewcommand\\footnotetextcopyrightpermission[1]{\\oldthing{
-%%   % Per
-%%   % <https://www.legifrance.gouv.fr/affichCodeArticle.do?cidTexte=LEGITEXT000006069414&idArticle=LEGIARTI000006278959&dateTexte=20170831>,
-%%   % the copyright holder is me personally, not Inria.
-%%   Copyright \\copyright 2021 Ludovic Courtès.\\
-%% 
-%%   Permission is granted to copy, distribute and/or modify this document
-%%   under the terms of the GNU Free Documentation License, Version 1.3
-%%   or any later version published by the Free Software Foundation;
-%%   with no Invariant Sections, no Front-Cover Texts, and no Back-Cover Texts.
-%%   A copy of the license is
-%%   available at \\url{https://www.gnu.org/licenses/gfdl.html}.
-%% 
-%%   % Give a link to the 'Transparent Copy', as per Section 3 of the GFDL.
-%%   The source of this document is available from
-%%   \\url{https://git.sv.gnu.org/cgit/guix/maintenance.git}.
-%% }}
-")))
+				    "\\hyphenation{Open-PGP}\n")))
 
 (let ((latex (find-engine 'latex)))
    (engine-custom-set! latex 'documentclass
-		       "\\documentclass[sigconf,anonymous,review]{acmart}")
-
-   (engine-custom-set! latex 'maketitle #f)
+		       "\\documentclass[english,submission]{programming}")
 
    (markup-writer '&latex-author latex
       :action (lambda (n e)
@@ -118,12 +83,11 @@
 		    (for-each (lambda (a)
 		    	         (display "\\author{")
 				 (output (markup-option a :name) e)
-				 (display "}\n\\affiliation{\n")
-				 (display "  \\institution{")
+				 (display "}\n\\affiliation{")
 				 (output (markup-option a :affiliation) e)
-				 (display "}\n  \\city{")
+				 (display "}\n\\authorinfo{")
 				 (output (markup-option a :address) e)
-				 (display "}}\n"))
+				 (display "}\n"))
 			      (if (pair? body) body (list body))))))
 
    (markup-writer '&acm-category latex
@@ -179,9 +143,18 @@
 
 
 (document :title [Building a Secure Software Supply Chain with GNU Guix]
-;;   :author (list (author :name "Ludovic Courtès"
-;;		    :affiliation "Inria"
-;;		    :address (list "Bordeaux, France")))
+   :author (list (author :name "Ludovic Courtès"
+		    :affiliation "Inria"
+		    :email "ludovic.courtes@inria.fr"
+		    :address (list "Bordeaux, France")))
+
+   (!latex "\\paperdetails{perspective=engineering,
+area={Security programming}, license=cc-by-sa}\n")
+
+   ;; See <http://dl.acm.org/ccs/ccs_flat.cfm>.
+   (!latex "\\input{categories.tex}\n")
+
+   (acm-keywords [software deployment, security, version control, Git])
 
    (acmart-abstract
    
@@ -205,13 +178,6 @@ against downgrade attacks and related threats.  We explain
 implementation choices and report on our experience since the mechanism
 entered production use.]))
    
-   ;; See <http://dl.acm.org/ccs/ccs_flat.cfm>.
-   (!latex "\\input{categories.tex}\n")
-
-   (acm-keywords [Software deployment, Security, Git])
-
-   (!latex "\\maketitle\n")
-
    (chapter :title [Introduction]
 
       (p [Package managers and related software deployment tools are in
@@ -1094,7 +1060,6 @@ possibly allowing users to register those when they first pull from the
 channel.  All this requires more thought, but it looks like there are
 new opportunities here.]))
    
-   (!latex "\n\\newpage\n\\balance\n")
    (references))
    
 ;;; Local Variables:
