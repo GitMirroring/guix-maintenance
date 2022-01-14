@@ -250,6 +250,37 @@ Thayer")
   (title "Signing commits with GPG")
   (url "https://docs.gitlab.com/ce/user/project/repository/gpg_signed_commits/"))
 
+(article courant2022:ocamlboot
+  (author "Nathanaëlle Courant, Julien Lepiller, Gabriel Scherer")
+  (year "2022")
+  (title "Debootstrapping Without Archeology: Stacked Implementations in Camlboot")
+  (booktitle "Programming Journal")
+  (issue "3")
+  (volume "6")
+  (notes "to appear"))
+
+(misc wurmus2017:jdk-bootstrap
+  (author "Ricardo Wurmus")
+  (year "2017")
+  (month "June")
+  (title "Building the JDK without Java")
+  (url "https://www.freelists.org/post/bootstrappable/Building-the-JDK-without-Java"))
+
+(misc milosavljevic2018:rust-bootstrap
+  (title "Bootstrapping Rust")
+  (author "Danny Milosavljevic")
+  (year "2018")
+  (month "December")
+  (url "https://guix.gnu.org/en/blog/2018/bootstrapping-rust/"))
+
+(misc wurmus2022:bootstrappable-web
+  (title "Bootstrappable Builds")
+  (author "Ricardo Wurmus, Ludovic Courtès, Paul Wise, Gábor Boskovits,
+rain1, Matthew Kraai, Julien Lepiller, Jeremiah Orians, Jelle Licht,
+Jan Nieuwenhuizen")
+  (year "2022")
+  (url "https://bootstrappable.org/"))
+
 #|
 (defun skr-from-bibtex ()
   "Vaguely convert the BibTeX snippets after POINT to SBibTeX."
