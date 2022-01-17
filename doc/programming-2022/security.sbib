@@ -39,6 +39,55 @@
   (month "September")
   (url "https://github.com/hannesm/conex-paper/raw/master/paper.pdf"))
 
+(misc nixos2021:signed-commits
+  (author "Nix contributors")
+  (url "https://github.com/NixOS/rfcs/pull/100")
+  (title "[RFC 0100] Sign commits")
+  (year "2021")
+  (month "August"))
+  
+(misc dolstra2019:flake-auth
+  (author "Eelco Dolstra")
+  (url "https://github.com/NixOS/nix/issues/2849")
+  (title "Flake authentication")
+  (year "2019")
+  (month "March"))
+  
+(misc brew2022:github
+  (url "https://github.com/Homebrew/brew")
+  (title "Brew source code")
+  (year "2022")
+  (month "January")
+  (author "Brew contributors"))
+
+(misc condaforge2022:web
+  (url "https://conda-forge.org/")
+  (title "CONDA-Forge Web site")
+  (year "2022")
+  (month "January")
+  (author "CONDA-Forge contributors"))
+  
+(misc freebsd2022:handbook
+  (url "https://docs.freebsd.org/en/books/handbook/")
+  (title "FreeBSD Handbook")
+  (year "2022")
+  (month "January")
+  (author "The FreeBSD Documentation Project"))
+
+(misc pkgsrc2022:guide
+  (url "https://www.netbsd.org/docs/pkgsrc/")
+  (title "The pkgsrc Guide")
+  (year "2022")
+  (month "January")
+  (author "The pkgsrc Developers"))
+  
+(misc gentoo2022:portage-security
+  (url "https://wiki.gentoo.org/wiki/Portage_Security")
+  (title "Portage Security")
+  (year "2022")
+  (month "January")
+  (author "Gentoo developers"))
+
 (inproceedings torresarias2016:omitting
 (author "Santiago Torres-Arias and Anil Kumar Ammula and Reza Curtmola and Justin Cappos")
 (title "On Omitting Commits and Committing Omissions: Preventing Git Metadata Tampering That (Re)introduces Software Vulnerabilities")
@@ -51,6 +100,18 @@
 (publisher "USENIX Association")
 (month "August"))
 
+(inproceedings kuppusamy2017:mercury
+  (author "Trishank Karthik Kuppusamy and Vladimir Diaz and Justin Cappos")
+  (title "Mercury: Bandwidth-Effective Prevention of Rollback Attacks Against Community Repositories")
+  (booktitle "2017 USENIX Annual Technical Conference (USENIX ATC 17)")
+  (year "2017")
+  (isbn "978-1-931971-38-6")
+  (address "Santa Clara, CA")
+  (pages "673--688")
+  (url "https://www.usenix.org/conference/atc17/technical-sessions/presentation/kuppusamy")
+  (publisher "USENIX Association")
+  (month "July"))
+
 (inproceedings torresarias2019:intoto
 (author "Santiago Torres-Arias and Hammad Afzali and Trishank Karthik Kuppusamy and Reza Curtmola and Justin Cappos")
 (title "in-toto: Providing farm-to-table guarantees for bits and bytes")
@@ -62,6 +123,22 @@
 (url "https://www.usenix.org/conference/usenixsecurity19/presentation/torres-arias")
 (publisher "USENIX Association")
 (month "Aug"))
+
+(inproceedings cappos2008:attacks
+(author "Justin Cappos and Justin Samuel and Scott Baker and John H. Hartman")
+(title "A Look in the Mirror: Attacks on Package Managers")
+(year "2008")
+(isbn "9781595938107")
+(publisher "Association for Computing Machinery")
+(address "New York, NY, USA")
+(url "https://doi.org/10.1145/1455770.1455841")
+(doi "10.1145/1455770.1455841")
+(booktitle "Proceedings of the 15th ACM Conference on Computer and Communications Security")
+(pages "565–574")
+(numpages "10")
+(keywords "package management, replay attack, mirrors")
+(location "Alexandria, Virginia, USA")
+(series "CCS '08"))
 
 (article hinsen2020:staged-computation
   (author "Konrad Hinsen")
