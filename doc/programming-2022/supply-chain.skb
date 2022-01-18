@@ -75,7 +75,7 @@
 
 (let ((latex (find-engine 'latex)))
    (engine-custom-set! latex 'documentclass
-		       "\\documentclass[english,submission]{programming}")
+		       "\\documentclass[english,phase=submission,code=tt]{programming}")
 
    (markup-writer '&latex-author latex
       :action (lambda (n e)
