@@ -591,7 +591,47 @@
    Assets:Bank                     €-75
    Expenses:Hosting
 
-2021-11-01 Hosting Aquilenet October 2021
+2021-11-01 * Hosting Aquilenet October 2021
    Assets:Bank                     €-75
    Expenses:Hosting
+
+2021-11-26 * Membership fee
+   Assets:Bank                     €10
+   Income:Membership:2020
+2021-11-26 * Membership fee
+   Assets:Bank                     €10
+   Income:Membership:2021
+2021-11-26 * Membership fee
+   Assets:Bank                     €10
+   Income:Membership:2022
+
+2021-11-30 * Hosting Aquilenet November 2021
+   Assets:Bank                     €-75
+   Expenses:Hosting
+2021-11-30 * Membership fee Aquilenet
+   Assets:Bank                     €-20
+   Expenses:Membership
+
+2021-12-07 * Reimbursement by FSF for hosting fees from February 2021 to October 2021
+   Assets:Bank                     €675
+   Income:Hosting
+2021-12-07 * Reimbursement by FSF for Honeycomb machines bought by Ricardo Wurmus
+   Assets:Bank                     €3592.37
+   Income:Purchases
+
+2021-12-10 * Honeycomb machines bought by Ricardo Wurmus
+   Assets:Bank                     €-3592.37
+   Expenses:Purchases
+
+2021-12-10 * Honeycomb SSD bought by Ricardo Wurmus
+   Assets:Bank                     €-173.85
+   Expenses:Purchases
+
+2021-12-30 * Hosting Aquilenet December 2021
+   Assets:Bank                     €-75
+   Expenses:Hosting
+
+2021-12-31 * Interests 2021
+   Assets:Bank                     €4.39
+   Income:Interests
 
