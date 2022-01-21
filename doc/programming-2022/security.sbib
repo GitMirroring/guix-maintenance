@@ -3,6 +3,8 @@
   (title "Reproducible Builds: Increasing the Integrity of Software Supply Chains")
   (publisher "IEEE Computer Society")
   (year "2021")
+  (volume "38")
+  ;; XXX: number?
   (issn "0740-7459")
   (doi "10.1109/MS.2021.3073045")
   (journal "IEEE Software"))
