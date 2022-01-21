@@ -1,5 +1,5 @@
 (use-modules (gnu))
-(use-service-modules mcron networking ssh)
+(use-service-modules mcron networking ssh guix)
 (use-package-modules certs screen ssh vim)
 
 (define gc-jobs
@@ -75,8 +75,43 @@
                             (mcron-configuration
                              (jobs gc-jobs)))
                    (service ntp-service-type)
+
+                   (service guix-build-coordinator-agent-service-type
+                            (guix-build-coordinator-agent-configuration
+                             (coordinator
+                              "https://coordinator.bayfront.guix.gnu.org")
+                             (authentication
+                              (guix-build-coordinator-agent-password-file-auth
+                               (uuid "7470cbd5-f64e-496c-a57b-593543ee4686")
+                               (password-file
+                                "/etc/guix-build-coordinator-agent-password")))
+                             (max-parallel-builds 8)
+                             (max-1min-load-average 8)
+                             (systems '("x86_64-linux" "i686-linux"))
+                             (derivation-substitute-urls
+                              (list "https://data.guix.gnu.org"))
+                             (non-derivation-substitute-urls
+                              (list "https://bordeaux.guix.gnu.org"))))
+
                    (modify-services %base-services
                      (guix-service-type config =>
                                         (guix-configuration
-                                         (use-substitutes? #f)))))))
+                                         (substitute-urls
+                                          '("https://bordeaux.guix.gnu.org"))
 
+                                         (max-silent-time (* 24 3600))
+                                         (timeout (* 48 3600))
+
+                                         (authorized-keys
+                                          (cons*
+                                           ;; for substituting derivations
+                                           (plain-file
+                                            "data.guix.gnu.org.pub"
+                                            "
+(public-key
+ (ecc
+  (curve Ed25519)
+  (q #1EEE5340C3AAD6E062A1395A88A86FC75982E8BC7DCBAE171858EEAAB14AAB77#)
+  )
+ )")
+                                           %default-authorized-guix-keys))))))))
