@@ -207,7 +207,7 @@ Happy hacking!\n"))
 (define @home
   (file-system
     (device (uuid %btrfs-raid-uuid))
-    (mount-point "/new-home")
+    (mount-point "/home")
     (type "btrfs")
     (options (alist->file-system-options
               (cons '("subvol" . "@home")
