@@ -229,7 +229,8 @@ Happy hacking!\n"))
                 (home-directory "/home/bi-admin"))
                %base-user-accounts))
 
-  (packages (cons* certbot emacs wget iptables
+  (packages (cons* btrfs-progs
+                   certbot emacs wget iptables
                    jnettop openssh rsync
                    ;; This is needed to set GIT_SSL_CAINFO allowing
                    ;; Cuirass to fetch sources via HTTPS.
