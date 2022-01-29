@@ -291,9 +291,13 @@ PUBLISH-URL."
     (ssl-certificate-key (le "issues.guix.gnu.org" 'key))
     (root "/home/rekado/mumi/")
     (locations
-     (list (nginx-location-configuration
-            (uri "/")
-            (body '("proxy_pass http://localhost:1234;")))))
+     (list
+      (nginx-location-configuration     ;certbot
+       (uri "/.well-known")
+       (body (list "root /var/www;")))
+      (nginx-location-configuration
+       (uri "/")
+       (body '("proxy_pass http://localhost:1234;")))))
     (raw-content
      (append
       %tls-settings
