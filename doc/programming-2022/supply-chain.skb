@@ -10,7 +10,8 @@
 	     (skribilo biblio author)
 	     (skribilo source)
 	     (skribilo source lisp)
-	     (skribilo source parameters))
+	     (skribilo source parameters)
+	     (rnrs io ports))
 
 (define (---) ; emdash
   (resolve (lambda (n e env)
@@ -66,6 +67,13 @@
 		      ;; See <https://en.wikibooks.org/wiki/LaTeX/Labels_and_Cross-referencing>
 		      ;; and <http://tug.org/pipermail/texhax/2010-September/015596.html>.
 		      (string-append u "\n" 
+                                    "\\usepackage{tikz}\n"
+				    "\\usetikzlibrary{arrows,shapes,shadows}\n"
+				    "\\definecolor{guixorange1}{RGB}{243,154,38}  % guixorange P\n"
+				    "\\definecolor{guixblue2}{RGB}{10,50,80} % guixblue S\n"
+				    "\\definecolor{guixred2}{RGB}{230,68,57}  % red S\n"
+				    "\\definecolor{guixdarkgrey}{RGB}{46,47,55} % guixdarkgrey S\n"
+
 				    ;; Trick so that ‘…’ is properly
 				    ;; typeset inside teletype text.
 				    "\\DeclareUnicodeCharacter{2026}{\\textrm{\\ldots}}\n"
@@ -104,7 +112,7 @@
      :options '(:file :url :width :height :zoom)
      :action (lambda (n e)
 	       (format #t "\n\\includegraphics[width=~a\\textwidth]{~a}\n"
-		       (or (markup-option n :width) 0.5)
+		       (or (markup-option n :width) 1.0)
 		       (markup-option n :file))))
 
 
@@ -331,7 +339,9 @@ user-land software they need, down to the C library; this guarantees
 they behave the same on any system.])
 
 	 (p [There are other tools beyond the “package manager”
-interface.  The ,(tt [guix pack]) command, for example, creates
+interface.  The ,(tt [guix shell]) command, for example, creates a
+one-off development environment containing the given packages.
+The ,(tt [guix pack]) command creates
 standalone ,(emph [application bundles]) or ,(emph [container images])
 providing one or more software packages and all the packages they depend
 on at run time.  The container images can be loaded by Docker, podman,
@@ -388,10 +398,24 @@ specifically for substitutes for ,(tt
 desired build output.  Substitutes are cryptographically signed by the
 server and Guix rejects substitutes not signed by one of the keys the
 user authorized.])
+
+	 (figure :legend [The ,(tt [guix]) command makes remote
+procedure calls (RPCs) to a build daemon, which spawns hermetic builds
+on its behalf.]
+	    :ident "fig-build-daemon"
+	   (!latex (call-with-input-file "images/guix-build-daemon.tex"
+		     get-string-all)))
+
 	 (p [To maximize chances that build processes actually look like
 pure functions, they are spawned in isolated build environments—Linux
 ,(emph [containers])—ensuring that only explicitly declared inputs are
-visible to the build process.  This, in turn, helps achieve bit-for-bit
+visible to the build process.  This method, inherited from Nix ,(ref
+:bib 'dolstra2004:nix), is illustrated in ,(numref :text [Figure] :ident
+"fig-build-daemon"): ,(tt [guix]) commands make remote procedure calls
+(RPCs) to a build daemon, which spawns build processes in isolated
+environments on their behalf and stores the build result in ,(tt
+[/gnu/store]).])
+	 (p [Build isolation, in turn, helps achieve bit-for-bit
 ,(emph [reproducible builds]), which are critical from a security
 standpoint ,(ref :bib 'lamb2021:reproducible).  Reproducible builds
 enable users and developers to verify that a binary matches a given
@@ -485,6 +509,16 @@ asset to be protected are binaries themselves ,(ref :bib
 'cappos2008:attacks).  Guix being a source-based distribution, the
 question has to be approached from a different angle.])
 
+      (figure :legend [Supplying software with Guix: developers (left)
+write package definitions, test them, and publish them in the Git
+repository; users (right) update their copy from Git using ,(tt [guix
+pull]) and either fetch binaries for the packages they need or build
+them locally.]
+	 :ident "fig-package-workflow"
+	 
+	 (!latex (call-with-input-file "images/guix-package-workflow.tex"
+                   get-string-all)))
+
       (p [Guix consists of source code for the tools as well as package
 definitions that make up the GNU/Linux distribution.  All this code is
 maintained under version control in a Git repository.
@@ -492,7 +526,8 @@ To update Guix
 and its package collection, users run ,(tt [guix pull])—the equivalent
 of ,(tt [apt update]) in Debian.  When users run ,(tt [guix pull]), what
 happens behind the scene is equivalent to ,(tt [git clone]) or ,(tt [git
-pull]).])
+pull]).  This workflow is illustrated in ,(numref :text [Figure] :ident
+"fig-package-workflow").])
       
       (p [There are several ways this update process can lead users to
 run malicious code.  An attacker could trick the user into connecting to
@@ -605,7 +640,8 @@ authorizations.])
       (figure
 	 :legend [Graph of commits and the associated authorizations.]
 	 :ident "fig-commits"
-	 (image :file "images/commit-graph.pdf"))
+	 (image :file "images/commit-graph.pdf"
+	    :width 0.7))
 
       (p [Let us take an example to illustrate the authorization
 invariant.  In ,(numref :text [Figure] :ident "fig-commits"), each box
@@ -677,7 +713,8 @@ authorization invariant?])
       (figure
 	 :legend [The introductory commit in a commit graph.]
 	 :ident "fig-commit-graph-intro"
-	 (image :file "images/commit-graph-intro.pdf"))
+	 (image :file "images/commit-graph-intro.pdf"
+	    :width 0.7))
 
       (p [We solve this bootstrapping issue by defining ,(emph [channel introductions]).
 Previously, one would identify a channel solely by its URL.  Now, when
@@ -1218,12 +1255,19 @@ non-verifiability through attestation.  SLSA ,(ref :bib
 similar approach, insisting on certification rather than allowing
 independent verification of each step.])
 
+      (figure :legend [GitHub’s Web interface showing commit
+verification statuses.]
+	 :ident "fig-github-verification"
+	 (image :file "images/github-verification-statuses.png"))
+
       (p [While signed Git commits (and tags) are becoming more common
 and generally seen as good practice, we are not aware of other tools or
 protocols to support off-line Git checkout authentication.  Recently,
+as illustrated in ,(numref :ident "fig-github-verification" :text [Figure]),
 hosting platforms such as GitHub and GitLab started displaying a
 “verified” tag next to commits signed with the OpenPGP key of the person
-who pushed them or that of their author—a very limited verification
+who pushed them or that of their author—a very limited verification that
+may give a false sense of security
 ,(ref :bib '(github2021:verify-commits gitlab2021:verify-commits)).
 This mechanism depends on out-of-band data (keys associated with user
 accounts) and does not permit off-line checks; it also lacks a notion of

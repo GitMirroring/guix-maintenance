@@ -339,8 +339,9 @@ Thayer")
 (article courant2022:ocamlboot
   (author "Nathanaëlle Courant, Julien Lepiller, Gabriel Scherer")
   (year "2022")
-  (title "Debootstrapping Without Archeology: Stacked Implementations in Camlboot")
-  (booktitle "Programming Journal")
+  (title "Debootstrapping Without Archeology: Stacked Implementations in
+  Camlboot (to appear)")
+  (journal "Programming Journal")
   (issue "3")
   (volume "6")
   (notes "to appear"))
