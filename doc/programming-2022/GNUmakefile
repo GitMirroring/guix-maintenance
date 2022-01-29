@@ -2,7 +2,7 @@ SKRIBILO := skribilo
 PDFLATEX := pdflatex
 RUBBER   := rubber
 DOT      := dot
-DOT-OPTS := -Gratio=.78 -Gwidth=8cm
+DOT-OPTS := -Gratio=1.2 -Gwidth=15cm
 
 .DEFAULT_GOAL := supply-chain.pdf
 ILLUSTRATIONS :=				\
