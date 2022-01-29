@@ -289,6 +289,13 @@ Thayer")
   (year "2021")
   (url "https://github.com/cryptidtech/git-cryptography-protocol"))
 
+(misc devos2021:diverted
+  (author "Maxime Devos")
+  (year "2021")
+  (month "May")
+  (url "https://issues.guix.gnu.org/48146")
+  (title "Getting diverted to non-updated branches: a limitation of the authentication mechanism?"))
+
 (article peisert2021:solarwinds
   (author "S. Peisert, B. Schneier, H. Okhravi, F. Massacci, T. Benzel, C. Landwehr, M. Mannan, J. Mirkovic, A. Prakash, J. Michael")
   (journal "IEEE Security & Privacy")
