@@ -296,7 +296,7 @@ taken from a Git repository.")
 
 
 ;;;
-;;; Guix Worflow Language.
+;;; Guix Workflow Language.
 ;;;
 
 (define (gwl-web-shepherd-service gwl)
