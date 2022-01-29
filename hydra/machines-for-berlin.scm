@@ -303,7 +303,6 @@
           ;;(map aarch64->armhf overdrive)
           armv7
           x86_64
-          (map x86_64->qemu-aarch64 fast)
           ;; This has been disabled until bug# 43513 is fixed.
           ;;(map x86_64->qemu-armhf fast)
           (map x86_64->childhurd fast/hurd)))
