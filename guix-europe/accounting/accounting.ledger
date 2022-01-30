@@ -631,7 +631,25 @@
    Assets:Bank                     €-75
    Expenses:Hosting
 
-2021-12-31 * Interests 2021
+2021-12-31 * Interests Livret A 2021
    Assets:Bank                     €4.39
    Income:Interests
+
+2022-01-28 * Reimbursement by FSF for hosting fees from November 2021 to December 2021
+   Assets:Bank                     €150
+   Income:Hosting
+2022-01-28 * Reimbursement by FSF for 6 SSDs for berlin bought by Ricardo Wurmus
+   Assets:Bank                     €3909.77
+   Income:Purchases
+2022-01-18 * Reimbursement by FSF for honeycomb SSD bought by Ricardo Wurmus
+   Assets:Bank                     €173.85
+   Income:Purchases
+
+2022-01-31 6 SSDs for berlin bought by Ricardo Wurmus
+   Assets:Bank                     €-3909.77
+   Expenses:Purchases
+
+2022-01-31 Hosting Aquilenet December 2021
+   Assets:Bank                     €-75
+   Expenses:Hosting
 
