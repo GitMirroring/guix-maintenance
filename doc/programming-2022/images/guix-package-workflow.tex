@@ -15,6 +15,10 @@
                         drop shadow={opacity=0.5}
                       }]
     \matrix[row sep=1.4cm, column sep=0.4cm] {
+      \node(source)[box]{\texttt{http://\textrm{...}/Python-3.9.6.tar.gz}};
+      & &
+      \\
+
       \node(def)[box]{\texttt{(define python (package \textrm{...}))}};
       & & \node(user)[server]{user};
       \\
@@ -26,6 +30,8 @@
       \\
     };
 
+    \path[->, very thick, draw=guixblue2]
+      (source) edge node[left]{download} node[right]{hash} (def);
     \path[->, very thick, draw=guixblue2]
       (def) edge node[left]{test} (build);
     \path[->, very thick, draw=guixblue2]
