@@ -132,6 +132,8 @@ ssl_prefer_server_ciphers on;"))
                (name-servers
                 '("185.12.64.1" "185.12.64.2")))))
 
+    (service ntp-service-type)
+
     (service prometheus-node-exporter-service-type)
 
     (service certbot-service-type
