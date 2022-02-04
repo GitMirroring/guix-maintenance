@@ -731,7 +731,10 @@ access_log  /var/log/nginx/bordeaux.access.log;"))
                    'build-started-send-event-to-guix-data-service-hook)))
         (build-success
          . ,#~(lambda args
-                (use-modules (gcrypt pk-crypto)) ; for read-file-sexp
+                (use-modules (gcrypt pk-crypto) ; for read-file-sexp
+                             (web uri)
+                             (web client)
+                             (web response))
 
                 #$recompress-log-file-hook
                 (apply ((@ (guix-build-coordinator hooks)
@@ -747,13 +750,24 @@ access_log  /var/log/nginx/bordeaux.access.log;"))
                         #:private-key
                         (read-file-sexp
                          "/etc/guix-build-coordinator/signing-key.sec")
+                        #:skip-publishing-proc
+                        (lambda (narinfo-filename _)
+                          (eq? 200
+                               ((@ (web response) response-code)
+                                (http-get
+                                 (string->uri
+                                  (string-append
+                                   "http://localhost:8734/"
+                                   narinfo-filename))))))
                         #:post-publish-hook
                         (lambda (directory narinfo-filename nar-filename)
-                          (let ((command
-                                 (list #$(file-append nar-herder "/bin/nar-herder")
-                                       "import"
-                                       "--database=/var/lib/nar-herder/nar_herder.db"
-                                       (string-append directory "/" narinfo-filename))))
+                          (let* ((narinfo
+                                  (string-append directory "/" narinfo-filename))
+                                 (command
+                                  (list #$(file-append nar-herder "/bin/nar-herder")
+                                        "import"
+                                        "--database=/var/lib/nar-herder/nar_herder.db"
+                                        narinfo)))
                             (let ((exit-code
                                    (status:exit-val
                                     (apply system* command))))
@@ -763,7 +777,11 @@ access_log  /var/log/nginx/bordeaux.access.log;"))
                                   #f
                                   "error: command failed (~A): ~A\n"
                                   exit-code
-                                  command)))))))
+                                  command))))
+                            (simple-format (current-error-port)
+                                           "deleting ~A\n"
+                                           narinfo)
+                            (delete-file narinfo))))
                        args)
                 #$(send-guix-data-service-event
                    'build-success-send-event-to-guix-data-service-hook)
