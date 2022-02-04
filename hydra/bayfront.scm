@@ -858,7 +858,9 @@ access_log  /var/log/nginx/bordeaux.access.log;"))
                          (check? #f))
                        %base-file-systems))
 
-  (swap-devices '("/swap"))
+  (swap-devices
+   (list (swap-space
+          (target "/swap"))))
 
   (kernel linux-libre-5.10)
 
