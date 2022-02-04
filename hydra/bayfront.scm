@@ -1037,7 +1037,8 @@ access_log  /var/log/nginx/bordeaux.access.log;"))
               (storage "/var/lib/nars")
               (storage-limit 0)
               (storage-nar-removal-criteria
-               '((stored-on . "https://lakeside.guix.gnu.org")))))
+               '((stored-on . "https://lakeside.guix.gnu.org")))
+              (ttl "180d")))
 
     (service guix-build-coordinator-service-type
              %guix-build-coordinator-configuration)
