@@ -995,9 +995,7 @@ access_log  /var/log/nginx/bordeaux.access.log;"))
                       (servers '("localhost:8745")))
                      (nginx-upstream-configuration
                       (name "nar-herder")
-                      ;; TODO: This is currently running in a screen
-                      ;; session under the cbaines user
-                      (servers '("localhost:8080")))
+                      (servers '("localhost:8734")))
                      (nginx-upstream-configuration
                       (name "nar-storage")
                       (servers '("lakeside.guix.gnu.org:443")))))
@@ -1008,6 +1006,18 @@ access_log  /var/log/nginx/bordeaux.access.log;"))
                        %bayfront.guix.gnu.org-nginx-servers
                        %bordeaux.guix.gnu.org-nginx-servers
                        %coordinator.bayfront.guix.gnu.org-nginx-servers))))
+
+    (service nar-herder-service-type
+             (nar-herder-configuration
+              ;; To make it easy for the guix-build-coordinator hooks
+              ;; to populate the database, run as the
+              ;; guix-build-coordinator user
+              (user "guix-build-coordinator")
+              (group "guix-build-coordinator")
+              (storage "/var/lib/nars")
+              (storage-limit 0)
+              (storage-nar-removal-criteria
+               '((stored-on . "https://lakeside.guix.gnu.org")))))
 
     (service guix-build-coordinator-service-type
              %guix-build-coordinator-configuration)
