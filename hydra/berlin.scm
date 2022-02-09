@@ -214,6 +214,17 @@ Happy hacking!\n"))
                     %common-btrfs-options)))
     (dependencies (list @root))))
 
+;;; Cache Btrfs subvolume.
+(define @cache
+  (file-system
+    (device (uuid %btrfs-raid-uuid))
+    (mount-point "/var/cache")
+    (type "btrfs")
+    (options (alist->file-system-options
+              (cons '("subvol" . "@cache")
+                    %common-btrfs-options)))
+    (dependencies (list @root))))
+
 
 (operating-system
   (host-name "berlin.guix.gnu.org")
@@ -255,12 +266,6 @@ Happy hacking!\n"))
                    (device (uuid "a6455b66-59d2-40bd-bddb-0c572bb62a2f"))
                    (mount-point "/gnu")
                    (type "ext4"))
-                 ;; Bind mount cache to large external storage.
-                 (file-system
-                   (device "/gnu/cache")
-                   (mount-point "/var/cache")
-                   (flags '(bind-mount))
-                   (type "none"))
                  ;; Access root file system without bind mounts.
                  (file-system
                    (device "/")
@@ -270,6 +275,7 @@ Happy hacking!\n"))
                  %btrfs-pool
                  @root
                  @home
+                 @cache
                  %base-file-systems))
 
   ;; Local admin account for MDC maintenance.
