@@ -3,7 +3,7 @@
 ;;; Copyright © 2016, 2017, 2018, 2020, 2021 Ludovic Courtès <ludo@gnu.org>
 ;;; Copyright © 2020, 2021 Mathieu Othacehe <othacehe@gnu.org>
 ;;; Copyright © 2021 Christopher Baines <mail@cbaines.net>
-;;; Copyright © 2021 Ricardo Wurmus <rekado@elephly.net>
+;;; Copyright © 2021, 2022 Ricardo Wurmus <rekado@elephly.net>
 ;;;
 ;;; This program is free software: you can redistribute it and/or modify
 ;;; it under the terms of the GNU General Public License as published by
@@ -20,7 +20,9 @@
 
 (define-module (sysadmin honeycomb)
   #:use-module (gnu)
+  #:use-module (gnu bootloader)
   #:use-module (gnu bootloader u-boot)
+  #:use-module (gnu packages bootloaders)
   #:use-module (gnu packages screen)
   #:use-module (gnu packages ssh)
   #:use-module (gnu packages linux)
@@ -36,6 +38,75 @@
   #:use-module (guix packages)
   #:use-module (guix utils)
   #:export (honeycomb-system))
+
+;; This is just like extlinux-configuration-file but with a fixed FDTDIR.
+;;
+;; The generated Grub configuration tells u-boot to look for the
+;; device tree file in the kernel directory.  The device tree file has
+;; an unexpected name, though, so the system doesn't boot as the file
+;; cannot be found.  We arranged for the file to be stored in
+;; /boot/extlinux under the expected name.  So we need to set the
+;; FDTDIR to that location in the generated
+;; /boot/extlinux/extlinux.conf.
+(define* (honeycomb-extlinux-configuration-file
+          config entries #:key
+          (system (%current-system))
+          (old-entries '())
+          #:allow-other-keys)
+  "Return the U-Boot configuration file corresponding to CONFIG, a
+<u-boot-configuration> object, and where the store is available at STORE-FS, a
+<file-system> object.  OLD-ENTRIES is taken to be a list of menu entries
+corresponding to old generations of the system."
+
+  (define all-entries
+    (append entries (bootloader-configuration-menu-entries config)))
+
+  (define (menu-entry->gexp entry)
+    (let ((label (menu-entry-label entry))
+          (kernel (menu-entry-linux entry))
+          (kernel-arguments (menu-entry-linux-arguments entry))
+          (initrd (menu-entry-initrd entry)))
+      #~(format port "LABEL ~a
+  MENU LABEL ~a
+  KERNEL ~a
+  FDTDIR /boot/extlinux
+  INITRD ~a
+  APPEND ~a
+~%"
+                #$label #$label
+                #$kernel #$initrd
+                (string-join (list #$@kernel-arguments)))))
+
+  (define builder
+    #~(call-with-output-file #$output
+        (lambda (port)
+          (let ((timeout #$(bootloader-configuration-timeout config)))
+            (format port "# This file was generated from your Guix configuration.  Any changes
+# will be lost upon reconfiguration.
+UI menu.c32
+MENU TITLE GNU Guix Boot Options
+PROMPT ~a
+TIMEOUT ~a~%"
+                    (if (> timeout 0) 1 0)
+                    ;; timeout is expressed in 1/10s of seconds.
+                    (* 10 timeout))
+            #$@(map menu-entry->gexp all-entries)
+
+            #$@(if (pair? old-entries)
+                   #~((format port "~%")
+                      #$@(map menu-entry->gexp old-entries)
+                      (format port "~%"))
+                   #~())))))
+
+  (computed-file "extlinux.conf" builder
+                 #:options '(#:local-build? #t
+                                            #:substitutable? #f)))
+
+(define honeycomb-bootloader
+  (bootloader
+   (inherit u-boot-bootloader)
+   (name 'u-boot-for-honeycomb)
+   (configuration-file-generator honeycomb-extlinux-configuration-file)))
 
 (define (sysadmin name full-name)
   (user-account
@@ -132,7 +203,7 @@
     (locale "en_US.UTF-8")
 
     (bootloader (bootloader-configuration
-                 (bootloader u-boot-bootloader)
+                 (bootloader honeycomb-bootloader)
                  (target "/boot/efi")))
 
     (kernel linux-libre-arm64-honeycomb)
