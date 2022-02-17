@@ -203,6 +203,8 @@
           "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIPf2f93c90oi9s9qGVGWC3sDgG7kEBvIEwR021NsfG+z root@overdrive")
          (parallel-builds 2))
 
+        ;; 2022-02-17: cannot be reached.
+        #;
         (build-machine
          ;;dover
          (name "10.0.0.4")
@@ -243,12 +245,16 @@
    ;; BeagleBoard X15 kindly hosted by Simon Josefsson.
    ;; CPU: Cortex A15 (2 cores)
    ;; RAM: 2 GB
+   ;; 2022-02-17: cannot be reached.
+   #;
    (build-machine
     (name "10.0.0.5")                   ;guix-x15
     (user "hydra")
     (systems '("armhf-linux"))
     (host-key "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIOfXjwCAFWeGiUoOVXEgtIeXxbtymjOTg7ph1ObMAcJ0 root@beaglebone"))
 
+   ;; 2022-02-17: cannot be reached.
+   #;
    (build-machine
     (name "10.0.0.6")                   ;guix-x15b
     (user "hydra")
