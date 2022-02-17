@@ -284,6 +284,20 @@
    (speed 1.0)
    (parallel-builds 2))))
 
+(define powerpc64le
+  (list
+   ;; A VM donated/hosted by OSUOSL & administered by nckx.
+   ;; XXX: SSH tunnel via overdrive1:
+   ;; ssh -L 2224:p9.tobias.gr:22 hydra@10.0.0.3
+   #;
+   (build-machine
+    ;;(name "p9.tobias.gr")
+    (name "localhost")
+    (port 2224)
+    (user "hydra")
+    (systems '("powerpc64le-linux"))
+    (host-key "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIJEbRxJ6WqnNLYEMNDUKFcdMtyZ9V/6oEfBFSHY8xE6A nckx"))))
+
 (define build-machine-name
   (@@ (guix scripts offload) build-machine-name))
 
@@ -302,6 +316,7 @@
           ;; This has been disabled until bug# 43513 is fixed.
           ;;(map aarch64->armhf overdrive)
           armv7
+          powerpc64le
           x86_64
           ;; This has been disabled until bug# 43513 is fixed.
           ;;(map x86_64->qemu-armhf fast)
