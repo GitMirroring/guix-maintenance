@@ -186,7 +186,13 @@ Happy hacking!\n"))
   ;; management interface can only be accessed through selected
   ;; servers within the MDC campus network.
   (kernel-arguments '("console=tty0"
-                      "console=ttyS0,115200"))
+                      "console=ttyS0,115200"
+                      ;; As the initrd lacks any device
+                      ;; synchronization support, give enough time for
+                      ;; the storage devices to be up before
+                      ;; attempting to assemble and mount the root
+                      ;; file system.
+                      "rootdelay=20"))
 
   ;; The Dell server need these kernel modules for the
   ;; RAID controller.
@@ -231,12 +237,16 @@ Happy hacking!\n"))
                    (device (uuid "a6455b66-59d2-40bd-bddb-0c572bb62a2f"))
                    (mount-point "/mnt/old-gnu")
                    (create-mount-point? #t)
+                   (needed-for-boot? #f)
+                   (mount? #f)
                    (type "ext4"))
                  ;; Access root file system without bind mounts.
                  (file-system
                    (device (file-system-label "my-root"))
                    (mount-point "/mnt/old-root-fs")
                    (create-mount-point? #t)
+                   (needed-for-boot? #f)
+                   (mount? #f)
                    (type "ext4"))
                  %base-file-systems))
 
