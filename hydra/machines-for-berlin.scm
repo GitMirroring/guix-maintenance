@@ -216,6 +216,16 @@
   ;; CPU: 16 ARM Cortex-A72 cores
   ;; RAM: 32 GB
   (list (build-machine
+         ;;pankow
+         (name "10.0.0.8")
+         (user "hydra")
+         (overload-threshold 1.2)
+         (speed 2.0)                    ; prefer over overdrives
+         (systems '("aarch64-linux" "armhf-linux"))
+         (host-key
+          "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIH6egPrEfVFXHWHROySUC0jh75GJfZPyBuQKA3p13wXC")
+         (parallel-builds 4))
+        (build-machine
          ;;kreuzberg
          (name "10.0.0.9")
          (user "hydra")
