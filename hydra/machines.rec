@@ -239,3 +239,55 @@ PublicKey: (public-key
 +   (q #6AE1F846DCBE4F3EB01197946F36CAE4A4A5375F51043367BCD53B4E5AA759BD#)
 +   )
 +  )
+
+Nickname: pankow
+Hostname: 10.0.0.8
+Port: 22
+Physical: Yes
+Vendor: SolidRun HoneyComb LX2
+Location: Ricardo's home in Berlin, Germany
+Contact: Ricardo Wurmus <rekado@elephly.net>
+Cores: 16
+SystemType: aarch64-linux
+BaseSystem: Guix System, see modules/sysadmin/honeycomb.scm
+PublicKey: (public-key 
++ (ecc 
++  (curve Ed25519)
++  (q #26B3C5D00FF543D3E34FFEB99C4C6DBE1B7904363E0613825F75251D8B8D8B16#)
++  )
++ )
+
+Nickname: kreuzberg
+Hostname: 10.0.0.9
+Port: 22
+Physical: Yes
+Vendor: SolidRun HoneyComb LX2
+Location: Ricardo's home in Berlin, Germany
+Contact: Ricardo Wurmus <rekado@elephly.net>
+Cores: 16
+SystemType: aarch64-linux
+BaseSystem: Guix System, see modules/sysadmin/honeycomb.scm
+PublicKey: (public-key 
++ (ecc 
++  (curve Ed25519)
++  (q #7E0F021C5657A5DFF0D3FE05B574E16259B28CB477703715A75851E00E95C29E#)
++  )
++ )
+
+Nickname: grunewald
+Hostname: 10.0.0.10
+Port: 22
+Physical: Yes
+Vendor: SolidRun HoneyComb LX2
+Location: Ricardo's home in Berlin, Germany
+Contact: Ricardo Wurmus <rekado@elephly.net>
+Cores: 16
+SystemType: aarch64-linux
+BaseSystem: Guix System, see modules/sysadmin/honeycomb.scm
+PublicKey: (public-key 
++ (ecc 
++  (curve Ed25519)
++  (q #F73818AF4E6D6F4338B804D5714D24FA6F23B7236CC9EC89D076AF3456D4DBD7#)
++  )
++ )
+
