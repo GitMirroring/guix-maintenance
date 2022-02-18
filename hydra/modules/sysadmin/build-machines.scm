@@ -91,8 +91,7 @@ nodes."
                                       (authorized-guix-keys '())
                                       (emulated-architectures '())
                                       (systems
-                                       '("x86_64-linux" "i686-linux"
-                                         "aarch64-linux"))
+                                       '("x86_64-linux" "i686-linux"))
                                       childhurd?
                                       (max-jobs 4)
                                       (max-cores 16)
