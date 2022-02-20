@@ -62,7 +62,9 @@
                          (type "vfat"))
                        %base-file-systems))
 
-  (swap-devices '("/dev/sda3"))
+  (swap-devices
+   (list (swap-space
+          (target "/dev/sda3"))))
 
   (users (append %accounts %base-user-accounts))
   (services (cons* (service openssh-service-type
