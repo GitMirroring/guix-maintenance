@@ -1080,15 +1080,7 @@ access_log  /var/log/nginx/bordeaux.access.log;"))
                     (cons*
                      (local-file "keys/guix/bayfront.guix.info-export.pub")
                      ;; for substituting derivations
-                     (plain-file
-                      "data.guix.gnu.org.pub"
-                      "
-(public-key
- (ecc
-  (curve Ed25519)
-  (q #1EEE5340C3AAD6E062A1395A88A86FC75982E8BC7DCBAE171858EEAAB14AAB77#)
-  )
- )")
+                     (local-file "keys/guix/data.guix.gnu.org.pub")
                      %build-node-keys))
 
                    (max-silent-time (* 12 3600))
