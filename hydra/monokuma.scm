@@ -3,8 +3,8 @@
 ;; Released under the GNU GPLv3 or any later version.
 
 (use-modules (guix) (gnu))
-(use-service-modules networking mcron ssh monitoring)
-(use-package-modules screen ssh linux certs)
+(use-service-modules networking mcron ssh monitoring guix)
+(use-package-modules screen ssh linux certs package-management)
 
 (define (sysadmin name full-name)
   (user-account
@@ -26,10 +26,6 @@
          (comment "Hydra User")
          (group "users")
          (home-directory (string-append "/home/" name)))))
-
-(define %authorized-guix-keys
-  ;; List of authorized 'guix archive' keys.
-  (list (local-file "keys/guix/berlin.guixsd.org-export.pub")))
 
 (define gc-job
   ;; Run 'guix gc' at 3AM every day.
@@ -77,6 +73,7 @@
                                 ("rekado" ,(local-file "keys/ssh/rekado.pub"))
                                 ("roptat" ,(local-file "keys/ssh/roptat.pub"))
                                 ("lfam" ,(local-file "keys/ssh/lfam.pub"))
+                                ("cbaines" ,(local-file "keys/ssh/cbaines.pub"))
                                 ("dannym" ,(local-file "keys/ssh/dannym.pub"))))))
                    (service dhcp-client-service-type)
                    (service mcron-service-type
@@ -93,14 +90,40 @@
                    (service ntp-service-type)
                    (service prometheus-node-exporter-service-type)
 
+                   (service guix-build-coordinator-agent-service-type
+                            (guix-build-coordinator-agent-configuration
+                             (coordinator
+                              "https://coordinator.bayfront.guix.gnu.org")
+                             (authentication
+                              (guix-build-coordinator-agent-password-file-auth
+                               (uuid "5bbaa369-517d-49a1-9875-dc8fcf1e2e9f")
+                               (password-file
+                                "/etc/guix-build-coordinator-agent-password")))
+                             (max-parallel-builds 4)
+                             (systems '("aarch64-linux" "armhf-linux"))
+                             (derivation-substitute-urls
+                              (list "https://data.guix.gnu.org"))
+                             (non-derivation-substitute-urls
+                              (list "https://bordeaux.guix.gnu.org"))))
+
                    (modify-services %base-services
-                     (guix-service-type config =>
-                                        (guix-configuration
-                                         (inherit config)
-                                         (max-silent-time 21600)
-                                         (authorized-keys
-                                          %authorized-guix-keys)
-                                         (extra-options
-                                          '("--max-jobs=4")))))))
+                     (guix-service-type
+                      config => (guix-configuration
+                                 (inherit config)
+
+                                 (substitute-urls
+                                  '("https://bordeaux.guix.gnu.org"))
+
+                                 (max-silent-time (* 12 3600))
+                                 (timeout (* 48 3600))
+
+                                 (authorized-keys
+                                  (list
+                                   (file-append
+                                    guix "/share/guix/bordeaux.guix.gnu.org.pub")
+                                   ;; for substituting derivations
+                                   (local-file "keys/guix/data.guix.gnu.org.pub")))
+                                 (extra-options
+                                  '("--max-jobs=4")))))))
 
   (packages (cons* btrfs-progs screen openssh strace nss-certs %base-packages)))
