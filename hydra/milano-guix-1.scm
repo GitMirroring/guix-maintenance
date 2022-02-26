@@ -123,10 +123,6 @@
 
             (service prometheus-node-exporter-service-type)
 
-            ;; (service qemu-binfmt-service-type
-            ;;          (qemu-binfmt-configuration
-            ;;           (platforms (lookup-qemu-platforms "arm" "aarch64"))))
-
             (service mcron-service-type
                      (mcron-configuration
                       (jobs (list gc-job btrfs-job))))
