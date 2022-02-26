@@ -20,12 +20,7 @@
         (sysadmin "roptat" "Julien Lepiller")
         (sysadmin "dannym" "Danny Milosavljevic")
         (sysadmin "cbaines" "Christopher Baines")
-        (sysadmin "lfam" "Leo Famulari")
-        (user-account
-         (name "hydra")
-         (comment "Hydra User")
-         (group "users")
-         (home-directory (string-append "/home/" name)))))
+        (sysadmin "lfam" "Leo Famulari")))
 
 (define gc-job
   ;; Run 'guix gc' at 3AM every day.

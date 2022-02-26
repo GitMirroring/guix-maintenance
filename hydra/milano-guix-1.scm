@@ -32,17 +32,7 @@
         (sysadmin "andreas" "Andreas Enge")
         (sysadmin "cbaines" "Christopher Baines")
         (sysadmin "degrees380" "Giovanni Biscuolo")
-        (sysadmin "atrent" "Andrea Trentini")
-        (user-account
-         (name "hydra")
-         (comment "Hydra User")
-         (group "users")
-         (home-directory (string-append "/home/" name)))
-        (user-account
-         (name "bayfront")
-         (comment "Bayfront Offload")
-         (group "users")
-         (home-directory (string-append "/home/" name)))))
+        (sysadmin "atrent" "Andrea Trentini")))
 
 (define %authorized-guix-keys
   ;; List of authorized 'guix archive' keys.
