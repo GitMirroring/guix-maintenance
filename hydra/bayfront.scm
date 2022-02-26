@@ -994,7 +994,9 @@ access_log  /var/log/nginx/bordeaux.access.log;"))
               (addresses '("10.0.0.11/32"))
               (peers (list berlin-wireguard-peer))))
 
-    (service openssh-service-type)
+    (service openssh-service-type
+             (openssh-configuration
+              (password-authentication? #f)))
     (service sysadmin-service-type %sysadmins)
 
     (service nginx-service-type
@@ -1095,11 +1097,7 @@ access_log  /var/log/nginx/bordeaux.access.log;"))
        (login-service-type
         config => (login-configuration
                    (inherit config)
-                   (motd %motd)))
-       (openssh-service-type
-        config => (openssh-configuration
-                   (inherit config)
-                   (password-authentication? #f))))))))
+                   (motd %motd))))))))
 
 ;; Local Variables:
 ;; eval: (put 'modify-services 'scheme-indent-function 1)
