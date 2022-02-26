@@ -41,7 +41,7 @@
 
 (define gc-job
   ;; Run 'guix gc' at 3AM every day.
-  #~(job '(next-hour '(3)) "guix gc -F 500G"))
+  #~(job '(next-hour '(3)) "guix gc -F 350G"))
 
 (define btrfs-job
   ;; Run 'btrfs balance' every three days to make free space.
@@ -75,10 +75,6 @@
             (device
              (uuid "5ec7b1a5-3db5-49d6-87d8-452931db91c4"))
             (type "btrfs"))
-          (file-system
-           (mount-point "/tmp")
-           (device "tmpfs")
-           (type "tmpfs"))
           %base-file-systems))
 
   (swap-devices '("/dev/sda2" "/dev/sdb2"))
@@ -113,6 +109,26 @@
 
             (service prometheus-node-exporter-service-type)
 
+            ;; The Prometheus node exporter isn't reachable on the
+            ;; 9100 port, so use NGinx to proxy the requests
+            (service
+             nginx-service-type
+             (nginx-configuration
+              (upstream-blocks
+               (list (nginx-upstream-configuration
+                      (name "prometheus-node-exporter")
+                      (servers '("localhost:9100")))))
+              (server-blocks
+               (list
+                (nginx-server-configuration
+                 (server-name '("milano-guix-1.mips.di.unimi.it"))
+                 (listen '("80" "[::]:80"))
+                 (locations
+                  (list
+                   (nginx-location-configuration
+                    (uri "/")
+                    (body '("proxy_pass http://prometheus-node-exporter;"))))))))))
+
             (service mcron-service-type
                      (mcron-configuration
                       (jobs (list gc-job btrfs-job))))
@@ -125,8 +141,8 @@
                        (uuid "b57898c3-7187-4c56-9d3c-4e68b954b79a")
                        (password-file
                         "/etc/guix-build-coordinator-agent-password")))
-                     (max-parallel-builds 8)
-                     (max-1min-load-average 24)
+                     (max-parallel-builds 12)
+                     (max-1min-load-average 32)
                      (systems '("x86_64-linux" "i686-linux"))
                      (derivation-substitute-urls
                       (list "https://data.guix.gnu.org"))
@@ -140,8 +156,10 @@
                          (substitute-urls
                           '("https://bordeaux.guix.gnu.org"))
 
-                         (max-silent-time 3600)
-                         (timeout (* 12 3600))
+                         (build-accounts 64)
+
+                         (max-silent-time (* 24 3600))
+                         (timeout (* 72 3600))
 
                          (authorized-keys
                           (cons*
