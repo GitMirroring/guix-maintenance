@@ -161,6 +161,8 @@
                          (max-silent-time (* 24 3600))
                          (timeout (* 72 3600))
 
+                         (extra-options '("--cores=16"))
+
                          (authorized-keys
                           (cons*
                            (local-file "keys/guix/bayfront.guix.info-export.pub")
