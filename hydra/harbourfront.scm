@@ -103,7 +103,6 @@
                                          (timeout (* 48 3600))
 
                                          (authorized-keys
-                                          (cons*
-                                           ;; for substituting derivations
-                                           (local-file "keys/guix/data.guix.gnu.org.pub")
-                                           %default-authorized-guix-keys))))))))
+                                          (list
+                                           (local-file "keys/guix/bordeaux.guix.gnu.org-export.pub")
+                                           (local-file "keys/guix/data.guix.gnu.org.pub")))))))))

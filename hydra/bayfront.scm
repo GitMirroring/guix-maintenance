@@ -1080,8 +1080,7 @@ access_log  /var/log/nginx/bordeaux.access.log;"))
                     '("https://bordeaux.guix.gnu.org"))
                    (authorized-keys
                     (cons*
-                     (local-file "keys/guix/bayfront.guix.info-export.pub")
-                     ;; for substituting derivations
+                     (local-file "keys/guix/bordeaux.guix.gnu.org-export.pub")
                      (local-file "keys/guix/data.guix.gnu.org.pub")
                      %build-node-keys))
 

@@ -34,11 +34,6 @@
         (sysadmin "degrees380" "Giovanni Biscuolo")
         (sysadmin "atrent" "Andrea Trentini")))
 
-(define %authorized-guix-keys
-  ;; List of authorized 'guix archive' keys.
-  (list (local-file "keys/guix/berlin.guixsd.org-export.pub")
-        (local-file "keys/guix/bayfront.guix.info-export.pub")))
-
 (define gc-job
   ;; Run 'guix gc' at 3AM every day.
   #~(job '(next-hour '(3)) "guix gc -F 350G"))
@@ -164,8 +159,6 @@
                          (extra-options '("--cores=16"))
 
                          (authorized-keys
-                          (cons*
-                           (local-file "keys/guix/bayfront.guix.info-export.pub")
-                           ;; for substituting derivations
-                           (local-file "keys/guix/data.guix.gnu.org.pub")
-                           %authorized-guix-keys))))))))
+                          (list
+                           (local-file "keys/guix/bordeaux.guix.gnu.org-export.pub")
+                           (local-file "keys/guix/data.guix.gnu.org.pub")))))))))

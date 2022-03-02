@@ -116,9 +116,8 @@
 
                                  (authorized-keys
                                   (list
-                                   (file-append
-                                    guix "/share/guix/bordeaux.guix.gnu.org.pub")
-                                   ;; for substituting derivations
+                                   (local-file
+                                    "keys/guix/bordeaux.guix.gnu.org-export.pub")
                                    (local-file "keys/guix/data.guix.gnu.org.pub")))
                                  (extra-options
                                   '("--max-jobs=4")))))))
