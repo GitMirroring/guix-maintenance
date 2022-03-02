@@ -131,6 +131,11 @@
   (services
    (cons* (service dhcp-client-service-type)
 
+          (service mcron-service-type
+                   (mcron-configuration
+                    (jobs
+                     (list #~(job '(next-hour '(3)) "guix gc -F 250G")))))
+
           (service agetty-service-type
                    (agetty-configuration
                     (tty "ttyAMA0")
@@ -153,7 +158,7 @@
                       (uuid "bc5f3585-03f9-4ab3-8604-6acc89512fba")
                       (password-file
                        "/etc/guix-build-coordinator-agent-password")))
-                    (max-parallel-builds 12)
+                    (max-parallel-builds 8)
                     (systems '("aarch64-linux" "armhf-linux"))
                     (derivation-substitute-urls
                      (list "https://data.guix.gnu.org"))
@@ -173,7 +178,7 @@
                          '("https://bordeaux.guix.gnu.org"))
 
                         (max-silent-time (* 12 3600))
-                        (timeout (* 24 3600))
+                        (timeout (* 72 3600))
 
                         (build-accounts 32)
 
@@ -182,4 +187,3 @@
                           ;; for substituting derivations
                           (local-file "keys/guix/data.guix.gnu.org.pub")
                           %default-authorized-guix-keys))))))))
-
