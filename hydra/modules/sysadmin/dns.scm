@@ -114,7 +114,7 @@
   ("ci"       ""  "IN"  "A"      berlin-ip4)
   ("disarchive" ""  "IN"  "A"    berlin-ip4)
   ("data"     ""  "IN"  "A"      "78.47.68.4")
-  ("data.qa"  ""  "IN"  "A"      data.qa-ipv4)
+  ("data.qa"  ""  "IN"  "A"      data.qa-ip4)
   ("coordinator.bayfront"
               ""  "IN"  "A"      bayfront-ip4)
   ("coordinator.bayfront"
