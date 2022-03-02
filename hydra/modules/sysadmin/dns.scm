@@ -57,6 +57,7 @@
 (define overdrive1-ip4 "91.160.117.201")
 (define overdrive1-ip6 "2a01:e0a:1d:7270:af76:b9b:ca24:c465")
 (define dover-ip4 "80.67.176.63")
+(define data.qa-ip4 "88.99.33.53")
 
 ;; The SOA MNAME and one NS record must always be consistent.
 (define primary-ns "ns1.gnu.org.")
@@ -113,6 +114,7 @@
   ("ci"       ""  "IN"  "A"      berlin-ip4)
   ("disarchive" ""  "IN"  "A"    berlin-ip4)
   ("data"     ""  "IN"  "A"      "78.47.68.4")
+  ("data.qa"  ""  "IN"  "A"      data.qa-ipv4)
   ("coordinator.bayfront"
               ""  "IN"  "A"      bayfront-ip4)
   ("coordinator.bayfront"
@@ -133,4 +135,4 @@
             (origin "guix.gnu.org")
             (ns primary-ns)
             (entries guix.gnu.org.zone)
-            (serial 2022022010)))))
+            (serial 2022030209)))))
