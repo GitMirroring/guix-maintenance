@@ -1067,7 +1067,8 @@ access_log  /var/log/nginx/bordeaux.access.log;"))
               (max-1min-load-average 8)
               (systems '("x86_64-linux" "i686-linux"))
               (derivation-substitute-urls
-               (list "https://data.guix.gnu.org"))
+               (list "https://data.guix.gnu.org"
+                     "https://data.qa.guix.gnu.org"))
               (non-derivation-substitute-urls
                (list "https://bordeaux.guix.gnu.org"))))
 
@@ -1082,6 +1083,7 @@ access_log  /var/log/nginx/bordeaux.access.log;"))
                     (cons*
                      (local-file "keys/guix/bordeaux.guix.gnu.org-export.pub")
                      (local-file "keys/guix/data.guix.gnu.org.pub")
+                     (local-file "keys/guix/data.qa.guix.gnu.org.pub")
                      %build-node-keys))
 
                    (max-silent-time (* 12 3600))

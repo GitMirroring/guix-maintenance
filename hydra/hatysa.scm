@@ -161,7 +161,8 @@
                     (max-parallel-builds 8)
                     (systems '("aarch64-linux" "armhf-linux"))
                     (derivation-substitute-urls
-                     (list "https://data.guix.gnu.org"))
+                     (list "https://data.guix.gnu.org"
+                           "https://data.qa.guix.gnu.org"))
                     (non-derivation-substitute-urls
                      (list "https://bordeaux.guix.gnu.org"))))
 
@@ -185,4 +186,5 @@
                         (authorized-keys
                          (list
                           (local-file "keys/guix/bordeaux.guix.gnu.org-export.pub")
-                          (local-file "keys/guix/data.guix.gnu.org.pub")))))))))
+                          (local-file "keys/guix/data.guix.gnu.org.pub")
+                          (local-file "keys/guix/data.qa.guix.gnu.org.pub")))))))))

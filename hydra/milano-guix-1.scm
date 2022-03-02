@@ -140,7 +140,8 @@
                      (max-1min-load-average 32)
                      (systems '("x86_64-linux" "i686-linux"))
                      (derivation-substitute-urls
-                      (list "https://data.guix.gnu.org"))
+                      (list "https://data.guix.gnu.org"
+                            "https://data.qa.guix.gnu.org"))
                      (non-derivation-substitute-urls
                       (list "https://bordeaux.guix.gnu.org")))))
 
@@ -161,4 +162,5 @@
                          (authorized-keys
                           (list
                            (local-file "keys/guix/bordeaux.guix.gnu.org-export.pub")
-                           (local-file "keys/guix/data.guix.gnu.org.pub")))))))))
+                           (local-file "keys/guix/data.guix.gnu.org.pub")
+                           (local-file "keys/guix/data.qa.guix.gnu.org.pub")))))))))
