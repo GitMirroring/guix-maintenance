@@ -146,8 +146,9 @@ Happy hacking!\n"))
 
 (define %btrfs-raid-uuid "16ff18e1-eb41-4224-8df6-80d3b53c411a")
 
-;;; TODO: Honor rootflags in the initrd, then remove degraded (see:
-;;; https://issues.guix.gnu.org/40998).
+;;; TODO: Implement some mcron job that monitors the absent of a disk
+;;; in the array, or IO related errors in dmesg, so that we can notice
+;;; if the Btrfs becomes degraded.
 (define %common-btrfs-options '(("compress-force" . "zstd")
                                 ("space_cache" . "v2")
                                 "degraded"))
@@ -237,7 +238,6 @@ Happy hacking!\n"))
                    (device (uuid "a6455b66-59d2-40bd-bddb-0c572bb62a2f"))
                    (mount-point "/mnt/old-gnu")
                    (create-mount-point? #t)
-                   (needed-for-boot? #f)
                    (mount? #f)
                    (type "ext4"))
                  ;; Access root file system without bind mounts.
@@ -245,7 +245,6 @@ Happy hacking!\n"))
                    (device (file-system-label "my-root"))
                    (mount-point "/mnt/old-root-fs")
                    (create-mount-point? #t)
-                   (needed-for-boot? #f)
                    (mount? #f)
                    (type "ext4"))
                  %base-file-systems))
