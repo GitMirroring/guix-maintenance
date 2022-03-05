@@ -1,5 +1,5 @@
 (article lamb2021:reproducible
-  (author "Chris Lamb and Stefano Zacchiroli")
+  (author "Chris Lamb, Stefano Zacchiroli")
   (title "Reproducible Builds: Increasing the Integrity of Software Supply Chains")
   (publisher "IEEE Computer Society")
   (year "2021")

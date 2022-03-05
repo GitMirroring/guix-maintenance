@@ -1,0 +1,96 @@
+(misc courtes2019:openmpi
+  (title "Optimized and Portable Open MPI Packaging")
+  (author "Ludovic Courtès")
+  (year "2019")
+  (month "December")
+  (url "https://hpc.guix.info/blog/2019/12/optimized-and-portable-open-mpi-packaging/"))
+
+(misc courtes2018:prebuilt
+  (title "Pre-Built Binaries vs. Performance")
+  (author "Ludovic Courtès")
+  (year "2018")
+  (month "January")
+  (url "https://hpc.guix.info/blog/2018/01/pre-built-binaries-vs-performance/"))
+
+(misc guennebaud2022:eigen
+  (title "Eigen C++ linear algebra library")
+  (author "Gaël Guennebaud, Benoît Jacob, et al.")
+  (year "2022")
+  (month "March")
+  (url "https://eigen.tuxfamily.org"))
+  
+(inproceedings cassagne2018:mipp
+  (author "Adrien Cassagne, Olivier Aumage, Denis Barthou, Camille Leroux, Christophe Jégo")
+  (title "MIPP: A Portable C++ SIMD Wrapper and Its Use for Error Correction Coding in 5G Standard")
+  (year "2018")
+  (isbn "9781450356466")
+  (publisher "Association for Computing Machinery")
+  (address "New York, NY, USA")
+  (url "https://doi.org/10.1145/3178433.3178435")
+  (doi "10.1145/3178433.3178435")
+  (booktitle "Proceedings of the 2018 4th Workshop on Programming Models for SIMD/Vector Processing")
+  (articleno "2")
+  (numpages "8")
+  (keywords "wrapper, channel code, C++, SSE, SIMD, AVX-512, NEON, AVX")
+  (location "Vienna, Austria")
+  (series "WPMVP'18"))
+	
+(misc larsen2021:eigen-fmv
+  (title "Linking modules compiled for different SIMD instruction sets")
+  (author "Rasmus Munk Larsen, Benoît Jacob, Antonio Sánchez")
+  (url "https://gitlab.com/libeigen/eigen/-/issues/2344")
+  (year "2021")
+  (month "October"))
+
+(inproceedings gamblin2015:spack
+  (author "Todd Gamblin, Matthew LeGendre, Michael R. Collette, Gregory L. Lee, Adam Moody, Bronis R. de Supinski, Scott Futral")
+  (title "The Spack Package Manager: Bringing Order to HPC Software Chaos")
+  (year "2015")
+  (isbn "9781450337236")
+  (publisher "Association for Computing Machinery")
+  (address "New York, NY, USA")
+  (url "https://doi.org/10.1145/2807591.2807623")
+  (doi "10.1145/2807591.2807623")
+  (booktitle "Proceedings of the International Conference for High Performance Computing, Networking, Storage and Analysis")
+  (articleno "40")
+  (numpages "12")
+  (location "Austin, Texas")
+  (series "SC '15"))
+
+(inproceedings courtes2015:reproducible
+  (url "https://hal.inria.fr/hal-01161771/en")
+  (series "Lecture Notes in Computer Science")
+  (month "August")
+  (pages "579--591")
+  (year "2015")
+  (booktitle "Euro-Par 2015: Parallel Processing Workshops")
+  (author "Ludovic Courtès, Ricardo Wurmus")
+  (title "Reproducible and User-Controlled Software Environments in HPC with Guix"))
+
+
+(article courtes2020:storage
+  (note "https://doi.org/10.5281/zenodo.3886739")
+  (doi "10.5281/zenodo.3886739")
+  (month "June")
+  (year "2020")
+  (number "1")
+  (volume "6")
+  (journal "ReScience C")
+  (author "Ludovic Courtès")
+  (title "[Re] Storage Tradeoffs in a Collaborative Backup Service for Mobile Devices"))
+
+(article perkel2020:challenge
+  (month "August")
+  (year "2020")
+  (note "https://www.nature.com/articles/d41586-020-02462-7")
+  (journal "Nature")
+  (author "Jeffrey M. Perkel")
+  (title "Challenge to Scientists: Does Your Ten-Year-Old Code Still Run?"))
+
+#|
+(defun skr-from-bibtex ()
+  "Vaguely convert the BibTeX snippets after POINT to SBibTeX."
+  (interactive)
+  (while (re-search-forward "\\([a-z_-]+\\) *= *[{\"]\\([^}\"]+\\)[}\"] *, *$" nil nil)
+    (replace-match "(\\1 \"\\2\")")))
+|#
