@@ -84,6 +84,9 @@
   (year "2020")
   (note "https://www.nature.com/articles/d41586-020-02462-7")
   (journal "Nature")
+  (volume "584")
+  (issue "7822")
+  (pages "656–658")
   (author "Jeffrey M. Perkel")
   (title "Challenge to Scientists: Does Your Ten-Year-Old Code Still Run?"))
 
