@@ -13,27 +13,12 @@
              (ice-9 match)
              (rnrs io ports))
 
-(define (---) ; emdash
-  (resolve (lambda (n e env)
-             (if (engine-format? "html" e)
-                 (! "&mdash;")
-                 (! "---")))))
-
-(define (--) ; endash
-  (resolve (lambda (n e env)
-             (if (engine-format? "html" e)
-                 (! "&ndash;")
-                 (! "--")))))
-
 (define (url url)
   (resolve (lambda (n e env)
              (if (engine-format? "latex" e)
                  (!latex (string-append "\\href{" url "}{\\textit{$1}}")
                          url)
                  (ref :text (it url) :url url)))))
-
-(define (=>)
-  (symbol "=>"))
 
 ;; XXX: Terrible hack to turn hyphens into hyphenation points in 'tt'.
 (define latex-tt-encoding
