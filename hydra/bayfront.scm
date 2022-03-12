@@ -1053,7 +1053,17 @@ access_log  /var/log/nginx/bordeaux.access.log;"))
                          "powerpc64le-linux"
                          "i586-gnu"))
               (systems-and-targets
-               '(("x86_64-linux" . "i586-pc-gnu")))))
+               (map (lambda (target)
+                      (cons "x86_64-linux" target))
+                    '("mips64el-linux-gnu"
+                      ;;"arm-linux-gnueabihf"
+                      "aarch64-linux-gnu"
+                      ;;"powerpc-linux-gnu"
+                      "powerpc64le-linux-gnu"
+                      "riscv64-linux-gnu"
+                      "i586-pc-gnu"
+                      ;;"i686-w64-mingw32"
+                      "x86_64-w64-mingw32")))))
 
     (service guix-build-coordinator-agent-service-type
              (guix-build-coordinator-agent-configuration
