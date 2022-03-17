@@ -204,7 +204,8 @@ are 10022 and 15900.  Keep secret-service port local."
                  (string-append "127.0.0.1 localhost " host-name "\n"
                                 "::1       localhost " host-name "\n"
                                 "141.80.167.131 ci.guix.gnu.org\n")))
-    (swap-devices (list "/dev/sda2"))
+    (swap-devices (list (swap-space
+                         (target "/dev/sda2"))))
     (file-systems
      (cons* (file-system
               (mount-point "/boot/efi")
