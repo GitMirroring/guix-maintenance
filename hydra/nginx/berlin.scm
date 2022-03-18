@@ -151,7 +151,12 @@ PUBLISH-URL."
            ;; Cuirass.
            (nginx-location-configuration
             (uri "/")
-            (body (list "proxy_pass http://localhost:8081;")))
+            (body (list "proxy_pass http://localhost:8081;"
+                        ;; See
+                        ;; <https://community.torproject.org/onion-services/advanced/onion-location/>.
+                        (string-append
+                         "add_header Onion-Location http://" %ci-onion
+                         "$request_uri;"))))
            (nginx-location-configuration
             (uri "~ ^/admin")
             (body
