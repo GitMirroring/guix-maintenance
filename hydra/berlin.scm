@@ -1,6 +1,6 @@
 ;; OS configuration for "berlin", the frontend of the compile farm
 ;; hosted at the MDC.
-;; Copyright © 2016, 2017, 2018, 2019, 2020, 2021 Ludovic Courtès <ludo@gnu.org>
+;; Copyright © 2016-2022 Ludovic Courtès <ludo@gnu.org>
 ;; Copyright © 2017, 2018, 2019, 2020, 2021 Ricardo Wurmus <rekado@elephly.net>
 ;; Copyright © 2019, 2021 Julien Lepiller <julien@lepiller.eu>
 ;; Copyright © 2020, 2021 Florian Pelz <pelzflorian@pelzflorian.de>
@@ -358,11 +358,17 @@ Happy hacking!\n"))
 
              (service ntp-service-type)
 
-             ;; Make SSH and HTTP/HTTPS available over Tor.
+             ;; Make SSH and ci.guix available over Tor.
              (tor-hidden-service "http"
                                  '((22 "127.0.0.1:22")
                                    (80 "127.0.0.1:80")
                                    (443 "127.0.0.1:443")))
+
+             ;; Onion service for the web site.
+             (tor-hidden-service "guix.gnu.org"
+                                 '((80 "127.0.0.1:80")
+                                   (443 "127.0.0.1:443")))
+
              (service tor-service-type)
 
              (service nginx-service-type %nginx-configuration)
