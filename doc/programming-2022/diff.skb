@@ -1,0 +1,33 @@
+(use-modules (skribilo writer)
+             (skribilo engine)
+             (skribilo output)
+             (skribilo ast)
+             (skribilo package diff))
+
+(markup-writer 'diff:deletion (find-engine 'latex)
+  :action (lambda (n e)
+            (output (! "{\\marginpar{$1}}"
+                       (color :fg "red" (symbol "bullet")))
+                    e)))
+
+(markup-writer 'diff:insertion (find-engine 'latex)
+  :action (lambda (n e)
+            (output (! "{\\marginpar{$1}}"
+                       (color :fg "blue" (symbol "bullet")))
+                    e)
+            (output (color :fg "blue" (markup-body n)) e)))
+
+
+(markup-writer 'diff:replacement (find-engine 'latex)
+  :action (lambda (n e)
+            (output (! "{\\marginpar{$1}}"
+                       (color :fg "green" (symbol "bullet")))
+                    e)
+            (output (color :fg "green" (markup-body n)) e)))
+
+(make-diff-document-from-files "supply-chain.submitted.skb"
+			       "supply-chain.skb")
+
+;; Local Variables:
+;; mode: scheme
+;; End:
