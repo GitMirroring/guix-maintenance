@@ -583,6 +583,7 @@ synonymous IETF language tags that should be mapped to the same $lang."
     ("eo")
     ("es")
     ("fr")
+    ("ja")
     ("ko")
     ("ru")
     ("sk")
