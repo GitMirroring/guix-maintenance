@@ -291,6 +291,13 @@ Thayer")
   (year "2021")
   (url "https://github.com/cryptidtech/git-cryptography-protocol"))
 
+(misc courtes2016:authentication
+  (author "Ludovic Courtès et al.")
+  (year "2016")
+  (month "May")
+  (url "https://issues.guix.gnu.org/22883")
+  (title "Trustable “guix pull”"))
+
 (misc devos2021:diverted
   (author "Maxime Devos")
   (year "2021")
