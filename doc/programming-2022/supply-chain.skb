@@ -616,7 +616,16 @@ authentication mechanism must be able to deal with those changes; a
 developer’s signature may only be considered valid for the period during
 which the developer was officially an authorized committer.])
 
-      (p [To implement that, we came up with the following mechanism and rule:
+      (p [The model we devised for ,(emph [checkout authentication]) can
+be described as ,(emph [in-band commit authorization]).  “In-band” means
+that the information necessary to determine whether a commit is
+legitimate—where it was ,(emph [authorized])—is available in the
+repository itself; this check can thus be made off-line, without
+resorting to a third party.  Authorization information follows the
+commit graph: the list of authorized signers for a commit is obtained
+,(emph [in the parent commit(s)]).])
+
+      (p [To implement this model, we came up with the following mechanism and rule:
 
 ,(enumerate
     (item [The repository contains a ,(tt [.guix-authorizations])
