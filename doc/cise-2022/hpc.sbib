@@ -63,6 +63,7 @@
   (month "August")
   (pages "579--591")
   (year "2015")
+  (doi "10.1007/978-3-319-27308-2_47")
   (booktitle "Euro-Par 2015: Parallel Processing Workshops")
   (author "Ludovic Courtès, Ricardo Wurmus")
   (title "Reproducible and User-Controlled Software Environments in HPC with Guix"))
@@ -87,6 +88,7 @@
   (volume "584")
   (issue "7822")
   (pages "656–658")
+  (doi "10.1038/d41586-020-02462-7")
   (author "Jeffrey M. Perkel")
   (title "Challenge to Scientists: Does Your Ten-Year-Old Code Still Run?"))
 
