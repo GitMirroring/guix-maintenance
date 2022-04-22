@@ -154,7 +154,8 @@ ssl_prefer_server_ciphers on;"))
     (service nar-herder-service-type
              (nar-herder-configuration
               (mirror "https://bordeaux.guix.gnu.org")
-              (storage "/var/lib/nars")))
+              (storage "/var/lib/nars")
+              (log-level 'INFO)))
 
     (service nginx-service-type
              (nginx-configuration
