@@ -595,21 +595,11 @@ add_header Content-Type text/plain;")))
            (body '("proxy_pass http://nar-herder;")))
           (nginx-location-configuration
            (uri "/nar/")
-           (body '("
-    root /var/lib/nars;
-
-    try_files $uri @nar-storage;
-
-    error_page 404 /404;
-
-    client_body_buffer_size 256k;
-
-    # Nars are already compressed.
-    gzip off;
-")))
+           (body '("proxy_pass http://nar-herder;")))
           (nginx-named-location-configuration
            (name "nar-storage")
-           (body '("proxy_pass https://nar-storage;"
+           (body '("rewrite /internal/(.*) /$1 break;"
+                   "proxy_pass https://nar-storage;"
                    "proxy_cache bordeaux-nar;"
                    "proxy_cache_valid 200 28d;"
                    "proxy_ignore_client_abort on;")))
@@ -620,9 +610,27 @@ add_header Content-Type text/plain;")))
            (uri "= /recent-changes")
            (body '("proxy_pass http://nar-herder;")))
           (nginx-location-configuration
+           (uri "= /metrics")
+           (body '("proxy_pass http://nar-herder;")))
+          (nginx-location-configuration
            (uri "~ ^/internal/database/(.*)$")
            (body '("internal;"
                    "alias /var/lib/nar-herder/$1;")))
+          (nginx-location-configuration
+           (uri "~ ^/internal/nar/(.*)$")
+           (body '("
+    internal;
+    root /var/lib/nars;
+
+    try_files /nar/$1 @nar-storage;
+
+    error_page 404 /404;
+
+    client_body_buffer_size 256k;
+
+    # Nars are already compressed.
+    gzip off;
+")))
           (nginx-location-configuration
            (uri "~ \"\\/build\\/([a-z0-9-]{36})$\"")
            ;; At some point a detailed page for each build would be
