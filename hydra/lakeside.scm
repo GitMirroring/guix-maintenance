@@ -26,8 +26,21 @@
            (body '("proxy_pass http://nar-herder;")))
           (nginx-location-configuration
            (uri "/nar/")
+           (body '("proxy_pass http://nar-herder;")))
+          (nginx-location-configuration
+           (uri "= /latest-database-dump")
+           (body '("proxy_pass http://nar-herder;")))
+          (nginx-location-configuration
+           (uri "= /recent-changes")
+           (body '("proxy_pass http://nar-herder;")))
+          (nginx-location-configuration
+           (uri "= /metrics")
+           (body '("proxy_pass http://nar-herder;")))
+          (nginx-location-configuration
+           (uri "~ ^/internal/nar/(.*)$")
            (body '("
-    root /var/lib/nars;
+    internal;
+    alias /var/lib/nars/nar/$1;
 
     error_page 404 /404;
 
@@ -36,12 +49,6 @@
     # Nars are already compressed.
     gzip off;
 ")))
-          (nginx-location-configuration
-           (uri "= /latest-database-dump")
-           (body '("proxy_pass http://nar-herder;")))
-          (nginx-location-configuration
-           (uri "= /recent-changes")
-           (body '("proxy_pass http://nar-herder;")))
           (nginx-location-configuration
            (uri "~ ^/internal/database/(.*)$")
            (body '("internal;"
