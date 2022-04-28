@@ -21,7 +21,7 @@ system to retrieve and authenticate the image:
 ```
 wget -O /tmp/qemu-image \
   https://ftp.gnu.org/gnu/guix/guix-system-vm-image-1.3.0.x86_64-linux.qcow2
-wget -O /tmp/qemu-image.sig
+wget -O /tmp/qemu-image.sig \
   https://ftp.gnu.org/gnu/guix/guix-system-vm-image-1.3.0.x86_64-linux.qcow2.sig
 wget https://sv.gnu.org/people/viewgpg.php?user_id=127547 \
   -qO - | gpg --import -
@@ -29,7 +29,8 @@ gpg --verify /tmp/qemu-image.sig
 ```
 
 You can then spawn the VM, using [QEMU](https://qemu.org) (with network
-access and at least 2 GiB or RAM):
+access, as specified with `-nic`, and at least 2 GiB of RAM, as
+specified with `-m`):
 
 ```
 qemu-system-x86_64 \
@@ -38,6 +39,18 @@ qemu-system-x86_64 \
   -device virtio-blk,drive=myhd \
   -drive if=none,file=/tmp/qemu-image,id=myhd
 ```
+
+> Note: We highly recommend running this on an x86_64 machine (64-bit
+> AMD/Intel processor); running it from another architecture would incur
+> significant run-time overhead.
+>
+> Furthermore, when using QEMU on GNU/Linux, the `-enable-kvm` switch
+> instructs QEMU to use the [KVM virtualization
+> mechanism](https://www.linux-kvm.org), which allows it to run code
+> with very little overhead compared to native code.  You can omit the
+> `-enable-kvm` option (for example if KVM is not supported on your
+> machine or if you are not running GNU/Linux), but be aware that
+> emulation without KVM will be much slower.
 
 Please see the installation instructions mentioned above for more
 information.
@@ -101,6 +114,10 @@ Section 8.3 of the paper.
 
 The performance claim can also be verified by running `guix git
 authenticate` as will be shown below.
+
+> Note: To verify the performance claim, you must be running QEMU on an
+> x86_64 machine and with `-enable-kvm` flag.  Failing to do that, the
+> emulation overhead will be prohibitively high.
 
 ## Commit Authentication
 
