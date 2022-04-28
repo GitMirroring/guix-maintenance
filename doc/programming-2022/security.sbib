@@ -12,7 +12,7 @@
   (journal "IEEE Software"))
 
 (inproceedings samuel2010:survivable
-  (author "Justin Samuel and Nick Mathewson and Justin Cappos and Roger Dingledine")
+  (author "Justin Samuel, Nick Mathewson, Justin Cappos, Roger Dingledine")
   (title "Survivable Key Compromise in Software Update Systems")  ;TUF
   (year "2010")
   (isbn "9781450302456")
@@ -35,7 +35,7 @@
   (url "https://github.com/theupdateframework/specification/"))
 
 (inproceedings mehnert2016:conex
-  (author "Hannes Mehnert and Louis Gesbert")
+  (author "Hannes Mehnert, Louis Gesbert")
   (title "Conex — establishing trust into data repositories")
   (booktitle "Proceedings of the ACM OCaml 2016 Workshop")
   (conf "OCaml 2016")
@@ -93,7 +93,7 @@
   (author "Gentoo developers"))
 
 (inproceedings torresarias2016:omitting
-(author "Santiago Torres-Arias and Anil Kumar Ammula and Reza Curtmola and Justin Cappos")
+(author "Santiago Torres-Arias, Anil Kumar Ammula, Reza Curtmola, Justin Cappos")
 (title "On Omitting Commits and Committing Omissions: Preventing Git Metadata Tampering That (Re)introduces Software Vulnerabilities")
 (booktitle "25th USENIX Security Symposium")
 (year "2016")
@@ -105,7 +105,7 @@
 (month "August"))
 
 (inproceedings kuppusamy2017:mercury
-  (author "Trishank Karthik Kuppusamy and Vladimir Diaz and Justin Cappos")
+  (author "Trishank Karthik Kuppusamy, Vladimir Diaz, Justin Cappos")
   (title "Mercury: Bandwidth-Effective Prevention of Rollback Attacks Against Community Repositories")
   (booktitle "2017 USENIX Annual Technical Conference (USENIX ATC 17)")
   (year "2017")
@@ -117,7 +117,7 @@
   (month "July"))
 
 (inproceedings torresarias2019:intoto
-(author "Santiago Torres-Arias and Hammad Afzali and Trishank Karthik Kuppusamy and Reza Curtmola and Justin Cappos")
+(author "Santiago Torres-Arias, Hammad Afzali, Trishank Karthik Kuppusamy, Reza Curtmola, Justin Cappos")
 (title "in-toto: Providing farm-to-table guarantees for bits and bytes")
 (booktitle "28th USENIX Security Symposium")
 (year "2019")
@@ -129,7 +129,7 @@
 (month "Aug"))
 
 (inproceedings cappos2008:attacks
-(author "Justin Cappos and Justin Samuel and Scott Baker and John H. Hartman")
+(author "Justin Cappos, Justin Samuel, Scott Baker, John H. Hartman")
 (title "A Look in the Mirror: Attacks on Package Managers")
 (year "2008")
 (isbn "9781595938107")
@@ -203,7 +203,7 @@ Privacy")
   (url "http://www.merkle.com"))
 
 (inproceedings stevens2017:detection
-  (author "Stevens, Marc and Shumow, Daniel")
+  (author "Marc Stevens, Daniel Shumow")
   (title "Speeding up Detection of SHA-1 Collision Attacks Using Unavoidable Attack Conditions")
   (year "2017")
   (isbn "9781931971409")
@@ -216,7 +216,7 @@ Privacy")
   (series "SEC'17"))
 
 (inproceedings stevens2017:collision
-  (author "Marc Stevens and Elie Bursztein and Pierre Karpman and Ange Albertini and Yarik Markov")
+  (author "Marc Stevens, Elie Bursztein, Pierre Karpman, Ange Albertini, Yarik Markov")
   (editor "Katz, Jonathan
   and Shacham, Hovav")
   (title "The First Collision for Full SHA-1")
@@ -228,7 +228,7 @@ Privacy")
   (isbn "978-3-319-63688-7"))
 
 (inproceedings leurent2020:shambles
-  (author "Gaëtan Leurent and Thomas Peyrin")
+  (author "Gaëtan Leurent, Thomas Peyrin")
   (title "SHA-1 is a Shambles: First Chosen-Prefix Collision on SHA-1 and Application to the PGP Web of Trust")
   (booktitle "29th USENIX Security Symposium (USENIX Security 20)")
   (year "2020")
@@ -286,13 +286,13 @@ Thayer")
   (url "https://www.sigstore.dev/"))
 
 (misc huseby2021:git-crypto
-  (author "Dave Huseby et al.")
+  (author "Dave Huseby, Git contributors")
   (title "Git Cryptography Protocol")
   (year "2021")
   (url "https://github.com/cryptidtech/git-cryptography-protocol"))
 
 (misc courtes2016:authentication
-  (author "Ludovic Courtès et al.")
+  (author "Ludovic Courtès, Guix contributors")
   (year "2016")
   (month "May")
   (url "https://issues.guix.gnu.org/22883")
