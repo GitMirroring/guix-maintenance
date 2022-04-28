@@ -27,6 +27,11 @@
           (nginx-location-configuration
            (uri "/nar/")
            (body '("proxy_pass http://nar-herder;")))
+          (nginx-named-location-configuration
+           (name "nar-storage-location")
+           (body '("rewrite /internal/(.*) /$1 break;"
+                   "proxy_pass https://nar-storage;"
+                   "proxy_set_header Host bordeaux.guix.gnu.org:443;")))
           (nginx-location-configuration
            (uri "= /latest-database-dump")
            (body '("proxy_pass http://nar-herder;")))
@@ -40,7 +45,9 @@
            (uri "~ ^/internal/nar/(.*)$")
            (body '("
     internal;
-    alias /var/lib/nars/nar/$1;
+    root /var/lib/nars;
+
+    try_files /nar/$1 @nar-storage-location;
 
     error_page 404 /404;
 
@@ -155,6 +162,7 @@ ssl_prefer_server_ciphers on;"))
              (nar-herder-configuration
               (mirror "https://bordeaux.guix.gnu.org")
               (storage "/var/lib/nars")
+              (ttl "180d")
               (log-level 'INFO)))
 
     (service nginx-service-type
@@ -162,7 +170,10 @@ ssl_prefer_server_ciphers on;"))
               (upstream-blocks
                (list (nginx-upstream-configuration
                       (name "nar-herder")
-                      (servers '("localhost:8734")))))
+                      (servers '("localhost:8734")))
+                     (nginx-upstream-configuration
+                      (name "nar-storage")
+                      (servers '("bordeaux.guix.gnu.org:443")))))
               (server-blocks
                %nginx-server-blocks)))
 
