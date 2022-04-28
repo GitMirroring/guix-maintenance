@@ -8,6 +8,7 @@
 	     (skribilo lib)
 	     (skribilo evaluator)
 	     (skribilo biblio author)
+	     (skribilo biblio template)
 	     (skribilo source)
 	     (skribilo source lisp)
 	     (skribilo source parameters)
@@ -144,6 +145,8 @@
 		      
 (define (acmart-abstract . body)
   (!latex "\\begin{abstract}\n$1\n\\end{abstract}\n" body))
+
+(include "bibliography.scm")
 
 (bibliography "../els-2013/guix.sbib")
 (bibliography "../reppar-2015/reppar.sbib")
@@ -1420,7 +1423,9 @@ possibly allowing users to register those when they first pull from the
 channel.  All this requires more thought, but it looks like there are
 new opportunities here.]))
    
-   (references))
+   (flush :side 'left
+     (the-bibliography
+      :sort bib-sort/first-author-last-name)))
    
 ;;; Local Variables:
 ;;; coding: utf-8
