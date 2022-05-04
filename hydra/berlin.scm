@@ -251,7 +251,7 @@ Happy hacking!\n"))
   ;; Show the GRUB menu on the serial interface.
   (bootloader (bootloader-configuration
                (bootloader grub-bootloader)
-               (targets '("/dev/sda"))
+               (targets '("/dev/sdg"))
                (terminal-inputs '(serial))
                (terminal-outputs '(serial))))
 
