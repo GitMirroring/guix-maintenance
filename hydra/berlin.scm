@@ -322,7 +322,11 @@ Happy hacking!\n"))
                                ;; Connection to build nodes
                                (network-address
                                 (device "eno1")
-                                (value "141.80.167.131/26"))))
+                                (value "141.80.167.131/26"))
+                               ;; Connection to maintenance network
+                               (network-address
+                                (device "eno4")
+                                (value "141.80.167.253/26"))))
                              (routes
                               (list (network-route
                                      (destination "default")
