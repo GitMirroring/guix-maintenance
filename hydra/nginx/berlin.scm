@@ -494,6 +494,7 @@ PUBLISH-URL."
 (define %nginx-configuration
   (nginx-configuration
    (server-blocks %berlin-servers)
+   (server-names-hash-bucket-size 128)
    (modules
     (list
      ;; Module to redirect users to the localized pages of their choice.
