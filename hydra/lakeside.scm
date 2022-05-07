@@ -64,8 +64,8 @@
     (list
      (nginx-server-configuration
       (server-name '("lakeside.guix.gnu.org"))
-      (listen '("80"))
-      (root "/var/www")
+      (listen '("80" "[::]:80"))
+      (root (local-file "nginx/html/lakeside" #:recursive? #t))
       (locations
        (append
         common-locations
@@ -76,8 +76,8 @@
 
      (nginx-server-configuration
       (server-name '("lakeside.guix.gnu.org"))
-      (listen '("443 ssl"))
-      (root "/var/www")
+      (listen '("443 ssl" "[::]:443 ssl"))
+      (root (local-file "nginx/html/lakeside" #:recursive? #t))
       (ssl-certificate
        "/etc/letsencrypt/live/lakeside.guix.gnu.org/fullchain.pem")
       (ssl-certificate-key
