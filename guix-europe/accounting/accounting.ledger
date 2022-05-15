@@ -653,3 +653,33 @@
    Assets:Bank                     €-75
    Expenses:Hosting
 
+2022-02-22 * Membership fee
+   Assets:Bank                     €10
+   Income:Membership:2022
+
+2022-03-01 * Hosting Aquilenet February 2022
+   Assets:Bank                     €-75
+   Expenses:Hosting
+
+2022-03-30 * Hosting Aquilenet March 2022
+   Assets:Bank                     €-75
+   Expenses:Hosting
+
+2022-04-06 * Membership fee
+   Assets:Bank                     €10
+   Income:Membership:2022
+
+2022-04-21 * Membership fee
+   Assets:Bank                     €10
+   Income:Membership:2022
+
+2022-05-02 * Hosting Aquilenet April 2022
+   Assets:Bank                     €-75
+   Expenses:Hosting
+
+2022-05-05 * Membership fee
+   Assets:Bank                     €30
+   Income:Membership:2020         -€10
+   Income:Membership:2021         -€10
+   Income:Membership:2022         -€10
+
