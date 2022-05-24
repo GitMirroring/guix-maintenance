@@ -1,6 +1,6 @@
 ;;; GNU Guix system administration tools.
 ;;;
-;;; Copyright © 2016, 2017 Ludovic Courtès <ludo@gnu.org>
+;;; Copyright © 2016, 2017, 2022 Ludovic Courtès <ludo@gnu.org>
 ;;;
 ;;; This program is free software: you can redistribute it and/or modify
 ;;; it under the terms of the GNU General Public License as published by
@@ -68,6 +68,7 @@
                      (service-extension openssh-service-type
                                         (lambda (lst)
                                           (map sysadmin->authorized-key
-                                               lst)))))))
+                                               lst)))))
+   (description "Set up user accounts for sysadmins.")))
 
 ;;; people.scm ends here
