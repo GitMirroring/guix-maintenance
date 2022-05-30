@@ -306,20 +306,16 @@ complete } configuration of an operating system, along these lines:
 
 @NP
 
-@C { Building Virtual Machines }
-@Begin
-@LEntry { guix system vm @Var { file } }
-{ produce a script that runs the OS declared in @Var { file } in a VM }
-@LEntry { guix system image {-}{-}image-type=qcow2 @Var { file } }
-{ produce a QCOW2 image of the OS in @Var { file } }
-@End @Category
-
-@C { Building Operating System Images }
+@C { Building Operating Systems }
 @Begin
 @LEntry { guix system image @Var { file } }
 { create a raw disk image for the OS declared in @Var { file } }
 @LEntry { guix system image {-}{-}image-type=iso9660 @Var { file } }
 { create an ISO CD"/"DVD image for the OS declared in @Var { file } }
+@LEntry { guix system image {-}{-}image-type=qcow2 @Var { file } }
+{ produce a QCOW2 image of the OS in @Var { file } }
+@LEntry { guix system vm @Var { file } }
+{ produce a script that runs the OS declared in @Var { file } in a VM }
 @End @Category
 
 @C { Inspecting an Operating System }
