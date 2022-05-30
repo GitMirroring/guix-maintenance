@@ -83,6 +83,7 @@ the sequel.  Here are some examples:
 @Entry {  guix remove @Var { name}@Dots  } {  remove packages  }
 @Entry {  guix package -m @Var { file } } { instantiate from manifest }
 @Entry {  guix package "--"roll-back  } {  roll back  }
+@Entry {  guix package -I  } {  list installed packages  }
 @Entry {  guix package -l  } {  list profile generations  }
 @Entry {  guix package "--"search-paths  } {  display search paths  }
 @Entry {  guix package -p @Var { profile } @Dots  } {  use a different profile  }
