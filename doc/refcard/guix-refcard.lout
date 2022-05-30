@@ -170,6 +170,14 @@ spec2}   }
 { build @Var { spec } from the given Git @Var { branch } of @Var { package } }
 @LEntry {  guix @Var { command } @Var { spec } "--"with-commit={ @Var { package }={ @Var { commit } } } }
 { build @Var { spec } from the given Git @Var { commit } of @Var { package } }
+@LEntry {  guix @Var { command } @Var { spec } "--"with-patch={ @Var { package }={ @Var { file } } } }
+{ build @Var { spec } after applying the given patch @Var { file } to  @Var { package } }
+@LEntry {  guix @Var { command } @Var { spec } "--"with-latest={ @Var { package } } }
+{ build @Var { spec } using the latest upstream release for @Var { package } }
+@LEntry {  guix @Var { command } @Var { spec } "--"with-c-toolchain={ @Var { package }={ @Var { toolchain } } } }
+{ build @Var { spec } using @Var{ toolchain } for @Var { package } }
+@LEntry {  guix @Var { command } @Var { spec } "--"without-tests={ @Var { package } } }
+{ build @Var { spec } without running the tests for @Var { package } }
 @End @Category
 
 @C { Developing Packages }
