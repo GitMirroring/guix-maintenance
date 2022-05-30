@@ -27,7 +27,7 @@ macro @Entry { @LP @Command @Cmd }
 
 def @LongCommand named @Cmd {} right description {
   { @F @Cmd } //1fx
-  |5ft { &0c description }
+  |3ft 8.0c @Wide { { oragged hyphen setoutdent 0.2c } @Break { description &0.5rt } }
 }
 
 macro @LEntry { @LP @LongCommand @Cmd }
