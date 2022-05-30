@@ -139,6 +139,17 @@ from a user-supplied file that looks like this:
 }
 @End @Category
 
+@C { Using a Different Version of Guix }
+@Begin
+@LP
+The @F{ guix time-machine } command provides access to other revisions of
+Guix, for example to install older versions of packages, or to reproduce
+a computation in an identical environment.
+
+@LP
+@LEntry {  guix time-machine -C @Var { file } "--" @Var { commands @Dots }  }
+{ Run @Var{ commands } in a version of Guix specified by the given channels in @Var { file } }
+@End @Category
 
 @NP
 @C { Customizing Packages }
