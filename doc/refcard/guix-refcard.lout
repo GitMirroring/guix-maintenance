@@ -116,7 +116,7 @@ for the packages in manifest @Var { file } }
 @C { Updating Guix }
 @Begin
 @Entry {  guix describe  } {  describe current Guix  }
-#@Entry {  guix describe -f channels } { produce a channel spec }
+@Entry {  guix describe -f channels } { produce a channel spec }
 @Entry {  guix pull  } {  update Guix  }
 @Entry {  guix pull -l  } {  view history  }
 @Entry {  guix pull "--"commit=@Var { commit }  } {  update to @Var { commit } }
