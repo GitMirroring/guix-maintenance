@@ -236,6 +236,27 @@ older than @Var { duration }---e.g., @F { 1m } for one month }
 @Entry {  guix graph -t references @Var { spec } @Dots  } {  view run-time dependencies  }
 @End @Category
 
+
+@C { Managing the Home Environment }
+@Begin
+@F { guix home } takes a configuration file that declares dotfiles, packages, and user services.
+
+@LP
+@LEntry { guix home search @Var { regexp } }
+{ search for services matching @Var { regexp } }
+@LEntry { guix home reconfigure @Var { file } }
+{ reconfigure the home according to the configuration in @Var { file } }
+@LEntry { guix home list-generations [@Var { pattern }] }
+{ list home generations matching @Var { pattern } }
+@LEntry { guix home delete-generations @Var { pattern } }
+{ delete generations matching @Var { pattern } }
+@LEntry { guix home roll-back }
+{ roll back to the previous generation }
+@LEntry { guix home build @Var { file } }
+{ build the home environment declared in @Var { file } }
+@End @Category
+
+
 @LP
 @VExpand { }
 @LP
