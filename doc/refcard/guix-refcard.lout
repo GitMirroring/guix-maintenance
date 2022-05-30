@@ -103,11 +103,12 @@ packages of interest, along these lines:
 
 @C { One-Off Environments }
 @Begin
-@LEntry {  guix environment "--"ad-hoc @Var { spec }@Dots  } {
+@LEntry {  guix shell @Var { spec }@Dots  } {
 environment containing @Var { spec }@Dots  }
-@LEntry {  guix environment python  } {  environment to develop Python itself  }
-@LEntry {  guix environment "--"ad-hoc python -C "--" python3  } {  run Python in a container }
-@LEntry {  guix environment -m @Var { file } } { create an environment
+@LEntry {  guix shell -D python  } {  environment to develop Python itself  }
+@LEntry {  guix shell python -C "--" python3  } {  run Python in a container }
+@LEntry {  guix shell "--"check  } { check if the shell clobbers environment variables }
+@LEntry {  guix shell -m @Var { file } } { create an environment
 for the packages in manifest @Var { file } }
 @End @Category
 
