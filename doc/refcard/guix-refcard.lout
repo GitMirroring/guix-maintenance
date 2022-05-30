@@ -208,6 +208,7 @@ print its SHA256 hash }
 @Entry {  guix pack @Var { spec } @Dots  } { create a tarball  }
 @Entry {  guix pack -f docker @Var { spec } @Dots  } {  create a Docker image  }
 @Entry {  guix pack -f squashfs @Var { spec } @Dots  } {  create a Singularity image  }
+@Entry {  guix pack -f deb @Var { spec } @Dots  } {  create a Debian package archive  }
 @Entry {  guix pack -RR @Var { spec } @Dots  } { create a relocatable tarball  }
 @Entry {  guix pack -S "/bin"=bin @Var { spec } @Dots  } {  make @F
 "/bin" a symlink to the packages' @F "bin" directory }
