@@ -82,6 +82,7 @@ the sequel.  Here are some examples:
 @Entry {  guix upgrade [@Var { regexp }]  } {  upgrade packages  }
 @Entry {  guix remove @Var { name}@Dots  } {  remove packages  }
 @Entry {  guix package -m @Var { file } } { instantiate from manifest }
+@Entry {  guix package "--"export-manifest  } {  export profile contents as manifest  }
 @Entry {  guix package "--"roll-back  } {  roll back  }
 @Entry {  guix package -I  } {  list installed packages  }
 @Entry {  guix package -l  } {  list profile generations  }
