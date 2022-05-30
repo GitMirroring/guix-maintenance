@@ -329,7 +329,11 @@ file } }
 
 @VExpand { }
 @LP
-7p @Font 1fx @Break { Copyright @CopyRight 2018, 2019, 2020 Ludovic Courtès <@I{"ludo@gnu.org"}>
+7p @Font 1fx @Break {
+Copyright @CopyRight 2018, 2019, 2020 Ludovic Courtès <@I{"ludo@gnu.org"}>
+@LP
+Copyright @CopyRight 2022 Ricardo Wurmus <@I{"rekado@elephly.net"}>
+
 @LP
 Permission is granted to copy, distribute and"/"or modify this document
 under the terms of the GNU Free Documentation License, Version 1.3
