@@ -59,7 +59,7 @@ macro @Footer {
 @Begin
 @LP
 To read the on-line documentation run @F { info~guix } or
-visit @URL { "https://gnu.org/s/guix/manual/en/html_node" }.  See @URL {
+visit @URL { "https://guix.gnu.org/manual/" }.  See @URL {
 "https://emacs-guix.gitlab.io/website/" } for an Emacs interface to Guix.
 @End @Category
 
