@@ -145,6 +145,9 @@
 		      
 (define (acmart-abstract . body)
   (!latex "\\begin{abstract}\n$1\n\\end{abstract}\n" body))
+  
+(define (acknowledgments . body)
+  (!latex "\n\\acks\n$1\n" body))
 
 (include "bibliography.scm")
 
@@ -157,7 +160,7 @@
    :author (list (author :name "Ludovic Courtès"
 		    :affiliation "Inria"
 		    :email "ludovic.courtes@inria.fr"
-		    :address [works as a research engineer at Inria,
+		    :address [works as a research software engineer at Inria,
 France.  He has been contributing to the development of GNU Guix since
 its inception in 2012 and works on its use in support of reproducible
 research workflows.]))
@@ -1425,6 +1428,14 @@ channels could perhaps advertise a substitute URL and its signing key,
 possibly allowing users to register those when they first pull from the
 channel.  All this requires more thought, but it looks like there are
 new opportunities here.]))
+   
+   (acknowledgments
+   
+     (p [The author thanks the anonymous reviewers of subsequent
+revisions of this paper for insightful suggestions.  His gratitude goes
+to the developers who contributed to the public review process of the
+authentication mechanism described in this article, and to those who
+work tirelessly on bootstrapping and reproducibility.]))
    
    (flush :side 'left
      (the-bibliography
