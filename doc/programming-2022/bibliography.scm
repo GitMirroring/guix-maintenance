@@ -4,7 +4,9 @@
   ;; Return a template for KIND that includes a DOI.
   ;; Note: This uses the API of Skribilo 0.9.5 and earlier.
   (let ((template (make-bib-entry-template/default kind)))
-    `(,@template (" DOI: " doi))))
+    (if (eq? 'misc kind)
+        `(,@template (" " note "."))
+        `(,@template (" DOI: " doi)))))
 
 (when-engine-is-loaded 'latex
   (lambda ()
