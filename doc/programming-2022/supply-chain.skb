@@ -502,8 +502,9 @@ at the root of the Guix package graph, well below what had been achieved
 so far ,(ref :bib '(janneke2020:bootstrap courant2022:ocamlboot)).
 While many considered it unrealistic a few years earlier, the initial
 goal of building ,(emph [everything]) from source, starting from a small
-core and incrementally building more complex pieces of software, is now
-within reach ,(ref :bib 'janneke2021:full-source-bootstrap).  This has
+program of a few hundred bytes and incrementally building more complex pieces of software became
+a reality in May 2022 ,(ref :bib '(janneke2021:full-source-bootstrap
+janneke2022:full-source-bootstrap)).  This has
 the potential to thwart an entire class of software supply chain attacks
 that has been known but left unaddressed for forty years.])
 	 
