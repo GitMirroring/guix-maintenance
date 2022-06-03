@@ -80,11 +80,29 @@
 				    "\\DeclareUnicodeCharacter{2026}{\\textrm{\\ldots}}\n"
 
 				    ;; Improve hyphenation.
-				    "\\hyphenation{Open-PGP}\n")))
+				    "\\hyphenation{Open-PGP}\n"
+
+				    ;; This must come before \begin{document}.
+				    "
+%%% The following is specific to Programming Journal, Volume 7, Issue 1 and the paper
+%%% 'Building a Secure Software Supply Chain with GNU Guix'
+%%% by Ludovic Courtès.
+%%%
+\\paperdetails{
+  submitted=2022-04-28,
+  published=2022-06-15,
+  year=2023,
+  volume=7,
+  issue=1,
+  articlenumber=1,
+  perspective=engineering,
+  area={Security programming},
+  license=cc-by
+}\n\n")))
 
 (let ((latex (find-engine 'latex)))
    (engine-custom-set! latex 'documentclass
-		       "\\documentclass[english,phase=submission,code=tt]{programming}")
+		       "\\documentclass[english,phase=final,code=tt,crc]{programming}")
 
    (markup-writer '&latex-author latex
       :action (lambda (n e)
@@ -164,9 +182,6 @@
 France.  He has been contributing to the development of GNU Guix since
 its inception in 2012 and works on its use in support of reproducible
 research workflows.]))
-
-   (!latex "\\paperdetails{perspective=engineering,
-area={Security programming}, license=cc-by-sa}\n")
 
    ;; See <http://dl.acm.org/ccs/ccs_flat.cfm>.
    (!latex "\\input{categories.tex}\n")
