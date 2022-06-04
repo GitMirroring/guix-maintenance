@@ -1,5 +1,5 @@
 ;; OS configuration for bayfront
-;; Copyright © 2016, 2017, 2018, 2019, 2020, 2021 Ludovic Courtès <ludo@gnu.org>
+;; Copyright © 2016-2022 Ludovic Courtès <ludo@gnu.org>
 ;; Copyright © 2016, 2017, 2018, 2019, 2020 Andreas Enge <andreas@enge.fr>
 ;; Copyright © 2017, 2019 Ricardo Wurmus <rekado@elephly.net>
 ;; Copyright © 2019 Julien Lepiller <julien@lepiller.eu>
@@ -93,6 +93,12 @@
   (static-web-site-configuration
    (git-url "https://gitlab.inria.fr/guix-hpc/website.git")
    (directory "/srv/guix-hpc-web")))
+
+(define ten-years-of-guix-web-site
+  (static-web-site-configuration
+   (git-url "https://gitlab.com/zimoun/website-guix-10years")
+   (directory "/srv/ten-years-of-guix")))
+
 
 (define %motd
   (plain-file "motd"
@@ -408,6 +414,23 @@ access_log   /var/log/nginx/guix-hpc.access.log;"))
        (list %common-tls-options
              "access_log /var/log/nginx/guix-hpc.access.log;"))
       (locations common-locations)))))
+
+(define %ten-years-of-guix-nginx-servers
+  ;; TODO: Add HTTPS.
+  (list (nginx-server-configuration
+         (server-name '("ten-years.guix.gnu.org"))
+         (listen '("80" "[::]:80"))
+         (raw-content
+          '("
+access_log   /var/log/nginx/ten-years.access.log;
+
+# Limit embedding in HTML frames.
+add_header X-Frame-Options SAMEORIGIN;"))
+         (root "/srv/ten-years-of-guix")
+         (locations
+          (list (nginx-location-configuration     ;for use by Certbot
+                 (uri "/.well-known")
+                 (body '("root /var/www;"))))))))
 
 (define %logs.guix.gnu.org-nginx-servers
   (let ((common-locations
@@ -903,6 +926,11 @@ access_log  /var/log/nginx/bordeaux.access.log;"))
                     static-web-site-service-type
                     (list guix-hpc-web-site))
 
+    ;; Running 10years.guix.gnu.org.
+    (simple-service 'ten-years-of-guix-web-site
+                    static-web-site-service-type
+                    (list ten-years-of-guix-web-site))
+
     ;; hpcguix-web as it can be seen at
     ;; <https://hpc.guix.info/browse>.
     (service hpcguix-web-service-type
@@ -986,6 +1014,7 @@ access_log  /var/log/nginx/bordeaux.access.log;"))
               (server-blocks
                (append %hpc.guix.info-nginx-servers
                        %guix-hpc.bordeaux.inria.fr-nginx-servers
+                       %ten-years-of-guix-nginx-servers
                        %logs.guix.gnu.org-nginx-servers
                        %bayfront.guix.gnu.org-nginx-servers
                        %bordeaux.guix.gnu.org-nginx-servers
