@@ -336,7 +336,7 @@ access_log   /var/log/nginx/guix-hpc.access.log;"))
       (raw-content
        '("
 # Make sure SSL is disabled.
-ssl_protocols       TLSv1 TLSv1.1 TLSv1.2;
+ssl_protocols       TLSv1.1 TLSv1.2 TLSv1.3;
 
 # Disable weak cipher suites.
 ssl_ciphers         HIGH:!aNULL:!MD5;
@@ -395,7 +395,7 @@ access_log   /var/log/nginx/guix-hpc.access.log;"))
       (raw-content
        '("
 # Make sure SSL is disabled.
-ssl_protocols       TLSv1 TLSv1.1 TLSv1.2;
+ssl_protocols       TLSv1.1 TLSv1.2 TLSv1.3;
 
 # Disable weak cipher suites.
 ssl_ciphers         HIGH:!aNULL:!MD5;
@@ -441,7 +441,7 @@ access_log   /var/log/nginx/logs.access.log;"))
       (raw-content
        '("
 # Make sure SSL is disabled.
-ssl_protocols       TLSv1 TLSv1.1 TLSv1.2;
+ssl_protocols       TLSv1.1 TLSv1.2 TLSv1.3;
 
 # Disable weak cipher suites.
 ssl_ciphers         HIGH:!aNULL:!MD5;
@@ -476,7 +476,7 @@ access_log   /var/log/nginx/logs.access.log;"))
     (raw-content
      '("
 # Make sure SSL is disabled.
-ssl_protocols       TLSv1 TLSv1.1 TLSv1.2;
+ssl_protocols       TLSv1.1 TLSv1.2 TLSv1.3;
 
 # Disable weak cipher suites.
 ssl_ciphers         HIGH:!aNULL:!MD5;
@@ -548,7 +548,7 @@ proxy_set_header X-Forwarded-For  $proxy_add_x_forwarded_for;"))
       (raw-content
        '("
 # Make sure SSL is disabled.
-ssl_protocols       TLSv1 TLSv1.1 TLSv1.2;
+ssl_protocols       TLSv1.1 TLSv1.2 TLSv1.3;
 
 # Disable weak cipher suites.
 ssl_ciphers         HIGH:!aNULL:!MD5;
@@ -670,7 +670,7 @@ access_log  /var/log/nginx/bordeaux.access.log;"))
       (raw-content
        '("
 # Make sure SSL is disabled.
-ssl_protocols       TLSv1 TLSv1.1 TLSv1.2;
+ssl_protocols       TLSv1.1 TLSv1.2 TLSv1.3;
 
 # Disable weak cipher suites.
 ssl_ciphers         HIGH:!aNULL:!MD5;

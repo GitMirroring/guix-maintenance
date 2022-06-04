@@ -85,7 +85,7 @@
       (raw-content
        '("
 # Make sure SSL is disabled.
-ssl_protocols       TLSv1 TLSv1.1 TLSv1.2;
+ssl_protocols       TLSv1.1 TLSv1.2 TLSv1.3;
 
 # Disable weak cipher suites.
 ssl_ciphers         HIGH:!aNULL:!MD5;

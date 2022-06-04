@@ -1,5 +1,5 @@
 ;; Nginx configuration for ci.guix.gnu.org
-;; Copyright © 2016, 2017, 2018, 2019, 2020, 2021 Ludovic Courtès <ludo@gnu.org>
+;; Copyright © 2016-2022 Ludovic Courtès <ludo@gnu.org>
 ;; Copyright © 2017, 2018, 2019, 2020, 2021 Ricardo Wurmus <rekado@elephly.net>
 ;; Copyright © 2020 Christopher Baines <mail@cbaines.net>
 ;; Copyright © 2020, 2021 Florian Pelz <pelzflorian@pelzflorian.de>
@@ -24,7 +24,7 @@
 (define %tls-settings
   (list
    ;; Make sure SSL is disabled.
-   "ssl_protocols       TLSv1 TLSv1.1 TLSv1.2;"
+   "ssl_protocols       TLSv1.1 TLSv1.2 TLSv1.3;"
    ;; Disable weak cipher suites.
    "ssl_ciphers         HIGH:!aNULL:!MD5;"
    "ssl_prefer_server_ciphers on;"
