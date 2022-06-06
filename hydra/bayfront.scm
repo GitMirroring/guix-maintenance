@@ -417,7 +417,6 @@ access_log   /var/log/nginx/guix-hpc.access.log;"))
       (locations common-locations)))))
 
 (define %ten-years-of-guix-nginx-servers
-  ;; TODO: Add HTTPS.
   (list (nginx-server-configuration
          (server-name '("10years.guix.gnu.org"))
          (listen '("80" "[::]:80"))
@@ -431,7 +430,17 @@ add_header X-Frame-Options SAMEORIGIN;"))
          (locations
           (list (nginx-location-configuration     ;for use by Certbot
                  (uri "/.well-known")
-                 (body '("root /var/www;"))))))))
+                 (body '("root /var/www;"))))))
+
+        (nginx-server-configuration
+         (server-name '("10years.guix.gnu.org"))
+         (listen '("443 ssl" "[::]:443 ssl"))
+         (ssl-certificate "/etc/letsencrypt/live/10years.guix.gnu.org/fullchain.pem")
+         (ssl-certificate-key "/etc/letsencrypt/live/10years.guix.gnu.org/privkey.pem")
+         (root "/srv/ten-years-of-guix")
+         (raw-content
+          (list %common-tls-options
+                "access_log /var/log/nginx/ten-years.access.log;")))))
 
 (define %logs.guix.gnu.org-nginx-servers
   (let ((common-locations
