@@ -271,6 +271,27 @@ proxy_cache_path /var/cache/nginx/bordeaux/nar
                  max_size=2048g;       # total cache data size max
 "))
 
+(define %common-tls-options
+  ;; TLS options used by nginx HTTPS server blocks.
+  "\
+# Make sure SSL is disabled.
+ssl_protocols       TLSv1.1 TLSv1.2 TLSv1.3;
+
+# Disable weak cipher suites.
+ssl_ciphers         HIGH:!aNULL:!MD5;
+ssl_prefer_server_ciphers on;
+
+# Use our own DH parameters created with:
+#    openssl dhparam -out dhparams.pem 2048
+# as suggested at <https://weakdh.org/sysadmin.html>.
+ssl_dhparam         /etc/dhparams.pem;
+
+# Tell clients to keep using HTTPS.
+add_header Strict-Transport-Security max-age=15552000;
+
+# Limit embedding in HTML frames.
+add_header X-Frame-Options SAMEORIGIN;\n")
+
 (define %hpc.guix.info-nginx-servers
   (let ((common-locations
          (list
@@ -337,26 +358,8 @@ add_header X-Frame-Options SAMEORIGIN;"))
       (ssl-certificate-key "/etc/letsencrypt/live/hpc.guix.info/privkey.pem")
       (root "/srv/guix-hpc-web")
       (raw-content
-       '("
-# Make sure SSL is disabled.
-ssl_protocols       TLSv1.1 TLSv1.2 TLSv1.3;
-
-# Disable weak cipher suites.
-ssl_ciphers         HIGH:!aNULL:!MD5;
-ssl_prefer_server_ciphers on;
-
-# Use our own DH parameters created with:
-#    openssl dhparam -out dhparams.pem 2048
-# as suggested at <https://weakdh.org/sysadmin.html>.
-ssl_dhparam         /etc/dhparams.pem;
-
-# Tell clients to keep using HTTPS.
-add_header Strict-Transport-Security max-age=15552000;
-
-# Limit embedding in HTML frames.
-add_header X-Frame-Options SAMEORIGIN;
-
-access_log  /var/log/nginx/guix-hpc.access.log;"))
+       (list %common-tls-options
+             "access_log /var/log/nginx/guix-hpc.access.log;"))
       (locations common-locations)))))
 
 (define %guix-hpc.bordeaux.inria.fr-nginx-servers
@@ -402,20 +405,8 @@ access_log   /var/log/nginx/guix-hpc.access.log;"))
       (ssl-certificate-key
        "/etc/letsencrypt/live/guix-hpc.bordeaux.inria.fr/privkey.pem")
       (raw-content
-       '("
-# Make sure SSL is disabled.
-ssl_protocols       TLSv1.1 TLSv1.2 TLSv1.3;
-
-# Disable weak cipher suites.
-ssl_ciphers         HIGH:!aNULL:!MD5;
-ssl_prefer_server_ciphers on;
-
-# Use our own DH parameters created with:
-#    openssl dhparam -out dhparams.pem 2048
-# as suggested at <https://weakdh.org/sysadmin.html>.
-ssl_dhparam         /etc/dhparams.pem;
-
-access_log  /var/log/nginx/guix-hpc.access.log;"))
+       (list %common-tls-options
+             "access_log /var/log/nginx/guix-hpc.access.log;"))
       (locations common-locations)))))
 
 (define %logs.guix.gnu.org-nginx-servers
@@ -448,20 +439,8 @@ access_log   /var/log/nginx/logs.access.log;"))
       (ssl-certificate-key
        "/etc/letsencrypt/live/logs.guix.gnu.org/privkey.pem")
       (raw-content
-       '("
-# Make sure SSL is disabled.
-ssl_protocols       TLSv1.1 TLSv1.2 TLSv1.3;
-
-# Disable weak cipher suites.
-ssl_ciphers         HIGH:!aNULL:!MD5;
-ssl_prefer_server_ciphers on;
-
-# Use our own DH parameters created with:
-#    openssl dhparam -out dhparams.pem 2048
-# as suggested at <https://weakdh.org/sysadmin.html>.
-ssl_dhparam         /etc/dhparams.pem;
-
-access_log   /var/log/nginx/logs.access.log;"))
+       (list %common-tls-options
+             "access_log /var/log/nginx/logs.access.log;"))
       (locations common-locations)))))
 
 (define %coordinator.bayfront.guix.gnu.org-nginx-servers
@@ -483,19 +462,8 @@ access_log   /var/log/nginx/logs.access.log;"))
     (ssl-certificate-key
      "/etc/letsencrypt/live/bayfront.guix.gnu.org/privkey.pem")
     (raw-content
-     '("
-# Make sure SSL is disabled.
-ssl_protocols       TLSv1.1 TLSv1.2 TLSv1.3;
-
-# Disable weak cipher suites.
-ssl_ciphers         HIGH:!aNULL:!MD5;
-ssl_prefer_server_ciphers on;
-
-# Use our own DH parameters created with:
-#    openssl dhparam -out dhparams.pem 2048
-# as suggested at <https://weakdh.org/sysadmin.html>.
-ssl_dhparam         /etc/dhparams.pem;
-
+     (list %common-tls-options
+           "\
 client_max_body_size 0;
 client_body_buffer_size 128K;
 
@@ -555,19 +523,8 @@ proxy_set_header X-Forwarded-For  $proxy_add_x_forwarded_for;"))
       (ssl-certificate-key
        "/etc/letsencrypt/live/bayfront.guix.gnu.org/privkey.pem")
       (raw-content
-       '("
-# Make sure SSL is disabled.
-ssl_protocols       TLSv1.1 TLSv1.2 TLSv1.3;
-
-# Disable weak cipher suites.
-ssl_ciphers         HIGH:!aNULL:!MD5;
-ssl_prefer_server_ciphers on;
-
-# Use our own DH parameters created with:
-#    openssl dhparam -out dhparams.pem 2048
-# as suggested at <https://weakdh.org/sysadmin.html>.
-ssl_dhparam         /etc/dhparams.pem;
-
+       (list %common-tls-options
+             "\
 access_log  /var/log/nginx/https.access.log;
 
 proxy_set_header X-Forwarded-Host $host;
@@ -677,20 +634,8 @@ access_log  /var/log/nginx/bordeaux.access.log;"))
       (ssl-certificate-key
        "/etc/letsencrypt/live/bayfront.guix.gnu.org/privkey.pem")
       (raw-content
-       '("
-# Make sure SSL is disabled.
-ssl_protocols       TLSv1.1 TLSv1.2 TLSv1.3;
-
-# Disable weak cipher suites.
-ssl_ciphers         HIGH:!aNULL:!MD5;
-ssl_prefer_server_ciphers on;
-
-# Use our own DH parameters created with:
-#    openssl dhparam -out dhparams.pem 2048
-# as suggested at <https://weakdh.org/sysadmin.html>.
-ssl_dhparam         /etc/dhparams.pem;
-
-access_log  /var/log/nginx/bordeaux.access.log;"))
+       (list %common-tls-options
+             "access_log /var/log/nginx/bordeaux.access.log;"))
       (locations common-locations)))))
 
 
