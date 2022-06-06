@@ -97,6 +97,7 @@
 (define ten-years-of-guix-web-site
   (static-web-site-configuration
    (git-url "https://gitlab.com/zimoun/website-guix-10years")
+   (git-ref '(branch . "main"))
    (directory "/srv/ten-years-of-guix")))
 
 
