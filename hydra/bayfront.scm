@@ -318,7 +318,10 @@ proxy_cache_path /var/cache/nginx/bordeaux/nar
       (listen '("80" "[::]:80"))
       (raw-content
        '("
-access_log   /var/log/nginx/guix-hpc.access.log;"))
+access_log   /var/log/nginx/guix-hpc.access.log;
+
+# Limit embedding in HTML frames.
+add_header X-Frame-Options SAMEORIGIN;"))
       (locations
        (append
         common-locations
@@ -349,6 +352,9 @@ ssl_dhparam         /etc/dhparams.pem;
 
 # Tell clients to keep using HTTPS.
 add_header Strict-Transport-Security max-age=15552000;
+
+# Limit embedding in HTML frames.
+add_header X-Frame-Options SAMEORIGIN;
 
 access_log  /var/log/nginx/guix-hpc.access.log;"))
       (locations common-locations)))))
