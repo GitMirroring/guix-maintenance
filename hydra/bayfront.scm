@@ -281,7 +281,7 @@ proxy_cache_path /var/cache/nginx/bordeaux/nar
           ;; For the package browsing interface
           (nginx-named-location-configuration
            (name "gnupackages")
-           (body '( "return 307 https://www.gnu.org/software/guix/packages/;")))
+           (body '( "return 307 https://guix.gnu.org/en/packages/;")))
           (nginx-location-configuration
            (uri "/browse")
            (body '("proxy_pass http://localhost:5000;
