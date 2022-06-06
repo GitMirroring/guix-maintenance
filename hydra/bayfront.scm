@@ -418,7 +418,7 @@ access_log   /var/log/nginx/guix-hpc.access.log;"))
 (define %ten-years-of-guix-nginx-servers
   ;; TODO: Add HTTPS.
   (list (nginx-server-configuration
-         (server-name '("ten-years.guix.gnu.org"))
+         (server-name '("10years.guix.gnu.org"))
          (listen '("80" "[::]:80"))
          (raw-content
           '("
