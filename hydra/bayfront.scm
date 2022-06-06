@@ -347,6 +347,9 @@ ssl_prefer_server_ciphers on;
 # as suggested at <https://weakdh.org/sysadmin.html>.
 ssl_dhparam         /etc/dhparams.pem;
 
+# Tell clients to keep using HTTPS.
+add_header Strict-Transport-Security max-age=15552000;
+
 access_log  /var/log/nginx/guix-hpc.access.log;"))
       (locations common-locations)))))
 
