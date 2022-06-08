@@ -1,0 +1,44 @@
+* Maintainers meeting
+** Schedule
+The 7st of June from 14:00 CET to 15:00 CET on Jami & Jitsi.
+
+** Agenda
+No fixed agenda -- discuss an action to take.
+
+** Notes
+Meeting was held on Jami & Jitsi. Efraim, Mathieu and Maxim were present.
+
+- The infrastructure status was discussed. We are waiting for Ricardo / MDC
+  to provide a second public IP so that we can connect to Berlin's remote
+  console even when the machine itself is down.
+
+  After that, the plan is to move everything to the 100TB SAN on a classic
+  ext4 partition, and possibly resume btfs boot experiments on the .129
+  machine.
+
+*Action* Move Berlin root to the SAN.
+
+  We would also like to setup the .129 machine as a staging machine. It would
+  be configured with the same configuration as Berlin, possibly using the 6
+  SSDs raid array as storage. Changes to Berlin configuration could be tested
+  out on that machine before being propagated to Berlin.
+
+- Cuirass experimented some troubles in May, because of a now mitigated
+  inferior issue. There are still some problems though: the "guix"
+  specification is failing and the aarch64 builds are all pending.
+
+*Action* Find out what's going on with the aarch64 builds.
+
+- The Ricardo "teams" proposition seems like a great idea. Creating a
+  get-tutors.scm script can help to find out the suitable team for patch
+  review, without having to search on the website. Creating a ML per team will
+  probably be too cumbersome.
+
+- The staging system tests are in good shape so we can start discussing the
+  merge of this branch as well as a new release. Maxim pointed out that for
+  the 1.3 release, the CI problems were a real limitation. The target date in
+  July is probably too optimistic. The new installer dump mechanism was
+  presented by Mathieu. This mechanism will have to be well validated before
+  releasing the 1.4 installer image.
+
+*Action* Check if the installer dump mechanism is working.
