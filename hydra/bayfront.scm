@@ -681,13 +681,13 @@ access_log  /var/log/nginx/bordeaux.access.log;"))
               (call-with-input-file
                   "/etc/guix-build-coordinator/data.guix.gnu.org-token"
                 get-string-all))))
-         (data.guix-patches.cbaines.net-build-event-destination
+         (data.qa.guix.gnu.org-build-event-destination
           #~(string-append
-             "https://data.guix-patches.cbaines.net"
+             "https://data.qa.guix.gnu.org"
              "/build-server/2/build-events?token="
              (string-trim-right
               (call-with-input-file
-                  "/etc/guix-build-coordinator/data.guix-patches.cbaines.net-token"
+                  "/etc/guix-build-coordinator/data.qa.guix.gnu.org-token"
                 get-string-all))))
          (publish-directory
           "/var/lib/nars")
@@ -707,7 +707,7 @@ access_log  /var/log/nginx/bordeaux.access.log;"))
                  args)
           (apply ((@ (guix-build-coordinator hooks)
                      #$event-hook)
-                  #$data.guix-patches.cbaines.net-build-event-destination)
+                  #$data.qa.guix.gnu.org-build-event-destination)
                  args)))
 
     (guix-build-coordinator-configuration
@@ -761,6 +761,7 @@ access_log  /var/log/nginx/bordeaux.access.log;"))
                                  (command
                                   (list #$(file-append nar-herder "/bin/nar-herder")
                                         "import"
+                                        "--tag=unknown-if-for-master"
                                         "--database=/var/lib/nar-herder/nar_herder.db"
                                         narinfo)))
                             (let ((exit-code
@@ -1020,7 +1021,7 @@ access_log  /var/log/nginx/bordeaux.access.log;"))
                       (servers '("localhost:8734")))
                      (nginx-upstream-configuration
                       (name "nar-storage")
-                      (servers '("lakeside.guix.gnu.org:443")))))
+                      (servers '("bishan.guix.gnu.org:443")))))
               (server-blocks
                (append %hpc.guix.info-nginx-servers
                        %guix-hpc.bordeaux.inria.fr-nginx-servers
@@ -1040,7 +1041,8 @@ access_log  /var/log/nginx/bordeaux.access.log;"))
               (storage "/var/lib/nars")
               (storage-limit 0)
               (storage-nar-removal-criteria
-               '((stored-on . "https://lakeside.guix.gnu.org")))
+               '((and (stored-on . "https://bishan.guix.gnu.org")
+                      (stored-on . "https://hatysa.cbaines.net"))))
               (ttl "180d")
               (log-level 'INFO)))
 
