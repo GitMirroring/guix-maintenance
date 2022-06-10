@@ -761,7 +761,7 @@ access_log  /var/log/nginx/bordeaux.access.log;"))
                                  (command
                                   (list #$(file-append nar-herder "/bin/nar-herder")
                                         "import"
-                                        "--tag=unknown-if-for-master"
+                                        "--tag=unknown-if-for-master=true"
                                         "--database=/var/lib/nar-herder/nar_herder.db"
                                         narinfo)))
                             (let ((exit-code
@@ -1041,8 +1041,8 @@ access_log  /var/log/nginx/bordeaux.access.log;"))
               (storage "/var/lib/nars")
               (storage-limit 0)
               (storage-nar-removal-criteria
-               '((and (stored-on . "https://bishan.guix.gnu.org")
-                      (stored-on . "https://hatysa.cbaines.net"))))
+               '((and (stored-on "https://bishan.guix.gnu.org")
+                      (stored-on "https://hatysa.cbaines.net"))))
               (ttl "180d")
               (log-level 'INFO)))
 
