@@ -6,7 +6,7 @@
   (let ((template (make-bib-entry-template/default kind)))
     (if (eq? 'misc kind)
         `(,@template (" " note "."))
-        `(,@template (" DOI: " doi)))))
+        `(,@template (if doi (" DOI: " doi) (" ISBN: " isbn))))))
 
 (when-engine-is-loaded 'latex
   (lambda ()
