@@ -237,9 +237,13 @@ TIMEOUT ~a~%"
                                   ("rekado" ,(local-file "../../keys/ssh/rekado.pub"))
                                   ("mathieu" ,(local-file "../../keys/ssh/mathieu.pub"))
                                   ("maxim" ,(local-file "../../keys/ssh/maxim.pub"))))
+                               ;; Allow root login from berlin.guix.gnu.org
+                               ;; for deployment purposes.
                                (extra-content "\
 Match Address 141.80.167.131
-  PermitRootLogin yes")))
+  PermitRootLogin yes
+Match Address 10.0.0.1
+  PermitRootLogin yes\n")))
                      (service agetty-service-type
                               (agetty-configuration
                                (tty "ttyAMA0")
