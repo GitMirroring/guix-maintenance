@@ -1,6 +1,6 @@
 ;;; SolidRun Honeycomb LX2 build machines.
 ;;;
-;;; Copyright © 2016, 2017, 2018, 2020, 2021 Ludovic Courtès <ludo@gnu.org>
+;;; Copyright © 2016 2018, 2020-2022 Ludovic Courtès <ludo@gnu.org>
 ;;; Copyright © 2020, 2021 Mathieu Othacehe <othacehe@gnu.org>
 ;;; Copyright © 2021 Christopher Baines <mail@cbaines.net>
 ;;; Copyright © 2021, 2022 Ricardo Wurmus <rekado@elephly.net>
@@ -250,6 +250,7 @@ Match Address 141.80.167.131
                               (cuirass-remote-worker-configuration
                                (workers 4)
                                (server "10.0.0.1:5555") ;berlin
+                               (substitute-urls '("http://10.0.0.1"))
                                (systems '("armhf-linux" "aarch64-linux"))))
                      (service wireguard-service-type
                               (wireguard-configuration

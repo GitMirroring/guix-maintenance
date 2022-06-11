@@ -41,6 +41,7 @@ network. The next section describes how to add a new external machine.
                (cuirass-remote-worker-configuration
                 (workers 2)
                 (server "10.0.0.1:5555") ;berlin
+                (substitute-urls '("http://10.0.0.1"))
                 (systems '("armhf-linux" "aarch64-linux"))))
 #+END_SRC
 
