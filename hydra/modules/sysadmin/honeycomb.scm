@@ -268,6 +268,8 @@ Match Address 141.80.167.131
                                            (build-accounts 50)
                                            (authorized-keys
                                             %authorized-guix-keys)
+                                           (substitute-urls
+                                            '("http://10.0.0.1")) ;berlin
                                            (extra-options
                                             '("--max-jobs=4" "--cores=16")))))))
     (packages (cons* screen openssh strace nss-certs
