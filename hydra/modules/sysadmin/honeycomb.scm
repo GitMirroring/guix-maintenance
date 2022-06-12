@@ -226,6 +226,13 @@ TIMEOUT ~a~%"
                          %base-file-systems))
 
     ;;(swap-devices '("/swapfile"))
+
+    (hosts-file
+     (plain-file "hosts"
+                 (string-append "127.0.0.1 localhost " host-name "\n"
+                                "::1       localhost " host-name "\n"
+                                "141.80.167.131 ci.guix.gnu.org\n"))) ;MDC LAN
+
     (users (append %accounts %base-user-accounts))
     (services (cons* (service dhcp-client-service-type)
                      (service avahi-service-type)
