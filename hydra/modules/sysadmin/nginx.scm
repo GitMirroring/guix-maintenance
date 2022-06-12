@@ -667,17 +667,17 @@ synonymous IETF language tags that should be mapped to the same $lang."
 
    ;; These rules take precedence over the '.pdf' and '.html' rules below.
    (nginx-location-configuration
-    (uri "~ /manual/devel/(.*)$")
+    (uri "~ /manual/devel(|/.*)$")
     (body (list "expires 4h;"
-                "alias /srv/guix-manual-devel/$1;")))
+                "alias /srv/guix-manual-devel$1;")))
    (nginx-location-configuration
-    (uri "~ /manual/(.*)$")
+    (uri "~ /manual(|/.*)$")
     (body (list "expires 1d;"
-                "alias /srv/guix-manual/$1;")))
+                "alias /srv/guix-manual$1;")))
    (nginx-location-configuration
-    (uri "~ /cookbook/(.*)$")
+    (uri "~ /cookbook(|/.*)$")
     (body (list "expires 4h;"
-                "alias /srv/guix-cookbook/$1;")))
+                "alias /srv/guix-cookbook$1;")))
    (nginx-location-configuration
     (uri "~ \\.pdf$")                             ;*.pdf at the top level
     (body (list "root /srv/guix-pdfs;")))
