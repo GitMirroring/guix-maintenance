@@ -89,8 +89,13 @@
 Best practices:
 
   1. Store everything in guix-maintenance.git.
-  2. Use the Git checkouts of Guix and guix-maintenance in ~root.
+
+  2. To reconfigure, use the latest Guix available and your personal,
+     up-to-date copy of guix-maintenance, e.g. '~/src/guix-maintenance'.
+     Use 'sudo' to reconfigure to leave traces.
+
   3. Notify guix-sysadmin@gnu.org when reconfiguring.
+
   4. Notify guix-sysadmin@gnu.org when something goes wrong.
 
   5. Notify ricardo.wurmus@mdc-berlin.de or rekado@elephly.net when the
