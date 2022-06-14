@@ -333,7 +333,7 @@ Thayer")
 /RelNotes/2.34.0.txt"))
 
 (misc courtes2016:authentication
-  (author "Ludovic Courtès, Guix contributors")
+  (author "Ludovic Courtès, GNU Guix contributors")
   (year "2016")
   (month "May")
   (url "https://issues.guix.gnu.org/22883")
@@ -427,6 +427,16 @@ Jan Nieuwenhuizen")
   (year "2022")
   (note "Last accessed June 2022")
   (url "https://bootstrappable.org/"))
+
+(software courtes2022:programming-artifact
+  (author "Ludovic Courtès, GNU Guix contributors")
+  (title "Accepted Artifact for “Building a Secure Software Chain with GNU Guix”")
+  (month "June")
+  (year "2022")
+  (publisher "Zenodo")
+  (version "1.0")
+  (doi "10.5281/zenodo.6581453")
+  (url "https://doi.org/10.5281/zenodo.6581453"))
 
 #|
 (defun skr-from-bibtex ()

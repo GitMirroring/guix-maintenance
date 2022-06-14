@@ -1003,8 +1003,9 @@ to trick users into getting stale revisions.]))
       
       (p [Channel authentication as described above is now used in
 production.  This section documents the reasoning behind some of the
-important implementation choices that we made and our early
-experience.])
+important implementation choices that we made and our early experience;
+a companion software artifact is available ,(ref :bib
+'courtes2022:programming-artifact).])
 
       (section :title [Commit Signatures]
 	 
