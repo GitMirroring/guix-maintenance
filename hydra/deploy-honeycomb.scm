@@ -19,7 +19,7 @@
   (environment managed-host-environment-type)
   (configuration
    (machine-ssh-configuration
-    (host-name "10.0.0.9")                        ;XXX: public IP?
+    (host-name "141.80.167.132")                  ;or 10.0.0.9
     (build-locally? #false)
     (system "aarch64-linux")
     (host-key "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIFjixKdkTBoEUflxX/n/flhg7GoqbfkfoVrhD0GROZxl"))))
