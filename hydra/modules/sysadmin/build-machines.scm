@@ -295,6 +295,13 @@ Match Address 141.80.167.131
                      (list "--max-jobs"
                            (number->string max-jobs)
                            "--cores"
-                           (number->string max-cores)))))))))))
+                           (number->string max-cores)))))))))
+    ;; Allow sysadmins to use 'sudo' without a password so they can
+    ;; 'guix deploy' these machines as their own user.
+    (sudoers-file
+     (plain-file "sudoers"
+                 (string-append (plain-file-content %sudoers-specification)
+				(format #f "~{~a ALL = NOPASSWD: ALL~%~}"
+					(map sysadmin-name sysadmins)))))))
 
 ;;; build-machines.scm end here

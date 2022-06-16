@@ -25,6 +25,7 @@
   #:use-module (ice-9 match)
   #:export (sysadmin?
             sysadmin
+            sysadmin-name
             sysadmin-service-type))
 
 ;;; Commentary:
