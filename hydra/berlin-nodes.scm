@@ -121,10 +121,8 @@
      "141.80.167.185"
      "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIAIomlYpFmdaTiWGf4DWs6sc831zbNlU5XBjicHmZINA"
      192)
-    (129
-     "141.80.167.186"
-     "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAICBZkQ4ZQgMGs/3druNQLsyFWHVhjtmN/sj1fxrPeUqJ"
-     192)
+    ;; Node 129 is not listed here, as it's used as Berlin's twin and
+    ;; has its own configuration file, deploy-node-129.scm.
     (130
      "141.80.167.187"
      "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAICZilog+9Jdim9k07baYK6QZfkZRZbQQriExjtOEfjQ5"
