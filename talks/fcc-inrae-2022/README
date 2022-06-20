@@ -1,0 +1,12 @@
+# -*- mode: org -*-
+
+Reprodutibilité, une solution avec Guix
+
+Git: https://gitlab.com/zimoun/fcc-inrae
+SWH: https://archive.softwareheritage.org/swh:1:rev:984f0c79907ffffd5cd25afac968d4fb377e03cb
+
+#+begin_src bash
+  guix time-machine -C channels.scm \
+       -- shell -m manifest.scm     \
+       -- rubber --pdf pres.pdf
+#+end_src
