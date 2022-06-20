@@ -1,0 +1,52 @@
+stages:
+  - tex2pdf
+  - deploy
+
+pdf:
+  image:
+    name: zimoun/jres
+  stage: tex2pdf
+  script:
+    - mkdir public && cd src
+    - rubber --pdf presentation.tex
+    - rubber --pdf support-notes-additionnelles.tex
+    - mv *.pdf ../public/
+  artifacts:
+    paths:
+      - public
+  only:
+    - main
+
+pages:
+  image:
+    name: zimoun/jres
+  stage: deploy
+  script:
+    - |
+      cat > public/index.html <<EOF
+      <?xml version="1.0" encoding="utf-8"?>
+      <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN"
+      "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+      <html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en">
+      <head>
+      <title>Reproductibilité des environnements logiciels avec GNU Guix</title>
+      <meta name="author" content="Simon Tournier" />
+      </head>
+      <body>
+      <div id="content" class="content">
+      <h1 class="title">Reproductibilité des environnements logiciels avec GNU Guix</h1>
+      <ul class="org-ul">
+      <li><a href="presentation.pdf">presentation.pdf</a></li>
+      <li><a href="support-notes-additionnelles.pdf">support-notes-additionnelles.pdf</a></li>
+      </ul>
+      </div>
+        <p>Simon Tournier</p>
+        <p>JRES 2022 - Marseille</p>
+      </body>
+      </html>
+      EOF
+  artifacts:
+    paths:
+      - public
+  only:
+    - main
