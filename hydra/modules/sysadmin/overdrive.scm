@@ -2,6 +2,7 @@
 ;;;
 ;;; Copyright © 2016-2018, 2020-2022 Ludovic Courtès <ludo@gnu.org>
 ;;; Copyright © 2020, 2021 Mathieu Othacehe <othacehe@gnu.org>
+;;; Copyright © 2022 Andreas Enge <andreas@enge.fr>
 ;;;
 ;;; This program is free software: you can redistribute it and/or modify
 ;;; it under the terms of the GNU General Public License as published by
@@ -46,6 +47,7 @@
         (sysadmin "janneke" "Jan Nieuwenhuizen")
         (sysadmin "mathieu" "Mathieu Othacehe")
         (sysadmin "maxim" "Maxim Cournoyer")
+        (sysadmin "andreas" "Andreas Enge")
         (user-account
          (name "hydra")
          (comment "Hydra User")
@@ -110,7 +112,9 @@
                    ("dannym" ,(local-file "../../keys/ssh/dannym.pub"))
                    ("janneke" ,(local-file "../../keys/ssh/janneke.pub"))
                    ("mathieu" ,(local-file "../../keys/ssh/mathieu.pub"))
-                   ("maxim" ,(local-file "../../keys/ssh/maxim.pub"))))))
+                   ("maxim" ,(local-file "../../keys/ssh/maxim.pub"))
+                   ("andreas" ,(local-file "../../keys/ssh/andreas.pub"))))))
+
       (service avahi-service-type)
       (service dhcp-client-service-type)
       (service mcron-service-type
