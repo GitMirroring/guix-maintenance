@@ -7,7 +7,7 @@
 ;;;
 ;;; 2. be available as a fall-back to Berlin in case of problems
 ;;;
-;;; TODO: Implement the fall-back to Berlin
+;;; TODO: Implement service redundancy with Berlin.
 ;;;
 ;;; FIXME: Re-deploying must happen from Berlin, due to bug #46760.
 ;;;
@@ -24,6 +24,8 @@
 (use-modules (gnu bootloader)
              (gnu bootloader grub)
              (gnu packages linux)
+             (gnu services base)
+             (gnu services ssh)
              (gnu system file-systems)
              (guix gexp)
              (sysadmin build-machines))
@@ -110,6 +112,24 @@
                      (btrfs-subvolume-mount "@srv"        "/srv")
                      %btrfs-pool
                      %base-file-systems))
+      (services
+       (modify-services (operating-system-user-services base-os)
+         (static-networking-service-type
+          ;; This machine is reachable from the Internet so that it can
+          ;; be used as an alternative to Berlin to access the Guix
+          ;; MDC network.
+          networks => (cons (static-networking
+                             (addresses (list (network-address
+                                               (device "eno2")
+                                               (value "141.80.181.41/24"))))
+                             (provision '(backdoor))) ;required else car error
+                            networks))
+         (openssh-service-type
+          config => (openssh-configuration
+                     (inherit config)
+                     ;; Only accept public key authentication for
+                     ;; enhanced security.
+                     (password-authentication? #f)))))
       (swap-devices '())		;cannot do swap on Btrfs RAID
       (packages (cons btrfs-progs (operating-system-packages base-os))))))
 
