@@ -645,11 +645,11 @@ add_header Content-Type text/plain;")))
     (list
      (nginx-server-configuration
       (server-name '("bordeaux.guix.gnu.org"))
-      (listen '("80" "[::]:80"))
+      (listen '("80 reuseport"
+                "[::]:80 reuseport"))
       (root (local-file "nginx/html/bordeaux" #:recursive? #t))
       (raw-content
-       '("
-access_log  /var/log/nginx/bordeaux.access.log;"))
+       '("access_log /var/log/nginx/bordeaux.access.log.gz combined gzip flush=1m;"))
       (locations
        (append
         common-locations
@@ -660,15 +660,17 @@ access_log  /var/log/nginx/bordeaux.access.log;"))
 
      (nginx-server-configuration
       (server-name '("bordeaux.guix.gnu.org"))
-      (listen '("443 ssl" "[::]:443 ssl"))
+      (listen '("443 ssl reuseport"
+                "[::]:443 ssl reuseport"))
       (root (local-file "nginx/html/bordeaux" #:recursive? #t))
       (ssl-certificate
        "/etc/letsencrypt/live/bayfront.guix.gnu.org/fullchain.pem")
       (ssl-certificate-key
        "/etc/letsencrypt/live/bayfront.guix.gnu.org/privkey.pem")
       (raw-content
-       (list %common-tls-options
-             "access_log /var/log/nginx/bordeaux.access.log;"))
+       (list
+        %common-tls-options
+        "access_log /var/log/nginx/bordeaux.access.log.gz combined gzip flush=1m;"))
       (locations common-locations)))))
 
 
@@ -1003,8 +1005,8 @@ access_log  /var/log/nginx/bordeaux.access.log;"))
     (service nginx-service-type
              (nginx-configuration
               (global-directives
-               '((events . ())
-                 (worker_processes . 8)))
+               '((events . ((use . epoll)))
+                 (worker_processes . 16)))
               (modules
                (list
                 ;; Module to redirect users to the localized pages of their choice.
