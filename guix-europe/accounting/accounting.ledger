@@ -695,3 +695,14 @@
    Assets:Bank                     €10
    Income:Membership:2022
 
+2022-06-22 * Membership fee
+   Assets:Bank                     €20
+   Income:Membership:2021         -€10
+   Income:Membership:2022         -€10
+
+2022-06-23 * Membership fee
+   Assets:Bank                     €30
+   Income:Membership:2020         -€10
+   Income:Membership:2021         -€10
+   Income:Membership:2022         -€10
+
