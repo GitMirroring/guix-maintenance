@@ -8,6 +8,7 @@
   (booktitle "European Lisp Symposium")
   (year "2013")
   (month "June")
+  (doi "10.48550/arXiv.1305.4584")
   (address "Madrid, Spain"))
 
 ;; http://dl.acm.org/citation.cfm?id=2691141&CFID=514978226&CFTOKEN=55834927
@@ -20,6 +21,7 @@ Lmod")
   (booktitle "Proceedings of the First Workshop on HPC User Support
 Tools (HUST`14)")
   (pages "41--51")
+  (doi "10.1109/HUST.2014.8")
   (isbn "978-1-4673-6755-4")
   (location "New Orleans, Louisiana, USA")
   (publisher "IEEE Press")

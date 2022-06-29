@@ -1,0 +1,88 @@
+-*- Markdown -*-
+
+We thank the reviewers for their detailed feedback.  Please find below
+responses to specific issues raised in each review, including factual
+inaccuracies we found in reviews #418B and #418C.
+
+# Review #418A
+
+   - **Novelty**: Other source-based package managers do not implement
+     any checkout authentication mechanism.  They rely on X.509
+     certificates via HTTPS access; this protects against eavesdropping
+     and host impersonation but does not provide any protection against
+     unauthorized modifications to the repository, for example if the
+     server is compromised, nor against downgrade attacks.
+   - Proposal: Explicitly state that similar tools (Nix, Spack, BSD
+     Ports, etc.) have no secure update mechanism in place other than
+     HTTPS.  Users of Git in general do not have any secure update
+     mechanism (Sec. 9).  (Both of these are stated in ref. [4].)
+   - Proposal: Augment the introduction to clarify what Guix is and what
+     the “secure update mechanism” is.
+   - Response: In case of a stolen developer laptop, the solution would
+     be to eventually push a revert of the offending commit; there is
+     currently no way to flag past commits.
+
+# Review #418B
+
+   - **Transparency**: source code is available; users can run `guix
+     pull` to measure the authentication throughput and verify the
+     performance claim of Sec. 8.3, contrary to what the review says.
+   - On the title: Secure update is a key aspect of supply chain
+     security.  Because Guix differs from more widespread package
+     managers, its secure update mechanism cannot be studied in
+     isolation.  Our goal is to show in Sec. 2 how Guix already
+     addresses other aspects of supply chain security through
+     reproducible/verifiable builds and an auditable, transparent
+     bootstrap.  Secure updates were the missing piece of the puzzle but
+     we deemed it important to show how all the pieces fit together to
+     achieve the overarching goal set in the title.
+   - **Novelty**: while Git commit authentication (signed commits) is not
+     novel, the authorization framework is entirely novel, contrary to
+     what the review suggests.  To our knowledge, there exist no tools
+     or protocols implementing a comparable authorization framework for
+     Git and other version control systems.
+   - As discussed near line 755, recent work on supply chain security
+     (in-toto, SLSA, sigstore) focuses on _attestation_ when Guix instead
+     insists on _verifiability_ and _auditability_ (Sec. 2).  That, too,
+     sets its apart from related work.
+   - **Soundness**: Sec. 4, 5, and 6 are our attempt at showing soundness of
+     the proposed techniques.  For example, whether a commit satisfies
+     the authorization invariant is trivially answered; we thus conclude
+     that this method allows us to detect 
+
+# Review #418C
+
+   - **Transparency**: Code is published (at https://guix.gnu.org),
+     contrary to what is written.
+   - Contrary to what the reviewer implies, Guix existed prior to the
+     work described here (Sec. 2, ref. [7]); this work focuses on
+     _extending_ it with a secure update mechanism (Sec. 3 and
+     subsequent).  Thus, authenticating Git checkouts is not the primary
+     motivation for writing Guix; instead, Guix existed and needed a
+     solution to this problem.  We do not see any ambiguity in the text
+     in this regard.
+   - **Novelty**: The motivation for the secure update mechanism is that
+     no existing solutions address the needs of Guix listed in Sec. 3.
+     In particular, the state-of-the-art solutions, TUF and in-toto, are
+     biased towards repositories of binary artifacts and unsuitable
+     (Sec. 9 and review #418A).
+   - The sentences “_Our main contribution is (…)_” (abstract), “_There
+     were no existing tools (…) supporting off-line checking
+     authentication_” (Sec. 4), “_this is the first time downgrade
+     prevention is implemented at this level_” (Sec. 6), and “_this is
+     the first client-side-only Git update authentication mechanism_”
+     (conclusion) were meant to be explicit about the novelty of this
+     work.
+   - The rules in lines 255–262 are one contribution.  The other
+     contributions are: trust establishment (Sec. 5), protection
+     against downgrade attacks by taking advantage of the commit graph
+     (Sec. 6), and mitigation against stale mirrors (Sec. 7).
+   - Proposal: As you suggest, we would add a few sentences in the
+     introduction to restate the goals and contributions upfront.
+   - Proposal: Augment abstract and introduction to explicitly state
+     that existing secure update solutions are inadequate (TUF) or
+     lacking (other source-based package managers provide no update
+     authentication to our knowledge).
+   - Line 441 should read “_because it starts from _A_, which is not a
+     descendant of the introductory commit_” (_A_ might lack
+     `.guix-authorizations`, but not necessarily).
