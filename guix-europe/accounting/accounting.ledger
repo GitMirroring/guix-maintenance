@@ -706,3 +706,15 @@
    Income:Membership:2021         -€10
    Income:Membership:2022         -€10
 
+2022-06-29 * Membership fee
+   Assets:Bank                     €10
+   Income:Membership:2022
+
+2022-06-30 * Hosting Aquilenet June 2022
+   Assets:Bank                     €-75
+   Expenses:Hosting
+
+2022-07-03 * Membership fee
+   Assets:Bank                     €10
+   Income:Membership:2022
+
