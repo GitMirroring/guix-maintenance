@@ -1,0 +1,203 @@
+-*- Org -*-
+
+Dear reviewers,
+
+This resubmission is my attempt at taking into account the comments and
+suggestions that you made, in particular: clarifying the scientific
+context early on, decoupling the model from the tool, and elaborating on
+the lessons learned.
+
+The reviews were detailed, which I appreciated.  I modified parts of the
+paper that appeared to be unclear or left some questions open.  Please
+find below replies to individual questions and comments.
+
+* Reviewer A
+
+Thank you for the thorough review and for your comments and suggestions.
+I tried to address most issues in the document and to answer the many
+questions below.
+
+  - You write: “when Guix has been out and [sic] about for 3-5 years
+    […]”.  Guix has been out for 10 years, as shown for example by
+    reference 12.  I have now made it explicit in the introduction.
+
+  - On the paper title: Whether of not Guix is popular, I believe the
+    title is appropriate as the paper describes a solution designed in
+    that framework.  In other words, it’s about how Guix provides
+    building blocks to build a secure supply chain—that is what I meant.
+
+  - You write “We don’t know what Guix is”—while it is nowhere near as
+    popular as Linux (but no free software package is as popular as
+    Linux), Guix is not unknown in its domain; it’s the 8th biggest
+    GNU/Linux distribution according to <https://repology.org/> and
+    there has been a number of peer-reviewed publications about it, some
+    of which are listed at <https://guix.gnu.org/en/publications/>.
+
+  - What are the “IDEAS” (sic) behind Guix?  The “Background” section
+    provides answers (Reviewers B and C appear to agree), as well as
+    references 12 and 27.  The aggressive tone of this comment is
+    regrettable.
+
+  - I added a sentence in the intro stating the threat model for Guix
+    updates upfront, as suggested.
+
+  - You write: “this seems like a rather naive statement, given that C
+    does not behave the same across systems”.  The patronizing tone is,
+    again, uncalled for.  Please define “C”; what is C, at run time, if
+    not the C library and kernel?
+
+    I have clarified this by adding: “as evidenced by more than twenty
+    years of experience with the functional deployment model [12, 18]”.
+    This is the extent of the experience these two projects have
+    gathered, in production.  If you have references to substantiate
+    that this is a “naive statement”, I can revise it and include the
+    references.
+
+  - You write: “my understanding was that there is no *possibility* of
+    there being any difference”.  The paper makes no such claim.  The
+    first sentence of the paragraph you’re referring to says that build
+    isolation _helps_ achieve bit-for-bit reproducible builds.  I added
+    a couple of sentences discussing non-deterministic build processes.
+
+  - I clarified as suggested the meaning of arrows in the caption of
+    Figure 4.
+
+  - You write: “As the paper already notes, it breaks pull-requests […]
+    Ironically, this workflow was created precisely to support the
+    creation of systems like Linux, which Guix is clearly trying to
+    support”.  I am confused as to whether this comment is about systems
+    or about workflows.
+
+    The Linux *project* uses Git for its source code repository, but it
+    does *not* use the pull-request workflow.
+
+    The Linux *kernel* is used by GNU Guix System, the standalone
+    GNU/Linux distribution.
+
+  - About the stolen laptop scenario, you write: “(a) "immediately" is
+    not always realistic; and (b) without my laptop, how do I even track
+    all the projects that I'm contributing to?”; using the same
+    condescending tone as before, you add: “this strikes me as extremely
+    simplistic to the point of being naive.”
+
+    You are right that “immediately” is unrealistic; I changed it to
+    “quickly”, with the understanding that it’s “best effort”.
+
+    How to handle compromised developer keys points at a social issue;
+    it has to do with how the project grants commit rights.  Guix has
+    about 40 authorized committers.  Like most free software projects,
+    it has a procedure to grant commit access, limiting it to
+    experienced contributors who know each other.  In that sense, it’s
+    not unreasonable to expect a committer to notify their peer; but
+    it’s true that it’s part of the social contract among committers,
+    and not something that is “enforced” or “guaranteed”.
+
+  - In the flatmap-stream scenario, the original event-stream developer
+    willingly granted access to someone who turned out to be malicious.
+    It’s of course possible for an authorized developer to be malicious,
+    but as you write, it’s beyond our threat model.
+
+  - As you note, the ‘channels.scm’ configuration file is Scheme code,
+    not data.  That file, when it exists, consists of a few lines
+    written by the user (see
+    <https://guix.gnu.org/manual/en/html_node/Specifying-Additional-Channels.html>
+    for the format), making it an unlikely attack vector.  In any case,
+    that file is not involved in the checkout authentication mechanism.
+
+  - Regarding downgrade attacks, by virtue of preventing downgrades of
+    Guix itself, we are effectively preventing downgrades of packages.
+    I believe this concern is addressed by the paragraph that starts
+    with “Doing a non-fast-forward update”.
+
+  - You write: “Suppose, say, GitHub were to adopt this idea. You'd hit
+    1000s of commits every few seconds”.  GitHub’s source code (if
+    that’s what you mean) is proprietary so we do not know its commit
+    rate.  It’s certainly orders of magnitude below what you write
+    though.
+
+    Nixpkgs, which is a package distribution stored in Git but is one of
+    the most active distributions, receives less than 4,000 commits per
+    month, according to
+    <https://github.com/NixOS/nixpkgs/graphs/commit-activity>; Brew (in
+    the same domain) gets less than 300 commits per months according to
+    <https://github.com/Homebrew/brew/graphs/commit-activity>.  The
+    Linux kernel (perhaps the most active free software project) gets
+    less than 6,000 commits per month according to
+    <https://github.com/torvalds/linux/graphs/commit-activity>.  I added
+    these figures to this paragraph for clarity.
+
+  - You write: “I'd like to know more about the user experience if this
+    scales up.”  I expanded the last paragraph of the “Evaluation”
+    section a bit.
+
+  - You write: “A useful point of comparison to what Guix does is signed
+    commits in (say) GitHub”.  I believe Section 4 and the relevant
+    paragraph of the “Related Work” section together answer this
+    question, though I’m of course open to suggestions.
+
+    Do GitHub/Lab “verified” labels mean that commits and their parents
+    were made by authorized developers?  No.  Does GitHub/Lab supports a
+    notion of cryptographic “authorization”?  No.  Is the project user
+    account information for GitHub/Lab available in-band?  No.  Are
+    GitHub/Lab’s user OpenPGP keys available in-band?  No.
+
+  - Regarding your last question, <https://guix.gnu.org/en/security/>
+    lists the Guix security response team—people who respond to reports
+    of security vulnerabilities in Guix itself or, more commonly, in the
+    packages that Guix provides.  Other people currently on the security
+    team did not contribute to this document.  They participated in the
+    public review process of the authentication mechanism, visible at
+    <https://issues.guix.gnu.org/22883>, but were not directly involved
+    in its design and implementation, nor in the authoring of this
+    article.
+
+I am thankful for the thoroughness of your review.  However, I regret
+its aggressive tone, which I find unnecessary and detrimental to our
+work together.
+
+* Reviewer B
+
+Thank you for your comments.  I fixed the typos you reported.
+
+* Reviewer C
+
+Thank you for your comments and suggestions.  Below are answers to some
+of the comments you made:
+
+  - This new revision of the article is an attempt to more clearly
+    decouple the model from the implementation in Section 4.  The
+    introduction clarifies the context by mentioning how signed commits
+    alone are insufficient when it comes to authenticating a complete
+    checkout.
+
+  - The background section goes to great lengths explaining Guix, as you
+    write.  I deemed it necessary because the functional deployment
+    model that Guix implements is very different from the mainstream
+    model of “binary distributions”; related work such as TUF and
+    in-toto targets binary distributions and is not applicable as-is to
+    Guix.  It is hard to understand why something different from TUF is
+    necessary without first getting an overview of the functional
+    deployment model.
+
+    Furthermore, I wanted to give a holistic view of the supply chain.
+    Related work in this area takes the same approach: for instance,
+    in-toto can be thought of as a generalization of TUF.  When looking
+    at the whole supply chain, reproducible builds and “boostrapping”
+    are key aspects.
+
+  - I have clarified in Section 3 why simply checking for commit
+    signatures is of no use.  (Sections 4 and 9 already answered that
+    question, but stating it earlier is certainly helpful.)
+
+  - Regarding the pull-request workflow: the proposed mechanism does not
+    prevent its use, but it prevents delegation of merges to the server,
+    as is done when clicking on “Merge” buttons in the web interface.  I
+    have clarified it in Section 4.
+
+  - You write that “attackers may learn about the identity of
+    authorizers”.  Indeed, authorizations are public, just like the
+    repository and its history is public.  I don’t think this has any
+    impact on the effectiveness of the mechanism though.  Also, the
+    mechanism is also usable on a private repository; no information is
+    leaked since all the information used by the authentication
+    mechanism is available in the repository itself.
