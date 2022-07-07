@@ -717,6 +717,11 @@ add_header Content-Type text/plain;")))
       "http://127.0.0.1:8745")          ; only listen locally
      (allocation-strategy
       #~derivation-ordered-build-allocation-strategy)
+     (parallel-hooks
+      '((build-submitted . 6)
+        (build-canceled . 6)
+        (build-started . 2)
+        (build-success . 4)))
      (hooks
       `((build-submitted
          . ,#~(lambda args
