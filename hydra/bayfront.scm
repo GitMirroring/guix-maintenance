@@ -582,6 +582,8 @@ add_header Content-Type text/plain;")))
            (uri "~ \\.narinfo$")
            (body '("
     proxy_pass http://nar-herder;
+    proxy_http_version 1.1;
+    proxy_set_header Connection \"\";
 
     # For HTTP pipelining.  This has a dramatic impact on performance.
     client_body_buffer_size 128k;
@@ -591,10 +593,14 @@ add_header Content-Type text/plain;")))
 ")))
           (nginx-location-configuration
            (uri "~ \\.narinfo/info$")
-           (body '("proxy_pass http://nar-herder;")))
+           (body '("proxy_pass http://nar-herder;"
+                   "proxy_http_version 1.1;"
+                   "proxy_set_header Connection \"\";")))
           (nginx-location-configuration
            (uri "/nar/")
-           (body '("proxy_pass http://nar-herder;")))
+           (body '("proxy_pass http://nar-herder;"
+                   "proxy_http_version 1.1;"
+                   "proxy_set_header Connection \"\";")))
           (nginx-named-location-configuration
            (name "nar-storage")
            (body '("rewrite /internal/(.*) /$1 break;"
@@ -604,13 +610,19 @@ add_header Content-Type text/plain;")))
                    "proxy_ignore_client_abort on;")))
           (nginx-location-configuration
            (uri "= /latest-database-dump")
-           (body '("proxy_pass http://nar-herder;")))
+           (body '("proxy_pass http://nar-herder;"
+                   "proxy_http_version 1.1;"
+                   "proxy_set_header Connection \"\";")))
           (nginx-location-configuration
            (uri "= /recent-changes")
-           (body '("proxy_pass http://nar-herder;")))
+           (body '("proxy_pass http://nar-herder;"
+                   "proxy_http_version 1.1;"
+                   "proxy_set_header Connection \"\";")))
           (nginx-location-configuration
            (uri "= /metrics")
-           (body '("proxy_pass http://nar-herder;")))
+           (body '("proxy_pass http://nar-herder;"
+                   "proxy_http_version 1.1;"
+                   "proxy_set_header Connection \"\";")))
           (nginx-location-configuration
            (uri "~ ^/internal/database/(.*)$")
            (body '("internal;"
@@ -1025,7 +1037,10 @@ add_header Content-Type text/plain;")))
                       (servers '("localhost:8745")))
                      (nginx-upstream-configuration
                       (name "nar-herder")
-                      (servers '("localhost:8734")))
+                      (servers '("localhost:8734"))
+                      (extra-content
+                       '("keepalive 4;"
+                         "keepalive_requests 10000;")))
                      (nginx-upstream-configuration
                       (name "nar-storage")
                       (servers '("bishan.guix.gnu.org:443")))))
