@@ -112,9 +112,9 @@
                          (mount-point "/")
                          (type "ext4"))
                        (file-system
-                         (device "/dev/sda1")
-                         (mount-point "/var/lib/nars")
-                         (type "ext4"))
+                        (device (uuid "f47f0803-0bdb-4152-93b6-c4719c64d459"))
+                        (mount-point "/var/lib/nars")
+                         (type "btrfs"))
                        (file-system
                          (device "/dev/nvme0n1p1")
                          (mount-point "/boot/efi")
@@ -126,6 +126,7 @@
   (users (append %accounts %base-user-accounts))
   (packages
    (cons* screen
+          btrfs-progs
           nss-certs
           %base-packages))
   (services
