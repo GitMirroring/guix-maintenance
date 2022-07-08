@@ -4,7 +4,7 @@
 ;; Released under the GNU GPLv3 or any later version.
 
 (use-modules (guix) (gnu))
-(use-service-modules networking mcron ssh monitoring guix)
+(use-service-modules networking mcron ssh monitoring guix web certbot)
 (use-package-modules screen ssh linux certs)
 
 (define (sysadmin name full-name)
@@ -93,6 +93,52 @@
                         ("CONFIG_SND_SOC_ES8316" . m))
                       %default-extra-linux-options)))
 
+(define %nginx-server-blocks
+  (let ((common-locations
+         (list
+          (nginx-location-configuration
+           (uri "~ \\.narinfo/info$")
+           (body '("proxy_pass http://nar-herder;"
+                   "proxy_http_version 1.1;"
+                   "proxy_set_header Connection \"\";"
+                   "proxy_ignore_client_abort on;")))
+          (nginx-location-configuration
+           (uri "= /metrics")
+           (body '("proxy_pass http://nar-herder;"
+                   "proxy_http_version 1.1;"
+                   "proxy_set_header Connection \"\";"))))))
+
+    (list
+     (nginx-server-configuration
+      (server-name '("hatysa.cbaines.net"))
+      (listen '("80" "[::]:80"))
+      (root "/var/www")
+      (locations
+       (append
+        common-locations
+        (list
+         (nginx-location-configuration  ; For use by Certbot
+          (uri "/.well-known")
+          (body '(("root /var/www;"))))))))
+
+     (nginx-server-configuration
+      (server-name '("hatysa.cbaines.net"))
+      (listen '("443 ssl" "[::]:443 ssl"))
+      (root "/var/www")
+      (ssl-certificate
+       "/etc/letsencrypt/live/hatysa.cbaines.net/fullchain.pem")
+      (ssl-certificate-key
+       "/etc/letsencrypt/live/hatysa.cbaines.net/privkey.pem")
+      (raw-content
+       '("
+# Make sure SSL is disabled.
+ssl_protocols       TLSv1 TLSv1.1 TLSv1.2;
+
+# Disable weak cipher suites.
+ssl_ciphers         HIGH:!aNULL:!MD5;
+ssl_prefer_server_ciphers on;"))
+      (locations common-locations)))))
+
 (operating-system
   (host-name "hatysa")
   (timezone "Europe/London")
@@ -171,6 +217,24 @@
                    (nar-herder-configuration
                     (mirror "https://bordeaux.guix.gnu.org")
                     (storage "/var/lib/nars")))
+
+          (service certbot-service-type
+                   (certbot-configuration
+                    (certificates
+                     (list (certificate-configuration
+                            (domains '("hatysa.cbaines.net")))))
+                    (email "mail@cbaines.net")
+                    (webroot "/var/www")))
+
+          (service nginx-service-type
+                   (nginx-configuration
+                    (upstream-blocks
+                     (list (nginx-upstream-configuration
+                            (name "nar-herder")
+                            (servers '("127.0.0.1:8734"))
+                            (extra-content '("keepalive 2;")))))
+                    (server-blocks
+                     %nginx-server-blocks)))
 
           (modify-services %base-services
             (guix-service-type
