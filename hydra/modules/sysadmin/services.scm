@@ -529,9 +529,7 @@ to a selected directory.")
 
 (define %certbot-job
   ;; Attempt to renew the Let's Encrypt certificate twice a week.
-  #~(job (lambda (now)
-           (next-day-from (next-hour-from now '(3))
-                          '(2 5)))
+  #~(job "30 0 * * 2,5"
          (string-append #$certbot "/bin/certbot renew \
 --webroot --webroot-path /var/www")))
 
