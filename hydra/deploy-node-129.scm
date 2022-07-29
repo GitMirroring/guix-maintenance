@@ -25,6 +25,7 @@
              (gnu bootloader grub)
              (gnu packages linux)
              (gnu services base)
+             (gnu services mcron)
              (gnu services ssh)
              (gnu system file-systems)
              (guix gexp)
@@ -64,6 +65,16 @@
     (options (alist->file-system-options
               (cons (cons "subvol" name)
                     %common-btrfs-options)))))
+
+(define btrfs-balance-job
+  ;; Re-allocate chunks which are using less than 5% of their chunk
+  ;; space, to regain Btrfs 'unallocated' space.  The usage is kept
+  ;; low (5%) to minimize wear on the SSD.  Runs at 5 AM every 3 days.
+  #~(job '(next-hour-from (next-day (range 1 31 3)) '(5))
+         (lambda ()
+           (execl #$(file-append btrfs-progs "/bin/btrfs") "btrfs"
+                  "balance" "start" "-dusage=5" "/"))
+         "btrfs-balance"))
 
 
 (define node-129-os
@@ -114,6 +125,11 @@
                      %base-file-systems))
       (services
        (modify-services (operating-system-user-services base-os)
+         (mcron-service-type
+          config => (mcron-configuration
+                     (inherit config)
+                     (jobs (cons btrfs-balance-job
+                                 (mcron-configuration-jobs config)))))
          (static-networking-service-type
           networks =>
           (cons (static-networking
