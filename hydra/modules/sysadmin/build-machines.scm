@@ -180,6 +180,9 @@ are 10022 and 15900.  Keep secret-service port local."
           (sysadmin (name "maxim")
                     (full-name "Maxim Cournoyer")
                     (ssh-public-key (local-file "../../keys/ssh/maxim.pub")))
+          (sysadmin (name "nckx")
+                    (full-name "Tobias Geerinckx-Rice")
+                    (ssh-public-key (local-file "../../keys/ssh/nckx.pub")))
           (sysadmin (name "hydra")      ;fake sysadmin
                     (full-name "Hydra User")
                     (restricted? #t)
