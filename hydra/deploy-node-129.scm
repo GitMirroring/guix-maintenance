@@ -115,15 +115,23 @@
       (services
        (modify-services (operating-system-user-services base-os)
          (static-networking-service-type
-          ;; This machine is reachable from the Internet so that it can
-          ;; be used as an alternative to Berlin to access the Guix
-          ;; MDC network.
-          networks => (cons (static-networking
-                             (addresses (list (network-address
-                                               (device "eno2")
-                                               (value "141.80.181.41/24"))))
-                             (provision '(backdoor))) ;required else car error
-                            networks))
+          networks =>
+          (cons (static-networking
+                 (addresses (list
+                             ;; This is a publicly accessible IP, to
+                             ;; allow accessing the Guix MDC network
+                             ;; via this machine when Berlin is down.
+                             (network-address
+                              (device "eno2")
+                              (value "141.80.181.41/24"))
+                             ;; This gives the machine access to the
+                             ;; iDRAC network, so that it can access
+                             ;; Berlin's iDRAC for example.
+                             (network-address
+                              (device "eno4")
+                              (value "141.80.167.251/26"))))
+                 (provision '(backdoor))) ;required else car error
+                networks))
          (openssh-service-type
           config => (openssh-configuration
                      (inherit config)
