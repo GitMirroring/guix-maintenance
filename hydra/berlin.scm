@@ -493,26 +493,26 @@ Happy hacking!\n"))
                           (allowed-ips '("10.0.0.12/32")))))))
 
              (append
-                 (map anonip-service
-                      '("http.access.log"
-                        "https.access.log"
-                        "disarchive.access.log"
-                        "dump-guix-gnu-org.https.access.log"
-                        "qualif.access.log"
-                        "bootstrappable.access.log"
-                        "bootstrappable.https.access.log"
-                        "workflows-guix-info.access.log"
-                        "workflows-guix-info.https.access.log"
-                        "issues-guix-gnu-org.https.access.log"))
-                 (website-services)
-                 (frontend-services %sysadmins
-                                    ;; Make sure we get enough build users.
-                                    #:authorized-keys %build-node-keys
-                                    #:build-accounts-to-max-jobs-ratio 5
-                                    #:gc-threshold (* 15 TiB)
-                                    #:systems '("x86_64-linux" "i686-linux"
-                                                "aarch64-linux"
-                                                "powerpc64le-linux")
-                                    #:motd %motd
-                                    #:publish-workers 8
-                                    #:max-jobs 20)))))
+              (map anonip-service
+                   '("http.access.log"
+                     "https.access.log"
+                     "disarchive.access.log"
+                     "dump-guix-gnu-org.https.access.log"
+                     "qualif.access.log"
+                     "bootstrappable.access.log"
+                     "bootstrappable.https.access.log"
+                     "workflows-guix-info.access.log"
+                     "workflows-guix-info.https.access.log"
+                     "issues-guix-gnu-org.https.access.log"))
+              (website-services)
+              (frontend-services %sysadmins
+                                 ;; Make sure we get enough build users.
+                                 #:authorized-keys %build-node-keys
+                                 #:build-accounts-to-max-jobs-ratio 5
+                                 #:gc-threshold (* 15 TiB)
+                                 #:systems '("x86_64-linux" "i686-linux"
+                                             "aarch64-linux"
+                                             "powerpc64le-linux")
+                                 #:motd %motd
+                                 #:publish-workers 8
+                                 #:max-jobs 20)))))
