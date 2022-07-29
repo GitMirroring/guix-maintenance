@@ -155,7 +155,9 @@
                      ;; enhanced security.
                      (password-authentication? #f)))))
       (swap-devices '())		;cannot do swap on Btrfs RAID
-      (packages (cons btrfs-progs (operating-system-packages base-os))))))
+      (packages (cons* btrfs-progs
+                       dosfstools
+                       (operating-system-packages base-os))))))
 
 (list
  (machine
