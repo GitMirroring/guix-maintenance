@@ -679,9 +679,9 @@ add_header Content-Type text/plain;")))
                 "[::]:443 ssl reuseport"))
       (root (local-file "nginx/html/bordeaux" #:recursive? #t))
       (ssl-certificate
-       "/etc/letsencrypt/live/bayfront.guix.gnu.org/fullchain.pem")
+       "/etc/letsencrypt/live/bordeaux.guix.gnu.org/fullchain.pem")
       (ssl-certificate-key
-       "/etc/letsencrypt/live/bayfront.guix.gnu.org/privkey.pem")
+       "/etc/letsencrypt/live/bordeaux.guix.gnu.org/privkey.pem")
       (raw-content
        (list
         %common-tls-options
