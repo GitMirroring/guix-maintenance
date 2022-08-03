@@ -87,6 +87,9 @@
                       "hpc.guix.info"
                       "guix-hpc.bordeaux.inria.fr"
                       "coordinator.bayfront.guix.gnu.org"))
+           (deploy-hook %nginx-deploy-hook))
+          (certificate-configuration
+           (domains '("bordeaux.guix.gnu.org"))
            (deploy-hook %nginx-deploy-hook))))))
 
 (define guix-hpc-web-site
