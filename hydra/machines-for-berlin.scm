@@ -120,7 +120,7 @@
      192)
     ;; hydra-guix-129
     ("141.80.167.186"
-     "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAICBZkQ4ZQgMGs/3druNQLsyFWHVhjtmN/sj1fxrPeUqJ"
+     "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIEKtRABWvMsfq4Om16CLMpP9qbaJj83blA+K82SnZd6R"
      192)))
 
 (define template-x86_64
