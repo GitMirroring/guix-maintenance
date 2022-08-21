@@ -262,9 +262,9 @@ at MOUNT-POINT."
 		   (type "vfat"))
 
                  (btrfs-subvolume-mount %btrfs-san-uuid "@root" "/")
+                 (btrfs-subvolume-mount %btrfs-san-uuid "@cache" "/var/cache")
 
                  (btrfs-subvolume-mount %btrfs-ssd-uuid "@home" "/home")
-                 (btrfs-subvolume-mount %btrfs-ssd-uuid "@cache" "/var/cache")
 
                  ;; For convenience.
                  %btrfs-pool-san
