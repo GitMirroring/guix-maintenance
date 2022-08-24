@@ -13,4 +13,5 @@
                    (directory "/srv/bootstrappable.org"))))
 
    ;; GWL web site.
-   (service gwl-web-service-type)))
+   (service gwl-web-service-type
+            (@ (gnu packages package-management) gwl/next))))
