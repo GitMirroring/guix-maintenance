@@ -1,0 +1,31 @@
+* Maintainers meeting
+** Schedule
+The 6th of August from 14:00 CEST to 14:35 CET on Jami.
+
+** Agenda
+No fixed agenda.
+
+** Notes
+Efraim, Maxim and Mathieu were present.
+
+- The /var/cache directory was relocated to the 100 TiB SAN storage on
+  Berlin, completing the migration.  The 6 x 8 TiB SSDs are thus
+  available for being re-purposed.
+
+*Action* Discuss if there's a need on Bordeaux or elsewhere to
+re-purpose the SSDs. [Maxim]
+
+*Action* Version the /etc/guix/machines.scm file in the
+guix-maintenance repository and deploy it via an extra-special-file
+service. [Mathieu]
+
+*Action* Register Berlin's own Guix signing key to its guix-daemon
+configuration, so that it can use the cached substitutes no longer in
+its store.
+
+The following actions are carried from last month:
+
+*Action* Expound NEWS file. [All]
+
+*Action* Exercise release machinery, e.g. ~make release~ and verify
+documented process in =doc/release.org= [All]
