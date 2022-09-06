@@ -133,7 +133,9 @@ Happy hacking!\n"))
   (string-append (current-source-directory) "/keys/guix/berlin"))
 
 (define %build-node-keys
-  ;; Signing keys of the build nodes.
+  ;; Signing keys of the build nodes.  The signing key of the head
+  ;; node should be available so that it can use cached substitutes
+  ;; that no longer exist in its store.
   (map (lambda (file)
          (local-file file (string-map (match-lambda
                                         (#\: #\-)
