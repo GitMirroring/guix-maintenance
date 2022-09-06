@@ -734,7 +734,7 @@ add_header Content-Type text/plain;")))
      (parallel-hooks
       '((build-submitted . 6)
         (build-canceled . 6)
-        (build-started . 2)
+        (build-started . 6)
         (build-success . 4)))
      (hooks
       `((build-submitted
