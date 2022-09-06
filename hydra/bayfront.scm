@@ -88,6 +88,9 @@
                       "coordinator.bayfront.guix.gnu.org"))
            (deploy-hook %nginx-deploy-hook))
           (certificate-configuration
+           (domains '("qa.guix.gnu.org"))
+           (deploy-hook %nginx-deploy-hook))
+          (certificate-configuration
            (domains '("bordeaux.guix.gnu.org"))
            (deploy-hook %nginx-deploy-hook))))))
 
@@ -687,6 +690,41 @@ add_header Content-Type text/plain;")))
         "access_log /var/log/nginx/bordeaux.access.log.gz combined gzip flush=1m;"))
       (locations common-locations)))))
 
+(define %qa.guix.gnu.org-nginx-servers
+  (list
+   (nginx-server-configuration
+    (server-name '("qa.guix.gnu.org"))
+    (listen '("80"
+              "[::]:80"))
+    (locations
+     (list
+      (nginx-location-configuration
+       (uri "/")
+       (body '(("return 301 https://$host$request_uri;"))))
+      (nginx-location-configuration  ; For use by Certbot
+       (uri "/.well-known")
+       (body '(("root /var/www;")))))))
+
+   (nginx-server-configuration
+    (server-name '("qa.guix.gnu.org"))
+    (listen '("443 ssl"
+              "[::]:443 ssl"))
+    (ssl-certificate
+     "/etc/letsencrypt/live/qa.guix.gnu.org/fullchain.pem")
+    (ssl-certificate-key
+     "/etc/letsencrypt/live/qa.guix.gnu.org/privkey.pem")
+    (raw-content
+     (list
+      %common-tls-options
+      "access_log  /var/log/nginx/qa.access.log;"))
+    (locations
+     (list
+      (nginx-location-configuration
+       (uri "/")
+       (body '("proxy_pass http://qa-frontpage;"
+               "proxy_http_version 1.1;"
+               "proxy_set_header Connection \"\";"))))))))
+
 
 (define %guix-build-coordinator-configuration
   (let* ((data.guix.gnu.org-build-event-destination
@@ -1045,7 +1083,10 @@ add_header Content-Type text/plain;")))
                          "keepalive_requests 10000;")))
                      (nginx-upstream-configuration
                       (name "nar-storage")
-                      (servers '("bishan.guix.gnu.org:443")))))
+                      (servers '("bishan.guix.gnu.org:443")))
+                     (nginx-upstream-configuration
+                      (name "qa-frontpage")
+                      (servers '("localhost:8765")))))
               (server-blocks
                (append %hpc.guix.info-nginx-servers
                        %guix-hpc.bordeaux.inria.fr-nginx-servers
@@ -1053,6 +1094,7 @@ add_header Content-Type text/plain;")))
                        %logs.guix.gnu.org-nginx-servers
                        %bayfront.guix.gnu.org-nginx-servers
                        %bordeaux.guix.gnu.org-nginx-servers
+                       %qa.guix.gnu.org-nginx-servers
                        %coordinator.bayfront.guix.gnu.org-nginx-servers))))
 
     (service nar-herder-service-type
