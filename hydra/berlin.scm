@@ -19,7 +19,7 @@
 (use-service-modules avahi base databases dns monitoring networking admin
                      rsync shepherd ssh vpn web)
 (use-package-modules admin base certs databases disk emacs linux mail monitoring
-                     ssh tls tor vim package-management
+                     screen ssh tls tor vim package-management
                      version-control
                      web wget ci rsync
                      guile-xyz)
@@ -292,7 +292,7 @@ at MOUNT-POINT."
   (packages (cons* btrfs-progs
                    dosfstools
                    certbot emacs wget iptables
-                   jnettop openssh rsync
+                   jnettop openssh rsync screen strace
                    ;; This is needed to set GIT_SSL_CAINFO allowing
                    ;; Cuirass to fetch sources via HTTPS.
                    nss-certs
