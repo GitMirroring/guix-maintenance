@@ -1,6 +1,6 @@
 ;;; SoftIron OverDrive 1000 build machines.
 ;;;
-;;; Copyright © 2016, 2017, 2018, 2020, 2021 Ludovic Courtès <ludo@gnu.org>
+;;; Copyright © 2016-2018, 2020-2022 Ludovic Courtès <ludo@gnu.org>
 ;;; Copyright © 2020, 2021 Mathieu Othacehe <othacehe@gnu.org>
 ;;;
 ;;; This program is free software: you can redistribute it and/or modify
@@ -142,6 +142,12 @@
                            (guix-configuration
                             (inherit config)
                             (max-silent-time 7200)
+
+                            ;; The overdrives are part of the ci.guix build
+                            ;; farm and take substitutes from there
+                            ;; exclusively.
+                            (substitute-urls
+                             '("https://ci.guix.gnu.org"))
                             (authorized-keys
                              %authorized-guix-keys)
                             (extra-options
