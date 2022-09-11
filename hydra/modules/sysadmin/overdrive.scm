@@ -97,7 +97,7 @@
                            (type "vfat"))
                          %base-file-systems))
 
-    (swap-devices '("/dev/sda4"))
+    (swap-devices (list (swap-space (target "/dev/sda4"))))
 
     (users (append %accounts %base-user-accounts))
     (services
