@@ -444,7 +444,10 @@ add_header X-Frame-Options SAMEORIGIN;"))
          (locations
           (list (nginx-location-configuration     ;for use by Certbot
                  (uri "/.well-known")
-                 (body '("root /var/www;"))))))
+                 (body '("root /var/www;")))
+                (nginx-location-configuration     ;improve caching
+                 (uri "/static")
+                 (body '("add_header Cache-Control max-age=21600;"))))))
 
         (nginx-server-configuration
          (server-name '("10years.guix.gnu.org"))
@@ -452,6 +455,10 @@ add_header X-Frame-Options SAMEORIGIN;"))
          (ssl-certificate "/etc/letsencrypt/live/10years.guix.gnu.org/fullchain.pem")
          (ssl-certificate-key "/etc/letsencrypt/live/10years.guix.gnu.org/privkey.pem")
          (root "/srv/ten-years-of-guix")
+         (locations
+          (list (nginx-location-configuration     ;improve caching
+                 (uri "/static")
+                 (body '("add_header Cache-Control max-age=21600;")))))
          (raw-content
           (list (cons %common-tls-options
                       %disable-last-modified-header)
