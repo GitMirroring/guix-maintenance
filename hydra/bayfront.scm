@@ -421,12 +421,21 @@ access_log   /var/log/nginx/guix-hpc.access.log;"))
              "access_log /var/log/nginx/guix-hpc.access.log;"))
       (locations common-locations)))))
 
+(define %disable-last-modified-header
+  ;; TODO This works around NGinx using the epoch for the
+  ;; Last-Modified date, as well as the etag.
+  ;; See http://issues.guix.gnu.org/37207
+  '("add_header Last-Modified \"\";"
+    "if_modified_since off;"
+    "etag off;"))
+
 (define %ten-years-of-guix-nginx-servers
   (list (nginx-server-configuration
          (server-name '("10years.guix.gnu.org"))
          (listen '("80" "[::]:80"))
          (raw-content
-          '("
+          `(,@%disable-last-modified-header
+            "
 access_log   /var/log/nginx/ten-years.access.log;
 
 # Limit embedding in HTML frames.
@@ -444,7 +453,8 @@ add_header X-Frame-Options SAMEORIGIN;"))
          (ssl-certificate-key "/etc/letsencrypt/live/10years.guix.gnu.org/privkey.pem")
          (root "/srv/ten-years-of-guix")
          (raw-content
-          (list %common-tls-options
+          (list (cons %common-tls-options
+                      %disable-last-modified-header)
                 "access_log /var/log/nginx/ten-years.access.log;")))))
 
 (define %logs.guix.gnu.org-nginx-servers
