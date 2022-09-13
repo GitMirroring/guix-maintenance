@@ -228,6 +228,23 @@ at MOUNT-POINT."
             (input (format #false "/var/run/anonip/~a" file))
             (output (format #false "/var/log/anonip/~a" file)))))
 
+(define %anonip-log-files
+  ;; List of files handled by Anonip
+  '("http.access.log"
+    "https.access.log"
+    "disarchive.access.log"
+    "dump-guix-gnu-org.https.access.log"
+    "qualif.access.log"
+    "bootstrappable.access.log"
+    "bootstrappable.https.access.log"
+    "workflows-guix-info.access.log"
+    "workflows-guix-info.https.access.log"
+    "issues-guix-gnu-org.https.access.log"))
+
+(define (log-file->anonip-service-name file)
+  "Return the name of the Anonip service handling FILE, a log file."
+  (symbol-append 'anonip-/var/log/anonip/ (string->symbol file)))
+
 
 (operating-system
   (host-name "berlin.guix.gnu.org")
@@ -411,7 +428,17 @@ at MOUNT-POINT."
 
              (service tor-service-type)
 
-             (service nginx-service-type %nginx-configuration)
+             (service nginx-service-type
+                      (nginx-configuration
+                       (inherit %nginx-configuration)
+
+                       ;; Have the nginx shepherd service depend on the
+                       ;; Anonip services so that the writing end of the
+                       ;; logs, handled by Anonip, is ready when nginx starts
+                       ;; running.
+                       (shepherd-requirement
+                        (map log-file->anonip-service-name
+                             %anonip-log-files))))
 
              (service mumi-service-type
                       (mumi-configuration
@@ -476,17 +503,7 @@ at MOUNT-POINT."
                           (allowed-ips '("10.0.0.12/32")))))))
 
              (append
-              (map anonip-service
-                   '("http.access.log"
-                     "https.access.log"
-                     "disarchive.access.log"
-                     "dump-guix-gnu-org.https.access.log"
-                     "qualif.access.log"
-                     "bootstrappable.access.log"
-                     "bootstrappable.https.access.log"
-                     "workflows-guix-info.access.log"
-                     "workflows-guix-info.https.access.log"
-                     "issues-guix-gnu-org.https.access.log"))
+              (map anonip-service %anonip-log-files)
               (website-services)
               (frontend-services %sysadmins
                                  ;; Make sure we get enough build users.
