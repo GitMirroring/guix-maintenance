@@ -41,7 +41,7 @@ your maintenance.git checkout.  Make sure to commit it:
 
 The documentation has a few extra requirements:
 
-  $ guix environment guix --ad-hoc imagemagick perl
+  $ guix shell imagemagick perl -D guix
 
 ** Bootstrap and build
 
