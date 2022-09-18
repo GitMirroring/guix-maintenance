@@ -1191,7 +1191,7 @@ add_header Content-Type text/plain;")))
 
                    (build-accounts 64)
                    (extra-options
-                    (list "--max-jobs" "1" "--cores" "16"))))
+                    (list "--max-jobs" "1" "--cores" "8"))))
        (login-service-type
         config => (login-configuration
                    (inherit config)
