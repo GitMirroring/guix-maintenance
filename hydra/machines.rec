@@ -196,7 +196,7 @@ Location: Bordeaux, France
 Contact: Andreas Enge <andreas@enge.fr>
 Cores: 8
 SystemType: x86_64-linux
-BaseSystem: GuixSD
+BaseSystem: Guix System
 PublicKey: (public-key
 +   (ecc
 +    (curve Ed25519)
@@ -214,7 +214,7 @@ Contact: Ricardo Wurmus <rekado@elephly.net>
 Contact: Madalin Patrascu <madalinionel.patrascu@mdc-berlin.de>
 Cores: 72
 SystemType: x86_64-linux (front-end)
-BaseSystem: GuixSD, see berlin.scm
+BaseSystem: Guix System, see berlin.scm
 PublicKey: (public-key 
 +  (ecc 
 +   (curve Ed25519)
@@ -232,7 +232,7 @@ Contact: Giovanni Biscuolo <g@xelera.eu>
 Contact: Andrea Trentini <andrea.trentini@unimi.it>
 Cores: 32
 SystemType: x86_64-linux
-BaseSystem: GuixSD, see milano-guix-1.scm
+BaseSystem: Guix System, see milano-guix-1.scm
 PublicKey: (public-key
 +  (ecc
 +   (curve Ed25519)
