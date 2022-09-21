@@ -208,7 +208,7 @@ Nickname: berlin
 Hostname: berlin.guixsd.org
 Port: 22
 Physical: Yes
-Vendor: ?
+Vendor: Dell PowerEdge R7425 with two AMD EPYC 7451 24-Core Processor
 Location: Max Delbrück Center, Berlin, Germany
 Contact: Ricardo Wurmus <rekado@elephly.net>
 Contact: Madalin Patrascu <madalinionel.patrascu@mdc-berlin.de>
