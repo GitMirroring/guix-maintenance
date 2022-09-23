@@ -38,12 +38,15 @@
   ;; Run 'guix gc' at 3AM every day.
   #~(job '(next-hour '(3)) "guix gc -F 350G"))
 
-(define btrfs-job
-  ;; Run 'btrfs balance' every three days to make free space.
-  #~(job (lambda (now)
-           (next-day-from now (range 1 31 3)))
-         (string-append #$btrfs-progs "/bin/btrfs balance "
-                        "start -dusage=50 /")))
+(define btrfs-balance-job
+  ;; Re-allocate chunks which are using less than 5% of their chunk
+  ;; space, to regain Btrfs 'unallocated' space.  The usage is kept
+  ;; low (5%) to minimize wear on the SSD.  Runs at 5 AM every 3 days.
+  #~(job '(next-hour-from (next-day (range 1 31 3)) '(5))
+         (lambda ()
+           (execl #$(file-append btrfs-progs "/bin/btrfs") "btrfs"
+                  "balance" "start" "-dusage=5" "/"))
+         "btrfs-balance"))
 
 ;; The actual machine
 
@@ -130,7 +133,7 @@
 
             (service mcron-service-type
                      (mcron-configuration
-                      (jobs (list gc-job btrfs-job))))
+                      (jobs (list gc-job btrfs-balance-job))))
 
            (service guix-build-coordinator-agent-service-type
                     (guix-build-coordinator-agent-configuration

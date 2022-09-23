@@ -3,6 +3,7 @@
 ;;; Copyright © 2016-2018, 2020-2022 Ludovic Courtès <ludo@gnu.org>
 ;;; Copyright © 2020, 2021 Mathieu Othacehe <othacehe@gnu.org>
 ;;; Copyright © 2022 Andreas Enge <andreas@enge.fr>
+;;; Copyright © 2022 Maxim Cournoyer <maxim.cournoyer@gmail.com>
 ;;;
 ;;; This program is free software: you can redistribute it and/or modify
 ;;; it under the terms of the GNU General Public License as published by
@@ -68,12 +69,15 @@
   ;; Run 'guix gc' at 3AM every day.
   #~(job '(next-hour '(3)) "guix gc -F 50G"))
 
-(define btrfs-job
-  ;; Run 'btrfs balance' every three days to make free space.
-  #~(job (lambda (now)
-           (next-day-from now (range 1 31 3)))
-         (string-append #$btrfs-progs "/bin/btrfs balance "
-                        "start -dusage=50 -musage=70 /")))
+(define btrfs-balance-job
+  ;; Re-allocate chunks which are using less than 5% of their chunk
+  ;; space, to regain Btrfs 'unallocated' space.  The usage is kept
+  ;; low (5%) to minimize wear on the SSD.  Runs at 5 AM every 3 days.
+  #~(job '(next-hour-from (next-day (range 1 31 3)) '(5))
+         (lambda ()
+           (execl #$(file-append btrfs-progs "/bin/btrfs") "btrfs"
+                  "balance" "start" "-dusage=5" "/"))
+         "btrfs-balance"))
 
 (define* (overdrive-system name #:key wireguard-ip)
   (operating-system
@@ -119,7 +123,7 @@
       (service dhcp-client-service-type)
       (service mcron-service-type
                (mcron-configuration
-                (jobs (list gc-job btrfs-job))))
+                (jobs (list gc-job btrfs-balance-job))))
 
       (service agetty-service-type
                (agetty-configuration
