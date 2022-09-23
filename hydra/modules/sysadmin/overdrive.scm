@@ -79,6 +79,9 @@
                   "balance" "start" "-dusage=5" "/"))
          "btrfs-balance"))
 
+(define %common-btrfs-options '(("compress-force" . "zstd")
+                                ("space_cache" . "v2")))
+
 (define* (overdrive-system name #:key wireguard-ip)
   (operating-system
     (host-name name)
@@ -94,7 +97,9 @@
     (file-systems (cons* (file-system
                            (device "/dev/sda3")
                            (mount-point "/")
-                           (type "btrfs"))
+                           (type "btrfs")
+                           (options (alist->file-system-options
+                                     %common-btrfs-options)))
                          (file-system
                            (device "/dev/sda1")
                            (mount-point "/boot/efi")
