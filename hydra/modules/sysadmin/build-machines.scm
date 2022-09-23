@@ -34,6 +34,8 @@
   #:use-module (sysadmin people)
   #:use-module (gnu packages ssh)
   #:use-module (ice-9 format)
+  #:use-module (srfi srfi-1)
+  #:use-module (srfi srfi-26)
   #:export (build-machine-os
             berlin-new-build-machine-os
             childhurd-ip?))
@@ -299,12 +301,16 @@ Match Address 141.80.167.131
                            (number->string max-jobs)
                            "--cores"
                            (number->string max-cores)))))))))
-    ;; Allow sysadmins to use 'sudo' without a password so they can
-    ;; 'guix deploy' these machines as their own user.
+    ;; Allow sysadmins (sudoers) to use 'sudo' without a password so
+    ;; they can 'guix deploy' these machines as their own user.
     (sudoers-file
      (plain-file "sudoers"
-                 (string-append (plain-file-content %sudoers-specification)
-				(format #f "~{~a ALL = NOPASSWD: ALL~%~}"
-					(map sysadmin-name sysadmins)))))))
+                 (string-join
+                  (append (remove (cut string-prefix? "%wheel" <>)
+                                  (string-split
+                                   (string-trim-right (plain-file-content
+                                                       %sudoers-specification))
+                                   #\newline))
+		          (list "%wheel ALL = NOPASSWD: ALL\n")) "\n")))))
 
 ;;; build-machines.scm end here
