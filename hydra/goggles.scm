@@ -300,6 +300,9 @@ ul {
 (define (directory? filename)
   (string=? filename (dirname filename)))
 
+(define linkify-regexp
+  (make-regexp "https?://.+" regexp/icase))
+
 (define (make-line-renderer lines)
   "Return a procedure that converts a line into an SXML
 representation highlighting certain parts."
@@ -334,7 +337,7 @@ representation highlighting certain parts."
              (span (@ (class "message"))
                    ,@(reverse (fold (lambda (chunk acc)
                                       (cond
-                                       ((string-match "https?://.+" chunk)
+                                       ((regexp-exec linkify-regexp chunk)
                                         (cons* " "
                                                `(a (@ (rel "nofollow")
 						      (href ,chunk)) ,chunk)
