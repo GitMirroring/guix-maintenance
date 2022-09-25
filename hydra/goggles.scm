@@ -5,6 +5,7 @@
 ;; Copyright © 2019, 2020, 2021 Ricardo Wurmus <ludo@gnu.org>
 ;; Copyright © 2020 Ludovic Courtès <ludo@gnu.org>
 ;; Copyright © 2020 Andreas Enge <andreas@enge.fr>
+;; Copyright © 2022 Tobias Geerinckx-Rice <me@tobias.gr>
 ;; Released under the GNU GPLv3 or any later version.
 
 (use-modules (web http)
@@ -335,7 +336,8 @@ representation highlighting certain parts."
                                       (cond
                                        ((string-match "http.?://.+" chunk)
                                         (cons* " "
-                                               `(a (@ (href ,chunk)) ,chunk)
+                                               `(a (@ (rel "nofollow")
+						      (href ,chunk)) ,chunk)
                                                " "
                                                acc))
                                        (else
