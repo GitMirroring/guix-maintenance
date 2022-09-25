@@ -731,3 +731,29 @@
    Assets:Bank                     €-75
    Expenses:Hosting
 
+2022-09-13 * Membership fee
+   Assets:Bank                     €10
+   Income:Membership:2022
+
+2022-09-14 * Lunches 10 years Guix
+   Assets:Bank                     €-5143.11
+   Expenses:Conferences
+
+2022-09-14 * Coffee breaks 10 years Guix
+   Assets:Bank                     €-770
+   Expenses:Conferences
+
+2022-09-14 * Fees instantaneous wire transfers
+   Assets:Bank                     €-4
+   Expenses:Banking
+
+2022-09-26 Kakemono 10 years Guix
+   Assets:Bank                     €-170.40
+   Expenses:Conferences            €170.40
+   Assets:Stock:Kakemono           €2
+   Equity
+
+2022-09-27 Chocolate 10 years Guix
+   Assets:Bank                     €-74.95
+   Expenses:Conferences
+
