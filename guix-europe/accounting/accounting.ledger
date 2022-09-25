@@ -753,6 +753,11 @@
    Assets:Stock:Kakemono           pc 2
    Equity
 
+2022-09-26 Membership fees from 10 years Guix
+   Assets:Bank                     €50
+   Income:Membership:2022          €-40
+   Income:Membership:2023          €-10
+
 2022-09-27 Chocolate 10 years Guix
    Assets:Bank                     €-74.95
    Expenses:Conferences
