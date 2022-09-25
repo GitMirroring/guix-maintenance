@@ -1,5 +1,5 @@
 2016-02-11 * Transfer of Redhill
-   Assets:Stock:Redhill            €1
+   Assets:Stock:Redhill            pc 1
    Equity
 
 2016-02-11 * Membership fee
@@ -34,14 +34,14 @@
    Assets:Bank                     €-2142
    Expenses:Purchases
 2016-06-23 * Bayfront
-   Assets:Stock:Bayfront           €1
+   Assets:Stock:Bayfront           pc 1
    Equity
 
 2016-07-07 * External hard disk for Redhill
    Assets:Bank                     €-55.90
    Expenses:Purchases
 2016-07-07 * External hard disk for Redhill
-   Assets:Stock:Redhill            €1
+   Assets:Stock:Redhill            pc 1
    Equity
 
 2017-03-28 * Membership fee
@@ -117,7 +117,7 @@
    Expenses:Membership
 
 2017-12-18 * Overdrive 1000 machines
-   Assets:Stock:Overdrive 1000     €2
+   Assets:Stock:Overdrive 1000     pc 2
    Equity
 
 2017-12-18 * Membership fee
@@ -132,7 +132,7 @@
    Assets:Bank                     €-5.49
    Expenses:Purchases
 2017-12-18 * SD card for Redhill
-   Assets:Stock:Redhill            €1
+   Assets:Stock:Redhill            pc 1
    Equity
 
 2018-01-02 * Hosting Aquilenet December 2017
@@ -750,7 +750,7 @@
 2022-09-26 Kakemono 10 years Guix
    Assets:Bank                     €-170.40
    Expenses:Conferences            €170.40
-   Assets:Stock:Kakemono           €2
+   Assets:Stock:Kakemono           pc 2
    Equity
 
 2022-09-27 Chocolate 10 years Guix
