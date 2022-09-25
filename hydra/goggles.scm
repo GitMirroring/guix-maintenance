@@ -334,7 +334,7 @@ representation highlighting certain parts."
              (span (@ (class "message"))
                    ,@(reverse (fold (lambda (chunk acc)
                                       (cond
-                                       ((string-match "http.?://.+" chunk)
+                                       ((string-match "https?://.+" chunk)
                                         (cons* " "
                                                `(a (@ (rel "nofollow")
 						      (href ,chunk)) ,chunk)
