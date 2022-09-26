@@ -26,6 +26,7 @@
   #:use-module (gnu packages certs)
   #:use-module (gnu services avahi)
   #:use-module (gnu services cuirass)
+  #:use-module (gnu services linux)
   #:use-module (gnu services networking)
   #:use-module (gnu services mcron)
   #:use-module (gnu services ssh)
@@ -149,6 +150,10 @@
                 (addresses (list wireguard-ip))
                 (peers
                  (list berlin-wireguard-peer))))
+      (service zram-device-service-type (zram-device-configuration
+                                         (size "4G")
+                                         (compression-algorithm 'ZSTD)
+                                         (priority 100)))
 
       (service ntp-service-type)
 
