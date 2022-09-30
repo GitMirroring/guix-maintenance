@@ -304,6 +304,14 @@ add_header Strict-Transport-Security max-age=15552000;
 # Limit embedding in HTML frames.
 add_header X-Frame-Options SAMEORIGIN;\n")
 
+(define %disable-last-modified-header
+  ;; TODO This works around NGinx using the epoch for the
+  ;; Last-Modified date, as well as the etag.
+  ;; See http://issues.guix.gnu.org/37207
+  '("add_header Last-Modified \"\";"
+    "if_modified_since off;"
+    "etag off;"))
+
 (define %hpc.guix.info-nginx-servers
   (let ((common-locations
          (list
@@ -350,7 +358,8 @@ add_header X-Frame-Options SAMEORIGIN;\n")
       (server-name '("hpc.guix.info"))
       (listen '("80" "[::]:80"))
       (raw-content
-       '("
+       `(,@%disable-last-modified-header
+         "
 access_log   /var/log/nginx/guix-hpc.access.log;
 
 # Limit embedding in HTML frames.
@@ -370,8 +379,9 @@ add_header X-Frame-Options SAMEORIGIN;"))
       (ssl-certificate-key "/etc/letsencrypt/live/hpc.guix.info/privkey.pem")
       (root "/srv/guix-hpc-web")
       (raw-content
-       (list %common-tls-options
-             "access_log /var/log/nginx/guix-hpc.access.log;"))
+       (append %disable-last-modified-header
+               (list %common-tls-options
+                     "access_log /var/log/nginx/guix-hpc.access.log;")))
       (locations common-locations)))))
 
 (define %guix-hpc.bordeaux.inria.fr-nginx-servers
@@ -420,14 +430,6 @@ access_log   /var/log/nginx/guix-hpc.access.log;"))
        (list %common-tls-options
              "access_log /var/log/nginx/guix-hpc.access.log;"))
       (locations common-locations)))))
-
-(define %disable-last-modified-header
-  ;; TODO This works around NGinx using the epoch for the
-  ;; Last-Modified date, as well as the etag.
-  ;; See http://issues.guix.gnu.org/37207
-  '("add_header Last-Modified \"\";"
-    "if_modified_since off;"
-    "etag off;"))
 
 (define %ten-years-of-guix-nginx-servers
   (list (nginx-server-configuration
