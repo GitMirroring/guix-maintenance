@@ -349,6 +349,12 @@ add_header X-Frame-Options SAMEORIGIN;\n")
           (nginx-location-configuration
            (uri "~ /static/images/sort_.*\\.png")
            (body '("proxy_pass http://localhost:5000;")))
+
+          ;; Improve caching for CSS, images, etc.
+          (nginx-location-configuration
+           (uri "/static")
+           (body '("add_header Cache-Control max-age=21600;")))
+
           (nginx-location-configuration      ; Videos
            (uri "/static/videos")
            (body '("root /srv/guix-hpc-videos;"))))))
