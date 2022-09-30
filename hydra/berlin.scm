@@ -106,26 +106,26 @@ Happy hacking!\n"))
 
 
 (define %copy-kernel-and-initrd
-  ;; The storage device where the root file system is is invisible to GRUB.
-  ;; Thus, copy the kernel and initrd to /store, where GRUB will be able to
-  ;; find them.
+  ;; The storage device where the root file system is is invisible to
+  ;; GRUB.  Thus, copy the kernel and initrd to /boot, where GRUB will
+  ;; be able to find them.
   (with-imported-modules '((guix build utils))
     #~(begin
         (use-modules (guix build utils))
 
-        (for-each (lambda (file)
-                    (let ((target (string-append "/store/" (basename file))))
-                      (unless (file-exists? target)
-                        (format #t "copying '~a' to /store...~%" file)
-                        (copy-recursively file target
-                                          #:log (%make-void-port "w")))))
+        (for-each
+         (lambda (file)
+           (let ((target (string-append "/boot/@root/" file)))
+             (format #t "copying '~a' to /boot/@root/~%" file)
+             (mkdir-p (dirname target))
+             (copy-recursively file target)))
 
-                  ;; /run/current-system/kernel is a profile.  The trick
-                  ;; below allows us to get at its actual directory name,
-                  ;; which is what 'grub.cfg' refers to.
-                  (list (dirname
-                         (canonicalize-path "/run/current-system/kernel/bzImage"))
-                        (dirname (canonicalize-path "/run/current-system/initrd")))))))
+         ;; /run/current-system/kernel is a profile.  The trick below
+         ;; allows us to get at its actual directory name, which is
+         ;; what 'grub.cfg' refers to.
+         (list (dirname
+                (canonicalize-path "/run/current-system/kernel/bzImage"))
+               (dirname (canonicalize-path "/run/current-system/initrd")))))))
 
 
 (define %build-node-key-directory
@@ -322,7 +322,7 @@ at MOUNT-POINT."
                    %base-packages))
 
   (services (cons*
-             (simple-service 'copy-kernel+initrd-to-/store
+             (simple-service 'copy-kernel+initrd-to-/boot
                              activation-service-type
                              %copy-kernel-and-initrd)
 
