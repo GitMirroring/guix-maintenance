@@ -60,10 +60,6 @@
 (define dover-ip4 "80.67.176.63")
 (define data.qa-ip4 "88.99.33.53")
 
-;; Digital Ocean server used during the Ten Years of Guix to serve the live
-;; stream.
-(define video-streaming-ip4 "188.166.84.95")
-
 ;; The SOA MNAME and one NS record must always be consistent.
 (define primary-ns "ns1.gnu.org.")
 
@@ -129,7 +125,6 @@
   ("bordeaux" ""  "IN"  "AAAA"   bayfront-ip6)
   ("10years"  ""  "IN"  "A"      bayfront-ip4)
   ("10years"  ""  "IN"  "AAAA"   bayfront-ip6)
-  ("video"    ""  "IN"  "A"      video-streaming-ip4)
   ("qa"       ""  "IN"  "A"      bayfront-ip4)
   ("qa"       ""  "IN"  "AAAA"   bayfront-ip6)
 
@@ -146,4 +141,4 @@
             (origin "guix.gnu.org")
             (ns primary-ns)
             (entries guix.gnu.org.zone)
-            (serial 2022091012)))))
+            (serial 2022092209)))))
