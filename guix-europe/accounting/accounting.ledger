@@ -747,18 +747,22 @@
    Assets:Bank                     €-4
    Expenses:Banking
 
-2022-09-26 Kakemono 10 years Guix
+2022-09-26 * Kakemono 10 years Guix
    Assets:Bank                     €-170.40
    Expenses:Conferences            €170.40
    Assets:Stock:Kakemono           pc 2
    Equity
 
-2022-09-26 Membership fees from 10 years Guix
+2022-09-26 * Membership fees from 10 years Guix
    Assets:Bank                     €50
    Income:Membership:2022          €-40
    Income:Membership:2023          €-10
 
-2022-09-27 Chocolate 10 years Guix
+2022-09-29 * Chocolate 10 years Guix
    Assets:Bank                     €-74.95
    Expenses:Conferences
+
+2022-09-30 * Hosting Aquilenet September 2022
+   Assets:Bank                     €-75
+   Expenses:Hosting
 
