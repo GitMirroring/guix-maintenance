@@ -16,7 +16,7 @@
              ((guix build utils) #:select (find-files))
              (srfi srfi-1)
              (ice-9 match))
-(use-service-modules avahi base databases dns monitoring networking admin
+(use-service-modules avahi base databases dns mcron monitoring networking admin
                      rsync shepherd ssh vpn web)
 (use-package-modules admin base certs databases disk emacs linux mail monitoring
                      screen ssh tls tor vim package-management
@@ -210,6 +210,16 @@ at MOUNT-POINT."
     (options (alist->file-system-options
               (cons (cons "subvol" name)
                     %common-btrfs-options)))))
+
+(define btrfs-balance-job
+  ;; Re-allocate chunks which are using less than 5% of their chunk
+  ;; space, to regain Btrfs 'unallocated' space.  The usage is kept
+  ;; low (5%) to minimize wear on the SSD.  Runs at 5 AM every 3 days.
+  #~(job '(next-hour-from (next-day (range 1 31 3)) '(5))
+         (lambda ()
+           (execl #$(file-append btrfs-progs "/bin/btrfs") "btrfs"
+                  "balance" "start" "-dusage=5" "/"))
+         "btrfs-balance"))
 
 (define (anonip-service file)
   (service anonip-service-type
@@ -486,14 +496,21 @@ at MOUNT-POINT."
              (append
               (map anonip-service %anonip-log-files)
               (website-services)
-              (frontend-services %sysadmins
-                                 ;; Make sure we get enough build users.
-                                 #:authorized-keys %build-node-keys
-                                 #:build-accounts-to-max-jobs-ratio 5
-                                 #:gc-threshold (* 15 TiB)
-                                 #:systems '("x86_64-linux" "i686-linux"
-                                             "aarch64-linux"
-                                             "powerpc64le-linux")
-                                 #:motd %motd
-                                 #:publish-workers 8
-                                 #:max-jobs 20)))))
+              (modify-services
+                  (frontend-services %sysadmins
+                                     ;; Make sure we get enough build users.
+                                     #:authorized-keys %build-node-keys
+                                     #:build-accounts-to-max-jobs-ratio 5
+                                     #:gc-threshold (* 15 TiB)
+                                     #:systems '("x86_64-linux" "i686-linux"
+                                                 "aarch64-linux"
+                                                 "powerpc64le-linux")
+                                     #:motd %motd
+                                     #:publish-workers 8
+                                     #:max-jobs 20)
+                (mcron-service-type
+                 config => (mcron-configuration
+                            (inherit config)
+                            (jobs (cons btrfs-balance-job
+                                        (mcron-configuration-jobs
+                                         config))))))))))
