@@ -289,9 +289,7 @@ at MOUNT-POINT."
                 (home-directory "/home/bi-admin"))
                %base-user-accounts))
 
-  (packages (cons* btrfs-progs
-                   dosfstools
-                   certbot emacs wget iptables
+  (packages (cons* certbot emacs wget iptables
                    jnettop openssh rsync screen strace
                    ;; This is needed to set GIT_SSL_CAINFO allowing
                    ;; Cuirass to fetch sources via HTTPS.
