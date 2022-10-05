@@ -1,0 +1,39 @@
+* Maintainers meeting
+** Schedule
+The 4th of October from 14:40 CEST to 15:30 CET on Jami.
+
+** Agenda
+No fixed agenda.
+
+** Notes
+Maxim and Mathieu were present.
+
+Berlin can now be rebooted. The /dev/sda and /dev/sdb SSDs are hosting the
+/boot and EFI partitions. /home is moved on the SAN. Mounting the btrfs
+partitions is quite slow (~15 minutes).
+
+Some preliminary work was achieved regarding the future 1.4.0 release. The
+NEWS file is now up to date.
+
+*Action* Find out why the btrfs mounting takes some much time. Something to do
+with the extent files being too small and too much? According to #btrfs
+changing the compression options could help. [Maxim]
+
+*Action* Contact Ricardo and Tobias to bring back the missing aarch64 and
+powerpc build farm machines. [Mathieu]
+
+*Action* Fix gtk4 master build on i686-linux. It is currently an unsupported
+package. It may already be fixed on staging. [Maxim]
+
+*Action* Contact Marius regarding the staging branch merge. Is something
+missing? We would like to merge this branch soon to master in order to freeze
+a 1.4.0 branch. [all]
+
+*Action* Exercise release machinery, e.g. ~make release~ on i686, aarch64 and
+powerpc once the blocking points above are fixed. Everything seems fine on
+x86_64-linux. [all]
+
+*Action* There are a lot of pending build on ci.guix.gnu.org. Investigate why
+and send to Maxim and other sysadmins the useful SQL commands. [Mathieu]
+
+*Action* Communicate on guix-devel regarding those meeting notes. [Mathieu]
