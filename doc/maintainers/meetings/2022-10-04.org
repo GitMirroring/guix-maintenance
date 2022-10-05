@@ -36,4 +36,13 @@ x86_64-linux. [all]
 *Action* There are a lot of pending build on ci.guix.gnu.org. Investigate why
 and send to Maxim and other sysadmins the useful SQL commands. [Mathieu]
 
+*Action* The nginx log files are huge (~12 TiB). We could use rotlog on those
+files. It would probably require to use a built-in nginx mechanism instead of
+anonip to remove the user IP addresses. [all]
+
 *Action* Communicate on guix-devel regarding those meeting notes. [Mathieu]
+
+Establising some redundancy on hydra-guix-128, a machine quite similar in term
+of performances to Berlin was discussed. We could start by serving the Guix
+website on that node, using the rsync service to avoid building the website
+twice.
