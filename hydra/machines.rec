@@ -192,3 +192,12 @@ Contact: Christopher Baines <mail@cbaines.net>
 Cores: 16
 SystemType: aarch64-linux
 BaseSystem: Guix System
+
+Nickname: dover
+Physical: Yes
+Vendor: SoftIron, OverDrive 1000
+Location: London, United Kingdom
+Contact: Christopher Baines <mail@cbaines.net>
+Cores: 4
+SystemType: aarch64-linux
+BaseSystem: Guix System
