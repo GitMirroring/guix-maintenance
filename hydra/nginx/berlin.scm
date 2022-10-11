@@ -214,6 +214,10 @@ PUBLISH-URL."
     (server-name '("bootstrappable.org"
                    "www.bootstrappable.org"))
     (root "/srv/bootstrappable.org")
+    (locations
+     (list (nginx-location-configuration ;certbot
+            (uri "/.well-known")
+            (body (list "root /var/www;")))))
     (raw-content
      (list
       "access_log /var/run/anonip/bootstrappable.access.log;")))
