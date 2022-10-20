@@ -503,8 +503,7 @@ at MOUNT-POINT."
                                      #:build-accounts-to-max-jobs-ratio 5
                                      #:gc-threshold (* 15 TiB)
                                      #:systems '("x86_64-linux" "i686-linux"
-                                                 "aarch64-linux"
-                                                 "powerpc64le-linux")
+                                                 "aarch64-linux")
                                      #:motd %motd
                                      #:publish-workers 8
                                      #:max-jobs 20)
