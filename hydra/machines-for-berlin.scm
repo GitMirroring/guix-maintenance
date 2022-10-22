@@ -299,13 +299,8 @@
 (define powerpc64le
   (list
    ;; A VM donated/hosted by OSUOSL & administered by nckx.
-   ;; XXX: SSH tunnel via overdrive1:
-   ;; ssh -L 2224:p9.tobias.gr:22 hydra@10.0.0.3
-   #;
    (build-machine
-    ;;(name "p9.tobias.gr")
-    (name "localhost")
-    (port 2224)
+    (name "10.0.0.7")
     (user "hydra")
     (systems '("powerpc64le-linux"))
     (host-key "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIJEbRxJ6WqnNLYEMNDUKFcdMtyZ9V/6oEfBFSHY8xE6A nckx"))))
