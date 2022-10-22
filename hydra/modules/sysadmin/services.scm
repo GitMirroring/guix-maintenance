@@ -243,7 +243,16 @@
                 (build 'guix)
                 (notifications #$(cuirass-notifications))
                 (priority 1)
-                (systems '#$systems))
+                ;; All the supported architecture should go here but as some
+                ;; are quite unstable, focus on the well supported ones here.
+                (systems '("x86_64-linux" "i686-linux")))
+               (specification
+                (name "guix-other-archs")
+                (build 'guix)
+                (notifications #$(cuirass-notifications))
+                (priority 1)
+                ;; Restore armhf-linux when it is fixed.
+                (systems '("aarch64-linux" "powerpc64le-linux")))
                (specification
                 (name "master")
                 (build 'all)
