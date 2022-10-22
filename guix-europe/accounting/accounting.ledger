@@ -747,6 +747,10 @@
    Assets:Bank                     €-4
    Expenses:Banking
 
+2022-09-23 * Donation
+   Assets:Bank                     €50
+   Income:Donations
+
 2022-09-26 * Kakemono 10 years Guix
    Assets:Bank                     €-170.40
    Expenses:Conferences            €170.40
@@ -765,4 +769,16 @@
 2022-09-30 * Hosting Aquilenet September 2022
    Assets:Bank                     €-75
    Expenses:Hosting
+
+2022-10-11 * Donation Montpellier
+   Assets:Bank                     €1000
+   Income:Donations
+
+2022-10-14 * Membership fee
+   Assets:Bank                     €10
+   Income:Membership:2022
+
+2022-10-24 Restaurant 10 years Guix
+   Assets:Bank                     €-89.04
+   Expenses:Conferences
 
