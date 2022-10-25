@@ -298,12 +298,22 @@
 
 (define powerpc64le
   (list
-   ;; A VM donated/hosted by OSUOSL & administered by nckx.
+   ;; guixp9 - A VM donated/hosted by OSUOSL & administered by nckx.
+   ;; 8 POWER9 2.2 (pvr 004e 1202) cores, 16 GiB RAM, 160 GB storage.
    (build-machine
     (name "10.0.0.7")
     (user "hydra")
     (systems '("powerpc64le-linux"))
-    (host-key "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIJEbRxJ6WqnNLYEMNDUKFcdMtyZ9V/6oEfBFSHY8xE6A nckx"))))
+    (host-key "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIJEbRxJ6WqnNLYEMNDUKFcdMtyZ9V/6oEfBFSHY8xE6A nckx"))
+   ;; sjd-p9 - A VM donated/hosted by Simon Joseffson, but blame nckx for any problems.
+   ;; 32 POWER9 2.3 (pvr 004e 1203) cores, 64 GiB RAM, 16 GB / + 256 GB /gnu storage.
+   (build-machine
+    (parallel-builds 16)
+    (speed 4.0)
+    (name "10.0.0.13")
+    (user "hydra")
+    (systems '("powerpc64le-linux"))
+    (host-key "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIMUkktI2HAycb4nqWwVBn5OCe5dyF4pbjqvyPTICz/9A nckx"))))
 
 (define build-machine-name
   (@@ (guix scripts offload) build-machine-name))

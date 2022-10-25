@@ -27,6 +27,7 @@ network. The next section describes how to add a new external machine.
 | grunewald  | 10.0.0.10 | Ricardo Wurmus        |
 | bayfront   | 10.0.0.11 | Andreas Enge          |
 | jade       | 10.0.0.12 | Chris Marusich        |
+| sjd-p9     | 10.0.0.13 | Simon Josefsson       |
 
 * Connect an external machine
 
