@@ -48,6 +48,53 @@
                   "balance" "start" "-dusage=5" "/"))
          "btrfs-balance"))
 
+
+(define (childhurd-os id)
+  (define childhurd-name
+    (format #f "milano-childhurd-~2,'0d" id))
+
+  (operating-system
+    (inherit %hurd-vm-operating-system)
+    (host-name childhurd-name)
+    (packages
+     (append
+      (list (specification->package "nss-certs"))
+      (operating-system-packages %hurd-vm-operating-system)))
+    (services
+     (cons*
+      (service guix-build-coordinator-agent-service-type
+               (guix-build-coordinator-agent-configuration
+                (coordinator "https://coordinator.bayfront.guix.gnu.org")
+                (authentication
+                 (guix-build-coordinator-agent-dynamic-auth-with-file
+                  (agent-name childhurd-name)
+                  (token-file
+                   "/etc/guix-build-coordinator-agent-token")))
+                (max-parallel-builds 1)
+                (max-allocated-builds 1)
+                (derivation-substitute-urls
+                 (list "https://data.guix.gnu.org"
+                       "https://data.qa.guix.gnu.org"))
+                (non-derivation-substitute-urls
+                 (list "https://bordeaux.guix.gnu.org"))))
+
+      (modify-services (operating-system-user-services
+                        %hurd-vm-operating-system)
+        (guix-service-type
+         config => (guix-configuration
+                    (inherit config)
+                    (substitute-urls
+                     '("https://bordeaux.guix.gnu.org"))
+
+                    (max-silent-time (* 12 3600))
+                    (timeout (* 48 3600))
+
+                    (authorized-keys
+                     (list
+                      (local-file "keys/guix/bordeaux.guix.gnu.org-export.pub")
+                      (local-file "keys/guix/data.guix.gnu.org.pub")
+                      (local-file "keys/guix/data.qa.guix.gnu.org.pub"))))))))))
+
 ;; The actual machine
 
 (operating-system
@@ -151,6 +198,16 @@
                             "https://data.qa.guix.gnu.org"))
                      (non-derivation-substitute-urls
                       (list "https://bordeaux.guix.gnu.org")))))
+
+           (let ((childhurd-count 2))
+             (map (lambda (id)
+                    (service hurd-vm-service-type
+                             (hurd-vm-configuration
+                              (id id)
+                              (os (childhurd-os id))
+                              (disk-size (* 16000 (expt 2 20))) ; 16G
+                              (memory-size 2048))))
+                  (iota childhurd-count 1)))
 
            (modify-services %base-services
              (guix-service-type
