@@ -138,7 +138,9 @@
   ;; Services
   (services
    (append (list
-            (service dhcp-client-service-type)
+            (service dhcp-client-service-type
+                     (dhcp-client-configuration
+                      (interfaces '("eno1"))))
 
             (service openssh-service-type
                      (openssh-configuration
