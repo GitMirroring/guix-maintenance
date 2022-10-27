@@ -178,8 +178,7 @@ Happy hacking!\n"))
 (define %btrfs-san-uuid "d5d1a040-7f2a-4c38-9a89-82f08866f6ec")
 
 (define %common-btrfs-options '(("compress" . "zstd")
-                                ("space_cache" . "v2")
-                                "degraded"))
+                                ("space_cache" . "v2")))
 
 (define %btrfs-boot-partition
   (file-system
