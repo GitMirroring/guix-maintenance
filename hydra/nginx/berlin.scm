@@ -350,6 +350,7 @@ PUBLISH-URL."
           "proxy_send_timeout          600;"
           "proxy_read_timeout          600;"
           "send_timeout                600;"
+          "client_max_body_size        500M;"
           "access_log /var/run/anonip/dump-guix-gnu-org.https.access.log;"))))
 
    (nginx-server-configuration
