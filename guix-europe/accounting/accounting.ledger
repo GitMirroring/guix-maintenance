@@ -778,7 +778,15 @@
    Assets:Bank                     €10
    Income:Membership:2022
 
-2022-10-24 Restaurant 10 years Guix
+2022-10-24 * Restaurant 10 years Guix
    Assets:Bank                     €-89.04
    Expenses:Conferences
+
+2022-10-28 * Donation Grenoble
+   Assets:Bank                     €1000
+   Income:Donations
+
+2022-10-31 * Hosting Aquilenet October 2022
+   Assets:Bank                     €-75
+   Expenses:Hosting
 
