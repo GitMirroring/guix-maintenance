@@ -1053,7 +1053,13 @@ add_header Content-Type text/plain;")))
                       (channels #$%hpcguix-web-channels)))))))
 
     (service certbot-service-type %certbot-configuration)
+
     (service goggles-service-type)
+    (service goggles-bot-service-type
+             (goggles-bot-configuration
+              (channels '("#guix" "#guix-hpc" "#guile"
+                          "#guile-steel" "#hurd"
+                          "#bootstrappable"))))
 
     (service mcron-service-type
              (mcron-configuration
