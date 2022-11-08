@@ -179,6 +179,10 @@ are 10022 and 15900.  Keep secret-service port local."
           (sysadmin (name "rekado")
                     (full-name "Ricardo Wurmus")
                     (ssh-public-key (local-file "../../keys/ssh/rekado.pub")))
+          (sysadmin (name "mathieu")
+                    (full-name "Mathieu Othacehe")
+                    (ssh-public-key
+                     (local-file "../../keys/ssh/mathieu.pub")))
           (sysadmin (name "maxim")
                     (full-name "Maxim Cournoyer")
                     (ssh-public-key (local-file "../../keys/ssh/maxim.pub")))
