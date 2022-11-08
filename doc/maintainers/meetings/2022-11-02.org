@@ -1,0 +1,39 @@
+* Maintainers meeting
+** Schedule
+Tuesday, 2th of November from 14:00 CET to 15:00 CET on Jami.
+
+** Agenda
+No fixed agenda.
+
+** Notes
+Maxim and Mathieu were present.
+
+The need to enable log rotation on Berlin was brought up, as the nginx
+logs now take up most of the used space on Berlin (multiple
+terabytes).
+
+The outstanding issues for the release were discussed.  Current
+outstanding issues:
+
+M-x debbugs-gnu-bugs 53214 RET b s s
+
+53594 important     no matching pattern #<package polkit..
+58926 important     Shepherd becomes unresponsive after an interrupt
+58923 important     Malformed core dumps on Guix System
+58732 important     installer: finalizers & device destroy segfault
+56290 58927,norm    Guix is at version 0, according to "guix --version"
+
+Mathieu is fixing bugs in the installer such as the libparted related
+crash.  Some other bugs were discussed to be removed from blocking
+bugs, such as #49508.
+
+Trademark issue was skimmed over; we'll probably discuss it more next
+month if Tobias and Efraim are available.
+
+** Actions
+*** TODO refine rottlog-configuration and rotate nginx logs [Maxim]
+*** TODO Review #52891 for guix-install.sh  [Tobias?]
+*** TODO redundancy setup for hydra-guix-129
+Start by serving the Guix website, using the rsync service to avoid
+building the website twice.
+*** TODO fix release blocking bugs [all]
