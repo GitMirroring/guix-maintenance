@@ -2,7 +2,7 @@
 --no-auto-compile -e main -s
 !#
 ;; IRC log viewer
-;; Copyright © 2019, 2020, 2021 Ricardo Wurmus <ludo@gnu.org>
+;; Copyright © 2019, 2020, 2021, 2022 Ricardo Wurmus <ludo@gnu.org>
 ;; Copyright © 2020 Ludovic Courtès <ludo@gnu.org>
 ;; Copyright © 2020 Andreas Enge <andreas@enge.fr>
 ;; Copyright © 2022 Tobias Geerinckx-Rice <me@tobias.gr>
@@ -30,7 +30,7 @@
 (define %config
   '((host . "127.0.0.1")
     (port . 3333)
-    (channels . ("guix" "guix-hpc" "guile" "bootstrappable" "hurd"))))
+    (channels . ("guix" "guix-hpc" "guile" "guile-steel" "bootstrappable" "hurd"))))
 
 (define file-mime-types
   '(("css" . (text/css))
