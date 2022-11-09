@@ -94,19 +94,24 @@ the current date as contained in TIME."
           (strftime "%F" (localtime (current-time)))))
 
 (define log-to-file
-  (let ((day #false)
+  (let ((days #false)
         (ports #false))
     (lambda (message)
       "Log MESSAGE to a file.  Create a new file for each day."
       (let ((channel (msg:parse-target message))
             (time (localtime (msg:time message)))
-            (port-for-channel (lambda (channel)
-                                (and ports (assoc-ref ports channel)))))
+            (day-for-channel
+             (lambda (channel)
+               (and days (assoc-ref days channel))))
+            (port-for-channel
+             (lambda (channel)
+               (and ports (assoc-ref ports channel)))))
         ;; Only log messages to known channels
         (when (member channel (%channels))
 
           ;; When the music's over turn out the lights
-          (let ((port (port-for-channel channel)))
+          (let ((port (port-for-channel channel))
+                (day (day-for-channel channel)))
             (when (or (not day)
                       (not port)
                       (< day (tm:mday time)))
@@ -118,7 +123,8 @@ the current date as contained in TIME."
               ;; channel->port alist.
               (let ((file (make-filename time channel)))
                 (mkdir-p (dirname file))
-                (set! day (tm:mday time))
+                (set! days
+                      (assoc-set! days channel (tm:mday time)))
                 (set! ports
                       (assoc-set! ports channel (open-file file "a"))))))
 
