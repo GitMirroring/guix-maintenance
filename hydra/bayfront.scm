@@ -370,6 +370,7 @@ access_log   /var/log/nginx/guix-hpc.access.log;
 
 # Limit embedding in HTML frames.
 add_header X-Frame-Options SAMEORIGIN;"))
+      (root "/srv/guix-hpc-web")
       (locations
        (append
         common-locations
