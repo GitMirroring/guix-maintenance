@@ -154,10 +154,7 @@
                      ;; Only accept public key authentication for
                      ;; enhanced security.
                      (password-authentication? #f)))))
-      (swap-devices '())		;cannot do swap on Btrfs RAID
-      (packages (cons* btrfs-progs
-                       dosfstools
-                       (operating-system-packages base-os))))))
+      (swap-devices '()))))
 
 (list
  (machine
