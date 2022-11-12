@@ -40,7 +40,7 @@
 
 (define %btrfs-raid-uuid "64a837b7-b9dc-4b64-ba95-712ba4032c71")
 
-(define %common-btrfs-options '(("compress-force" . "zstd")
+(define %common-btrfs-options '(("compress" . "zstd")
                                 ("space_cache" . "v2")
                                 "degraded"))
 
@@ -154,7 +154,7 @@
                      ;; Only accept public key authentication for
                      ;; enhanced security.
                      (password-authentication? #f)))))
-      (swap-devices '()))))
+      (swap-devices '()))))		;cannot do swap on Btrfs RAID
 
 (list
  (machine
