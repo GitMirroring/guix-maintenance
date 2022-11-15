@@ -127,7 +127,7 @@ devices {
 		               "/boot/efi4" "/boot/efi5" ))))
       (packages
        (cons* multipath-tools
-              (inherit (operating-system-packages base-os))))
+              (operating-system-packages base-os)))
       (file-systems (cons*
 		     (file-system
 		       (mount-point "/boot/efi")
