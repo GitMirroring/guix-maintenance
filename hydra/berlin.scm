@@ -104,6 +104,38 @@ Best practices:
 
 Happy hacking!\n"))
 
+(define %multipath.conf
+  (plain-file "multipath.conf"
+              "\
+defaults {
+  user_friendly_names \"yes\"
+  find_multipaths \"yes\"
+}
+blacklist {
+  devnode \"!^(sd[a-z]|dasd[a-z]|nvme[0-9])\"
+  device {
+    vendor \".*\"
+    product \".*\"
+  }
+}
+# allow only Dell Compelent volumes
+blacklist_exceptions {
+  device {
+    vendor \"COMPELNT\"
+    product \"Compellent Vol\"
+  }
+}
+devices {
+  device {
+    vendor \"COMPELNT\"
+    product \"Compellent Vol\"
+    path_grouping_policy \"group_by_prio\"
+    failback \"immediate\"
+    no_path_retry \"queue\"
+  }
+}
+"))
+
 
 (define %copy-kernel-and-initrd
   ;; The storage device where the root file system is is invisible to
@@ -309,12 +341,17 @@ at MOUNT-POINT."
                    msmtp
                    ;; This is for bypassing the firewall...
                    torsocks
+                   ;; This is for a redundant connection to the SAN
+                   multipath-tools
                    %base-packages))
 
   (services (cons*
              (simple-service 'copy-kernel+initrd-to-/boot
                              activation-service-type
                              %copy-kernel-and-initrd)
+             (simple-service 'etc-multipath.conf
+                             etc-service-type
+                             (list `("multipath.conf" ,%multipath.conf)))
 
              (service static-networking-service-type
                       (list (static-networking
