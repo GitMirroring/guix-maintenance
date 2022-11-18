@@ -705,7 +705,7 @@ synonymous IETF language tags that should be mapped to the same $lang."
 
 (define guix.gnu.org-nginx-server
   (nginx-server-configuration
-   (listen '("443 ssl"))
+   (listen '("443 ssl" "[::]:443 ssl"))
    (server-name '("guix.gnu.org"))
    (ssl-certificate (le "guix.gnu.org"))
    (ssl-certificate-key (le "guix.gnu.org" 'key))

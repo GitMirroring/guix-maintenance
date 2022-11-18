@@ -754,7 +754,7 @@ add_header Content-Type text/plain;")))
 (define %guix.gnu.org-http-nginx-servers
   ;; Redirect domains that don't explicitly support HTTP (below) to HTTPS.
   (list (nginx-server-configuration
-         (listen '("80"))
+         (listen '("80" "[::]:80"))
          (server-name '("guix.gnu.org"))
          (raw-content
           (list "return 308 https://$host$request_uri;")))))
