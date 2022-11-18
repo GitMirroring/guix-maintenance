@@ -65,7 +65,8 @@
 
 (define-zone-entries guix.gnu.org.zone
 ;; Name       TTL Class Type Data
-  ("@"        ""  "IN"  "A"      berlin-ip4)
+  ("@"        ""  "IN"  "A"      bayfront-ip4)
+  ("@"        ""  "IN"  "AAAA"   bayfront-ip6)
   ("@"        ""  "IN"  "NS"     primary-ns)
   ("@"        ""  "IN"  "NS"     "ns2.gnu.org.")
   ("@"        ""  "IN"  "NS"     "ns3.gnu.org.")
@@ -141,4 +142,4 @@
             (origin "guix.gnu.org")
             (ns primary-ns)
             (entries guix.gnu.org.zone)
-            (serial 2022092209)))))
+            (serial 2022111812)))))
