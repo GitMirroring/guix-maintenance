@@ -782,7 +782,8 @@ to a selected directory.")
                        (source log-directory)
                        (target log-directory)
                        (writable? #t)))
-     #:namespaces (delq 'net %namespaces)))
+     #:namespaces (delq 'net %namespaces)
+     #:preserved-environment-variables '("GUIX_LOCPATH" "LC_ALL")))
 
   (list (shepherd-service
          (provision '(goggles-bot))
