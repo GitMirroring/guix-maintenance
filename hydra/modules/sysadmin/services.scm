@@ -781,7 +781,10 @@ to a selected directory.")
      #:mappings (list (file-system-mapping
                        (source log-directory)
                        (target log-directory)
-                       (writable? #t)))
+                       (writable? #t))
+                      (file-system-mapping
+                       (source (file-append glibc-utf8-locales "/lib/locale"))
+                       (target "/run/current-system/locale")))
      #:namespaces (delq 'net %namespaces)
      #:preserved-environment-variables '("GUIX_LOCPATH" "LC_ALL")))
 
@@ -797,8 +800,7 @@ to a selected directory.")
                    #:user "goggles-bot" #:group "goggles-bot"
                    #:log-file "/var/log/goggles-bot.log"
                    #:environment-variables
-                   (list (string-append "GUIX_LOCPATH=" #$glibc-utf8-locales
-                                        "/lib/locale")
+                   (list "GUIX_LOCPATH=/run/current-system/locale"
                          "LC_ALL=en_US.utf8")))
          (stop #~(make-kill-destructor))
          (documentation "Run Goggles-Bot, the IRC logging robot."))))
