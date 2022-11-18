@@ -751,6 +751,14 @@ add_header Content-Type text/plain;")))
                "proxy_http_version 1.1;"
                "proxy_set_header Connection \"\";"))))))))
 
+(define %guix.gnu.org-http-nginx-servers
+  ;; Redirect domains that don't explicitly support HTTP (below) to HTTPS.
+  (list (nginx-server-configuration
+         (listen '("80"))
+         (server-name '("guix.gnu.org"))
+         (raw-content
+          (list "return 308 https://$host$request_uri;")))))
+
 
 (define %guix-build-coordinator-configuration
   (let* ((data.guix.gnu.org-build-event-destination
@@ -1113,7 +1121,8 @@ add_header Content-Type text/plain;")))
                       (name "qa-frontpage")
                       (servers '("localhost:8765")))))
               (server-blocks
-               (append %hpc.guix.info-nginx-servers
+               (append %guix.gnu.org-http-nginx-servers
+                       %hpc.guix.info-nginx-servers
                        %guix-hpc.bordeaux.inria.fr-nginx-servers
                        %ten-years-of-guix-nginx-servers
                        %logs.guix.gnu.org-nginx-servers
