@@ -8,6 +8,7 @@ The different machines involved are registered in the
 file:../hydra/machines.rec file.
 
 * Berlin
+
 Berlin is the main machine, which hosts the website
 (https://guix.gnu.org/), the MUMI issue tracker
 (https://issues.guix.gnu.org/), runs the build farm
@@ -23,6 +24,8 @@ Dell PowerEdge R7425 server with the following specifications:
 - 2x AMD EPYC 7451 24-Core processors
 - Storage Area Network (SAN) of 100 TiB
 - SAN connected to two QLogic QLE2692 16G Fibre Channel adapters (qla2xxx)
+- PERC 730p RAID/HBA disk controller with 8 slots
+- 2x 1 TB hard drives in a RAID 1 configuration (attached to the PERC)
 - 188 GiB of memory
 
 The machine can be remotely administered via iDRAC, the Dell server
@@ -33,8 +36,14 @@ a machine intended to become a fallback, known as node 129, which is
 deployed from Berlin via the deploy file:
 file:../hydra/deploy-node-129.scm.
 
-** SSH access to Berlin and node 129
+** Boot device
 
+The boot device is made of two 931 GB rotational disks attached to the
+PERC controller card and configured in RAID 1.  It holds the UEFI
+partition as well as another partition for /boot.  It is made
+necessary because the SAN is not visible to GRUB.
+
+** SSH access to Berlin and node 129
 The following ~~/.ssh/config~ snippets can be defined to access the
 Berlin machine:
 

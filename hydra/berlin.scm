@@ -212,15 +212,6 @@ devices {
 (define %common-btrfs-options '(("compress" . "zstd")
                                 ("space_cache" . "v2")))
 
-(define %btrfs-boot-partition
-  (file-system
-    (device (uuid "7a2d8741-bc5e-489e-a2b9-197b2adb6efb")) ;/dev/sda3
-    (mount-point "/boot")
-    (type "btrfs")
-    (options (alist->file-system-options
-              (cons '("subvolid" . "5")
-                    %common-btrfs-options)))))
-
 (define %btrfs-pool-san
   (file-system
     (device (uuid %btrfs-san-uuid))
@@ -300,20 +291,18 @@ at MOUNT-POINT."
   ;; Show the GRUB menu on the serial interface.
   (bootloader (bootloader-configuration
                (bootloader grub-efi-bootloader)
-               (targets '("/boot/efi"
-                          "/boot/efi2"))
+               (targets '("/boot/efi"))
                (terminal-inputs '(serial))
                (terminal-outputs '(serial))))
 
   (file-systems (cons*
-                 %btrfs-boot-partition
+                 (file-system
+                   (mount-point "/boot")
+                   (device (uuid "67498a2f-3e32-4e8c-96a5-8a4844ea229c")) ;/dev/sdg3
+                   (type "ext4"))
                  (file-system
 		   (mount-point "/boot/efi")
-		   (device (uuid "82BD-8C0E" 'fat)) ;/dev/sda2
-		   (type "vfat"))
-                 (file-system
-		   (mount-point "/boot/efi2")
-		   (device (uuid "AC37-DE29" 'fat)) ;/dev/sdb2
+		   (device (uuid "43AE-6859" 'fat)) ;/dev/sdg2
 		   (type "vfat"))
                  %btrfs-pool-san        ;for convenience
                  (btrfs-subvolume-mount %btrfs-san-uuid "@root" "/")
