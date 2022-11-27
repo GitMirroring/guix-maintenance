@@ -458,10 +458,10 @@ at MOUNT-POINT."
 
              (service mumi-service-type
                       (mumi-configuration
-                       ;; The mailer used to break:
-                       ;; <https://issues.guix.gnu.org/49295>.  This is
-                       ;; solved, but do check once in a while.
-                       (mailer? #t)
+                       ;; The mailer is broken again.  No pretty bug report
+                       ;; like <https://issues.guix.gnu.org/49295>, but it's
+                       ;; broken.
+                       (mailer? #f)
                        (sender "issues.guix.gnu.org@elephly.net")
                        (smtp "sendmail:///var/mumi/mumi-mailer")))
              ;; For the Mumi mailer queue
