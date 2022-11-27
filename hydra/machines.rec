@@ -201,3 +201,12 @@ Contact: Christopher Baines <mail@cbaines.net>
 Cores: 4
 SystemType: aarch64-linux
 BaseSystem: Guix System
+
+Nickname: lieserl
+Physical: Yes
+Vendor: SoftIron, OverDrive 1000
+Location: Toulouse, France
+Contact: Julien Lepiller <julien@lepiller.eu>
+Cores: 4
+SystemType: aarch64-linux
+BaseSystem: Guix System

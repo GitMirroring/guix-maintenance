@@ -517,10 +517,14 @@ at MOUNT-POINT."
                           (name "jade")
                           (public-key "FEFR3NX+DfkrsTHpgECvzW/M/0D8V4bVtCEEzQ5naww=")
                           (allowed-ips '("10.0.0.12/32")))
-			 (wireguard-peer
+                         (wireguard-peer
                           (name "sjd-p9")
                           (public-key "JESZIT1RikNQ+xM1a18pXGvZQoZ3vmVkNA+w/qx1Bzs=")
-                          (allowed-ips '("10.0.0.13/32")))))))
+                          (allowed-ips '("10.0.0.13/32")))
+                         (wireguard-peer
+                          (name "lieserl")
+                          (public-key "CeRd0ZKjlyMDSMbSes1UQ43lADxWX2X8dS/VFo9qej8=")
+                          (allowed-ips '("10.0.0.14/32")))))))
 
              (append
               (map anonip-service %anonip-log-files)
