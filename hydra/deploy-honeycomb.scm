@@ -33,8 +33,4 @@
     (host-name "141.80.167.188")                  ;or 10.0.0.10
     (build-locally? #false)
     (system "aarch64-linux")
-    (host-key "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIAiXopZt/wTTfvLhp3h5QdmvDBZJwJfoDvXPevNFalBu")))))
-
-
-
-
+    (host-key "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIIB9slskCGIBFwRRzsWmePIsMJ8W1muqvDIgPG3xQeu6")))))
