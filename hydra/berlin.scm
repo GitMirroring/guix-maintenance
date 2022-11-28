@@ -499,7 +499,7 @@ at MOUNT-POINT."
                           (allowed-ips '("10.0.0.7/32")))
                          (wireguard-peer
                           (name "pankow")
-                          (public-key "zIrwnSjLegW0EpgiHlpLcZBU51nST1oGuRJGeOxwTWo=")
+                          (public-key "BVfQ20Hh+3WSr5esDaXcoM6T7F809iPuGNSpeD1Qd3I=")
                           (allowed-ips '("10.0.0.8/32")))
                          (wireguard-peer
                           (name "kreuzberg")
