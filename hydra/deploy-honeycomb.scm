@@ -11,7 +11,7 @@
     (host-name "141.80.167.133")                  ;or 10.0.0.8
     (build-locally? #false)
     (system "aarch64-linux")
-    (host-key "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIH6egPrEfVFXHWHROySUC0jh75GJfZPyBuQKA3p13wXC"))))
+    (host-key "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIMiOfBwh78K3KNEV1ZQf0pyVtYFSoLgWryMMy0GdMJ0H"))))
  (machine
   (operating-system
     (honeycomb-system "kreuzberg"
