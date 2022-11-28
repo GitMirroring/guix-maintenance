@@ -222,9 +222,7 @@
   ;; SolidRun LX2160A Honeycomb
   ;; CPU: 16 ARM Cortex-A72 cores
   ;; RAM: 32 GB
-  (list ;; 2022-11-21: Hard disk broke.
-        #;
-        (build-machine
+  (list (build-machine
          ;;pankow
          (name "10.0.0.8")
          (user "hydra")
@@ -244,8 +242,6 @@
          (host-key
           "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIFjixKdkTBoEUflxX/n/flhg7GoqbfkfoVrhD0GROZxl")
          (parallel-builds 4))
-        ;; 2022-11-21: Hard disk is failing.
-        #;
         (build-machine
          ;;grunewald
          (name "10.0.0.10")
