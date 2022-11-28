@@ -230,7 +230,7 @@
          (speed 2.0)                    ; prefer over overdrives
          (systems '("aarch64-linux" "armhf-linux"))
          (host-key
-          "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIH6egPrEfVFXHWHROySUC0jh75GJfZPyBuQKA3p13wXC")
+          "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIMiOfBwh78K3KNEV1ZQf0pyVtYFSoLgWryMMy0GdMJ0H")
          (parallel-builds 4))
         (build-machine
          ;;kreuzberg
@@ -250,7 +250,7 @@
          (speed 2.0)                    ; prefer over overdrives
          (systems '("aarch64-linux" "armhf-linux"))
          (host-key
-          "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIAiXopZt/wTTfvLhp3h5QdmvDBZJwJfoDvXPevNFalBu root@(none)")
+          "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIIB9slskCGIBFwRRzsWmePIsMJ8W1muqvDIgPG3xQeu6")
          (parallel-builds 4))))
 
 (define armv7
