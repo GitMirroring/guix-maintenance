@@ -14,4 +14,4 @@
 
    ;; GWL web site.
    (service gwl-web-service-type
-            (@ (gnu packages package-management) gwl/next))))
+            (@ (gnu packages package-management) gwl))))
