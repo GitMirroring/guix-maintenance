@@ -507,7 +507,7 @@ at MOUNT-POINT."
                           (allowed-ips '("10.0.0.9/32")))
                          (wireguard-peer
                           (name "grunewald")
-                          (public-key "jYP2hpbvUlklLamTWCSMW00xyneBrqazBI/ldiINOWc=")
+                          (public-key "icqpTshydmh1TW43YDMRS+dpb8ND6iVy6vLlfwtlGSk=")
                           (allowed-ips '("10.0.0.10/32")))
                          (wireguard-peer
                           (name "bayfront")
