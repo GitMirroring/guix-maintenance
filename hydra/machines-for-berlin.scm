@@ -326,9 +326,9 @@
   (@@ (guix scripts offload) build-machine-name))
 
 (define (childhurd-ip? ip)        ;XXX: copied from (sysadmin build-machines)
-  "Return #t if IP should be running a Childhurd: the first two
-nodes."
-  (member ip '("141.80.167.158" "141.80.167.159")))
+  "Return #t if IP should be running a Childhurd."
+  (member ip '("141.80.167.158" "141.80.167.159"
+               "141.80.167.160" "141.80.167.161")))
 
 (let* ((x86_64 (map template-x86_64 hosts))
        (fast   (filter-map

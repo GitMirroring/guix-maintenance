@@ -1,6 +1,6 @@
 ;;; GNU Guix system administration tools.
 ;;;
-;;; Copyright © 2016, 2017, 2019, 2020, 2021 Ludovic Courtès <ludo@gnu.org>
+;;; Copyright © 2016-2017, 2019-2022 Ludovic Courtès <ludo@gnu.org>
 ;;; Copyright © 2017, 2018, 2019 Ricardo Wurmus <rekado@elephly.net>
 ;;; Copyright © 2020 Jan (janneke) Nieuwenhuizen <janneke@gnu.org>
 ;;;
@@ -84,9 +84,9 @@ HOST-NAME and accessibly by SYSADMINS, with the given AUTHORIZED-GUIX-KEYS."
                                             authorized-guix-keys))))))))
 
 (define (childhurd-ip? ip)
-  "Return #t if IP should be running a Childhurd: the first two
-nodes."
-  (member ip '("141.80.167.158" "141.80.167.159")))
+  "Return #t if IP should be running a Childhurd."
+  (member ip '("141.80.167.158" "141.80.167.159"
+               "141.80.167.160" "141.80.167.161")))
 
 (define* (berlin-new-build-machine-os id
                                       #:key
