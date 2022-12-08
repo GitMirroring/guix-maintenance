@@ -535,7 +535,10 @@ PUBLISH-URL."
       "ssl_verify_client on;")))
    (locations
     (let ((php-location (nginx-php-location)))
-      (list (nginx-location-configuration
+      (list (nginx-location-configuration ;certbot
+             (uri "/.well-known")
+             (body (list "root /var/www;")))
+            (nginx-location-configuration
              (inherit php-location)
              (body (cons "if ($ssl_client_verify != SUCCESS) { return 403; }"
                          (append (nginx-location-configuration-body php-location)
