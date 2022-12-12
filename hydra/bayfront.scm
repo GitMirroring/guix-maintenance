@@ -1209,7 +1209,8 @@ add_header Content-Type text/plain;")))
                       "riscv64-linux-gnu"
                       "i586-pc-gnu"
                       "i686-w64-mingw32"
-                      "x86_64-w64-mingw32")))))
+                      "x86_64-w64-mingw32")))
+              (guix-data-service-build-server-id 2)))
 
     (service guix-build-coordinator-agent-service-type
              (guix-build-coordinator-agent-configuration
