@@ -1,6 +1,6 @@
 ;;; GNU Guix system administration tools.
 ;;;
-;;; Copyright © 2019, 2020, 2021 Ludovic Courtès <ludo@gnu.org>
+;;; Copyright © 2019-2022 Ludovic Courtès <ludo@gnu.org>
 ;;; Copyright © 2020, 2021 Ricardo Wurmus <rekado@elephly.net>
 ;;;
 ;;; This program is free software: you can redistribute it and/or modify
@@ -256,11 +256,11 @@ taken from a Git repository.")
         ;; Manual for the latest stable release.
         (static-web-site-configuration
          (git-url "https://git.savannah.gnu.org/git/guix.git")
-         (git-ref '(branch . "version-1.3.0"))
+         (git-ref '(branch . "version-1.4.0"))
          (period (* 24 3600))                     ;check once per day
          (directory "/srv/guix-manual")
          (build-file "doc/build.scm")
-         (environment-variables '(("GUIX_MANUAL_VERSION" . "1.3.0")
+         (environment-variables '(("GUIX_MANUAL_VERSION" . "1.4.0")
                                   ("GUIX_WEB_SITE_URL" . "/"))))
 
         ;; Manual for 'master'.
