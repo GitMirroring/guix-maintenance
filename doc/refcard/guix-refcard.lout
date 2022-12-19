@@ -50,7 +50,7 @@ macro @Footer {
 @Text @Begin
 
 @Heading { 1.5f @Font { GNU Guix Reference Card } }
-//1.4fx { for version 1.3.0-19751-ge640da33f3 }
+//1.4fx { for version 1.4.0 }
 //1.2fx 
 @URL{ "https://guix.gnu.org/" }
 //2fx
