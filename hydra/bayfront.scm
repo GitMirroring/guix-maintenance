@@ -1099,7 +1099,8 @@ add_header Content-Type text/plain;")))
              (goggles-bot-configuration
               (channels '("#guix" "#guix-hpc" "#guile"
                           "#guile-steel" "#hurd"
-                          "#bootstrappable"))))
+                          "#bootstrappable"
+                          "#ocapn" "#spritely"))))
 
     (service mcron-service-type
              (mcron-configuration
