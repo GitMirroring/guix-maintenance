@@ -202,7 +202,8 @@ superseded packages."
   "Serialize JSON to FILE."
   (with-atomic-file-output file
     (lambda (port)
-      (scm->json json port))))
+      (scm->json json port)
+      (chmod port #o644))))
 
 
 ;;;
