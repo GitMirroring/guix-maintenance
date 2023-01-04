@@ -1,6 +1,6 @@
 ;;; GNU Guix system administration tools.
 ;;;
-;;; Copyright © 2019-2022 Ludovic Courtès <ludo@gnu.org>
+;;; Copyright © 2019-2023 Ludovic Courtès <ludo@gnu.org>
 ;;; Copyright © 2020, 2021 Ricardo Wurmus <rekado@elephly.net>
 ;;;
 ;;; This program is free software: you can redistribute it and/or modify
@@ -290,12 +290,43 @@ taken from a Git repository.")
          (environment-variables '(("GUIX_MANUAL" . "guix-cookbook")
                                   ("GUIX_WEB_SITE_URL" . "/"))))))
 
+(define %package-metadata-directory
+  ;; Directory where to store 'packages.json' and 'sources.json'.
+  "/srv/package-metadata")
+
+(define guix-web-site-mcron-jobs
+  ;; Job that periodically builds 'packages.json' and 'sources.json'.
+  (let ((program (program-file "build-package-metadata"
+                               #~(execl #$(file-append guix "/bin/guix")
+                                        "guix"
+                                        "time-machine" "--" "repl" "--"
+                                        #$(local-file
+                                           "../../build-package-metadata.scm")
+                                        #$%package-metadata-directory))))
+    (list #~(job "30 */6 * * *" #$program
+                 #:user "static-web-site"))))
+
+(define guix-web-site-activation
+  (with-imported-modules '((guix build utils))
+    #~(begin
+        (use-modules (guix build utils))
+
+        (let ((pw (getpwnam "static-web-site")))
+          (mkdir-p #$%package-metadata-directory)
+          (chown #$%package-metadata-directory
+                 (passwd:uid pw) (passwd:gid pw))
+          (chmod #$%package-metadata-directory #o755)))))
+
 (define guix-web-site-service-type
   (service-type
    (name 'guix-web-site)
    (extensions
     (list (service-extension static-web-site-service-type
                              (const guix-static-web-sites))
+          (service-extension activation-service-type
+                             (const guix-web-site-activation))
+          (service-extension mcron-service-type
+                             (const guix-web-site-mcron-jobs))
           (service-extension nginx-service-type
                              (const (list guix.gnu.org-nginx-server)))))
    (description

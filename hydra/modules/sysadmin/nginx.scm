@@ -1,5 +1,5 @@
 ;; Nginx configuration for ci.guix.gnu.org
-;; Copyright © 2016-2022 Ludovic Courtès <ludo@gnu.org>
+;; Copyright © 2016-2023 Ludovic Courtès <ludo@gnu.org>
 ;; Copyright © 2017, 2018, 2019, 2020, 2021 Ricardo Wurmus <rekado@elephly.net>
 ;; Copyright © 2020 Christopher Baines <mail@cbaines.net>
 ;; Copyright © 2020, 2021 Florian Pelz <pelzflorian@pelzflorian.de>
@@ -700,6 +700,16 @@ synonymous IETF language tags that should be mapped to the same $lang."
    (nginx-location-configuration
     (uri "~ (.html|.htm)$")
     (body (list "try_files $uri /$lang/$uri /$lang/$uri/index.html =404;")))
+
+   (nginx-location-configuration
+    (uri "= /packages.json")
+    (body (list "if_modified_since on;"
+                "root /srv/package-metadata")))
+
+   (nginx-location-configuration
+    (uri "= /sources.json")
+    (body (list "if_modified_since on;"
+                "root /srv/package-metadata")))
 
    (nginx-location-configuration                  ;certbot
     (uri "/.well-known")
