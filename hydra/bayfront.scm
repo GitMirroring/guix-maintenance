@@ -12,7 +12,7 @@
              (guix modules)
              (sysadmin people) (sysadmin services)
              (sysadmin dns) (sysadmin web) (sysadmin nginx))
-(use-service-modules admin avahi base certbot databases dns
+(use-service-modules admin avahi base certbot databases dns linux
                      monitoring networking shepherd ssh vpn web mcron guix)
 (use-package-modules admin certs ci databases linux ssh tls vim
                      package-management rsync web wget)
@@ -1031,6 +1031,8 @@ add_header Content-Type text/plain;")))
     (service ntp-service-type)
 
     (service backup-service-type)
+
+    (service earlyoom-service-type)
 
     ;; DNS
     (service knot-service-type
