@@ -352,7 +352,7 @@
      #$@(if (member "kernel-updates" branches)
             #~((specification
                 (name "kernel-updates")
-                (build '(manifests "etc/kernels-manifests.scm"))
+                (build '(manifests "etc/kernels-manifest.scm"))
                 (channels
                  (list (channel
                         (inherit %default-guix-channel)
