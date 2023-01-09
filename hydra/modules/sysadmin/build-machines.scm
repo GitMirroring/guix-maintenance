@@ -292,6 +292,11 @@ Match Address 141.80.167.131
                     (authorized-keys
                      authorized-guix-keys)
 
+                    ;; Enable substitution requests debug traces to
+                    ;; investigate: https://issues.guix.gnu.org/48468.
+                    (environment
+                     '("GUIX_SUBSTITUTE_DEBUG=1"))
+
                     ;; Fetch only from berlin.guix.gnu.org, using its local
                     ;; IP address.
                     (substitute-urls '("http://141.80.167.131"))
