@@ -306,7 +306,8 @@ Match Address 141.80.167.131
                     (build-accounts
                      (* build-accounts-to-max-jobs-ratio max-jobs))
                     (extra-options
-                     (list "--max-jobs"
+                     (list "--debug"
+                           "--max-jobs"
                            (number->string max-jobs)
                            "--cores"
                            (number->string max-cores)))))))))
