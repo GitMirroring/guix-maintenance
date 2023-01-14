@@ -678,7 +678,7 @@ to a selected directory.")
 (define goggles
   ;; The 'goggles' executable.
   (program-file "goggles"
-                (with-extensions (list guile-xapian)
+                (with-extensions (list guile-xapian guile-lib)
                   #~(begin
                       (setvbuf (current-output-port) 'line)
                       (setvbuf (current-error-port) 'line)
