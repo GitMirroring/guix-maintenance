@@ -1104,6 +1104,11 @@ add_header Content-Type text/plain;")))
                           "#bootstrappable"
                           "#ocapn" "#spritely"))))
 
+    (service qa-frontpage-service-type
+             (qa-frontpage-configuration
+              (submit-builds? #t)
+              (manage-patch-branches? #t)))
+
     (service mcron-service-type
              (mcron-configuration
               (jobs

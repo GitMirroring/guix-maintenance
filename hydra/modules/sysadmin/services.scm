@@ -50,6 +50,7 @@
   #:use-module (gnu packages tls)
   #:use-module (gnu packages web)
   #:use-module (sysadmin people)
+  #:use-module (sysadmin packages)
   #:use-module (srfi srfi-1)
   #:use-module (ice-9 match)
   #:export (firewall-service
@@ -63,7 +64,18 @@
             goggles-service-type
             goggles-bot-service-type
             goggles-bot-configuration
-            crash-dump-service-type))
+            crash-dump-service-type
+
+            qa-frontpage-configuration
+            qa-frontpage-configuration?
+            qa-frontpage-configuration-package
+            qa-frontpage-configuration-port
+            qa-frontpage-configuration-host
+            qa-frontpage-configuration-database
+            qa-frontpage-configuration-submit-builds?
+            qa-frontpage-configuration-manage-patch-branches?
+
+            qa-frontpage-service-type))
 
 (define not-config?
   ;; Select (guix …) and (gnu …) modules, except (guix config).
@@ -1002,3 +1014,118 @@ to a selected directory.")
          ;; Install the machines file.
          (symlink #$(local-file "../../machines-for-berlin.scm")
                   "/etc/guix/machines.scm")))))
+
+
+;;;
+;;; QA Frontpage
+;;;
+
+(define-record-type* <qa-frontpage-configuration>
+  qa-frontpage-configuration make-qa-frontpage-configuration
+  qa-frontpage-configuration?
+  (package        qa-frontpage-configuration-package
+                  (default qa-frontpage))
+  (port           qa-frontpage-configuration-port
+                  (default 8765))
+  (host           qa-frontpage-configuration-host
+                  (default "127.0.0.1"))
+  (database       qa-frontpage-configuration-database
+                  (default "/var/lib/qa-frontpage/guix_qa_frontpage.db"))
+  (submit-builds? qa-frontpage-configuration-submit-builds?
+                  (default #f))
+  (manage-patch-branches?
+   qa-frontpage-configuration-manage-patch-branches?
+   (default #f)))
+
+(define (qa-frontpage-shepherd-services config)
+  (match-record config <qa-frontpage-configuration>
+    (package port host database submit-builds? manage-patch-branches?)
+
+    (define log-directory "/var/log/qa-frontpage")
+
+    (define program/wrapped
+      (least-authority-wrapper
+       (file-append package "/bin/guix-qa-frontpage")
+       #:name "qa-frontpage"
+       #:mappings (list (file-system-mapping
+                         (source log-directory)
+                         (target log-directory)
+                         (writable? #t))
+                        (file-system-mapping
+                         (source "/var/lib/qa-frontpage")
+                         (target source)
+                         (writable? #t))
+                        (file-system-mapping
+                         (source "/etc/ssl/certs")
+                         (target source))
+                        (file-system-mapping
+                         (source "/gnu/store")
+                         (target source))
+                        (file-system-mapping
+                         (source (file-append glibc-utf8-locales "/lib/locale"))
+                         (target "/run/current-system/locale")))
+       #:directory "/var/lib/qa-frontpage"
+       #:namespaces (delq 'net %namespaces)
+       #:preserved-environment-variables '("GUIX_LOCPATH" "LC_ALL" "HOME"
+                                           "GIT_SSL_CAINFO"
+                                           "SSL_CERT_DIR" "SSL_CERT_FILE")))
+
+    (list (shepherd-service
+           (provision '(qa-frontpage))
+           (requirement '(user-processes networking))
+           (start #~(make-forkexec-constructor
+                     (list
+                      ;; TODO: SSH has problems with the least authority wrapper
+                      ;; git fetch --prune patches
+                      ;; No user exists for uid 1000
+                      ;; #$program/wrapped
+                      #$(file-append package "/bin/guix-qa-frontpage")
+                      #$@(if port
+                             #~(#$(simple-format #f "--port=~A" port))
+                             '())
+                      #$@(if host
+                             #~(#$(string-append "--host=" host))
+                             '())
+                      #$@(if database
+                             #~(#$(string-append "--database=" database))
+                             '())
+                      #$@(if submit-builds?
+                             '("--submit-builds")
+                             '())
+                      #$@(if manage-patch-branches?
+                             '("--manage-patch-branches")
+                             '()))
+                     #:user "qa-frontpage" #:group "qa-frontpage"
+                     #:log-file "/var/log/qa-frontpage/main.log"
+                     #:directory "/var/lib/qa-frontpage"
+                     #:environment-variables
+                     (list "GUIX_LOCPATH=/run/current-system/locale"
+                           "LC_ALL=en_US.utf8"
+                           "HOME=/var/lib/qa-frontpage"
+                           "GIT_SSL_CAINFO=/etc/ssl/certs/ca-certificates.crt"
+                           "SSL_CERT_DIR=/etc/ssl/certs"
+                           "SSL_CERT_FILE=/etc/ssl/certs/ca-certificates.crt")))
+           (stop #~(make-kill-destructor))
+           (documentation "Run the QA Frontpage.")))))
+
+(define %qa-frontpage-accounts
+  (list (user-account
+         (name "qa-frontpage")
+         (group "qa-frontpage")
+         (home-directory "/var/lib/qa-frontpage")
+         (shell (file-append shadow "/sbin/nologin"))
+         (comment "The QA Frontpage.")
+         (system? #t))
+        (user-group
+         (name "qa-frontpage")
+         (system? #t))))
+
+(define qa-frontpage-service-type
+  (service-type
+   (name 'qa-frontpage)
+   (extensions (list (service-extension account-service-type
+                                        (const %qa-frontpage-accounts))
+                     (service-extension shepherd-root-service-type
+                                        qa-frontpage-shepherd-services)))
+   (default-value (qa-frontpage-configuration))
+   (description "Run the QA frontpage.")))
