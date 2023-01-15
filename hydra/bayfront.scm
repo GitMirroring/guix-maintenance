@@ -1109,6 +1109,8 @@ add_header Content-Type text/plain;")))
               (submit-builds? #t)
               (manage-patch-branches? #t)))
 
+    (service guix-packages-website-service-type)
+
     (service mcron-service-type
              (mcron-configuration
               (jobs
