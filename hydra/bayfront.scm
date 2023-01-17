@@ -635,6 +635,10 @@ add_header Content-Type text/plain;")))
            (body '("proxy_pass http://nar-herder;"
                    "proxy_http_version 1.1;"
                    "proxy_set_header Connection \"\";")))
+          (nginx-location-configuration
+           (uri "/file/")
+           (body '("proxy_pass https://nar-storage;"
+                   "proxy_cache bordeaux-nar;")))
           (nginx-named-location-configuration
            (name "nar-storage")
            (body '("rewrite /internal/(.*) /$1 break;"
