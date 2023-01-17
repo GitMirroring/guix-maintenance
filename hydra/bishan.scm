@@ -27,6 +27,9 @@
           (nginx-location-configuration
            (uri "/nar/")
            (body '("proxy_pass http://nar-herder;")))
+          (nginx-location-configuration
+           (uri "/file/")
+           (body '("proxy_pass http://nar-herder;")))
           (nginx-named-location-configuration
            (name "nar-storage-location")
            (body '("rewrite /internal/(.*) /$1 break;"
