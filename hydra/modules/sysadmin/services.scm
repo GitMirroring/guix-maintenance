@@ -3,6 +3,7 @@
 ;;; Copyright © 2016-2022 Ludovic Courtès <ludo@gnu.org>
 ;;; Copyright © 2017, 2018, 2020, 2022 Ricardo Wurmus <rekado@elephly.net>
 ;;; Copyright © 2022 Leo Famulari <leo@famulari.name>
+;;; Copyright © 2023 Maxim Cournoyer <maxim.cournoyer@gmail.com>
 ;;;
 ;;; This program is free software: you can redistribute it and/or modify
 ;;; it under the terms of the GNU General Public License as published by
@@ -207,19 +208,28 @@
                                    deleted))))))))
 
 (define (gc-jobs threshold)
-  "Return the garbage collection mcron jobs."
-  (list #~(job '(next-hour '(3 15))
-               #$cleanup-cuirass-roots)
+  "Return the garbage collection mcron jobs.  The garbage collection
+jobs are run twice a day, when the available free space falls below
+THRESHOLD.  THRESHOLD can be set to #f to run a daily full garbage
+collection instead."
+  (define (make-guix-gc-command threshold)
+    `(,(file-append guix "/bin/guix")  "gc"
+      ,@(if threshold
+            (list "-F" (number->string threshold))
+            '())))
 
-        #~(job '(next-hour '(4))
-               (string-append #$guix "/bin/guix gc -F"
-                              #$(number->string threshold)))
+  `(,#~(job '(next-hour '(3 15))
+            #$cleanup-cuirass-roots)
 
-        ;; Half a day later, make sure half of our quota is available.
-        #~(job '(next-hour '(16))
-               (string-append #$guix "/bin/guix gc -F"
-                              #$(number->string
-                                 (quotient threshold 2))))))
+    ,#~(job '(next-hour '(4))
+            (string-join '#$(make-guix-gc-command threshold)))
+
+    ;; Half a day later, make sure half of our quota is available.
+    ,@(if threshold
+          (list #~(job '(next-hour '(16))
+                       (string-join '#$(make-guix-gc-command
+                                        (quotient threshold 2)))))
+          '())))
 
 (define* (guix-daemon-config #:key (max-jobs 5) (cores 4)
                              (build-accounts-to-max-jobs-ratio 4)
