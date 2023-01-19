@@ -637,8 +637,7 @@ add_header Content-Type text/plain;")))
                    "proxy_set_header Connection \"\";")))
           (nginx-location-configuration
            (uri "/file/")
-           (body '("proxy_pass https://nar-storage;"
-                   "proxy_cache bordeaux-nar;")))
+           (body '("proxy_pass https://nar-storage;")))
           (nginx-named-location-configuration
            (name "nar-storage")
            (body '("rewrite /internal/(.*) /$1 break;"
