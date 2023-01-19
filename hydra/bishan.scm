@@ -64,7 +64,7 @@
            (body '("
     internal;
     root /var/cache/nar-herder;
-    try_files /nar/$1;
+    try_files /nar/$1 =404;
 
     error_page 404 /404;
     client_body_buffer_size 256k;
