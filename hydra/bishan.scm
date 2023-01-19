@@ -60,6 +60,17 @@
     gzip off;
 ")))
           (nginx-location-configuration
+           (uri "~ ^/internal/cached-nar/(.*)$")
+           (body '("
+    internal;
+    root /var/cache/nar-herder;
+    try_files /nar/$1;
+
+    error_page 404 /404;
+    client_body_buffer_size 256k;
+    gzip off;
+")))
+          (nginx-location-configuration
            (uri "~ ^/internal/database/(.*)$")
            (body '("internal;"
                    "alias /var/lib/nar-herder/$1;"))))))
