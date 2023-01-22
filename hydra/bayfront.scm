@@ -1,5 +1,5 @@
 ;; OS configuration for bayfront
-;; Copyright © 2016-2022 Ludovic Courtès <ludo@gnu.org>
+;; Copyright © 2016-2023 Ludovic Courtès <ludo@gnu.org>
 ;; Copyright © 2016, 2017, 2018, 2019, 2020 Andreas Enge <andreas@enge.fr>
 ;; Copyright © 2017, 2019 Ricardo Wurmus <rekado@elephly.net>
 ;; Copyright © 2019 Julien Lepiller <julien@lepiller.eu>
@@ -1079,23 +1079,24 @@ add_header Content-Type text/plain;")))
                #~(begin
                    (use-modules (guix channels))
 
-                   (define site-config
-                     (hpcweb-configuration
-                      (title-prefix "Guix-HPC — ")
-                      (package-filter-proc (const #t))
-                      (package-page-extension-proc
-                       (lambda (path)
-                         (let ((url (string-append
-                                     "https://data.guix.gnu.org"
-                                     "/repository/1/branch/master/package/"
-                                     (basename path))))
-                           `(div
-                             (a (@ (href ,url))
-                                "View package version history.")))))
-                      (menu '(("/about"  "ABOUT")
-                              ("/browse" "BROWSE")
-                              ("/blog"   "BLOG")))
-                      (channels #$%hpcguix-web-channels)))))))
+                   (hpcweb-configuration
+                    (title-prefix "Guix-HPC — ")
+                    (package-filter-proc (const #t))
+                    (package-page-extension-proc
+                     (lambda (path)
+                       (let ((url (string-append
+                                   "https://data.guix.gnu.org"
+                                   "/repository/1/branch/master/package/"
+                                   (basename path))))
+                         `(div
+                           (a (@ (href ,url))
+                              "View package version history.")))))
+                    (menu '(("/about"    "ABOUT")
+                            ("/browse"   "PACKAGES")
+                            ("/channels" "CHANNELS")
+                            ("/events"   "EVENTS")
+                            ("/blog"     "BLOG")))
+                    (channels #$%hpcguix-web-channels))))))
 
     (service certbot-service-type %certbot-configuration)
 
