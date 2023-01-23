@@ -340,7 +340,7 @@ add_header X-Frame-Options SAMEORIGIN;\n")
                     proxy_read_timeout 2s;
                     error_page 500 502 503 504 = @gnupackages;")))
           (nginx-location-configuration
-           (uri "/channel")
+           (uri "/channel/")
            (body '("proxy_pass http://localhost:5000;")))
 
           ;; JS for hpcguix-web
