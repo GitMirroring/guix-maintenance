@@ -1,5 +1,5 @@
 ;;; Released under the GNU GPLv3 or any later version.
-;;; Copyright © 2021 Ludovic Courtès <ludo@gnu.org>
+;;; Copyright © 2021, 2023 Ludovic Courtès <ludo@gnu.org>
 
 ;; Manifest to create an environment to build LaTeX/Beamer slides.  Inspired
 ;; by <https://github.com/etu/presentations/blob/master/shell.nix#L4-L15>.
@@ -9,10 +9,10 @@
 
    "texlive-base" "texlive-beamer"
    "texlive-fonts-ec" "texlive-etoolbox"
-   "texlive-generic-ulem"  "texlive-latex-capt-of"
-   "texlive-latex-wrapfig" "texlive-latex-geometry"
+   "texlive-ulem"  "texlive-capt-of"
+   "texlive-wrapfig" "texlive-latex-geometry"
    "texlive-latex-ms" "texlive-latex-graphics"
-   "texlive-latex-pgf" "texlive-translator"
+   "texlive-pgf" "texlive-translator"
    "texlive-latex-xkeyval" "texlive-mweights" "texlive-fontaxes"
    "texlive-latex-textpos" "texlive-latex-fancyvrb" "texlive-xifthen"
    "texlive-ifmtarg" "texlive-latex-upquote"
