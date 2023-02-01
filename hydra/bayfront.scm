@@ -914,7 +914,9 @@ add_header Content-Type text/plain;")))
                             (simple-format (current-error-port)
                                            "deleting ~A\n"
                                            narinfo)
-                            (delete-file narinfo))))
+                            (delete-file narinfo)))
+                        #:derivation-substitute-urls
+                        '("https://data.guix.gnu.org" "https://data.qa.guix.gnu.org"))
                        args)
                 #$(send-guix-data-service-event
                    'build-success-send-event-to-guix-data-service-hook)
