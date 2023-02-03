@@ -683,6 +683,17 @@ add_header Content-Type text/plain;")))
     gzip off;
 ")))
           (nginx-location-configuration
+           (uri "~ ^/internal/cached-nar/(.*)$")
+           (body '("
+    internal;
+    root /var/cache/nar-herder;
+    try_files /nar/$1 =404;
+
+    error_page 404 /404;
+    client_body_buffer_size 256k;
+    gzip off;
+")))
+          (nginx-location-configuration
            (uri "~ \"\\/build\\/([a-z0-9-]{36})$\"")
            ;; At some point a detailed page for each build would be
            ;; nice, but for now, just show the log file.
@@ -1205,7 +1216,14 @@ add_header Content-Type text/plain;")))
                '((and (stored-on "https://bishan.guix.gnu.org")
                       (stored-on "https://hatysa.cbaines.net"))))
               (ttl "180d")
-              (log-level 'INFO)))
+              (log-level 'INFO)
+              (cached-compressions
+               (list
+                (nar-herder-cached-compression-configuration
+                 (type 'zstd)
+                 (level 19))))
+              (cached-compression-workers 8)
+              (cached-compression-nar-source "https://bishan.guix.gnu.org")))
 
     (service guix-build-coordinator-service-type
              %guix-build-coordinator-configuration)
