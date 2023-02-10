@@ -39,10 +39,6 @@
                   (full-name "Efraim Flashner")
                   (ssh-public-key (local-file "keys/ssh/efraim.pub"))
                   (restricted? #t))
-        (sysadmin (name "kuba")
-                  (full-name "Jakub Kądziołka")
-                  (ssh-public-key (local-file "keys/ssh/kuba.pub"))
-                  (restricted? #t))
         (sysadmin (name "roptat")
                   (full-name "Julien Lepiller")
                   (ssh-public-key (local-file "keys/ssh/roptat.pub"))
@@ -55,17 +51,7 @@
                   (ssh-public-key (local-file "keys/ssh/rekado.pub")))
         (sysadmin (name "mathieu")
                   (full-name "Mathieu Othacehe")
-                  (ssh-public-key (local-file "keys/ssh/mathieu.pub")))
-
-        ;; Not a sysadmin in any sense, but has access for the length of their
-        ;; Outreachy internship to speed up their work.  nckx will help them.
-        (sysadmin (name "raghavgururajan")
-                  (full-name "Raghav Gururajan")
-                  (ssh-public-key (local-file "keys/ssh/raghavgururajan.pub"))
-                  (restricted? #t))
-        (sysadmin (name "nckx")
-                  (full-name "Tobias Geerinckx-Rice")
-                  (ssh-public-key (local-file "keys/ssh/nckx.pub")))))
+                  (ssh-public-key (local-file "keys/ssh/mathieu.pub")))))
 
 (define %nginx-deploy-hook
   ;; Hook that restarts nginx when a new certificate is deployed.
