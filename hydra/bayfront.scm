@@ -1,6 +1,6 @@
 ;; OS configuration for bayfront
 ;; Copyright © 2016-2023 Ludovic Courtès <ludo@gnu.org>
-;; Copyright © 2016, 2017, 2018, 2019, 2020 Andreas Enge <andreas@enge.fr>
+;; Copyright © 2016, 2017, 2018, 2019, 2020, 2023 Andreas Enge <andreas@enge.fr>
 ;; Copyright © 2017, 2019 Ricardo Wurmus <rekado@elephly.net>
 ;; Copyright © 2019 Julien Lepiller <julien@lepiller.eu>
 ;; Copyright © 2020, 2021 Christopher Baines <mail@cbaines.net>
@@ -1258,8 +1258,8 @@ add_header Content-Type text/plain;")))
                 (uuid "0c973ac8-4e62-4889-87b4-31c9536641db")
                 (password-file
                  "/etc/guix-build-coordinator-agent-password")))
-              (max-parallel-builds 1)
-              (max-1min-load-average 8)
+              (max-parallel-builds 3)
+              (max-1min-load-average 24)
               (systems '("x86_64-linux" "i686-linux"))
               (derivation-substitute-urls
                (list "https://data.guix.gnu.org"
