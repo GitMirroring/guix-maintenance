@@ -24,10 +24,6 @@
   (list (sysadmin (name "andreas")
                   (full-name "Andreas Enge")
                   (ssh-public-key (local-file "keys/ssh/andreas.pub")))
-        (sysadmin (name "marusich")
-                  (full-name "Chris Marusich")
-                  (ssh-public-key (local-file "keys/ssh/marusich.pub"))
-                  (restricted? #t))
         (sysadmin (name "cbaines")
                   (full-name "Christopher Baines")
                   (ssh-public-key (local-file "keys/ssh/cbaines.pub")))
@@ -39,10 +35,6 @@
                   (full-name "Efraim Flashner")
                   (ssh-public-key (local-file "keys/ssh/efraim.pub"))
                   (restricted? #t))
-        (sysadmin (name "roptat")
-                  (full-name "Julien Lepiller")
-                  (ssh-public-key (local-file "keys/ssh/roptat.pub"))
-                  (restricted? #t))
         (sysadmin (name "ludo")
                   (full-name "Ludovic Courtès")
                   (ssh-public-key (local-file "keys/ssh/ludo.pub")))
@@ -51,7 +43,11 @@
                   (ssh-public-key (local-file "keys/ssh/rekado.pub")))
         (sysadmin (name "mathieu")
                   (full-name "Mathieu Othacehe")
-                  (ssh-public-key (local-file "keys/ssh/mathieu.pub")))))
+                  (ssh-public-key (local-file "keys/ssh/mathieu.pub")))
+        (sysadmin (name "nckx")
+                  (full-name "Tobias Geerinckx-Rice")
+                  (ssh-public-key (local-file "keys/ssh/nckx.pub")))))
+
 
 (define %nginx-deploy-hook
   ;; Hook that restarts nginx when a new certificate is deployed.
