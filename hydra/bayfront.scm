@@ -1240,8 +1240,8 @@ add_header Content-Type text/plain;")))
                 (uuid "0c973ac8-4e62-4889-87b4-31c9536641db")
                 (password-file
                  "/etc/guix-build-coordinator-agent-password")))
-              (max-parallel-builds 3)
-              (max-1min-load-average 24)
+              (max-parallel-builds 6)
+              (max-1min-load-average 18)
               (systems '("x86_64-linux" "i686-linux"))
               (derivation-substitute-urls
                (list "https://data.guix.gnu.org"
