@@ -10,7 +10,7 @@
 (use-modules (gnu)
              (guix gexp))
 (use-service-modules databases getmail guix networking mcron ssh
-                     virtualization web monitoring)
+                     virtualization web monitoring linux)
 (use-package-modules certs screen tmux ssh linux)
 
 ;; The following definition are **almost** copied from dover.scm: a
@@ -160,6 +160,8 @@
 
             (service prometheus-node-exporter-service-type)
 
+            (service earlyoom-service-type)
+
             ;; The Prometheus node exporter isn't reachable on the
             ;; 9100 port, so use NGinx to proxy the requests
             (service
@@ -192,9 +194,9 @@
                        (uuid "b57898c3-7187-4c56-9d3c-4e68b954b79a")
                        (password-file
                         "/etc/guix-build-coordinator-agent-password")))
-                     (max-parallel-builds 12)
-                     (max-1min-load-average 32)
-                     (systems '("x86_64-linux" "i686-linux"))
+                     (max-parallel-builds 8)
+                     (max-1min-load-average 20)
+                     (systems '("x86_64-linux"))
                      (derivation-substitute-urls
                       (list "https://data.guix.gnu.org"
                             "https://data.qa.guix.gnu.org"))
