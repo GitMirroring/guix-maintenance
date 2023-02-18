@@ -32,7 +32,8 @@
         (sysadmin "andreas" "Andreas Enge")
         (sysadmin "cbaines" "Christopher Baines")
         (sysadmin "degrees380" "Giovanni Biscuolo")
-        (sysadmin "atrent" "Andrea Trentini")))
+        (sysadmin "atrent" "Andrea Trentini")
+        (sysadmin "janneke" "Jan Nieuwenhuizen")))
 
 (define gc-job
   ;; Run 'guix gc' at 3AM every day.
