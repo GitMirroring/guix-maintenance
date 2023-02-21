@@ -1196,7 +1196,8 @@ add_header Content-Type text/plain;")))
                (list
                 (nar-herder-cached-compression-configuration
                  (type 'zstd)
-                 (level 19))))
+                 (level 19)
+                 (directory-max-size (* 400 GiB)))))
               (cached-compression-workers 8)
               (cached-compression-nar-source "https://bishan.guix.gnu.org")))
 
