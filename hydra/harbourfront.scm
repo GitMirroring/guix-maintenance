@@ -22,6 +22,10 @@
                         (type "ext4"))
                       %base-file-systems))
 
+  (swap-devices
+   (list (swap-space
+          (target "/swapfile"))))
+
   ;; Add kernel module for Symbios Logic SAS1068E
   (initrd-modules (append (list "mptsas")
                           %base-initrd-modules))
