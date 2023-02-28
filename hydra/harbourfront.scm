@@ -91,6 +91,7 @@
                                 "/etc/guix-build-coordinator-agent-password")))
                              (max-parallel-builds 8)
                              (max-1min-load-average 8)
+                             (max-allocated-builds 48)
                              (systems '("x86_64-linux" "i686-linux"))
                              (derivation-substitute-urls
                               (list "https://data.guix.gnu.org"
