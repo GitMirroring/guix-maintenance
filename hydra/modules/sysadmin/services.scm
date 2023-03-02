@@ -355,7 +355,16 @@ collection instead."
                 (build '(manifests "etc/time-travel-manifest.scm"))
                 (period (* 12 3600))
                 (priority 2)
-                (systems '("x86_64-linux" "i686-linux"))))
+                (systems '("x86_64-linux" "i686-linux")))
+              (specification
+                (name "rust-team")
+                (build 'all)
+                (channels
+                 (list (channel
+                        (inherit %default-guix-channel)
+                        (branch "rust-team"))))
+                (priority 4)
+                (systems '#$systems)))
             #~())
      #$@(if (member "staging" branches)
             #~((specification
