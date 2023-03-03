@@ -30,8 +30,8 @@
   #:use-module (gnu packages package-management))
 
 (define-public qa-frontpage
-  (let ((commit "e082122820090323640ddba6fd697e04c5db791e")
-        (revision "2"))
+  (let ((commit "39e9ec627faca95a7b43ff91e195ca9ab9846bf3")
+        (revision "3"))
     (package
       (name "guix-qa-frontpage")
       (version (git-version "0" revision commit))
@@ -43,7 +43,7 @@
                 (file-name (git-file-name name version))
                 (sha256
                  (base32
-                  "1ab4y17lfz2hmxfj1l4i8d126d9wklq0lx91hhcrws2888rkl4j7"))))
+                  "0a7fsfi8ph4vjz1gcxljbhlplzrnw3vwyjv4p7h9pqpa9sn8aqda"))))
       (build-system gnu-build-system)
       (arguments
        `(#:modules (((guix build guile-build-system)
