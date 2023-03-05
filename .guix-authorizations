@@ -26,8 +26,6 @@
   (;; primary: "F5BC 5534 C36F 0087 B39D  36EF 1C9D C4FE B9DB 7C4B"
    "F5DA 2032 4B87 3D0B 7A38  7672 0DB0 FF88 4F55 6D79"
    (name "nckx"))
-  ("CEF4 CB91 4856 BA38 0A20  A7E2 3008 88CB 39C6 3817"
-   (name "pelzflorian"))
   ("BCA6 89B6 3655 3801 C3C6  2150 197A 5888 235F ACAC"
    (name "rekado"))
   (;; From commit 2cbede5935eb6a40173bbdf30a9ad22bf7574c22 (Jan. 2020).  See
