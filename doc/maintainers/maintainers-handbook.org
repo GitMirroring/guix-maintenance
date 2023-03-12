@@ -1,0 +1,17 @@
+#:TITLE Guix Co-maintainers Handbook
+#+STARTUP: content hidestars
+
+This handbook is a collection of notes to document various
+management-related activities typically done by the Guix
+co-maintainers.
+
+* Savannah
+** Managing repositories
+Creating new Git repositories on Savannah under the "Guix" project can
+be done by sending a request to savannah-hackers-public@gnu.org.  The
+request should include:
+
+- The git repository name, e.g. 'nar-herd'
+- Its description, e.g. 'Manage a collection of Guix nar files.'
+- Its current source (to allow Savannah admins to review if it meets
+  the GNU FSDG criteria)
