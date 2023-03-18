@@ -409,16 +409,6 @@ collection instead."
                 (priority 2)
                 (systems '#$systems))
                (specification
-                (name "kernel-updates-images")
-                (build 'images)
-                (channels
-                 (list (channel
-                        (inherit %default-guix-channel)
-                        (branch "kernel-updates"))))
-                (period 7200)
-                (priority 2)
-                (systems '#$systems))
-               (specification
                 (name "kernel-updates-system-tests")
                 (build 'system-tests)
                 (channels
