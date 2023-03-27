@@ -139,6 +139,21 @@ ssl_ciphers         HIGH:!aNULL:!MD5;
 ssl_prefer_server_ciphers on;"))
       (locations common-locations)))))
 
+(define btrfs-balance-job
+  #~(job '(next-hour-from (next-day (range 1 31 3)) '(5))
+         (lambda ()
+           (system* #$(file-append btrfs-progs "/bin/btrfs")
+                    "balance" "start" "-dusage=5"
+                    "/var/lib/nars"))
+         "btrfs-balance"))
+
+(define btrfs-scrub-job
+  #~(job '(next-hour-from (next-day (range 1 31 7)) '(5))
+         (lambda ()
+           (system* #$(file-append btrfs-progs "/bin/btrfs")
+                    "scrub" "start" "/var/lib/nars"))
+         "btrfs-scrub"))
+
 (operating-system
   (host-name "hatysa")
   (timezone "Europe/London")
@@ -181,7 +196,9 @@ ssl_prefer_server_ciphers on;"))
           (service mcron-service-type
                    (mcron-configuration
                     (jobs
-                     (list #~(job '(next-hour '(3)) "guix gc -F 250G")))))
+                     (list #~(job '(next-hour '(3)) "guix gc -F 250G")
+                           btrfs-balance-job
+                           btrfs-scrub-job))))
 
           (service agetty-service-type
                    (agetty-configuration
