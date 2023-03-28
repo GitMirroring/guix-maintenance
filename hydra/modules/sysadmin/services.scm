@@ -357,15 +357,6 @@ collection instead."
                 (priority 2)
                 (systems '("x86_64-linux" "i686-linux")))
               (specification
-                (name "go-team")
-                (build 'all)
-                (channels
-                 (list (channel
-                        (inherit %default-guix-channel)
-                        (branch "wip-go-updates"))))
-                (priority 4)
-                (systems '#$systems))
-              (specification
                 (name "rust-team")
                 (build 'all)
                 (channels
