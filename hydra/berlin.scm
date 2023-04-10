@@ -365,9 +365,10 @@ at MOUNT-POINT."
                                      (gateway "141.80.181.1")))))))
 
              ;; Allow login over serial console.
-             (agetty-service (agetty-configuration
-                              (tty "ttyS0")
-                              (baud-rate "115200")))
+             (service agetty-service-type
+                      (agetty-configuration
+                       (tty "ttyS0")
+                       (baud-rate "115200")))
 
              ;; Discover substitute servers.
              (service avahi-service-type

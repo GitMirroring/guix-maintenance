@@ -237,9 +237,10 @@ are 10022 and 15900.  Keep secret-service port local."
                               ("GUILE_LOAD_COMPILED_PATH"
                                . ,(string-append "/run/current-system/profile/lib/guile/3.0/site-ccache:"
                                                  "/run/current-system/profile/share/guile/site/3.0"))))
-            (agetty-service (agetty-configuration
-                             (tty "ttyS0")
-                             (baud-rate "57600")))
+            (service agetty-service-type
+                     (agetty-configuration
+                      (tty "ttyS0")
+                      (baud-rate "57600")))
             (service dhcp-client-service-type)
             (service zabbix-agent-service-type
                      (zabbix-agent-configuration
