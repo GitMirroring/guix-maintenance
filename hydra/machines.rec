@@ -114,7 +114,7 @@ Hostname: 10.0.0.8
 Port: 22
 Physical: Yes
 Vendor: SolidRun HoneyComb LX2
-Location: Ricardo's home in Berlin, Germany
+Location: MDC data centre in Berlin Buch, Germany
 Contact: Ricardo Wurmus <rekado@elephly.net>
 Cores: 16
 SystemType: aarch64-linux
@@ -131,7 +131,7 @@ Hostname: 10.0.0.9
 Port: 22
 Physical: Yes
 Vendor: SolidRun HoneyComb LX2
-Location: Ricardo's home in Berlin, Germany
+Location: MDC data centre in Berlin Buch, Germany
 Contact: Ricardo Wurmus <rekado@elephly.net>
 Cores: 16
 SystemType: aarch64-linux
@@ -148,7 +148,7 @@ Hostname: 10.0.0.10
 Port: 22
 Physical: Yes
 Vendor: SolidRun HoneyComb LX2
-Location: Ricardo's home in Berlin, Germany
+Location: MDC data centre in Berlin Buch, Germany
 Contact: Ricardo Wurmus <rekado@elephly.net>
 Cores: 16
 SystemType: aarch64-linux
