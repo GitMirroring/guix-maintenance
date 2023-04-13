@@ -876,17 +876,20 @@ add_header Content-Type text/plain;")))
                                   (string-append
                                    "http://localhost:8734/"
                                    narinfo-filename))))))
-                        #:post-publish-hook
-                        (lambda (directory narinfo-filename nar-filename)
-                          (let* ((narinfo
-                                  (string-append directory "/" narinfo-filename))
+                        #:combined-post-publish-hook
+                        (lambda (directory narinfos-and-nars)
+                          (let* ((narinfos
+                                  (map
+                                   (lambda (narinfo-filename)
+                                     (string-append directory "/" narinfo-filename))
+                                   (map car narinfos-and-nars)))
                                  (command
-                                  (list #$(file-append nar-herder "/bin/nar-herder")
-                                        "import"
-                                        "--tag=unknown-if-for-master=true"
-                                        ;;"--ensure-references-exist"
-                                        "--database=/var/lib/nar-herder/nar_herder.db"
-                                        narinfo)))
+                                  (cons* #$(file-append nar-herder "/bin/nar-herder")
+                                         "import"
+                                         "--tag=unknown-if-for-master=true"
+                                         ;; "--ensure-references-exist"
+                                         "--database=/var/lib/nar-herder/nar_herder.db"
+                                         narinfos)))
                             (let ((exit-code
                                    (status:exit-val
                                     (apply system* command))))
@@ -897,10 +900,13 @@ add_header Content-Type text/plain;")))
                                   "error: command failed (~A): ~A\n"
                                   exit-code
                                   command))))
-                            (simple-format (current-error-port)
-                                           "deleting ~A\n"
-                                           narinfo)
-                            (delete-file narinfo)))
+                            (for-each
+                             (lambda (narinfo)
+                               (simple-format (current-error-port)
+                                              "deleting ~A\n"
+                                              narinfo)
+                               (delete-file narinfo))
+                             narinfos)))
                         #:derivation-substitute-urls
                         '("https://data.guix.gnu.org" "https://data.qa.guix.gnu.org"))
                        args)
