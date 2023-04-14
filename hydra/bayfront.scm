@@ -111,7 +111,7 @@ Happy hacking!\n"))
 
 (define gnu-ns1-ip4
   ;; IPv4 address of "ns1.gnu.org".
-  "209.51.188.164")
+  "198.27.68.225")
 
 (define %build-node-keys
   ;; Signing keys of the build nodes.
