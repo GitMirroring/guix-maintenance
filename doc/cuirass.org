@@ -18,7 +18,7 @@ network. The next section describes how to add a new external machine.
 | Machine    |   Address | Contact               |
 |------------+-----------+-----------------------|
 | overdrive1 |  10.0.0.3 | Ludovic Courtès       |
-| dover      |  10.0.0.4 | Andreas Enge          |
+| dover      |  10.0.0.4 | Christopher Baines    |
 | guix-x15   |  10.0.0.5 | Simon Josefsson       |
 | guix-x15b  |  10.0.0.6 | Simon Josefsson       |
 | guixp9     |  10.0.0.7 | Tobias Geerinckx-Rice |
