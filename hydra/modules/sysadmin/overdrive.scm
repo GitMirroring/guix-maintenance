@@ -2,7 +2,7 @@
 ;;;
 ;;; Copyright © 2016-2018, 2020-2022 Ludovic Courtès <ludo@gnu.org>
 ;;; Copyright © 2020, 2021 Mathieu Othacehe <othacehe@gnu.org>
-;;; Copyright © 2022 Andreas Enge <andreas@enge.fr>
+;;; Copyright © 2022, 2023 Andreas Enge <andreas@enge.fr>
 ;;; Copyright © 2022 Maxim Cournoyer <maxim.cournoyer@gmail.com>
 ;;;
 ;;; This program is free software: you can redistribute it and/or modify
@@ -47,12 +47,10 @@
 (define %accounts
   (list (sysadmin "ludo" "Ludovic Courtès")
         (sysadmin "rekado" "Ricardo Wurmus")
-        (sysadmin "dannym" "Danny Milosavljevic")
-        (sysadmin "janneke" "Jan Nieuwenhuizen")
         (sysadmin "mathieu" "Mathieu Othacehe")
         (sysadmin "maxim" "Maxim Cournoyer")
-        (sysadmin "andreas" "Andreas Enge")
         (sysadmin "cbaines" "Christopher Baines")
+        (sysadmin "roptat" "Julien Lepiller")
         (user-account
          (name "hydra")
          (comment "Hydra User")
