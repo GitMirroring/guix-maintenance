@@ -52,6 +52,7 @@
         (sysadmin "mathieu" "Mathieu Othacehe")
         (sysadmin "maxim" "Maxim Cournoyer")
         (sysadmin "andreas" "Andreas Enge")
+        (sysadmin "cbaines" "Christopher Baines")
         (user-account
          (name "hydra")
          (comment "Hydra User")
