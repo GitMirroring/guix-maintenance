@@ -59,7 +59,10 @@
                   (ssh-public-key (local-file "keys/ssh/lfam.pub")))
         (sysadmin (name "maxim")
                   (full-name "Maxim Cournoyer")
-                  (ssh-public-key (local-file "keys/ssh/maxim.pub")))))
+                  (ssh-public-key (local-file "keys/ssh/maxim.pub")))
+        (sysadmin (name "arunisaac")
+                  (full-name "Arun Isaac")
+                  (ssh-public-key (local-file "keys/ssh/arunisaac.pub")))))
 
 (include "nginx/berlin.scm")
 (include "website.scm")
