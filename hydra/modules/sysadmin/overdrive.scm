@@ -93,7 +93,7 @@
     (bootloader (bootloader-configuration
                  (bootloader grub-efi-bootloader)
                  (targets (list "/boot/efi"))))
-    (initrd-modules (cons* "xhci-pci" "ahci_platform" "sg" "sd_mod"
+    (initrd-modules (cons* "xhci-pci" "ahci_platform" "sg" "sd_mod" "ahci_dwc"
                            %base-initrd-modules))
     (firmware '())
     (file-systems (cons* (file-system
