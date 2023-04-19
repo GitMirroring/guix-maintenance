@@ -7,6 +7,7 @@
 ;; Copyright © 2020, 2021 Mathieu Othacehe <othacehe@gnu.org>
 ;; Copyright © 2021 Tobias Geerinckx-Rice <me@tobias.gr>
 ;; Copyright © 2022 Maxim Cournoyer <maxim.cournoyer@gmail.com>
+;; Copyright © 2023 Andreas Enge <andreas@enge.fr>
 ;; Released under the GNU GPLv3 or any later version.
 
 (use-modules (gnu) (guix) (sysadmin services) (sysadmin people) (sysadmin dns)
@@ -484,7 +485,7 @@ at MOUNT-POINT."
                           (allowed-ips '("10.0.0.3/32")))
                          (wireguard-peer
                           (name "dover")
-                          (public-key "b3D6Nv5X4npfko99HELdewtKL8LzbbeUAIFjpwU7HhA=")
+                          (public-key "g7Hx3iojVXZTLNqNyr2MlY7UzL60Pc91jM0TtthM7gg=")
                           (allowed-ips '("10.0.0.4/32")))
                          (wireguard-peer
                           (name "guix-x15")
