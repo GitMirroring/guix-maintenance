@@ -222,5 +222,5 @@ devices {
     (host-name %ip-address)
     (user (getenv "USER"))
     (build-locally? #t)
-    (host-key "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIEKtRABWvMsfq4Om16CLMpP9qbaJj83blA+K82SnZd6R")
+    (host-key "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIMuCdrMoF25T9ejPLAAcS92b6lVIz5+U0avyYPQTG5NI")
     (system "x86_64-linux")))))
