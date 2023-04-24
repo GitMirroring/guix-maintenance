@@ -120,7 +120,7 @@
      192)
     ;; hydra-guix-129
     ("141.80.167.186"
-     "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIEKtRABWvMsfq4Om16CLMpP9qbaJj83blA+K82SnZd6R"
+     "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIMuCdrMoF25T9ejPLAAcS92b6lVIz5+U0avyYPQTG5NI"
      192)
     ;; hydra-guix-130
     ;; FIXME: Disabled Nov 19 2022; waiting troubleshooting from
