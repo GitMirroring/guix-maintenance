@@ -117,6 +117,7 @@
      (cons*
       (service openssh-service-type
                (openssh-configuration
+                (password-authentication? #f)
                 (authorized-keys
                  `(("ludo" ,(local-file "../../keys/ssh/ludo.pub"))
                    ("rekado" ,(local-file "../../keys/ssh/rekado.pub"))
