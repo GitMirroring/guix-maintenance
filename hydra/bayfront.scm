@@ -1118,7 +1118,7 @@ add_header Content-Type text/plain;")))
 
     (service qa-frontpage-service-type
              (qa-frontpage-configuration
-              (submit-builds? #t)
+              (submit-builds? #f)
               (manage-patch-branches? #t)))
 
     (service guix-packages-website-service-type)
