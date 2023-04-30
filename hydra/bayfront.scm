@@ -668,12 +668,7 @@ add_header Content-Type text/plain;")))
     gzip off;
 ")))
           (nginx-location-configuration
-           (uri "~ \"\\/build\\/([a-z0-9-]{36})$\"")
-           ;; At some point a detailed page for each build would be
-           ;; nice, but for now, just show the log file.
-           (body '("rewrite /(.*) /$1/log last;")))
-          (nginx-location-configuration
-           (uri "~ /build/(.*)/log$")
+           (uri "~ /build/([a-z0-9-]{36})/log$")
            (body '("alias /var/lib/guix-build-coordinator/build-logs/$1/log;"
                    "add_header Content-Type 'text/plain; charset=UTF-8';"
                    "gzip_static always;"
