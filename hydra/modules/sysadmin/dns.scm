@@ -57,8 +57,11 @@
 (define fosshost-2-ip4 "147.75.35.155")
 (define overdrive1-ip4 "91.160.117.201")
 (define overdrive1-ip6 "2a01:e0a:1d:7270:af76:b9b:ca24:c465")
-(define dover-ip4 "80.67.176.63")
 (define data.qa-ip4 "88.99.33.53")
+(define monokuma-ip6 "2a02:8010:68c1:0:e2ff:f7ff:fe00:2059")
+(define dover-ip6 "2a02:8010:68c1::e2ff:f7ff:fe00:20b3")
+(define hatysa-ip6 "2a02:8010:68c1::d263:b4ff:fe03:b9af")
+(define hamal-ip6 "2a02:8010:68c1::d263:b4ff:fe02:e65b")
 
 ;; The SOA MNAME and one NS record must always be consistent.
 (define primary-ns "ns1.gnu.org.")
@@ -103,7 +106,10 @@
   ("bayfront" ""  "IN"  "AAAA"   bayfront-ip6)
   ("bishan"   ""  "IN"  "AAAA"   bishan-ip6)
   ("overdrive1" ""  "IN"  "A"    overdrive1-ip4)
-  ("dover"      ""  "IN"  "A"    dover-ip4)
+  ("dover"    ""  "IN"  "AAAA"   dover-ip6)
+  ("monokuma" ""  "IN"  "AAAA"   monokuma-ip6)
+  ("hatysa"   ""  "IN"  "AAAA"   hatysa-ip6)
+  ("hamal"    ""  "IN"  "AAAA"   hamal-ip6)
 
   ;; Services.
   ("issues"   ""  "IN"  "A"      berlin-ip4)
@@ -140,4 +146,4 @@
             (origin "guix.gnu.org")
             (ns primary-ns)
             (entries guix.gnu.org.zone)
-            (serial 2022111911)))))
+            (serial 2023050710)))))

@@ -161,7 +161,7 @@ PublicKey: (public-key
 + )
 
 Nickname: monokuma
-Hostname: monokuma.cbaines.net
+Hostname: monokuma.guix.gnu.org
 Port: 22
 Physical: Yes
 Vendor: SoftIron, OverDrive 1000
@@ -172,7 +172,7 @@ SystemType: aarch64-linux
 BaseSystem: Guix System
 
 Nickname: hatysa
-Hostname: hatysa.cbaines.net
+Hostname: hatysa.guix.gnu.org
 Port: 22
 Physical: Yes
 Vendor: SolidRun, HoneyComb LX2
@@ -183,7 +183,7 @@ SystemType: aarch64-linux
 BaseSystem: Guix System
 
 Nickname: hamal
-Hostname: hamal.cbaines.net
+Hostname: hamal.guix.gnu.org
 Port: 22
 Physical: Yes
 Vendor: SolidRun, HoneyComb LX2
@@ -194,6 +194,7 @@ SystemType: aarch64-linux
 BaseSystem: Guix System
 
 Nickname: dover
+Hostname: dover.guix.gnu.org
 Physical: Yes
 Vendor: SoftIron, OverDrive 1000
 Location: London, United Kingdom
