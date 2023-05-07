@@ -101,11 +101,7 @@
   ("berlin"   ""  "IN"  "A"      berlin-ip4)
   ("bayfront" ""  "IN"  "A"      bayfront-ip4)
   ("bayfront" ""  "IN"  "AAAA"   bayfront-ip6)
-  ("lakeside" ""  "IN"  "A"      lakeside-ip4)
-  ("lakeside" ""  "IN"  "AAAA"   lakeside-ip6)
   ("bishan"   ""  "IN"  "AAAA"   bishan-ip6)
-  ("fosshost1" "" "IN"  "A"      fosshost-1-ip4)
-  ("fosshost2" "" "IN"  "A"      fosshost-2-ip4)
   ("overdrive1" ""  "IN"  "A"    overdrive1-ip4)
   ("dover"      ""  "IN"  "A"    dover-ip4)
 
