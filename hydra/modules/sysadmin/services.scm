@@ -391,6 +391,23 @@ collection instead."
               (branch "main"))
              %default-guix-channel))
       (priority 5)
+      (systems '#$systems))
+
+     (specification
+      (name 'shepherd)
+      (build '(manifests "build-aux/manifest.scm"))
+      (channels
+       (list (channel
+              (name 'shepherd)
+              (url "https://git.savannah.gnu.org/git/shepherd.git")
+              (branch "shepherd")
+              (introduction
+               (make-channel-introduction
+                "788a6d6f1d5c170db68aa4bbfb77024fdc468ed3"
+                (openpgp-fingerprint
+                 "3CE4 6455 8A84 FDC6 9DB4  0CFB 090B 1199 3D9A EBB5"))))
+             %default-guix-channel))
+      (priority 5)
       (systems '#$systems))))
 
 
