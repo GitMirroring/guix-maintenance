@@ -1225,6 +1225,7 @@ add_header Content-Type text/plain;")))
                          "aarch64-linux"
                          "armhf-linux"
                          "powerpc64le-linux"
+                         "riscv64-linux"
                          "i586-gnu"))
               (systems-and-targets
                (map (lambda (target)
