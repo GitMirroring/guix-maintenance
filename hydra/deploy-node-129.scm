@@ -1,11 +1,14 @@
 ;;; Commentary;
 ;;;
 ;;; This machine uses a server identical to Berlin (a Dell PowerEdge
-;;; R430 server) and serves a dual purpose:
+;;; R430 server) and serves the following purposes:
 ;;;
 ;;; 1. act as a regular Berlin build machine
 ;;;
 ;;; 2. be available as a fall-back to Berlin in case of problems
+;;;
+;;; 3. Be used as a test bed for staging new configurations before
+;;;    they are deployed in production to Berlin.
 ;;;
 ;;; TODO: Implement service redundancy with Berlin.
 ;;;
@@ -203,6 +206,9 @@ devices {
                                     (network-address
                                      (device "eno4")
                                      (value "141.80.167.251/26"))))
+                        (routes (list (network-route
+                                       (destination "default")
+                                       (gateway "141.80.181.1"))))
                         (provision '(backdoor))) ;required else car error
                        networks))
                 (openssh-service-type
