@@ -5,6 +5,7 @@
 ;;; Copyright © 2022 Leo Famulari <leo@famulari.name>
 ;;; Copyright © 2023 Maxim Cournoyer <maxim.cournoyer@gmail.com>
 ;;; Copyright © 2023 Andreas Enge <andreas@enge.fr>
+;;; Copyright © 2023 Lars-Dominik Braun <ldb@leibniz-psychology.org>
 ;;;
 ;;; This program is free software: you can redistribute it and/or modify
 ;;; it under the terms of the GNU General Public License as published by
@@ -1306,3 +1307,33 @@ to a selected directory.")
                                         guix-packages-website-shepherd-services)))
    (default-value (guix-packages-website-configuration))
    (description "Run the Guix Packages website.")))
+
+;;;
+;;; Guix CRAN
+;;;
+
+(define guix-cran-job
+  #~(job "0 4 * * *" #$(file-append guix-cran-scripts "/bin/update.sh")
+         #:user "guix-cran"))
+
+(define %guix-cran-accounts
+  (list
+   (user-group (name "guix-cran") (system? #t))
+   (user-account
+    (name "guix-cran")
+    (group "guix-cran")
+    (system? #t)
+    (comment "User for Guix CRAN updates")
+    (home-directory "/var/lib/guix-cran")
+    (shell (file-append shadow "/sbin/nologin")))))
+
+(define-public guix-cran-service-type
+  (service-type (name 'guix-cran)
+                (extensions
+                 (list (service-extension mcron-service-type
+                                          (const (list guix-cran-job)))
+                       (service-extension account-service-type
+                                          (const %guix-cran-accounts))))
+                (description
+                 "Update the Guix CRAN channel")
+                (default-value #f)))

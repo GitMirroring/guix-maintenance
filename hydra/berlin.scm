@@ -601,6 +601,9 @@ An incremental send is attempted if a PARENT snapshot is provided."
              ;; For the Mumi mailer queue
              (service redis-service-type)
 
+             ;; Guix CRAN updater
+             (service guix-cran-service-type)
+
              ;; Stop Cuirass when disk space is low.
              (service disk-space-watchdog-service-type
                       (list (* 500 GiB) (* 50 GiB)))
