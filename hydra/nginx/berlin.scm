@@ -261,7 +261,6 @@ PUBLISH-URL."
        "proxy_set_header X-Forwarded-For  $proxy_add_x_forwarded_for;"
        ;; For Cuirass admin interface authentication
        "ssl_client_certificate /etc/ssl-ca/certs/ca.crt;"
-       "ssl_crl /etc/ssl-ca/private/ca.crl;"
        "ssl_verify_client optional;"))))
 
    (nginx-server-configuration
@@ -531,7 +530,6 @@ PUBLISH-URL."
       "proxy_set_header X-Forwarded-For  $proxy_add_x_forwarded_for;"
       ;; For client cert authentication
       "ssl_client_certificate /etc/ssl-ca/certs/ca.crt;"
-      "ssl_crl /etc/ssl-ca/private/ca.crl;"
       "ssl_verify_client on;")))
    (locations
     (let ((php-location (nginx-php-location)))
