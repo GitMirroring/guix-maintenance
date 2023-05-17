@@ -144,26 +144,26 @@ devices {
                   #:max-jobs 4
                   #:max-cores 24)))
     (operating-system
-     (inherit base-os)
-     (initrd-modules (append (list "megaraid_sas" "scsi_transport_sas"
-				   "mpt3sas" "libsas"
-				   ;; Suggested by 'guix system init' for
-				   ;; the SAN storage.
-				   "qla2xxx")
-			     %base-initrd-modules))
-     (bootloader
-      (bootloader-configuration
-       (inherit (operating-system-bootloader base-os)) ;efi bootloader
-       (targets (list "/boot/efi" "/boot/efi2"))))
+      (inherit base-os)
+      (initrd-modules (append (list "megaraid_sas" "scsi_transport_sas"
+				    "mpt3sas" "libsas"
+				    ;; Suggested by 'guix system init' for
+				    ;; the SAN storage.
+				    "qla2xxx")
+			      %base-initrd-modules))
+      (bootloader
+       (bootloader-configuration
+        (inherit (operating-system-bootloader base-os)) ;efi bootloader
+        (targets (list "/boot/efi" "/boot/efi2"))))
       (packages
        (cons* multipath-tools
               (operating-system-packages base-os)))
       (file-systems (cons*
 		     (file-system
-		      (mount-point "/boot") ;/dev/sda3 and /dev/sdb3 in Btrfs RAID 1
-		      (device (uuid "f4ec81a5-3ea6-494b-8886-b71eec6721ee"))
-		      (type "btrfs")
-		      (options "compress=zstd"))
+		       (mount-point "/boot") ;/dev/sda3 and /dev/sdb3 in Btrfs RAID 1
+		       (device (uuid "f4ec81a5-3ea6-494b-8886-b71eec6721ee"))
+		       (type "btrfs")
+		       (options "compress=zstd"))
 		     (file-system
 		       (mount-point "/boot/efi")
 		       (device (uuid "FC8E-0264" 'fat)) ;/dev/sda2
