@@ -47,20 +47,35 @@
 (define %common-btrfs-options '(("compress" . "zstd")
                                 ("space_cache" . "v2")))
 
+(define %btrfs-ssd-uuid "43c70fb3-c587-49b7-9c8d-23356d656fae")
+
 (define %btrfs-pool-san
   (file-system
     (device (uuid %btrfs-san-uuid))
-    (mount-point "/mnt/btrfs-pool")
+    (mount-point "/mnt/btrfs-pool-san")
     (create-mount-point? #t)
     (type "btrfs")
     (options (alist->file-system-options
               (cons '("subvolid" . "5")
                     %common-btrfs-options)))))
 
-(define (btrfs-subvolume-mount name mount-point)
-  "Return a file system to mount the Btrfs subvolume NAME at MOUNT-POINT."
+(define %btrfs-pool-ssd
   (file-system
-    (device (uuid %btrfs-san-uuid))
+    (device (uuid %btrfs-ssd-uuid))
+    (mount-point "/mnt/btrfs-pool-ssd")
+    (create-mount-point? #t)
+    (type "btrfs")
+    (options (alist->file-system-options
+              (cons '("subvolid" . "5")
+                    %common-btrfs-options)))))
+
+(define* (btrfs-subvolume-mount name mount-point
+                                #:key (device-uuid %btrfs-san-uuid))
+  "Return a file system to mount the Btrfs subvolume NAME at
+MOUNT-POINT.  DEVICE-UUID can be provided to use a different Btrfs file
+system than the default one hosted on the SAN storage."
+  (file-system
+    (device (uuid device-uuid))
     (mount-point mount-point)
     (create-mount-point? #t)
     (type "btrfs")
@@ -172,10 +187,20 @@ devices {
 		       (mount-point "/boot/efi2")
 		       (device (uuid "FCDB-FA3A" 'fat)) ;/dev/sdb2
 		       (type "vfat"))
+
                      %btrfs-pool-san	;for convenience
                      (btrfs-subvolume-mount "@root"       "/")
                      (btrfs-subvolume-mount "@home"       "/home")
                      (btrfs-subvolume-mount "@cache"      "/var/cache")
+
+                     %btrfs-pool-ssd
+                     ;; The renameat2 trick only works on the parent
+                     ;; of an active mount point, not on the mount
+                     ;; point itself, so introduce a 'publish' parent
+                     ;; directory.
+                     (btrfs-subvolume-mount "@publish-mirror"
+                                            "/srv/publish/substitutes"
+                                            #:device-uuid %btrfs-ssd-uuid)
                      %base-file-systems))
       (services
        (cons* (simple-service 'copy-kernel+initrd-to-/boot
