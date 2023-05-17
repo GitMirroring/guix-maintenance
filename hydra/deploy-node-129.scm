@@ -241,7 +241,24 @@ devices {
                             (inherit config)
                             ;; Only accept public key authentication for
                             ;; enhanced security.
-                            (password-authentication? #f))))))
+                            (password-authentication? #f)
+                            ;; Connecting as root is only allowed from
+                            ;; Berlin, and makes it possible to sync
+                            ;; subvolumes via Btrfs send/receive.
+                            (authorized-keys
+                             (cons
+                              `("root"
+                                ,(local-file "keys/ssh/berlin.guixsd.org.pub"))
+                              (openssh-configuration-authorized-keys config)))
+                            ;; The default route configured on Berlin
+                            ;; means it's seen as 141.80.181.40, not
+                            ;; 141.80.167.131 to hydra-guix-129.
+                            (extra-content
+                             (string-append
+                              (openssh-configuration-extra-content config)
+                              "
+Match Address 141.80.181.40
+  PermitRootLogin yes\n")))))))
       (swap-devices '()))))		;cannot do swap on Btrfs RAID
 
 (list
