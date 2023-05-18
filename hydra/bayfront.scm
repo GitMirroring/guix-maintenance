@@ -1032,10 +1032,14 @@ add_header Content-Type text/plain;")))
                 '("185.233.100.100" "185.233.100.101")))))
 
     ;; Make SSH and HTTP/HTTPS available over Tor.
-    (tor-hidden-service "http"
-                        '((22 "127.0.0.1:22")
-                          (80 "127.0.0.1:80")
-                          (443 "127.0.0.1:443")))
+    (simple-service 'tor-hidden-service
+                    tor-service-type
+                    (list (tor-onion-service-configuration
+                           (name "http")
+                           (mapping
+                            '((22 "127.0.0.1:22")
+                              (80 "127.0.0.1:80")
+                              (443 "127.0.0.1:443"))))))
     (service tor-service-type)
 
     (service prometheus-node-exporter-service-type)
