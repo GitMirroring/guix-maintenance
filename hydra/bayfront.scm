@@ -261,7 +261,7 @@ proxy_cache_path /var/cache/nginx/bordeaux/nar
                  levels=2
                  inactive=28d          # inactive keys removed after 28d
                  keys_zone=bordeaux-nar:64m
-                 max_size=256g;       # total cache data size max
+                 max_size=128g;       # total cache data size max
 "))
 
 (define %common-tls-options
@@ -1227,7 +1227,7 @@ add_header Content-Type text/plain;")))
                 (nar-herder-cached-compression-configuration
                  (type 'zstd)
                  (level 19)
-                 (directory-max-size (* 400 GiB)))))
+                 (directory-max-size (* 50 GiB)))))
               (cached-compression-workers 8)
               (cached-compression-nar-source "https://bishan.guix.gnu.org")
               (extra-environment-variables
