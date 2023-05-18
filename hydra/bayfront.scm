@@ -109,9 +109,13 @@ Best practices:
 
 Happy hacking!\n"))
 
-(define gnu-ns1-ip4
-  ;; IPv4 address of "ns1.gnu.org".
+(define gnu-ns1-ip4/old
+  ;; Old IPv4 address of "ns1.gnu.org".
   "198.27.68.225")
+
+(define gnu-ns1-ip4/new
+  ;; New IPv4 address of "ns1.gnu.org".
+  "192.99.37.66")
 
 (define %build-node-keys
   ;; Signing keys of the build nodes.
@@ -1049,20 +1053,29 @@ add_header Content-Type text/plain;")))
                             (journal-content ''all) ;XXX: needed for difference-no-serial
                             ;; (dnssec-policy "default")
                             (acl '("transfer-allow"
-                                   "gnu-transfer"))
-                            (notify '("gnu-master")))))
+                                   "gnu-transfer-old"
+                                   "gnu-transfer-new"))
+                            (notify '("gnu-master-old"
+                                      "gnu-master-new")))))
               (acls (list (knot-acl-configuration
                            (id "transfer-allow")
                            (address (list berlin-ip4))
                            (action '(transfer)))
                           (knot-acl-configuration
-                           (id "gnu-transfer")
-                           (address (list gnu-ns1-ip4))
+                           (id "gnu-transfer-old")
+                           (address (list gnu-ns1-ip4/old))
+                           (action '(transfer)))
+                          (knot-acl-configuration
+                           (id "gnu-transfer-new")
+                           (address (list gnu-ns1-ip4/new))
                            (action '(transfer)))))
 
               (remotes (list (knot-remote-configuration
-                              (id "gnu-master")
-                              (address (list gnu-ns1-ip4)))))))
+                              (id "gnu-master-old")
+                              (address (list gnu-ns1-ip4/old)))
+                             (knot-remote-configuration
+                              (id "gnu-master-new")
+                              (address (list gnu-ns1-ip4/new)))))))
 
     ;; Runnning hpc.guix.info.
     (simple-service 'guix-hpc-web-site
