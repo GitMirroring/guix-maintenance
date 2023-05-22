@@ -30,9 +30,11 @@
 (use-modules (gnu bootloader)
              (gnu bootloader grub)
              (gnu packages linux)
+             (gnu packages certs)
              (gnu services base)
              (gnu services mcron)
              (gnu services rsync)
+             (gnu services guix)
              (gnu services ssh)
              (gnu system file-systems)
 	     (gnu system linux-initrd)
@@ -176,6 +178,8 @@ devices {
         (targets (list "/boot/efi" "/boot/efi2"))))
       (packages
        (cons* multipath-tools
+              ;; Needed for the nar-herder
+              nss-certs
               (operating-system-packages base-os)))
       (file-systems (cons*
 		     (file-system
@@ -204,6 +208,8 @@ devices {
                      ;; directory.
                      (btrfs-subvolume-mount "@publish-mirror"
                                             "/srv/publish/substitutes")
+                     (btrfs-subvolume-mount "@bordeaux-nars" "/srv/bordeaux/nars"
+                                            #:device-uuid %btrfs-ssd-uuid)
                      %base-file-systems))
       (services
        (cons* (simple-service 'copy-kernel+initrd-to-/boot
@@ -218,6 +224,14 @@ devices {
                          (list (rsync-module
                                 (name "substitutes")
                                 (file-name "/srv/publish/substitutes"))))))
+
+              (service nar-herder-service-type
+                       (nar-herder-configuration
+                        (mirror "https://bishan.guix.gnu.org")
+                        (storage "/srv/bordeaux/nars")
+                        (ttl "180d")
+                        (log-level 'DEBUG)))
+
               (modify-services (operating-system-user-services base-os)
                 (mcron-service-type
                  config => (mcron-configuration
