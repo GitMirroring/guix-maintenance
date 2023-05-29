@@ -16,7 +16,8 @@
    (home-directory (string-append "/home/" name))))
 
 (define %accounts
-  (list (sysadmin "cbaines" "Christopher Baines")))
+  (list (sysadmin "cbaines" "Christopher Baines")
+        (sysadmin "ludo" "Ludovic Courtès")))
 
 (define %default-extra-linux-options
   (@@ (gnu packages linux) %default-extra-linux-options))
