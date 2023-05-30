@@ -618,11 +618,19 @@ add_header Content-Type text/plain;")))
                    "proxy_set_header Connection \"\";")))
           (nginx-location-configuration
            (uri "/file/")
+           ;; TODO: As bishan now doesn't have all the nars, this
+           ;; won't work as well as before.
            (body '("proxy_pass https://nar-storage;")))
           (nginx-named-location-configuration
            (name "nar-storage")
            (body '("rewrite /internal/(.*) /$1 break;"
                    "proxy_pass https://nar-storage;"
+                   "
+set  $via  \"1.1 bayfront\";
+if ($http_via) {
+    set $via  \"$http_via, $via\";
+}
+proxy_set_header  Via  $via;"
                    "proxy_cache bordeaux-nar;"
                    "proxy_cache_valid 200 28d;"
                    "proxy_ignore_client_abort on;")))
@@ -1222,7 +1230,7 @@ add_header Content-Type text/plain;")))
               (storage "/var/lib/nars")
               (storage-limit 0)
               (storage-nar-removal-criteria
-               '((and (stored-on "https://bishan.guix.gnu.org")
+               '((and (stored-on "https://hydra-guix-129.guix.gnu.org")
                       (stored-on "https://hatysa.cbaines.net"))))
               (ttl "180d")
               (log-level 'INFO)
@@ -1271,6 +1279,7 @@ add_header Content-Type text/plain;")))
                 (password-file
                  "/etc/guix-build-coordinator-agent-password")))
               (max-parallel-builds 6)
+              (max-parallel-uploads 6)
               (max-1min-load-average 18)
               (systems '("x86_64-linux" "i686-linux"))
               (derivation-substitute-urls
