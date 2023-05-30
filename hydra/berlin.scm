@@ -8,6 +8,7 @@
 ;; Copyright © 2021 Tobias Geerinckx-Rice <me@tobias.gr>
 ;; Copyright © 2022, 2023 Maxim Cournoyer <maxim.cournoyer@gmail.com>
 ;; Copyright © 2023 Andreas Enge <andreas@enge.fr>
+;; Copyright © 2023 Arun Isaac <arunisaac@systemreboot.net>
 ;; Released under the GNU GPLv3 or any later version.
 
 (use-modules (gnu) (guix) (sysadmin services) (sysadmin people) (sysadmin dns)
@@ -375,6 +376,28 @@ An incremental send is attempted if a PARENT snapshot is provided."
   (symbol-append 'anonip-/var/log/anonip/ (string->symbol file)))
 
 
+;;;
+;;; mumi.
+;;;
+
+(define mumi-latest
+  (let ((commit "357eb51c2cfd7369ebf0058818679cc887b1f44b")
+        (revision "3"))
+    (package
+      (inherit mumi)
+      (name "mumi")
+      (version (git-version "0.0.5" revision commit))
+      (source (origin
+                (method git-fetch)
+                (uri (git-reference
+                      (url "https://git.savannah.gnu.org/git/guix/mumi.git/")
+                      (commit commit)))
+                (file-name (git-file-name name version))
+                (sha256
+                 (base32
+                  "1qwykcs78bmk7s30jvh70kcfwk06hivq9dsapqchwpzvrrx32ihw")))))))
+
+
 (operating-system
   (host-name "berlin.guix.gnu.org")
   (timezone "Europe/Berlin")
@@ -568,6 +591,7 @@ An incremental send is attempted if a PARENT snapshot is provided."
 
              (service mumi-service-type
                       (mumi-configuration
+                       (mumi mumi-latest)
                        ;; The mailer is broken again.  No pretty bug report
                        ;; like <https://issues.guix.gnu.org/49295>, but it's
                        ;; broken.
