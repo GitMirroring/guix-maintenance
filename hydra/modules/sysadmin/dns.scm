@@ -53,6 +53,7 @@
 (define bishan-ip4 "5.9.22.61")
 (define bishan-ip6 "2a01:4f8:161:123::")
 (define berlin-ip4 "141.80.181.40")
+(define hydra-guix-129-ip4 "141.80.167.186")
 (define milano-guix-1-ip4 "159.149.133.203")
 (define fosshost-1-ip4 "147.75.35.153")
 (define fosshost-2-ip4 "147.75.35.155")
@@ -103,6 +104,7 @@
   ;; Machines.
   ("hydra"    ""  "IN"  "A"      hydra-ip4)
   ("berlin"   ""  "IN"  "A"      berlin-ip4)
+  ("hydra-guix-129" "" "IN" "A"  hydra-guix-129-ip4)
   ("bayfront" ""  "IN"  "A"      bayfront-ip4)
   ("bayfront" ""  "IN"  "AAAA"   bayfront-ip6)
   ("bishan"   ""  "IN"  "A"      bishan-ip4)
@@ -148,4 +150,4 @@
             (origin "guix.gnu.org")
             (ns primary-ns)
             (entries guix.gnu.org.zone)
-            (serial 2023052209)))))
+            (serial 2023053008)))))
