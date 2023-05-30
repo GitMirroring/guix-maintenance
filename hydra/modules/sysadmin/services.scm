@@ -234,9 +234,10 @@ collection instead."
 
 (define* (guix-daemon-config #:key (max-jobs 5) (cores 4)
                              (build-accounts-to-max-jobs-ratio 4)
-                             (authorized-keys '()))
+                             (authorized-keys '())
+                             (substitute-urls '()))
   (guix-configuration
-   (substitute-urls '())
+   (substitute-urls substitute-urls)
    (authorized-keys authorized-keys)
 
    ;; We don't want to let builds get stuck for too long, but we still want
@@ -634,6 +635,7 @@ to a selected directory.")
                             nginx-config-file
                             (max-jobs 5)
                             (cores 4)
+                            (substitute-urls '())
                             (build-accounts-to-max-jobs-ratio 4)
                             (branches '("master" "staging" "core-updates"
                                         "kernel-updates"))
@@ -688,6 +690,7 @@ to a selected directory.")
                  (modify-services %base-services
                    (guix-service-type
                     config => (guix-daemon-config
+                               #:substitute-urls substitute-urls
                                #:max-jobs max-jobs
                                #:cores cores
                                #:authorized-keys authorized-keys

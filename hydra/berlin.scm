@@ -1,6 +1,6 @@
 ;; OS configuration for "berlin", the frontend of the compile farm
 ;; hosted at the MDC.
-;; Copyright © 2016-2022 Ludovic Courtès <ludo@gnu.org>
+;; Copyright © 2016-2023 Ludovic Courtès <ludo@gnu.org>
 ;; Copyright © 2017, 2018, 2019, 2020, 2021, 2022 Ricardo Wurmus <rekado@elephly.net>
 ;; Copyright © 2019, 2021 Julien Lepiller <julien@lepiller.eu>
 ;; Copyright © 2020, 2021 Florian Pelz <pelzflorian@pelzflorian.de>
@@ -641,9 +641,15 @@ An incremental send is attempted if a PARENT snapshot is provided."
               (website-services)
               (modify-services
                   (frontend-services %sysadmins
-                                     ;; Make sure we get enough build users.
                                      #:authorized-keys %build-node-keys
+
+                                     ;; Get substitutes from our local 'guix
+                                     ;; publish' cache.
+                                     #:substitute-urls '("http://ci.guix.gnu.org")
+
+                                     ;; Make sure we get enough build users.
                                      #:build-accounts-to-max-jobs-ratio 5
+
                                      #:gc-threshold #f
                                      #:systems '("x86_64-linux" "i686-linux"
                                                  "aarch64-linux"
