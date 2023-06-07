@@ -410,6 +410,18 @@ collection instead."
                  "3CE4 6455 8A84 FDC6 9DB4  0CFB 090B 1199 3D9A EBB5"))))
              %default-guix-channel))
       (priority 5)
+      (systems '#$systems))
+
+     (specification
+      (name 'cuirass)
+      (build '(channels cuirass))
+      (channels
+       (list (channel
+              (name 'cuirass)
+              (url "https://git.savannah.gnu.org/git/guix/guix-cuirass.git")
+              (branch "master"))
+             %default-guix-channel))
+      (priority 5)
       (systems '#$systems))))
 
 
