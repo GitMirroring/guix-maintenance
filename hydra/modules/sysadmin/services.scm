@@ -385,7 +385,7 @@ collection instead."
 
      (specification
       (name 'guile)
-      (build '(manifests "build-aux/manifest.scm"))
+      (build '(manifests ".guix/manifest.scm"))
       (channels
        (list (channel
               (name 'guile)
@@ -397,7 +397,7 @@ collection instead."
 
      (specification
       (name 'shepherd)
-      (build '(manifests "build-aux/manifest.scm"))
+      (build '(manifests ".guix/manifest.scm"))
       (channels
        (list (channel
               (name 'shepherd)
