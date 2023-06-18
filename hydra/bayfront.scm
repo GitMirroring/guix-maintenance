@@ -618,8 +618,6 @@ add_header Content-Type text/plain;")))
                    "proxy_set_header Connection \"\";")))
           (nginx-location-configuration
            (uri "/file/")
-           ;; TODO: As bishan now doesn't have all the nars, this
-           ;; won't work as well as before.
            (body '("proxy_pass https://nar-storage;")))
           (nginx-named-location-configuration
            (name "nar-storage")
@@ -1198,7 +1196,7 @@ proxy_set_header  Via  $via;"
                          "keepalive_requests 10000;")))
                      (nginx-upstream-configuration
                       (name "nar-storage")
-                      (servers '("bishan.guix.gnu.org:443")))
+                      (servers '("hydra-guix-129.guix.gnu.org:443")))
                      (nginx-upstream-configuration
                       (name "qa-frontpage")
                       (servers '("localhost:8765")))
@@ -1241,7 +1239,7 @@ proxy_set_header  Via  $via;"
                  (level 19)
                  (directory-max-size (* 400 GiB)))))
               (cached-compression-workers 8)
-              (cached-compression-nar-source "https://bishan.guix.gnu.org")
+              (cached-compression-nar-source "https://hydra-guix-129.guix.gnu.org")
               (extra-environment-variables
                '("GC_RETRY_SIGNALS=0"))))
 
