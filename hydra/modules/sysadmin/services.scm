@@ -402,7 +402,7 @@ collection instead."
        (list (channel
               (name 'shepherd)
               (url "https://git.savannah.gnu.org/git/shepherd.git")
-              (branch "shepherd")
+              (branch "master")
               (introduction
                (make-channel-introduction
                 "788a6d6f1d5c170db68aa4bbfb77024fdc468ed3"
