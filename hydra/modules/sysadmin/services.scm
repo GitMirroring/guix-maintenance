@@ -396,6 +396,23 @@ collection instead."
       (systems '#$systems))
 
      (specification
+      (name 'mumi)
+      (build '(channels mumi))
+      (channels
+       (list (channel
+              (name 'mumi)
+              (url "https://git.savannah.gnu.org/git/guix/mumi.git")
+              (branch "master")
+              (introduction
+               (make-channel-introduction
+                "daee53b8404b4893726f83fb5f8135edea18c88e"
+                (openpgp-fingerprint
+                 "7F73 0343 F2F0 9F3C 77BF  79D3 2E25 EE8B 6180 2BB3"))))
+             %default-guix-channel))
+      (priority 5)
+      (systems '#$systems))
+
+     (specification
       (name 'shepherd)
       (build '(manifests ".guix/manifest.scm"))
       (channels
