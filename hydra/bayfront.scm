@@ -630,6 +630,8 @@ if ($http_via) {
 }
 proxy_set_header  Via  $via;"
                    "proxy_cache bordeaux-nar;"
+                   "proxy_http_version 1.1;"
+                   "proxy_set_header Connection \"\";"
                    "proxy_cache_valid 200 28d;"
                    "proxy_ignore_client_abort on;")))
           (nginx-location-configuration
@@ -1196,7 +1198,9 @@ proxy_set_header  Via  $via;"
                          "keepalive_requests 10000;")))
                      (nginx-upstream-configuration
                       (name "nar-storage")
-                      (servers '("hydra-guix-129.guix.gnu.org:443")))
+                      (servers '("hydra-guix-129.guix.gnu.org:443"))
+                      (extra-content
+                       '("keepalive 2;")))
                      (nginx-upstream-configuration
                       (name "qa-frontpage")
                       (servers '("localhost:8765")))
