@@ -112,22 +112,22 @@
   (bootloader
    (bootloader-configuration
     (bootloader grub-bootloader)
-    (targets '("/dev/sda"))
+    (targets (list "/dev/sda" "/dev/sdd"))
     (keyboard-layout keyboard-layout)))
 
   (file-systems
    (cons* (file-system
             (mount-point "/")
             (device
-             (uuid "5ec7b1a5-3db5-49d6-87d8-452931db91c4"))
+             (uuid "bb792593-1498-4bcf-b4df-84c9cba01bad"))
             (type "btrfs"))
           %base-file-systems))
 
   (swap-devices
    (list (swap-space
-          (target "/dev/sda2"))
+          (target (uuid "5cfe4b49-8c65-493b-9a7d-61ca2342208d")))
          (swap-space
-          (target "/dev/sdb2"))))
+          (target (uuid "cb7def43-1931-48b8-8fd8-dd2b6837094e")))))
 
   (host-name "milano-guix-1")
 
