@@ -1148,15 +1148,13 @@ proxy_set_header  Via  $via;"
     (service mcron-service-type
              (mcron-configuration
               (jobs
-               (let ((threshold (* 800 GiB)))
-                 (list #~(job '(next-hour '(4))
+               (let ((threshold (* 1600 GiB)))
+                 (list #~(job '(next-hour-from (next-day (range 1 31 7)) '(2))
                               (string-append
                                #$guix "/bin/guix gc -F"
                                #$(number->string threshold)))
 
-                       ;; Half a day later, make sure
-                       ;; half of our quota is available.
-                       #~(job '(next-hour '(16))
+                       #~(job '(next-hour '(1))
                               (string-append
                                #$guix "/bin/guix gc -F"
                                #$(number->string
