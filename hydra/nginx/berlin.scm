@@ -167,11 +167,9 @@ PUBLISH-URL."
             (body
              (list
               "proxy_pass http://localhost:8081;"
-              ;; Let browsers cache this for a while.
-              "expires 10d;"
-              ;; Cache quite aggressively.
+              ;; Cuirass adds a 'Cache-Control' header, honor it.
               "proxy_cache static;"
-              "proxy_cache_valid 200 5d;"
+              "proxy_cache_valid 200 2d;"
               "proxy_cache_valid any 10m;"
               "proxy_ignore_client_abort on;")))
 
