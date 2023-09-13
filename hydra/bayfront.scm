@@ -1151,14 +1151,12 @@ proxy_set_header  Via  $via;"
                (let ((threshold (* 1600 GiB)))
                  (list #~(job '(next-hour-from (next-day (range 1 31 7)) '(2))
                               (string-append
-                               #$guix "/bin/guix gc -F"
-                               #$(number->string threshold)))
+                               #$guix "/bin/guix gc"))
 
                        #~(job '(next-hour '(1))
                               (string-append
                                #$guix "/bin/guix gc -F"
-                               #$(number->string
-                                  (quotient threshold 2)))))))))
+                               #$(number->string threshold))))))))
 
     firewall-service
 
