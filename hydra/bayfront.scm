@@ -972,6 +972,75 @@ proxy_set_header  Via  $via;"
      (extra-environment-variables
       '("GC_RETRY_SIGNALS=0")))))
 
+(define %bffe-configuration
+  (bffe-configuration
+   (arguments
+    #~(let ((priority-for-derivation
+             (lambda (type system target)
+               (cond
+                ((eq? type 'channel-instance)
+                 (cond
+                  ((or (string=? system "x86_64-linux")
+                       (string=? system "aarch64-linux"))
+                   1000)
+                  ((or
+                    ;; i686-linux builds are getting stuck due to memory
+                    ;; issues, so use a lower priority
+                    (string=? system "i686-linux")
+                    ;; prioritise package builds over channel instances for
+                    ;; riscv64-linux aaand powerpc64le-linux
+                    (string=? system "riscv64-linux"))
+                   0)
+                  ;; Prioritise packages for powerpc64le-linux
+                  ((string=? system "powerpc64le-linux") 700)
+                  (else 900)))
+                ((eq? type 'package)
+                 (cond
+                  ((string=? target "none")
+                   (if (or (string=? system "x86_64-linux")
+                           (string=? system "aarch64-linux"))
+                       800
+                       700))
+                  ((string=? target "i586-pc-gnu") 650)
+                  (else
+                   ;; Use a low priority for general cross builds
+                   0)))
+                (else
+                 0)))))
+        (list
+         #:build
+         (list
+          (build-from-guix-data-service
+           (data-service-url "https://data.guix.gnu.org")
+           (build-coordinator-url "http://127.0.0.1:8746")
+           (branches '("master"))
+           (systems '("x86_64-linux" "i686-linux"
+                      "aarch64-linux"
+                      "armhf-linux"
+                      "powerpc64le-linux"
+                      "riscv64-linux"
+                      "i586-gnu"))
+           (systems-and-targets
+            (map (lambda (target)
+                   (cons "x86_64-linux" target))
+                 '("mips64el-linux-gnu"
+                   "arm-linux-gnueabihf"
+                   "aarch64-linux-gnu"
+                   "powerpc-linux-gnu"
+                   "powerpc64le-linux-gnu"
+                   "riscv64-linux-gnu"
+                   "i586-pc-gnu"
+                   "i686-w64-mingw32"
+                   "x86_64-w64-mingw32")))
+           (submit-builds-for-channel-instances? #t)
+           (build-priority priority-for-derivation)
+           (data-service-build-server-id 2)))
+         #:web-server-args
+         '(#:controller-args
+           (#:title "bordeaux.guix.gnu.org"
+            #:template-directory #$(local-file "nginx/html/bordeaux"
+                                               #:recursive? #t))))))))
+
 
 ;;;
 ;;; Operating system.
@@ -1245,6 +1314,9 @@ proxy_set_header  Via  $via;"
 
     (service guix-build-coordinator-service-type
              %guix-build-coordinator-configuration)
+
+    (service bffe-service-type
+             %bffe-configuration)
 
     (service guix-build-coordinator-agent-service-type
              (guix-build-coordinator-agent-configuration
