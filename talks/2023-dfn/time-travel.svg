@@ -1,0 +1,520 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!-- Created with Inkscape (http://www.inkscape.org/) -->
+
+<svg
+   width="1920"
+   height="1080"
+   viewBox="0 0 507.99999 285.75001"
+   version="1.1"
+   id="svg8"
+   inkscape:version="1.2.1 (9c6d41e410, 2022-07-14)"
+   sodipodi:docname="time-travel.svg"
+   xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape"
+   xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd"
+   xmlns:xlink="http://www.w3.org/1999/xlink"
+   xmlns="http://www.w3.org/2000/svg"
+   xmlns:svg="http://www.w3.org/2000/svg"
+   xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"
+   xmlns:cc="http://creativecommons.org/ns#"
+   xmlns:dc="http://purl.org/dc/elements/1.1/">
+  <defs
+     id="defs2">
+    <linearGradient
+       id="linearGradient4094">
+      <stop
+         style="stop-color:#232323;stop-opacity:1;"
+         offset="0"
+         id="stop4096" />
+      <stop
+         style="stop-color:#4d4d4d;stop-opacity:1;"
+         offset="1"
+         id="stop4098" />
+    </linearGradient>
+    <linearGradient
+       id="linearGradient4014">
+      <stop
+         style="stop-color:#a0a0a0;stop-opacity:1;"
+         offset="0"
+         id="stop4016" />
+      <stop
+         style="stop-color:#ffffff;stop-opacity:1;"
+         offset="1"
+         id="stop4018" />
+    </linearGradient>
+    <linearGradient
+       id="linearGradient4678">
+      <stop
+         style="stop-color:#e5e5e5;stop-opacity:1;"
+         offset="0"
+         id="stop4680" />
+      <stop
+         style="stop-color:#d3cdcd;stop-opacity:1;"
+         offset="1"
+         id="stop4682" />
+    </linearGradient>
+    <linearGradient
+       id="linearGradient4341">
+      <stop
+         id="stop4343"
+         offset="0"
+         style="stop-color:#333333;stop-opacity:1;" />
+      <stop
+         id="stop4345"
+         offset="1"
+         style="stop-color:#484848;stop-opacity:1;" />
+    </linearGradient>
+    <linearGradient
+       id="linearGradient4696-5">
+      <stop
+         id="stop4698-6"
+         offset="0"
+         style="stop-color:#ffb638;stop-opacity:1;" />
+      <stop
+         id="stop4700-2"
+         offset="1"
+         style="stop-color:#f0ae26;stop-opacity:1;" />
+    </linearGradient>
+    <linearGradient
+       id="linearGradient4702-3">
+      <stop
+         id="stop4704-1"
+         offset="0"
+         style="stop-color:#e34646;stop-opacity:1;" />
+      <stop
+         id="stop4706-8"
+         offset="1"
+         style="stop-color:#ffbf2d;stop-opacity:1;" />
+    </linearGradient>
+    <color-profile
+       name="Artifex-PS-CMYK-Profile"
+       xlink:href="/usr/share/color/icc/ghostscript/ps_cmyk.icc"
+       id="color-profile3370" />
+    <clipPath
+       id="clipPath4501"
+       clipPathUnits="userSpaceOnUse">
+      <path
+         style="clip-rule:evenodd"
+         inkscape:connector-curvature="0"
+         id="path4499"
+         d="M 0,0 H 124.992 V 144 H 0 Z" />
+    </clipPath>
+    <clipPath
+       id="clipPath4525"
+       clipPathUnits="userSpaceOnUse">
+      <path
+         inkscape:connector-curvature="0"
+         id="path4523"
+         d="M 0,0 H 100 V 125 H 0 Z" />
+    </clipPath>
+    <clipPath
+       id="clipPath4545"
+       clipPathUnits="userSpaceOnUse">
+      <path
+         inkscape:connector-curvature="0"
+         id="path4543"
+         d="M 0,0 H 100 V 125 H 0 Z" />
+    </clipPath>
+    <clipPath
+       id="clipPath4561"
+       clipPathUnits="userSpaceOnUse">
+      <path
+         inkscape:connector-curvature="0"
+         id="path4559"
+         d="M 0,0 H 100 V 125 H 0 Z" />
+    </clipPath>
+    <clipPath
+       id="clipPath4577"
+       clipPathUnits="userSpaceOnUse">
+      <path
+         inkscape:connector-curvature="0"
+         id="path4575"
+         d="M 0,0 H 100 V 125 H 0 Z" />
+    </clipPath>
+    <clipPath
+       id="clipPath4593"
+       clipPathUnits="userSpaceOnUse">
+      <path
+         inkscape:connector-curvature="0"
+         id="path4591"
+         d="M 0,0 H 100 V 125 H 0 Z" />
+    </clipPath>
+    <clipPath
+       id="clipPath4609"
+       clipPathUnits="userSpaceOnUse">
+      <path
+         inkscape:connector-curvature="0"
+         id="path4607"
+         d="M 0,0 H 100 V 125 H 0 Z" />
+    </clipPath>
+    <clipPath
+       id="clipPath4625"
+       clipPathUnits="userSpaceOnUse">
+      <path
+         inkscape:connector-curvature="0"
+         id="path4623"
+         d="M 0,0 H 100 V 125 H 0 Z" />
+    </clipPath>
+    <clipPath
+       id="clipPath4641"
+       clipPathUnits="userSpaceOnUse">
+      <path
+         inkscape:connector-curvature="0"
+         id="path4639"
+         d="M 0,0 H 100 V 125 H 0 Z" />
+    </clipPath>
+    <clipPath
+       id="clipPath4657"
+       clipPathUnits="userSpaceOnUse">
+      <path
+         inkscape:connector-curvature="0"
+         id="path4655"
+         d="M 0,0 H 100 V 125 H 0 Z" />
+    </clipPath>
+    <clipPath
+       id="clipPath4673"
+       clipPathUnits="userSpaceOnUse">
+      <path
+         inkscape:connector-curvature="0"
+         id="path4671"
+         d="M 0,0 H 100 V 125 H 0 Z" />
+    </clipPath>
+    <clipPath
+       id="clipPath4577-3"
+       clipPathUnits="userSpaceOnUse">
+      <path
+         inkscape:connector-curvature="0"
+         id="path4575-6"
+         d="M 0,0 H 100 V 125 H 0 Z" />
+    </clipPath>
+    <clipPath
+       id="clipPath4577-3-1"
+       clipPathUnits="userSpaceOnUse">
+      <path
+         inkscape:connector-curvature="0"
+         id="path4575-6-6"
+         d="M 0,0 H 100 V 125 H 0 Z" />
+    </clipPath>
+    <clipPath
+       id="clipPath4577-3-1-0"
+       clipPathUnits="userSpaceOnUse">
+      <path
+         inkscape:connector-curvature="0"
+         id="path4575-6-6-0"
+         d="M 0,0 H 100 V 125 H 0 Z" />
+    </clipPath>
+    <clipPath
+       id="clipPath4577-3-3"
+       clipPathUnits="userSpaceOnUse">
+      <path
+         inkscape:connector-curvature="0"
+         id="path4575-6-4"
+         d="M 0,0 H 100 V 125 H 0 Z" />
+    </clipPath>
+    <clipPath
+       id="clipPath4501-6"
+       clipPathUnits="userSpaceOnUse">
+      <path
+         style="clip-rule:evenodd"
+         inkscape:connector-curvature="0"
+         id="path4499-6"
+         d="M 0,0 H 124.992 V 144 H 0 Z" />
+    </clipPath>
+    <clipPath
+       id="clipPath4525-0"
+       clipPathUnits="userSpaceOnUse">
+      <path
+         inkscape:connector-curvature="0"
+         id="path4523-2"
+         d="M 0,0 H 100 V 125 H 0 Z" />
+    </clipPath>
+    <clipPath
+       id="clipPath4545-5"
+       clipPathUnits="userSpaceOnUse">
+      <path
+         inkscape:connector-curvature="0"
+         id="path4543-8"
+         d="M 0,0 H 100 V 125 H 0 Z" />
+    </clipPath>
+    <clipPath
+       id="clipPath4561-9"
+       clipPathUnits="userSpaceOnUse">
+      <path
+         inkscape:connector-curvature="0"
+         id="path4559-5"
+         d="M 0,0 H 100 V 125 H 0 Z" />
+    </clipPath>
+    <clipPath
+       id="clipPath4577-0"
+       clipPathUnits="userSpaceOnUse">
+      <path
+         inkscape:connector-curvature="0"
+         id="path4575-60"
+         d="M 0,0 H 100 V 125 H 0 Z" />
+    </clipPath>
+    <clipPath
+       id="clipPath4593-8"
+       clipPathUnits="userSpaceOnUse">
+      <path
+         inkscape:connector-curvature="0"
+         id="path4591-3"
+         d="M 0,0 H 100 V 125 H 0 Z" />
+    </clipPath>
+    <clipPath
+       id="clipPath4609-7"
+       clipPathUnits="userSpaceOnUse">
+      <path
+         inkscape:connector-curvature="0"
+         id="path4607-8"
+         d="M 0,0 H 100 V 125 H 0 Z" />
+    </clipPath>
+    <clipPath
+       id="clipPath4625-2"
+       clipPathUnits="userSpaceOnUse">
+      <path
+         inkscape:connector-curvature="0"
+         id="path4623-1"
+         d="M 0,0 H 100 V 125 H 0 Z" />
+    </clipPath>
+    <clipPath
+       id="clipPath4641-0"
+       clipPathUnits="userSpaceOnUse">
+      <path
+         inkscape:connector-curvature="0"
+         id="path4639-5"
+         d="M 0,0 H 100 V 125 H 0 Z" />
+    </clipPath>
+    <clipPath
+       id="clipPath4657-8"
+       clipPathUnits="userSpaceOnUse">
+      <path
+         inkscape:connector-curvature="0"
+         id="path4655-5"
+         d="M 0,0 H 100 V 125 H 0 Z" />
+    </clipPath>
+    <clipPath
+       id="clipPath4673-5"
+       clipPathUnits="userSpaceOnUse">
+      <path
+         inkscape:connector-curvature="0"
+         id="path4671-0"
+         d="M 0,0 H 100 V 125 H 0 Z" />
+    </clipPath>
+  </defs>
+  <sodipodi:namedview
+     id="base"
+     pagecolor="#ffffff"
+     bordercolor="#f70bff"
+     borderopacity="1"
+     inkscape:pageopacity="0.0"
+     inkscape:pageshadow="2"
+     inkscape:zoom="0.63854167"
+     inkscape:cx="1018.7276"
+     inkscape:cy="544.20881"
+     inkscape:document-units="px"
+     inkscape:current-layer="layer1"
+     showgrid="false"
+     units="px"
+     borderlayer="true"
+     inkscape:showpageshadow="false"
+     inkscape:pagecheckerboard="true"
+     inkscape:window-width="1920"
+     inkscape:window-height="1003"
+     inkscape:window-x="0"
+     inkscape:window-y="40"
+     inkscape:window-maximized="1"
+     showguides="false"
+     inkscape:deskcolor="#d1d1d1" />
+  <metadata
+     id="metadata5">
+    <rdf:RDF>
+      <cc:Work
+         rdf:about="">
+        <dc:format>image/svg+xml</dc:format>
+        <dc:type
+           rdf:resource="http://purl.org/dc/dcmitype/StillImage" />
+        <cc:license
+           rdf:resource="http://creativecommons.org/licenses/by-sa/4.0/" />
+      </cc:Work>
+      <cc:License
+         rdf:about="http://creativecommons.org/licenses/by-sa/4.0/">
+        <cc:permits
+           rdf:resource="http://creativecommons.org/ns#Reproduction" />
+        <cc:permits
+           rdf:resource="http://creativecommons.org/ns#Distribution" />
+        <cc:requires
+           rdf:resource="http://creativecommons.org/ns#Notice" />
+        <cc:requires
+           rdf:resource="http://creativecommons.org/ns#Attribution" />
+        <cc:permits
+           rdf:resource="http://creativecommons.org/ns#DerivativeWorks" />
+        <cc:requires
+           rdf:resource="http://creativecommons.org/ns#ShareAlike" />
+      </cc:License>
+    </rdf:RDF>
+  </metadata>
+  <g
+     inkscape:label="background"
+     inkscape:groupmode="layer"
+     id="layer1"
+     transform="translate(0,-11.249975)"
+     style="display:inline">
+    <rect
+       style="color:#000000;clip-rule:nonzero;display:inline;overflow:visible;visibility:visible;opacity:1;isolation:auto;mix-blend-mode:normal;color-interpolation:sRGB;color-interpolation-filters:linearRGB;solid-color:#000000;solid-opacity:1;vector-effect:none;fill:#e6e6e6;fill-opacity:1;fill-rule:nonzero;stroke:none;stroke-width:0.3055087;stroke-linecap:round;stroke-linejoin:round;stroke-miterlimit:4;stroke-dasharray:none;stroke-dashoffset:0;stroke-opacity:1;color-rendering:auto;image-rendering:auto;shape-rendering:auto;text-rendering:auto;enable-background:accumulate"
+       id="rect2926"
+       width="512.95203"
+       height="292.72192"
+       x="-2.0354033"
+       y="8.4516382" />
+    <g
+       id="g2166"
+       transform="matrix(-0.02920493,-0.68941697,-0.68941697,0.02920493,265.37296,325.94581)"
+       style="display:inline">
+      <path
+         style="fill:#ff3807;fill-opacity:1;stroke:none;stroke-width:0.79375;paint-order:stroke markers fill;stop-color:#000000"
+         id="path1606"
+         d="m 182.58417,17.826736 c -6.56937,-1.596403 -13.18676,-3.033453 -19.93481,-3.634526 -5.43998,-0.484559 -7.33787,-0.333415 -12.69864,-0.271262 -4.63654,0.328317 -9.39306,0.490417 -13.80367,2.141232 -3.17292,1.187571 -6.87222,3.717329 -9.21596,5.771504 -0.90607,0.794121 -1.44765,1.926304 -2.17147,2.889457 -2.93117,5.470548 -4.50191,11.48271 -5.33242,17.595607 -0.40276,3.717713 -0.36529,7.461194 -0.33647,11.194526 0.16136,3.533169 0.64244,6.435688 2.39179,9.534644 0.64124,0.846077 0.28357,0.493504 1.04591,1.08453 0,0 3.30065,-2.099239 3.30065,-2.099239 v 0 c -0.71735,-0.460599 -0.37159,-0.168597 -0.99962,-0.918757 -1.76578,-2.954531 -2.21709,-5.923683 -2.34736,-9.331759 -0.0164,-3.71112 -0.0682,-7.432628 0.32267,-11.129093 0.78488,-6.048383 2.29707,-12.012634 5.30625,-17.370743 0.73228,-0.938511 1.61759,-1.775576 2.19684,-2.815532 0.10261,-0.184218 -0.49659,-0.416279 -0.32697,-0.541554 0.99222,-0.732811 2.15969,-1.20781 3.30743,-1.659684 4.42366,-1.741604 9.22071,-1.963258 13.89696,-2.329561 5.33846,-0.09883 7.28966,-0.273407 12.6997,0.210614 6.61797,0.592092 13.12747,2.016789 19.49559,3.874286 0,0 3.2036,-2.19469 3.2036,-2.19469 z" />
+      <path
+         style="fill:#ff3807;fill-opacity:1;stroke:none;stroke-width:0.79375;paint-order:stroke markers fill;stop-color:#000000"
+         id="path1608"
+         d="m 105.03467,49.551408 c 2.25432,-0.155667 4.27974,0.725742 6.08703,1.990305 2.6768,2.516417 4.25892,5.903666 5.9221,9.119023 1.05967,2.065261 1.77131,4.49267 3.67249,5.960229 2.00097,1.065454 3.36482,-0.753649 5.1393,-2.216549 0.11272,-0.09293 0.31103,-1.375587 0.32366,-1.447805 0.0697,-2.218873 1.29059,-4.023413 2.41677,-5.844051 1.12695,-2.026846 2.57875,-3.878093 4.30192,-5.43042 0.16794,-0.188883 0.32483,-0.388204 0.50383,-0.56665 0.5404,-0.538755 0.54047,-0.367522 0.99342,-0.991087 0.39225,-0.540006 0.73411,-1.167611 1.05933,-1.75075 0.11273,-0.156811 0.22547,-0.313624 0.3382,-0.470435 0,0 -3.58978,1.565955 -3.58978,1.565955 v 0 c -0.1072,0.165367 -0.21441,0.330735 -0.32161,0.496102 -0.71314,1.202288 -1.5381,2.262632 -2.58663,3.196145 -1.66238,1.627373 -3.09115,3.475961 -4.22681,5.509726 -1.14694,1.86562 -2.27991,3.737621 -2.39824,5.987429 -0.0548,0.242572 -0.091,0.490101 -0.16437,0.727723 -0.0627,0.202983 -0.44244,0.66045 -0.24222,0.589476 1.07281,-0.380289 1.99813,-1.093745 3.02858,-1.577182 0.13357,-0.06266 -0.18516,0.245386 -0.31956,0.306237 -0.35684,0.16156 -0.64191,-0.04913 -0.95436,-0.178612 -1.9347,-1.317765 -2.61506,-3.779044 -3.68082,-5.747256 -1.70112,-3.261212 -3.30174,-6.693334 -5.9563,-9.307409 -1.79477,-1.327179 -3.89261,-2.297655 -6.17335,-2.225154 0,0 -3.17258,2.30501 -3.17258,2.30501 z" />
+    </g>
+    <g
+       id="g2166-8"
+       transform="matrix(0.00708192,0.68999894,0.68999894,-0.00708192,291.54859,31.760529)"
+       style="display:inline">
+      <path
+         style="fill:#ff3807;fill-opacity:1;stroke:none;stroke-width:0.79375;paint-order:stroke markers fill;stop-color:#000000"
+         id="path1606-7"
+         d="m 182.58417,17.826736 c -6.56937,-1.596403 -13.18676,-3.033453 -19.93481,-3.634526 -5.43998,-0.484559 -7.33787,-0.333415 -12.69864,-0.271262 -4.63654,0.328317 -9.39306,0.490417 -13.80367,2.141232 -3.17292,1.187571 -6.87222,3.717329 -9.21596,5.771504 -0.90607,0.794121 -1.44765,1.926304 -2.17147,2.889457 -2.93117,5.470548 -4.50191,11.48271 -5.33242,17.595607 -0.40276,3.717713 -0.36529,7.461194 -0.33647,11.194526 0.16136,3.533169 0.64244,6.435688 2.39179,9.534644 0.64124,0.846077 0.28357,0.493504 1.04591,1.08453 0,0 3.30065,-2.099239 3.30065,-2.099239 v 0 c -0.71735,-0.460599 -0.37159,-0.168597 -0.99962,-0.918757 -1.76578,-2.954531 -2.21709,-5.923683 -2.34736,-9.331759 -0.0164,-3.71112 -0.0682,-7.432628 0.32267,-11.129093 0.78488,-6.048383 2.29707,-12.012634 5.30625,-17.370743 0.73228,-0.938511 1.61759,-1.775576 2.19684,-2.815532 0.10261,-0.184218 -0.49659,-0.416279 -0.32697,-0.541554 0.99222,-0.732811 2.15969,-1.20781 3.30743,-1.659684 4.42366,-1.741604 9.22071,-1.963258 13.89696,-2.329561 5.33846,-0.09883 7.28966,-0.273407 12.6997,0.210614 6.61797,0.592092 13.12747,2.016789 19.49559,3.874286 0,0 3.2036,-2.19469 3.2036,-2.19469 z" />
+      <path
+         style="fill:#ff3807;fill-opacity:1;stroke:none;stroke-width:0.79375;paint-order:stroke markers fill;stop-color:#000000"
+         id="path1608-9"
+         d="m 105.03467,49.551408 c 2.25432,-0.155667 4.27974,0.725742 6.08703,1.990305 2.6768,2.516417 4.25892,5.903666 5.9221,9.119023 1.05967,2.065261 1.77131,4.49267 3.67249,5.960229 2.00097,1.065454 3.36482,-0.753649 5.1393,-2.216549 0.11272,-0.09293 0.31103,-1.375587 0.32366,-1.447805 0.0697,-2.218873 1.29059,-4.023413 2.41677,-5.844051 1.12695,-2.026846 2.57875,-3.878093 4.30192,-5.43042 0.16794,-0.188883 0.32483,-0.388204 0.50383,-0.56665 0.5404,-0.538755 0.54047,-0.367522 0.99342,-0.991087 0.39225,-0.540006 0.73411,-1.167611 1.05933,-1.75075 0.11273,-0.156811 0.22547,-0.313624 0.3382,-0.470435 0,0 -3.58978,1.565955 -3.58978,1.565955 v 0 c -0.1072,0.165367 -0.21441,0.330735 -0.32161,0.496102 -0.71314,1.202288 -1.5381,2.262632 -2.58663,3.196145 -1.66238,1.627373 -3.09115,3.475961 -4.22681,5.509726 -1.14694,1.86562 -2.27991,3.737621 -2.39824,5.987429 -0.0548,0.242572 -0.091,0.490101 -0.16437,0.727723 -0.0627,0.202983 -0.44244,0.66045 -0.24222,0.589476 1.07281,-0.380289 1.99813,-1.093745 3.02858,-1.577182 0.13357,-0.06266 -0.18516,0.245386 -0.31956,0.306237 -0.35684,0.16156 -0.64191,-0.04913 -0.95436,-0.178612 -1.9347,-1.317765 -2.61506,-3.779044 -3.68082,-5.747256 -1.70112,-3.261212 -3.30174,-6.693334 -5.9563,-9.307409 -1.79477,-1.327179 -3.89261,-2.297655 -6.17335,-2.225154 0,0 -3.17258,2.30501 -3.17258,2.30501 z" />
+    </g>
+    <text
+       xml:space="preserve"
+       style="font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;font-size:9.87778px;line-height:6.61458px;font-family:Arial;-inkscape-font-specification:Arial;letter-spacing:0px;word-spacing:0px;fill:#000000;fill-opacity:1;stroke:none;stroke-width:0.264583px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1"
+       x="269.14041"
+       y="219.49182"
+       id="text5975" />
+    <text
+       xml:space="preserve"
+       style="font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;font-size:9.87778px;line-height:6.61458px;font-family:Arial;-inkscape-font-specification:Arial;letter-spacing:0px;word-spacing:0px;fill:#000000;fill-opacity:1;stroke:none;stroke-width:0.264583px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1"
+       x="50.179855"
+       y="256.77591"
+       id="text9913" />
+    <text
+       xml:space="preserve"
+       style="font-size:14.1111px;line-height:1.25;font-family:'League Gothic';-inkscape-font-specification:'League Gothic';stroke-width:0.264583"
+       x="78.320686"
+       y="177.09123"
+       id="text386"><tspan
+         sodipodi:role="line"
+         style="font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;font-family:'Fira Code';-inkscape-font-specification:'Fira Code';stroke-width:0.264583"
+         x="78.320686"
+         y="177.09123"
+         id="tspan492"><tspan
+   style="font-style:normal;font-variant:normal;font-weight:500;font-stretch:normal;font-family:'Fira Code';-inkscape-font-specification:'Fira Code Medium'"
+   id="tspan2490">$</tspan> guix time-machine -C <tspan
+   style="fill:#ff0000"
+   id="tspan1136">channels.scm</tspan> -- \</tspan><tspan
+         sodipodi:role="line"
+         style="font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;font-family:'Fira Code';-inkscape-font-specification:'Fira Code';fill:#ff0000;stroke-width:0.264583"
+         x="78.320686"
+         y="194.94177"
+         id="tspan506">       <tspan
+   style="fill:#000000"
+   id="tspan1138">shell -m</tspan> manifest.scm</tspan></text>
+    <rect
+       style="display:inline;fill:#ffffff;stroke-width:0.79375;paint-order:stroke markers fill;stop-color:#000000"
+       id="rect75552"
+       width="116.55988"
+       height="57.581772"
+       x="358.28311"
+       y="18.456751"
+       transform="rotate(8.870119)" />
+    <text
+       xml:space="preserve"
+       style="font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;font-size:12.7px;line-height:1.26em;font-family:'League Gothic';-inkscape-font-specification:'League Gothic';letter-spacing:0px;word-spacing:0px;display:inline;fill:#000000;fill-opacity:1;stroke:none;stroke-width:0.182571px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1"
+       x="375.10873"
+       y="34.836452"
+       id="text2933"
+       transform="rotate(8.7447937)"><tspan
+         sodipodi:role="line"
+         id="tspan2931"
+         x="375.10873"
+         y="34.836452"
+         style="font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;font-size:12.7px;font-family:Vollkorn;-inkscape-font-specification:Vollkorn;fill:#000000;stroke-width:0.182571px">Snapshot of</tspan><tspan
+         sodipodi:role="line"
+         x="375.10873"
+         y="51.493557"
+         style="font-style:normal;font-variant:normal;font-weight:bold;font-stretch:normal;font-size:12.7px;font-family:Vollkorn;-inkscape-font-specification:'Vollkorn Bold';fill:#000000;stroke-width:0.182571px"
+         id="tspan3136">all software</tspan><tspan
+         sodipodi:role="line"
+         x="375.10873"
+         y="68.150658"
+         style="font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;font-size:12.7px;font-family:Vollkorn;-inkscape-font-specification:Vollkorn;fill:#000000;stroke-width:0.182571px"
+         id="tspan3130">known to Guix</tspan></text>
+    <rect
+       style="display:inline;fill:#ffffff;stroke-width:0.79375;paint-order:stroke markers fill;stop-color:#000000"
+       id="rect75552-2"
+       width="102.12815"
+       height="34.836971"
+       x="84.420235"
+       y="247.31863"
+       transform="rotate(-5.1875563)" />
+    <text
+       xml:space="preserve"
+       style="font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;font-size:12.7px;line-height:1.26em;font-family:'League Gothic';-inkscape-font-specification:'League Gothic';letter-spacing:0px;word-spacing:0px;display:inline;fill:#000000;fill-opacity:1;stroke:none;stroke-width:0.182571px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1"
+       x="94.17762"
+       y="268.5206"
+       id="text2933-0"
+       transform="rotate(-5.2431324)"><tspan
+         sodipodi:role="line"
+         x="94.17762"
+         y="268.5206"
+         style="font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;font-size:12.7px;font-family:Vollkorn;-inkscape-font-specification:Vollkorn;fill:#000000;stroke-width:0.182571px"
+         id="tspan3130-7">Your selection</tspan></text>
+  </g>
+  <g
+     inkscape:groupmode="layer"
+     id="layer3"
+     inkscape:label="title"
+     style="display:inline">
+    <text
+       xml:space="preserve"
+       style="font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;font-size:25.4px;line-height:6.61458px;font-family:'League Gothic';-inkscape-font-specification:'League Gothic';letter-spacing:0px;word-spacing:0px;display:inline;fill:#ff3807;fill-opacity:1;stroke:none;stroke-width:0.965;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1"
+       x="123.26553"
+       y="84.229912"
+       id="text836"><tspan
+         sodipodi:role="line"
+         id="tspan834"
+         x="123.26553"
+         y="84.229912"
+         style="font-size:33.8667px;fill:#ff3807;fill-opacity:1;stroke:none;stroke-width:0.965;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1">time-machine</tspan></text>
+    <text
+       xml:space="preserve"
+       style="font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;font-size:25.4px;line-height:6.61458px;font-family:'League Gothic';-inkscape-font-specification:'League Gothic';letter-spacing:0px;word-spacing:0px;display:inline;fill:#000000;fill-opacity:1;stroke:none;stroke-width:0.264583px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1"
+       x="79.047707"
+       y="83.876923"
+       id="text840"><tspan
+         sodipodi:role="line"
+         x="79.047707"
+         y="83.876923"
+         style="font-size:33.8667px;line-height:1em;stroke-width:0.264583px"
+         id="tspan842">guix</tspan></text>
+  </g>
+  <g
+     inkscape:groupmode="layer"
+     id="layer2"
+     inkscape:label="attributions"
+     style="display:inline" />
+  <style
+     id="style10096"
+     type="text/css">
+	.st0{fill:#020202;}
+	.st1{fill:#030303;}
+	.st2{fill:#119549;}
+	.st3{fill:#1D9A52;}
+</style>
+</svg>
