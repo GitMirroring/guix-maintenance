@@ -64,11 +64,17 @@ HOST-NAME and accessibly by SYSADMINS, with the given AUTHORIZED-GUIX-KEYS."
     (bootloader (bootloader-configuration
                  (bootloader grub-bootloader)
                  (target "/dev/sda")))
-    (file-systems (cons (file-system
-                          (device (file-system-label "my-root"))
-                          (mount-point "/")
-                          (type "ext4"))
-                        %base-file-systems))
+    (file-systems (cons* (file-system
+                           (device (file-system-label "my-root"))
+                           (mount-point "/")
+                           (type "ext4"))
+                         (file-system
+                           (device "tmpfs")
+                           (mount-point "/var/guix/temproots")
+                           (type "tmpfs")
+                           (flags '(no-suid no-dev no-exec))
+                           (check? #f))
+                         %base-file-systems))
 
     (services (cons* (service sysadmin-service-type sysadmins)
                      (service openssh-service-type)
