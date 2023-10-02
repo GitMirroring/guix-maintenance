@@ -158,7 +158,7 @@ are 10022 and 15900.  Keep secret-service port local."
                                     config
                                     (@@ (gnu services virtualization)
                                         %hurd-vm-ssh-port)))
-                   "-:2222"
+                   "-:22"
                    ",hostfwd=tcp:0.0.0.0:"
                    (number->string (hurd-vm-port
                                     config
