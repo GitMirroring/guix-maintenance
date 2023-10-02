@@ -1,6 +1,6 @@
 ;;; GNU Guix system administration tools.
 ;;;
-;;; Copyright © 2016-2017, 2019-2022 Ludovic Courtès <ludo@gnu.org>
+;;; Copyright © 2016-2017, 2019-2023 Ludovic Courtès <ludo@gnu.org>
 ;;; Copyright © 2017, 2018, 2019 Ricardo Wurmus <rekado@elephly.net>
 ;;; Copyright © 2020 Jan (janneke) Nieuwenhuizen <janneke@gnu.org>
 ;;;
@@ -116,18 +116,12 @@ Cuirass remote worker building substitutes for the given SYSTEMS."
   (define childhurd-os
     (operating-system
       (inherit %hurd-vm-operating-system)
-      (host-name (format #f "hydra-childhurd-~3,'0d" id))
+      (host-name (format #f "berlin-childhurd-~3,'0d" id))
       (hosts-file
        (plain-file "hosts"
                    (string-append "127.0.0.1 localhost " host-name "\n"
                                   "::1       localhost " host-name "\n"
                                   "141.80.167.131 ci.guix.gnu.org\n")))
-      (users (cons* (user-account
-                     (name "hydra")
-                     (group "users")
-                     (home-directory "/home/hydra")
-                     (comment "Hydra User -- for offloading"))
-                    %base-user-accounts))
       (services
        (cons* (service mcron-service-type
                        (mcron-configuration
