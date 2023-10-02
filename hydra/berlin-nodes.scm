@@ -143,7 +143,14 @@
                                         '("ppc64le")
                                         #:childhurd? (childhurd-ip? ip)
                                         #:systems
-                                        `("x86_64-linux" "i686-linux")
+                                        (let ((lst '("x86_64-linux"
+                                                     "i686-linux")))
+                                          ;; Machines with a childhurd
+                                          ;; offload *-gnu builds to their
+                                          ;; local childhurd, transparently.
+                                          (if (childhurd-ip? ip)
+                                              (cons "i586-gnu" lst)
+                                              lst))
                                         #:max-jobs 4
                                         ;; The big-memory machines have 96
                                         ;; logical cores, the others 64.
