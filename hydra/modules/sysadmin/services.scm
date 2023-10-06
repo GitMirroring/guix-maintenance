@@ -267,12 +267,6 @@ collection instead."
            (path "")))
        jobs))
 
-(define (cuirass-notifications)
-  #~(list (email
-           (from "cuirass@gnu.org")
-           (to "guix-ci@gnu.org")
-           (server "sendmail:///var/cuirass/cuirass-mailer"))))
-
 (define (cuirass-specs branches systems)
   "Return the Cuirass specifications to build Guix for the given SYSTEMS."
   #~(list
@@ -280,21 +274,18 @@ collection instead."
             #~((specification
                 (name "guix")
                 (build 'guix)
-                (notifications #$(cuirass-notifications))
                 (priority 1)
                 (systems '("x86_64-linux" "i686-linux"
                            "aarch64-linux" "powerpc64le-linux")))
                (specification
                 (name "guix-other-archs")
                 (build 'guix)
-                (notifications #$(cuirass-notifications))
                 (priority 1)
                 ;; Restore armhf-linux when it is fixed.
                 (systems '("aarch64-linux" "powerpc64le-linux")))
                (specification
                 (name "master")
                 (build 'all)
-                (notifications #$(cuirass-notifications))
                 (priority 2)
                 (systems '#$systems))
                (specification
@@ -311,7 +302,6 @@ collection instead."
                        "hurd-barebones.qcow2"
                        "pine64-barebones-raw-image"
                        "pinebook-pro-barebones-raw-image"))))
-                (notifications #$(cuirass-notifications))
                 (period 86400)
                 (priority 3)
                 (systems '#$systems))
@@ -324,14 +314,12 @@ collection instead."
                    (job "binary-tarball*")
                    (type "archive")
                    (path ""))))
-                (notifications #$(cuirass-notifications))
                 (period 86400)
                 (priority 3)
                 (systems '#$systems))
                (specification
                 (name "tests")
                 (build 'system-tests)
-                (notifications #$(cuirass-notifications))
                 (period 86400)
                 (priority 3)
                 (systems '("x86_64-linux")))
