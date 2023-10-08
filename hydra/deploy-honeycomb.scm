@@ -22,7 +22,7 @@
     (host-name "141.80.167.132")                  ;or 10.0.0.9
     (build-locally? #false)
     (system "aarch64-linux")
-    (host-key "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIFjixKdkTBoEUflxX/n/flhg7GoqbfkfoVrhD0GROZxl"))))
+    (host-key "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIOkfbMTdQP0btONZ6CNXsxVQCBaGk1ytNcd4PtIc/53o"))))
  (machine
   (operating-system
     (honeycomb-system "grunewald"
