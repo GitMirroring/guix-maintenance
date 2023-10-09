@@ -704,11 +704,13 @@ synonymous IETF language tags that should be mapped to the same $lang."
    (nginx-location-configuration
     (uri "= /packages.json")
     (body (list "if_modified_since exact;"
+                "gzip_static always; gunzip on;\n"
                 "root /srv/package-metadata;")))
 
    (nginx-location-configuration
     (uri "= /sources.json")
     (body (list "if_modified_since exact;"
+                "gzip_static always; gunzip on;\n"
                 "root /srv/package-metadata;")))
 
    (nginx-location-configuration                  ;certbot
