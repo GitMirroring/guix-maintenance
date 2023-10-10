@@ -705,12 +705,14 @@ synonymous IETF language tags that should be mapped to the same $lang."
     (uri "= /packages.json")
     (body (list "if_modified_since exact;"
                 "gzip_static always;\n"
+                "expires 3h;\n"                   ;it's updated 4 times a day
                 "root /srv/package-metadata;")))
 
    (nginx-location-configuration
     (uri "= /sources.json")
     (body (list "if_modified_since exact;"
                 "gzip_static always;\n"
+                "expires 3h;\n"                   ;it's updated 4 times a day
                 "root /srv/package-metadata;")))
 
    (nginx-location-configuration                  ;certbot
