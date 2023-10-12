@@ -674,7 +674,9 @@ to a selected directory.")
             (interval (* 10 60))
             (remote-server (cuirass-remote-server-configuration
                             (publish? #f)
-                            (trigger-url "http://127.0.0.1")))
+                            (trigger-url "http://127.0.0.1")
+                            ;; Keep build logs for 9 months.
+                            (log-expiry (* 9 30 24 3600))))
             (specifications (cuirass-specs branches systems))
             (parameters "/etc/cuirass.scm"))))
 
