@@ -381,8 +381,8 @@ An incremental send is attempted if a PARENT snapshot is provided."
 ;;;
 
 (define mumi-latest
-  (let ((commit "8f8a7087b08466ba9f07ecaee175dae0b403248d")
-        (revision "5"))
+  (let ((commit "025fc600f1cb4c73042bf920aee3e07d5fb9c53a")
+        (revision "6"))
     (package
       (inherit mumi)
       (name "mumi")
@@ -395,7 +395,7 @@ An incremental send is attempted if a PARENT snapshot is provided."
                 (file-name (git-file-name name version))
                 (sha256
                  (base32
-                  "1nrcdxg4bkdfm75vb2rljiv8bqanif4dih5az1vng4mvsij6qq9b")))))))
+                  "1kzq4h3qwjqxr4471i8g2x9ik0ihcca8nm1ryqszljiz6ml91f6w")))))))
 
 
 (operating-system
