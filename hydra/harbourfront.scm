@@ -66,7 +66,9 @@
                                (destination "default")
                                (gateway "147.210.17.254"))))
                          (name-servers
-                           '("147.210.16.143" "147.210.16.214")))))
+                           '("147.210.245.1"
+                             "147.210.245.11"
+                             "147.210.245.111")))))
                    (service openssh-service-type
                      (openssh-configuration
                        (permit-root-login 'prohibit-password)
