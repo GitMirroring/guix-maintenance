@@ -136,7 +136,6 @@
                           (string-suffix? ".squashfs" file)
                           (string-suffix? "docker-pack.tar.gz" file)
                           (string-suffix? "docker-image.tar.gz" file)
-                          (string-suffix? "guix-binary.tar.xz" file)
                           (string-suffix? "partition.img" file)
                           (string-suffix? "genimage.cfg" file)
                           (string-suffix? ".qcow2" file)
