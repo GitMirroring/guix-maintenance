@@ -706,6 +706,7 @@ synonymous IETF language tags that should be mapped to the same $lang."
     (body (list "if_modified_since exact;"
                 "gzip_static always;\n"
                 "expires 3h;\n"                   ;it's updated 4 times a day
+                "add_header Access-Control-Allow-Origin *;\n"
                 "root /srv/package-metadata;")))
 
    (nginx-location-configuration
