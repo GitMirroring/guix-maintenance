@@ -203,7 +203,7 @@ devices {
          (file-name "/srv/audio"))
         (rsync-module
          (name "web-cuirass")
-         (file-name "/src/cuirass-releases"))
+         (file-name "/srv/cuirass-releases"))
         (rsync-module
          (name "disarchive")
          (file-name "/gnu/disarchive"))
