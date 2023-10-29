@@ -172,7 +172,9 @@ Happy hacking!\n"))
           (backup-job "30 4 * * *"
                       (url "web-audio") "/srv/audio")
           (backup-job "40 4 * * *"
-                      (url "web-cuirass") "/srv/cuirass-releases"))))
+                      (url "web-cuirass") "/srv/cuirass-releases")
+          (backup-job "50 4 * * *"
+                      (url "web-cuirass") "/srv/cuirass-manual"))))
 
 (define backup-activation
   (with-imported-modules (source-module-closure

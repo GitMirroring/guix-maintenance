@@ -205,6 +205,9 @@ devices {
          (name "web-cuirass")
          (file-name "/srv/cuirass-releases"))
         (rsync-module
+         (name "web-cuirass-manual")
+         (file-name "/srv/cuirass-manual"))
+        (rsync-module
          (name "disarchive")
          (file-name "/gnu/disarchive"))
         (rsync-module
