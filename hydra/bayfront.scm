@@ -174,7 +174,7 @@ Happy hacking!\n"))
           (backup-job "40 4 * * *"
                       (url "web-cuirass") "/srv/cuirass-releases")
           (backup-job "50 4 * * *"
-                      (url "web-cuirass") "/srv/cuirass-manual"))))
+                      (url "web-cuirass-manual") "/srv/cuirass-manual"))))
 
 (define backup-activation
   (with-imported-modules (source-module-closure
