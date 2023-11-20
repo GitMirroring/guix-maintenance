@@ -10,9 +10,8 @@
 (use-modules (gnu)
              (guix gexp))
 (use-service-modules databases getmail guix networking mcron ssh
-                     virtualization web monitoring linux
-                     package-management)
-(use-package-modules certs screen tmux ssh linux)
+                     virtualization web monitoring linux)
+(use-package-modules certs screen tmux ssh linux package-management)
 
 ;; The following definition are **almost** copied from dover.scm: a
 ;; quick hack to have a(n almost) self contained config file
