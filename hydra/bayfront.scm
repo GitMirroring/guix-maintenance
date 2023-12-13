@@ -410,8 +410,11 @@ add_header X-Frame-Options SAMEORIGIN;\n")
            (uri "/channel/")
            (body '("proxy_pass http://localhost:5000;")))
           (nginx-location-configuration
-           (uri "/channels")
+           (uri "= /channels")
            (body '("proxy_pass http://localhost:5000;")))
+          (nginx-location-configuration
+           (uri "= /channels/")       ;XXX: triggers 500 in hpcguix-web 0.4.0
+           (body '("return 301 $scheme://hpc.guix.info/channels")))
 
           ;; JS for hpcguix-web
           (nginx-location-configuration
