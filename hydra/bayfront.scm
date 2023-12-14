@@ -897,7 +897,26 @@ proxy_set_header  Via  $via;"
        (uri "/")
        (body '("proxy_pass http://packages;"
                "proxy_http_version 1.1;"
-               "proxy_set_header Connection \"\";"))))))))
+               "proxy_set_header Connection \"\";")))
+
+      (nginx-location-configuration
+       (uri "/packages")
+       (body '("proxy_cache static;"
+               "proxy_cache_valid 200 2h;"   ;cache hits for a few hours
+               "proxy_cache_valid any 5m;"   ;cache misses/others for 5 min
+
+               "add_header Cache-Control max-age=3600;")))
+
+      ;; Improve caching for CSS, images, etc.
+      (nginx-location-configuration
+       (uri "/themes")
+       (body '(;; Cache these files since that's always the first thing we
+               ;; ask for.
+               "proxy_cache static;"
+               "proxy_cache_valid 200 12h;"  ;cache hits for a while
+               "proxy_cache_valid any 5m;"   ;cache misses/others for 5 min
+
+               "add_header Cache-Control max-age=21600;"))))))))
 
 (define %guix.gnu.org-http-nginx-servers
   ;; Redirect domains that don't explicitly support HTTP (below) to HTTPS.
