@@ -411,8 +411,9 @@ add_header X-Frame-Options SAMEORIGIN;\n")
           ;; Improve caching for CSS, images, fonts, etc.
           (nginx-location-configuration
            (uri "/static/fonts")                  ;.ttf files don't change
-           (body `("add_header Cache-Control max-age="
-                   ,(number->string (* 3600 24 30)) ";")))
+           (body `(,(string-append
+                     "add_header Cache-Control max-age="
+                     (number->string (* 3600 24 30))) ";")))
           (nginx-location-configuration
            (uri "/static")
            (body '("add_header Cache-Control max-age=21600;")))
