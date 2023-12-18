@@ -318,27 +318,6 @@ proxy_http_version 1.1;
 # case: all that matters is that LRU sweeping happens when
 # 'max_size' is hit.
 
-# cache for nar files
-proxy_cache_path /var/cache/nginx/nar
-                 levels=2
-                 inactive=8d           # inactive keys removed after 8d
-                 keys_zone=nar:4m      # nar cache meta data: ~32K keys
-                 max_size=10g;         # total cache data size max
-
-# cache for content-addressed files
-proxy_cache_path /var/cache/nginx/cas
-                 levels=2
-                 inactive=180d         # inactive keys removed after 180d
-                 keys_zone=cas:8m      # nar cache meta data: ~64K keys
-                 max_size=50g;         # total cache data size max
-
-# cache for build logs
-proxy_cache_path /var/cache/nginx/logs
-                 levels=2
-                 inactive=60d          # inactive keys removed after 60d
-                 keys_zone=logs:8m     # narinfo meta data: ~64K keys
-                 max_size=4g;          # total cache data size max
-
 # cache for static data
 proxy_cache_path /var/cache/nginx/static
                  levels=1
