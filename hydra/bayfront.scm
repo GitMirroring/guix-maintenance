@@ -880,6 +880,17 @@ proxy_set_header  Via  $via;"
                    "proxy_set_header Connection \"\";")))
       (list
        (nginx-location-configuration
+        ;; Cache URLs such as /packages/openmpi/4.1.6 aggressively since, by
+        ;; definition, they rarely change.
+        (uri "~ /packages/.*/[0-9].*")
+        (body `(,@base
+                "proxy_cache static;"
+                "proxy_cache_valid 200 24h;"   ;cache aggressively
+                "proxy_cache_valid any 5m;"    ;cache misses/others for 5 min
+
+                "add_header Cache-Control max-age=43200;")))
+
+       (nginx-location-configuration
         (uri "/packages")
         (body `(,@base
                 "proxy_cache static;"
