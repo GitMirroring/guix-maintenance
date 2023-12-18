@@ -429,7 +429,11 @@ add_header X-Frame-Options SAMEORIGIN;\n")
            (uri "~ /static/images/sort_.*\\.png")
            (body '("proxy_pass http://localhost:5000;")))
 
-          ;; Improve caching for CSS, images, etc.
+          ;; Improve caching for CSS, images, fonts, etc.
+          (nginx-location-configuration
+           (uri "/static/fonts")                  ;.ttf files don't change
+           (body `("add_header Cache-Control max-age="
+                   ,(number->string (* 3600 24 30)) ";")))
           (nginx-location-configuration
            (uri "/static")
            (body '("add_header Cache-Control max-age=21600;")))
