@@ -1,5 +1,5 @@
 ;; OS configuration for bayfront
-;; Copyright © 2016-2023 Ludovic Courtès <ludo@gnu.org>
+;; Copyright © 2016-2024 Ludovic Courtès <ludo@gnu.org>
 ;; Copyright © 2016, 2017, 2018, 2019, 2020, 2023 Andreas Enge <andreas@enge.fr>
 ;; Copyright © 2017, 2019 Ricardo Wurmus <rekado@elephly.net>
 ;; Copyright © 2019 Julien Lepiller <julien@lepiller.eu>
@@ -261,7 +261,12 @@ of Tennessee")))))
           (backup-job "40 4 * * *"
                       (url "web-cuirass") "/srv/cuirass-releases")
           (backup-job "50 4 * * *"
-                      (url "web-cuirass-manual") "/srv/cuirass-manual"))))
+                      (url "web-cuirass-manual") "/srv/cuirass-manual")
+
+          ;; This one goes in the other direction because bayfront hosts
+          ;; hpc.guix.info.
+          (backup-job "00 5 * * *"
+                      "/srv/guix-hpc-videos" (url "web-guix-hpc-videos")))))
 
 (define backup-activation
   (with-imported-modules (source-module-closure

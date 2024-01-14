@@ -1,6 +1,6 @@
 ;; OS configuration for "berlin", the frontend of the compile farm
 ;; hosted at the MDC.
-;; Copyright © 2016-2023 Ludovic Courtès <ludo@gnu.org>
+;; Copyright © 2016-2024 Ludovic Courtès <ludo@gnu.org>
 ;; Copyright © 2017, 2018, 2019, 2020, 2021, 2022 Ricardo Wurmus <rekado@elephly.net>
 ;; Copyright © 2019, 2021 Julien Lepiller <julien@lepiller.eu>
 ;; Copyright © 2020, 2021 Florian Pelz <pelzflorian@pelzflorian.de>
@@ -213,7 +213,10 @@ devices {
          (file-name "/gnu/disarchive"))
         (rsync-module
          (name "substitutes")
-         (file-name "/var/cache/guix/publish"))))
+         (file-name "/var/cache/guix/publish"))
+        (rsync-module
+         (name "web-guix-hpc-videos")
+         (file-name "/srv/guix-hpc-videos"))))
 
 
 ;;;
