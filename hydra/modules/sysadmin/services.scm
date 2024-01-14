@@ -374,7 +374,7 @@ collection instead."
        (list (channel
               (name 'shepherd)
               (url "https://git.savannah.gnu.org/git/shepherd.git")
-              (branch "master")
+              (branch "main")
               (introduction
                (make-channel-introduction
                 "788a6d6f1d5c170db68aa4bbfb77024fdc468ed3"
@@ -410,7 +410,7 @@ collection instead."
        (list (channel
               (name 'cuirass)
               (url "https://git.savannah.gnu.org/git/guix/guix-cuirass.git")
-              (branch "master")
+              (branch "main")
               (introduction
                (make-channel-introduction
                 "c75620777c33273fcd14261660288ec1b2dc8123"
