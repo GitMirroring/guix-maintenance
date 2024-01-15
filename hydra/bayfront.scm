@@ -385,6 +385,14 @@ add_header X-Frame-Options SAMEORIGIN;\n")
                     proxy_read_timeout 2s;
                     error_page 500 502 503 504 = @gnupackages;")))
           (nginx-location-configuration
+           ;; These are links to badges and source code on
+           ;; archive.softwareheritage.org.  hpcguix-web can be quite slow
+           ;; serving these because they typically involve a round-trip to
+           ;; https://disarchive.guix.gnu.org.  Thus, disable the timeouts
+           ;; and redirects that apply to the rest of /packages below.
+           (uri "/package/source")
+           (body '("proxy_pass http://localhost:5000;")))
+          (nginx-location-configuration
            (uri "/package")
            (body '("proxy_pass http://localhost:5000;
                     proxy_connect_timeout 3s;
