@@ -393,7 +393,11 @@ add_header X-Frame-Options SAMEORIGIN;\n")
            (uri "/package/source")
            (body '("proxy_pass http://localhost:5000;")))
           (nginx-location-configuration
-           (uri "/package")
+           ;; Likewise: no timeout or redirect on this one.
+           (uri "= /packages.json")
+           (body '("proxy_pass http://localhost:5000;")))
+          (nginx-location-configuration
+           (uri "/package/")
            (body '("proxy_pass http://localhost:5000;
                     proxy_connect_timeout 3s;
                     proxy_read_timeout 2s;
