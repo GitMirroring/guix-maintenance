@@ -376,7 +376,7 @@ add_header X-Frame-Options SAMEORIGIN;\n")
           ;; For the package browsing interface
           (nginx-named-location-configuration
            (name "gnupackages")
-           (body '( "return 307 https://guix.gnu.org/en/packages/;")))
+           (body '( "return 307 https://packages.guix.gnu.org;")))
           (nginx-location-configuration
            (uri "/browse")
            (body '("proxy_pass http://localhost:5000;
