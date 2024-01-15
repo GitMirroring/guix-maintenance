@@ -216,7 +216,8 @@ devices {
          (file-name "/var/cache/guix/publish"))
         (rsync-module
          (name "web-guix-hpc-videos")
-         (file-name "/srv/guix-hpc-videos"))))
+         (file-name "/srv/guix-hpc-videos")
+         (read-only? #f))))                ;videos are uploaded from bayfront
 
 
 ;;;
