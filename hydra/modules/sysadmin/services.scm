@@ -1,7 +1,7 @@
 ;;; GNU Guix system administration tools.
 ;;;
 ;;; Copyright © 2016-2023 Ludovic Courtès <ludo@gnu.org>
-;;; Copyright © 2017, 2018, 2020, 2022 Ricardo Wurmus <rekado@elephly.net>
+;;; Copyright © 2017, 2018, 2020, 2022, 2024 Ricardo Wurmus <rekado@elephly.net>
 ;;; Copyright © 2022 Leo Famulari <leo@famulari.name>
 ;;; Copyright © 2023 Maxim Cournoyer <maxim.cournoyer@gmail.com>
 ;;; Copyright © 2023 Andreas Enge <andreas@enge.fr>
@@ -1340,7 +1340,9 @@ to a selected directory.")
 ;;;
 
 (define guix-cran-job
-  #~(job "0 4 * * *" #$(file-append guix-cran-scripts "/bin/update.sh")
+  #~(job "0 4 * * *" (string-append
+                      #$(file-append guix-cran-scripts "/bin/update.sh")
+                      " cran")
          #:user "guix-cran"))
 
 (define %guix-cran-accounts
