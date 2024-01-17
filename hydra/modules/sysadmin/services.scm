@@ -1366,3 +1366,36 @@ to a selected directory.")
                 (description
                  "Update the Guix CRAN channel")
                 (default-value #f)))
+
+;;;
+;;; Guix Bioconductor channel
+;;;
+
+;; Run two hours after the guix-cran-job.
+(define guix-bioc-job
+  #~(job "0 6 * * *" (string-append
+                      #$(file-append guix-cran-scripts "/bin/update.sh")
+                      " bioc")
+         #:user "guix-bioc"))
+
+(define %guix-bioc-accounts
+  (list
+   (user-group (name "guix-bioc") (system? #t))
+   (user-account
+    (name "guix-bioc")
+    (group "guix-bioc")
+    (system? #t)
+    (comment "User for Guix Bioconductor updates")
+    (home-directory "/var/lib/guix-bioc")
+    (shell (file-append shadow "/sbin/nologin")))))
+
+(define-public guix-bioc-service-type
+  (service-type (name 'guix-bioc)
+                (extensions
+                 (list (service-extension mcron-service-type
+                                          (const (list guix-bioc-job)))
+                       (service-extension account-service-type
+                                          (const %guix-bioc-accounts))))
+                (description
+                 "Update the Guix Bioconductor channel")
+                (default-value #f)))

@@ -1,7 +1,7 @@
 ;; OS configuration for "berlin", the frontend of the compile farm
 ;; hosted at the MDC.
 ;; Copyright © 2016-2024 Ludovic Courtès <ludo@gnu.org>
-;; Copyright © 2017, 2018, 2019, 2020, 2021, 2022 Ricardo Wurmus <rekado@elephly.net>
+;; Copyright © 2017-2024 Ricardo Wurmus <rekado@elephly.net>
 ;; Copyright © 2019, 2021 Julien Lepiller <julien@lepiller.eu>
 ;; Copyright © 2020, 2021 Florian Pelz <pelzflorian@pelzflorian.de>
 ;; Copyright © 2020, 2021 Mathieu Othacehe <othacehe@gnu.org>
@@ -612,8 +612,9 @@ An incremental send is attempted if a PARENT snapshot is provided."
              ;; For the Mumi mailer queue
              (service redis-service-type)
 
-             ;; Guix CRAN updater
+             ;; Guix CRAN and Bioconductor channel updater
              (service guix-cran-service-type)
+             (service guix-bioc-service-type)
 
              ;; Stop Cuirass when disk space is low.
              (service disk-space-watchdog-service-type
