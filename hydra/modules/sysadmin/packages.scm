@@ -114,8 +114,8 @@ is any and all quality assurance tasks.")
       (license license:agpl3+))))
 
 (define-public guix-cran-scripts
-  (let ((commit "094396ca8be88b198ef2f90265a762887df9fe21")
-        (revision "3"))
+  (let ((commit "319dac5d9aba2a7dac29269f4d56ce8a91132741")
+        (revision "4"))
   (package
     (name "guix-cran-scripts")
     (version (git-version "0" revision commit))
@@ -127,7 +127,7 @@ is any and all quality assurance tasks.")
              (commit commit)))
        (file-name (git-file-name name version))
        (sha256
-        (base32 "1dc9jndjczhsy9x0dzy9zgshs15smh4fnx5ah879aw4w9bwwz9bf"))))
+        (base32 "0wn3848ji39ymycjai9flv9mc2abld25bdk7y934fhprx0ggjknq"))))
     (build-system trivial-build-system)
     (arguments
      (list
