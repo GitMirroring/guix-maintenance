@@ -1,7 +1,7 @@
 ;; OS configuration for bayfront
 ;; Copyright © 2016-2024 Ludovic Courtès <ludo@gnu.org>
 ;; Copyright © 2016, 2017, 2018, 2019, 2020, 2023 Andreas Enge <andreas@enge.fr>
-;; Copyright © 2017, 2019 Ricardo Wurmus <rekado@elephly.net>
+;; Copyright © 2017, 2019, 2024 Ricardo Wurmus <rekado@elephly.net>
 ;; Copyright © 2019 Julien Lepiller <julien@lepiller.eu>
 ;; Copyright © 2020, 2021 Christopher Baines <mail@cbaines.net>
 ;; Copyright © 2020, 2021 Tobias Geerinckx-Rice <me@tobias.gr>
@@ -155,7 +155,10 @@ Happy hacking!\n"))
 
                   (channel
                    (name 'guix-cran)
-                   (url "https://github.com/guix-science/guix-cran.git")))))
+                   (url "https://github.com/guix-science/guix-cran.git"))
+                  (channel
+                   (name 'guix-bioc)
+                   (url "https://github.com/guix-science/guix-bioc.git")))))
 
 (define %hpcguix-web-channel-descriptions
   ;; Channel metadata displayed by hpcguix-web.
