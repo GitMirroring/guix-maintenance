@@ -860,6 +860,7 @@ proxy_set_header  Via  $via;"
        (uri "/")
        (body '("proxy_pass http://qa-frontpage;"
                "proxy_http_version 1.1;"
+               "proxy_read_timeout 300;"
                "proxy_set_header Connection \"\";")))
       (nginx-location-configuration
        (uri "/reproducible.json")
