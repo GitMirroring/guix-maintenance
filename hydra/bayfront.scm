@@ -1098,18 +1098,27 @@ proxy_set_header  Via  $via;"
          . ,#~(begin
                 (use-modules (srfi srfi-1)
                              (guix-build-coordinator coordinator)
-                             (guix-build-coordinator datastore))
+                             (guix-build-coordinator datastore)
+                             (web client)
+                             (web uri)
+                             (web response))
 
                 (lambda (build-coordinator uuid)
                   (any (lambda (output)
-                         (let* ((output-hash
+                         (let ((output-hash
                                  (string-take
                                   (string-drop (assq-ref output 'output) 11)
-                                  32))
-                                (narinfo
-                                 (string-append #$publish-directory "/"
-                                                output-hash ".narinfo")))
-                           (not (file-exists? narinfo))))
+                                  32)))
+                           (not (eq? 200
+                                     ;; There's some kind of weird
+                                     ;; syntax transformer issue with
+                                     ;; response-code
+                                     ((@ (web response) response-code)
+                                      (http-get
+                                       (string->uri
+                                        (string-append
+                                         "http://localhost:8734/"
+                                         output-hash ".narinfo"))))))))
                        (datastore-list-build-outputs
                         (build-coordinator-datastore build-coordinator) uuid)))))))
      (extra-environment-variables
