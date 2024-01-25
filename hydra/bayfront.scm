@@ -229,6 +229,18 @@ Happy hacking!\n"))
              (substitutes `(("https://guix.bordeaux.inria.fr" . ,%inria-key))))
 
             (channel-description
+             (name 'guix-bioc)
+             (home-page "https://github.com/guix-science/guix-bioc")
+             (synopsis
+              "Automated import of all the @uref{https://bioconductor.org/, Bioconductor} packages")
+             (logo-url
+              "https://github.com/guix-science/guix-cran-scripts/raw/master/logo.png")
+             (ci-badge (inria-cuirass-badge "guix-bioc"))
+             (ci-url (inria-cuirass-dashboard "guix-bioc"))
+             (ci-package-url (inria-package-cuirass-url "guix-bioc"))
+             (substitutes `(("https://guix.bordeaux.inria.fr" . ,%inria-key))))
+
+            (channel-description
              (name 'gn-bioinformatics)
              (home-page "https://git.genenetwork.org/guix-bioinformatics/")
              (synopsis "Bioinformatics and HPC packages used by
