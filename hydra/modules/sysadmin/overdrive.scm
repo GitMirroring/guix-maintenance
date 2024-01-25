@@ -4,6 +4,7 @@
 ;;; Copyright © 2020, 2021 Mathieu Othacehe <othacehe@gnu.org>
 ;;; Copyright © 2022, 2023 Andreas Enge <andreas@enge.fr>
 ;;; Copyright © 2022 Maxim Cournoyer <maxim.cournoyer@gmail.com>
+;;; Copyright © 2024 Janneke Nieuwenhuizen <janneke@gnu.org>
 ;;;
 ;;; This program is free software: you can redistribute it and/or modify
 ;;; it under the terms of the GNU General Public License as published by
@@ -51,6 +52,7 @@
         (sysadmin "maxim" "Maxim Cournoyer")
         (sysadmin "cbaines" "Christopher Baines")
         (sysadmin "roptat" "Julien Lepiller")
+        (sysadmin "janneke" "Janneke Nieuwenhuizen")
         (user-account
          (name "hydra")
          (comment "Hydra User")
