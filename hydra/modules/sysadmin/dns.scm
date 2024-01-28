@@ -128,6 +128,10 @@
               ""  "IN"  "A"      bayfront-ip4)
   ("coordinator.bayfront"
               ""  "IN"  "AAAA"   bayfront-ip6)
+  ("coordinator.bordeaux"
+              ""  "IN"  "A"      bayfront-ip4)
+  ("coordinator.bordeaux"
+              ""  "IN"  "AAAA"   bayfront-ip6)
   ("bordeaux" ""  "IN"  "A"      bayfront-ip4)
   ("bordeaux" ""  "IN"  "AAAA"   bayfront-ip6)
   ("10years"  ""  "IN"  "A"      bayfront-ip4)
@@ -150,4 +154,4 @@
             (origin "guix.gnu.org")
             (ns primary-ns)
             (entries guix.gnu.org.zone)
-            (serial 2023053014)))))
+            (serial 2024012814)))))
