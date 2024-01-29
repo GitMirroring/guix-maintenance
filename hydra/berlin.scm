@@ -602,7 +602,7 @@ An incremental send is attempted if a PARENT snapshot is provided."
 
              (service mumi-service-type
                       (mumi-configuration
-                       (mumi mumi-latest)
+                       ;; (mumi mumi-latest)  ;latest is currently in guix
                        ;; The mailer is broken again.  No pretty bug report
                        ;; like <https://issues.guix.gnu.org/49295>, but it's
                        ;; broken.
