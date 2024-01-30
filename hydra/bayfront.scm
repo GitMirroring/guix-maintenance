@@ -68,6 +68,9 @@
            (domains '("qa.guix.gnu.org"))
            (deploy-hook %nginx-deploy-hook))
           (certificate-configuration
+           (domains '("coordinator.bordeaux.guix.gnu.org"))
+           (deploy-hook %nginx-deploy-hook))
+          (certificate-configuration
            (domains '("bordeaux.guix.gnu.org"))
            (deploy-hook %nginx-deploy-hook))))))
 
@@ -602,6 +605,8 @@ access_log   /var/log/nginx/logs.access.log;"))
              "access_log /var/log/nginx/logs.access.log;"))
       (locations common-locations)))))
 
+;; This is the old but still used domain for the bordeaux coordinator,
+;; it can be removed once it's unused.
 (define %coordinator.bayfront.guix.gnu.org-nginx-servers
   (list
    (nginx-server-configuration
@@ -620,6 +625,51 @@ access_log   /var/log/nginx/logs.access.log;"))
      "/etc/letsencrypt/live/bayfront.guix.gnu.org/fullchain.pem")
     (ssl-certificate-key
      "/etc/letsencrypt/live/bayfront.guix.gnu.org/privkey.pem")
+    (raw-content
+     (list %common-tls-options
+           "\
+client_max_body_size 0;
+client_body_buffer_size 128K;
+
+access_log  /var/log/nginx/coordinator.access.log;
+
+proxy_set_header X-Forwarded-Host $host;
+proxy_set_header X-Forwarded-Port $server_port;
+proxy_set_header X-Forwarded-For  $proxy_add_x_forwarded_for;"))
+    (locations
+     (list (nginx-location-configuration
+            (uri "/")
+            (body '("try_files $uri $uri/ @guix-build-coordinator;")))
+           (nginx-named-location-configuration
+            (name "guix-build-coordinator")
+            (body '("proxy_pass http://guix-build-coordinator-proxy;"
+                    "proxy_http_version               1.1;"
+                    "proxy_set_header Host            $host;"
+                    "proxy_set_header X-Forwarded-For $remote_addr;"
+                    "proxy_request_buffering          off;"
+
+                    "gzip on;"
+                    "gzip_types text/html application/json;"
+                    "gzip_proxied any;"))))))))
+
+(define %coordinator.bordeaux.guix.gnu.org-nginx-servers
+  (list
+   (nginx-server-configuration
+    (server-name '("coordinator.bordeaux.guix.gnu.org"))
+    (listen '("80" "[::]:80"))
+    (locations
+     (list
+      (nginx-location-configuration  ; For use by Certbot
+       (uri "/.well-known")
+       (body '(("root /var/www;")))))))
+
+   (nginx-server-configuration
+    (server-name '("coordinator.bordeaux.guix.gnu.org"))
+    (listen '("443 ssl" "[::]:443 ssl"))
+    (ssl-certificate
+     "/etc/letsencrypt/live/coordinator.bordeaux.guix.gnu.org/fullchain.pem")
+    (ssl-certificate-key
+     "/etc/letsencrypt/live/coordinator.bordeaux.guix.gnu.org/privkey.pem")
     (raw-content
      (list %common-tls-options
            "\
@@ -1443,7 +1493,8 @@ proxy_set_header  Via  $via;"
                        %bordeaux.guix.gnu.org-nginx-servers
                        %qa.guix.gnu.org-nginx-servers
                        %packages.guix.gnu.org-nginx-servers
-                       %coordinator.bayfront.guix.gnu.org-nginx-servers))))
+                       %coordinator.bayfront.guix.gnu.org-nginx-servers
+                       %coordinator.bordeaux.guix.gnu.org-nginx-servers))))
 
     (service nar-herder-service-type
              (nar-herder-configuration
