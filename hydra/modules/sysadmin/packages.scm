@@ -27,6 +27,7 @@
   #:use-module (gnu packages package-management)
   #:use-module (gnu packages pkg-config)
   #:use-module (gnu packages ssh)
+  #:use-module (gnu packages uml)
   #:use-module (gnu packages version-control)
   #:use-module (gnu packages web)
   #:use-module (guix build-system gnu)
@@ -39,8 +40,8 @@
   #:use-module (srfi srfi-26))
 
 (define-public qa-frontpage
-  (let ((commit "d7b2634efa8f953b926eb251cfc26b0225514d87")
-        (revision "16"))
+  (let ((commit "ee1ceaee8eab9c1ac3a98039fa159fdd960e8443")
+        (revision "17"))
     (package
       (name "guix-qa-frontpage")
       (version (git-version "0" revision commit))
@@ -52,7 +53,7 @@
                 (file-name (git-file-name name version))
                 (sha256
                  (base32
-                  "0kr0by5ppbk6n25d2hwsy7zi2f85yzkv391kgk99mdd0yss1jbv1"))))
+                  "0hwn4g3xcwpmlnjws51zjqg94f6x7by284fc4s1c5fdjf89af563"))))
       (build-system gnu-build-system)
       (arguments
        (list
@@ -104,7 +105,8 @@
              automake
              pkg-config
              emacs-minimal
-             emacs-htmlize))
+             emacs-htmlize
+             plantuml))
       (synopsis "QA Frontpage for Guix")
       (description
        "This service assists with quality assurance within Guix.  Currently
