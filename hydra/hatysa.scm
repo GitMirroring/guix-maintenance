@@ -216,7 +216,7 @@ ssl_prefer_server_ciphers on;"))
 
           (service guix-build-coordinator-agent-service-type
                    (guix-build-coordinator-agent-configuration
-                    (coordinator "https://coordinator.bayfront.guix.gnu.org")
+                    (coordinator "https://coordinator.bordeaux.guix.gnu.org")
                     (authentication
                      (guix-build-coordinator-agent-password-file-auth
                       (uuid "bc5f3585-03f9-4ab3-8604-6acc89512fba")

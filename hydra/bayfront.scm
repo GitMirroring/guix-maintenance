@@ -1529,7 +1529,7 @@ proxy_set_header  Via  $via;"
 
     (service guix-build-coordinator-agent-service-type
              (guix-build-coordinator-agent-configuration
-              (coordinator "https://coordinator.bayfront.guix.gnu.org")
+              (coordinator "https://coordinator.bordeaux.guix.gnu.org")
               (authentication
                (guix-build-coordinator-agent-password-file-auth
                 (uuid "0c973ac8-4e62-4889-87b4-31c9536641db")

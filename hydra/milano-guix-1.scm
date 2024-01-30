@@ -69,7 +69,7 @@
      (cons*
       (service guix-build-coordinator-agent-service-type
                (guix-build-coordinator-agent-configuration
-                (coordinator "https://coordinator.bayfront.guix.gnu.org")
+                (coordinator "https://coordinator.bordeaux.guix.gnu.org")
                 (authentication
                  (guix-build-coordinator-agent-dynamic-auth-with-file
                   (agent-name childhurd-name)
@@ -195,7 +195,7 @@
 
            (service guix-build-coordinator-agent-service-type
                     (guix-build-coordinator-agent-configuration
-                     (coordinator "https://coordinator.bayfront.guix.gnu.org")
+                     (coordinator "https://coordinator.bordeaux.guix.gnu.org")
                      (authentication
                       (guix-build-coordinator-agent-password-file-auth
                        (uuid "b57898c3-7187-4c56-9d3c-4e68b954b79a")

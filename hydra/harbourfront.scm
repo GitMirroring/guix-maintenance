@@ -85,7 +85,7 @@
                    (service guix-build-coordinator-agent-service-type
                             (guix-build-coordinator-agent-configuration
                              (coordinator
-                              "https://coordinator.bayfront.guix.gnu.org")
+                              "https://coordinator.bordeaux.guix.gnu.org")
                              (authentication
                               (guix-build-coordinator-agent-password-file-auth
                                (uuid "7470cbd5-f64e-496c-a57b-593543ee4686")
