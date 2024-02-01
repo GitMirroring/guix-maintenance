@@ -114,7 +114,7 @@ the current date as contained in TIME."
                 (day (day-for-channel channel)))
             (when (or (not day)
                       (not port)
-                      (< day (tm:mday time)))
+                      (not (= day (tm:mday time)))) ;today is a new day
               ;; Day's over, finish the file. 
               (when port
                 (force-output port)
