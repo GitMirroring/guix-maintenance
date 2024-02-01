@@ -38,8 +38,10 @@
                   (ssh-public-key (local-file "keys/ssh/mathieu.pub")))
         (sysadmin (name "nckx")
                   (full-name "Tobias Geerinckx-Rice")
-                  (ssh-public-key (local-file "keys/ssh/nckx.pub")))))
-
+                  (ssh-public-key (local-file "keys/ssh/nckx.pub")))
+        (sysadmin (name "maxim")
+                  (full-name "Maxim Cournoyer")
+                  (ssh-public-key (local-file "keys/ssh/maxim.pub")))))
 
 (define %nginx-deploy-hook
   ;; Hook that restarts nginx when a new certificate is deployed.
