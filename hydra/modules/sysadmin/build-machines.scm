@@ -92,7 +92,10 @@ HOST-NAME and accessibly by SYSADMINS, with the given AUTHORIZED-GUIX-KEYS."
 (define (childhurd-ip? ip)
   "Return #t if IP should be running a Childhurd."
   (member ip '("141.80.167.158" "141.80.167.159"
-               "141.80.167.160" "141.80.167.161")))
+               "141.80.167.160" "141.80.167.161"
+               "141.80.167.162" "141.80.167.163"
+               "141.80.167.164" "141.80.167.165"
+               "141.80.167.166" "141.80.167.167")))
 
 (define* (berlin-new-build-machine-os id
                                       #:key
