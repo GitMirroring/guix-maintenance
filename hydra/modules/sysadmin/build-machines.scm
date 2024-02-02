@@ -1,7 +1,7 @@
 ;;; GNU Guix system administration tools.
 ;;;
 ;;; Copyright © 2016-2017, 2019-2023 Ludovic Courtès <ludo@gnu.org>
-;;; Copyright © 2017, 2018, 2019 Ricardo Wurmus <rekado@elephly.net>
+;;; Copyright © 2017, 2018, 2019, 2024 Ricardo Wurmus <rekado@elephly.net>
 ;;; Copyright © 2020 Jan (janneke) Nieuwenhuizen <janneke@gnu.org>
 ;;;
 ;;; This program is free software: you can redistribute it and/or modify
@@ -283,7 +283,7 @@ Match Address 141.80.167.131
                                    (hurd-vm-configuration
                                     (os childhurd-os)
                                     ;; 6G should be enough to build 'hello'
-                                    (disk-size (* 12000 (expt 2 20))) ;12G
+                                    (disk-size (* 50000 (expt 2 20))) ;50G
                                     (memory-size (* 4 1024)) ;4GiB
                                     (net-options
                                      (childhurd-net-options this-record))))))
