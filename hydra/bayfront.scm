@@ -60,6 +60,7 @@
                       "logs.guix.gnu.org"
                       "bayfront.guix.info"
                       "hpc.guix.info"
+                      "foundation.guix.info"
                       "guix-hpc.bordeaux.inria.fr"
                       "coordinator.bayfront.guix.gnu.org"))
            (deploy-hook %nginx-deploy-hook))
