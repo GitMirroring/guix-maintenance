@@ -81,6 +81,13 @@
    (git-url "https://gitlab.inria.fr/guix-hpc/website.git")
    (directory "/srv/guix-hpc-web")))
 
+(define foundation-web-site
+  (static-web-site-configuration
+   (git-url "https://framagit.org/guix-europe/guix-europe.git")
+   (git-ref '(branch . "main"))
+   (build-file "website/guix.scm")
+   (directory "/srv/foundation-web")))
+
 (define ten-years-of-guix-web-site
   (static-web-site-configuration
    (git-url "https://gitlab.com/zimoun/website-guix-10years")
@@ -1380,6 +1387,11 @@ proxy_set_header  Via  $via;"
     (simple-service 'guix-hpc-web-site
                     static-web-site-service-type
                     (list guix-hpc-web-site))
+
+    ;; Running foundation.guix.info.
+    (simple-service 'foundation-web-site
+                    static-web-site-service-type
+                    (list foundation-web-site))
 
     ;; Running 10years.guix.gnu.org.
     (simple-service 'ten-years-of-guix-web-site
