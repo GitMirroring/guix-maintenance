@@ -1,0 +1,18 @@
+32bit PowerPC support, Powerbook G4. Doable with Guix, requires doing
+some manual setup on top of Debian.
+
+Lack of RISC-V substitutes. Get minimal Guix System support for the
+VisionFive 2 and use to build things for substitutes.
+
+Minimal source bootstrap across architectures, problems with new
+architectures because the older software used in the bootstrap doesn't
+support these architectures
+
+Status of mips64el, it's apparently dead. Should we remove it? We're
+not using the most up to date baseline.
+
+MinGW support? Some issue with bash-minimal.
+
+powerpc64le-linux Guix System blocked due to Grub.
+
+Dynamic linker macro in bootstrap.scm should be target not system.
