@@ -1,14 +1,17 @@
 # Infrastructure
 
 ## Why (ideal world)
-Areas where we could improve
+
+Areas where we could improve:
+
 * serve the whole world web
 * redundancy
 * low maintenance (labour), but maintained, supported and observed
 * understood, documented and transparent
 * sustainable (financially and environmental)
 
-Other (okeish) things
+Other (okeish) things:
+
 * secure and trusted
 * privacy considerations
 * scaleable
@@ -52,3 +55,7 @@ Other (okeish) things
   * how long do we store them (scientific community "loves" substitutes for the past)
   * prepare for the loss of MDC hosting (Berlin build farm)
 * pay/financially support people providing hardware
+
+## Discussion whiteboard
+
+[Discussion whiteboard](2024-guix-days-infrastructure-discussion-whiteboard.jpg)
