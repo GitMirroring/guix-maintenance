@@ -1041,6 +1041,16 @@ proxy_set_header  Via  $via;"
 
                 "add_header Cache-Control max-age=21600;")))
 
+       ;; The home page is generated on-the-fly, with a selection of
+       ;; packages, but that too is usually too slow--cache it as well!
+       (nginx-location-configuration
+        (uri "= /")
+        (body `(,@base
+                "proxy_cache static;"
+                "proxy_cache_valid 200 15m;"   ;cache hits for a while
+                "proxy_cache_valid any 1m;"
+                "add_header Cache-Control max-age=300;")))
+
        (nginx-location-configuration
         (uri "/")
         (body base))))))))
