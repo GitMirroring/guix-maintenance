@@ -409,8 +409,8 @@ add_header X-Frame-Options SAMEORIGIN;\n")
            (uri "/browse")
            (body '("proxy_pass http://localhost:5000;
                     rewrite .* / break;
-                    proxy_connect_timeout 3s;
-                    proxy_read_timeout 2s;
+                    proxy_connect_timeout 5s;
+                    proxy_read_timeout 3s;
                     error_page 500 502 503 504 = @gnupackages;")))
           (nginx-location-configuration
            ;; These are links to badges and source code on
@@ -427,8 +427,8 @@ add_header X-Frame-Options SAMEORIGIN;\n")
           (nginx-location-configuration
            (uri "/package/")
            (body '("proxy_pass http://localhost:5000;
-                    proxy_connect_timeout 3s;
-                    proxy_read_timeout 2s;
+                    proxy_connect_timeout 5s;
+                    proxy_read_timeout 5s;
                     error_page 500 502 503 504 = @gnupackages;")))
           (nginx-location-configuration
            (uri "/channel/")
