@@ -1,5 +1,5 @@
 ;; Nginx configuration for ci.guix.gnu.org
-;; Copyright © 2016-2023 Ludovic Courtès <ludo@gnu.org>
+;; Copyright © 2016-2024 Ludovic Courtès <ludo@gnu.org>
 ;; Copyright © 2017, 2018, 2019, 2020, 2021 Ricardo Wurmus <rekado@elephly.net>
 ;; Copyright © 2020 Christopher Baines <mail@cbaines.net>
 ;; Copyright © 2020, 2021 Florian Pelz <pelzflorian@pelzflorian.de>
@@ -665,6 +665,12 @@ synonymous IETF language tags that should be mapped to the same $lang."
     (body (list "alias /srv/cuirass-releases;")))
 
    ;; Let browsers cache files under /static for a while.
+
+   (nginx-location-configuration
+    (uri "/static/base/fonts")
+    (body (list "expires 30d;"                    ;fonts never change
+                "alias /srv/guix.gnu.org/static/base/fonts;")))
+
    ;; XXX: This is really a hack to work around the fact that we can't have
    ;; 'If-Modified-Since' because timestamps are zeroed.
    (nginx-location-configuration
