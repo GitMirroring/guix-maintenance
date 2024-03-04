@@ -2,7 +2,7 @@
 !#
 ;;; GNU Guix --- Functional package management for GNU
 ;;; Copyright © 2020, 2021, 2023 Simon Tournier <zimon.toutoune@gmail.com>
-;;; Copyright © 2023 Ludovic Courtès <ludo@gnu.org>
+;;; Copyright © 2023-2024 Ludovic Courtès <ludo@gnu.org>
 ;;;
 ;;; This file is part of GNU Guix.
 ;;;
@@ -157,7 +157,12 @@ superseded packages."
                  ((eq? svn-fetch method)
                   `(("svn_url" . ,(svn-reference-url uri))))
                  ((eq? svn-multi-fetch method)
-                  `(("svn_url" . ,(svn-multi-reference-url uri))))
+                  `(("svn_url" . ,(svn-multi-reference-url uri))
+                    ;; List of files or sub-directories being combined; see
+                    ;; <https://gitlab.softwareheritage.org/swh/infra/sysadm-environment/-/issues/5263>.
+                    ("svn_files"
+                     . ,(list->vector
+                         (svn-multi-reference-locations uri)))))
                  ((eq? hg-fetch method)
                   `(("hg_url" . ,(hg-reference-url uri))))
                  (else '()))
