@@ -142,6 +142,7 @@
                                         #:emulated-architectures
                                         '("ppc64le")
                                         #:childhurd? (childhurd-ip? ip)
+                                        #:build-vm? (build-vm-ip? ip)
                                         #:systems
                                         (let ((lst '("x86_64-linux"
                                                      "i686-linux")))

@@ -40,6 +40,7 @@
   #:export (build-machine-os
             berlin-new-build-machine-os
             childhurd-ip?
+            build-vm-ip?
             berlin-offloading-service-type))
 
 ;;; Commentary:
@@ -99,6 +100,11 @@ HOST-NAME and accessibly by SYSADMINS, with the given AUTHORIZED-GUIX-KEYS."
                "141.80.167.164" "141.80.167.165"
                "141.80.167.166" "141.80.167.167")))
 
+(define (build-vm-ip? ip)
+  "Return #t if IP should be running a virtual build machine."
+  (member ip '("141.80.167.183" "141.80.167.184"
+               "141.80.167.185" "141.80.167.186")))
+
 (define* (berlin-new-build-machine-os id
                                       #:key
                                       (authorized-guix-keys '())
@@ -106,6 +112,7 @@ HOST-NAME and accessibly by SYSADMINS, with the given AUTHORIZED-GUIX-KEYS."
                                       (systems
                                        '("x86_64-linux" "i686-linux"))
                                       childhurd?
+                                      build-vm?
                                       (max-jobs 4)
                                       (max-cores 16)
                                       (build-accounts-to-max-jobs-ratio 4))
@@ -292,6 +299,15 @@ Match Address 141.80.167.131
                                     (memory-size (* 4 1024)) ;4GiB
                                     (net-options
                                      (childhurd-net-options this-record))))))
+
+              ,@(if build-vm?
+                    ;; A virtual build machine to build software in the past
+                    ;; when needed.
+                    (list (service virtual-build-machine-service-type
+                                   (virtual-build-machine
+                                    (cpu-count 16)
+                                    (memory-size 8192))))
+                    '())
 
               ,@(modify-services %base-services
                   (guix-service-type
