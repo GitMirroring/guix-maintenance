@@ -21,7 +21,7 @@
              (ice-9 match))
 (use-service-modules avahi base databases dns linux
                      mcron monitoring networking admin
-                     rsync shepherd ssh vpn web)
+                     rsync shepherd ssh virtualization vpn web)
 (use-package-modules admin base certs databases disk emacs linux mail monitoring
                      screen ssh tls tor vim package-management
                      version-control
@@ -632,6 +632,13 @@ An incremental send is attempted if a PARENT snapshot is provided."
              ;; Stop Cuirass when disk space is low.
              (service disk-space-watchdog-service-type
                       (list (* 500 GiB) (* 50 GiB)))
+
+             ;; A virtual build machine to build software in the past when
+             ;; needed.
+             (service virtual-build-machine-service-type
+                      (virtual-build-machine
+                       (cpu-count 16)
+                       (memory-size 8192)))
 
              ;; VPN connection to the remote build nodes.
              (service wireguard-service-type
