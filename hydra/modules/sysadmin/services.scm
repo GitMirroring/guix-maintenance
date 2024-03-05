@@ -1,6 +1,6 @@
 ;;; GNU Guix system administration tools.
 ;;;
-;;; Copyright © 2016-2023 Ludovic Courtès <ludo@gnu.org>
+;;; Copyright © 2016-2024 Ludovic Courtès <ludo@gnu.org>
 ;;; Copyright © 2017, 2018, 2020, 2022, 2024 Ricardo Wurmus <rekado@elephly.net>
 ;;; Copyright © 2022 Leo Famulari <leo@famulari.name>
 ;;; Copyright © 2023 Maxim Cournoyer <maxim.cournoyer@gmail.com>
@@ -52,6 +52,8 @@
   #:use-module (gnu packages package-management)
   #:use-module (gnu packages tls)
   #:use-module (gnu packages web)
+  #:use-module ((sysadmin build-machines)
+                #:select (berlin-offloading-service-type))
   #:use-module (sysadmin people)
   #:use-module (sysadmin packages)
   #:use-module (srfi srfi-1)
@@ -687,7 +689,8 @@ to a selected directory.")
                    (cache-bypass-threshold cache-bypass-threshold)
                    (workers publish-workers)))
 
-         %offload-service
+         ;; Install /etc/guix/machines.scm with all the build nodes.
+         (service berlin-offloading-service-type)
 
          %nginx-mime-types
          %nginx-cache-activation
@@ -1028,31 +1031,6 @@ to a selected directory.")
                                         crash-dump-shepherd-services)))
    (default-value crash-dump)
    (description "Run a crash dump HTTP web server.")))
-
-
-;;;
-;;; Offloading
-;;;
-
-(define %offload-service
-  ;; Provide /etc/guix/machines.scm file.
-  (simple-service
-   'guix-machines.scm
-   activation-service-type
-   (with-imported-modules '((guix build utils))
-     #~(begin
-         (use-modules (guix build utils))
-         (if (file-exists? "/etc/guix/machines.scm")
-             (if (and (symbolic-link? "/etc/guix/machines.scm")
-                      (store-file-name? (readlink "/etc/guix/machines.scm")))
-                 (delete-file "/etc/guix/machines.scm")
-                 (rename-file "/etc/guix/machines.scm"
-                              "/etc/guix/machines.scm.bak"))
-             (mkdir-p "/etc/guix"))
-
-         ;; Install the machines file.
-         (symlink #$(local-file "../../machines-for-berlin.scm")
-                  "/etc/guix/machines.scm")))))
 
 
 ;;;
