@@ -102,8 +102,8 @@ HOST-NAME and accessibly by SYSADMINS, with the given AUTHORIZED-GUIX-KEYS."
 
 (define (build-vm-ip? ip)
   "Return #t if IP should be running a virtual build machine."
-  (member ip '("141.80.167.183" "141.80.167.184"
-               "141.80.167.185" "141.80.167.186")))
+  (member ip '("141.80.167.182" "141.80.167.183"
+               "141.80.167.184" "141.80.167.185")))
 
 (define* (berlin-new-build-machine-os id
                                       #:key
