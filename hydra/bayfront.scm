@@ -457,6 +457,7 @@ add_header X-Frame-Options SAMEORIGIN;\n")
           (nginx-location-configuration
            (uri "/static/fonts")                  ;.ttf files don't change
            (body `("gzip on;"
+                   "gzip_types *;"
                    ,(string-append
                      "add_header Cache-Control max-age="
                      (number->string (* 3600 24 30))) ";")))

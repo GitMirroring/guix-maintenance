@@ -670,6 +670,7 @@ synonymous IETF language tags that should be mapped to the same $lang."
     (uri "/static/base/fonts")
     (body (list "expires 30d;"                    ;fonts never change
                 "gzip on;"
+                "gzip_types *;"
                 "alias /srv/guix.gnu.org/static/base/fonts;")))
 
    ;; XXX: This is really a hack to work around the fact that we can't have
