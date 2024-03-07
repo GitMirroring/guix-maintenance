@@ -1523,9 +1523,10 @@ proxy_set_header  Via  $via;"
              (mcron-configuration
               (jobs
                (let ((threshold (* 1600 GiB)))
-                 (list #~(job '(next-hour-from (next-day (range 1 31 7)) '(2))
+                 (list #~(job '(next-hour-from (next-day (range 1 31 5)) '(2))
                               (string-append
-                               #$guix "/bin/guix gc"))
+                               #$guix "/bin/guix gc")
+                              "full guix gc")
 
                        #~(job '(next-hour '(1))
                               (string-append
