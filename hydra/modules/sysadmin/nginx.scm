@@ -669,6 +669,7 @@ synonymous IETF language tags that should be mapped to the same $lang."
    (nginx-location-configuration
     (uri "/static/base/fonts")
     (body (list "expires 30d;"                    ;fonts never change
+                "gzip on;"
                 "alias /srv/guix.gnu.org/static/base/fonts;")))
 
    ;; XXX: This is really a hack to work around the fact that we can't have
@@ -682,14 +683,17 @@ synonymous IETF language tags that should be mapped to the same $lang."
    (nginx-location-configuration
     (uri "~ /manual/devel(|/.*)$")
     (body (list "expires 4h;"
+                "gzip on;"
                 "alias /srv/guix-manual-devel$1;")))
    (nginx-location-configuration
     (uri "~ /manual(|/.*)$")
     (body (list "expires 1d;"
+                "gzip on;"
                 "alias /srv/guix-manual$1;")))
    (nginx-location-configuration
     (uri "~ /cookbook(|/.*)$")
     (body (list "expires 4h;"
+                "gzip on;"
                 "alias /srv/guix-cookbook$1;")))
    (nginx-location-configuration
     (uri "~ \\.pdf$")                             ;*.pdf at the top level
