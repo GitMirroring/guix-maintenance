@@ -1278,6 +1278,16 @@ proxy_set_header  Via  $via;"
                    0)))
                 (else
                  0)))))
+
+        (define (build-tag build-details key)
+          (let ((tag
+                 ((@ (srfi srfi-1) find)
+                  (lambda (tag)
+                    (string=? (assoc-ref tag "key") key))
+                  (vector->list
+                   (assoc-ref build-details "tags")))))
+            (assoc-ref tag "value")))
+
         (list
          #:build
          (list
@@ -1307,10 +1317,35 @@ proxy_set_header  Via  $via;"
            (build-priority priority-for-derivation)
            (data-service-build-server-id 2)))
          #:web-server-args
-         '(#:controller-args
+         `(#:controller-args
            (#:title "bordeaux.guix.gnu.org"
             #:template-directory #$(local-file "nginx/html/bordeaux"
-                                               #:recursive? #t))))))))
+                                               #:recursive? #t)
+            #:derivation-link-target
+            ,(lambda (derivation-name context)
+               (and=> (build-tag context "branch")
+                      (lambda (branch)
+                        (simple-format
+                         #f
+                         "https://~A.guix.gnu.org~A"
+                         (if (string=? branch "master")
+                             "data"
+                             "data.qa")
+                         derivation-name))))
+            #:tag-link-target
+            ,(lambda (key value context)
+               (cond
+                ((string=? key "revision")
+                 (and=> (build-tag context "branch")
+                        (lambda (branch)
+                          (simple-format
+                           #f
+                           "https://~A.guix.gnu.org/revision/~A"
+                           (if (string=? branch "master")
+                               "data"
+                               "data.qa")
+                           value))))
+                (else #f))))))))))
 
 
 ;;;
