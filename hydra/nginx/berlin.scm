@@ -5,6 +5,7 @@
 ;; Copyright © 2020, 2021 Florian Pelz <pelzflorian@pelzflorian.de>
 ;; Copyright © 2020, 2021 Tobias Geerinckx-Rice <me@tobias.gr>
 ;; Copyright © 2021 Mathieu Othacehe <othacehe@gnu.org>
+;; Copyright © 2024 Arun Isaac <arunisaac@systemreboot.net>
 ;; Released under the GNU GPLv3 or any later version.
 
 (use-modules (gnu services web)
@@ -320,7 +321,12 @@ PUBLISH-URL."
        (body (list "root /var/www;")))
       (nginx-location-configuration
        (uri "/")
-       (body '("proxy_pass http://localhost:1234;")))))
+       (body '("proxy_pass http://localhost:1234;")))
+      ;; Rate limit graphql endpoint.
+      (nginx-location-configuration
+       (uri "/graphql")
+       (body '("limit_req zone=mumigraphqlzone burst=20 nodelay;"
+               "limit_req_status 429;")))))
     (raw-content
      (append
       %tls-settings
@@ -502,7 +508,10 @@ PUBLISH-URL."
    "proxy_send_timeout 10s;"
 
    ;; Cache timeouts for a little while to avoid increasing pressure.
-   "proxy_cache_valid 504 30s;"))
+   "proxy_cache_valid 504 30s;"
+
+   ;; Rate limit mumi graphql endpoint.
+   "limit_req_zone $binary_remote_addr zone=mumigraphqlzone:1m rate=10r/s;"))
 
 (define %nginx-configuration
   (nginx-configuration
