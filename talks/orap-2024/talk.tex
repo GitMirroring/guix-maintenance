@@ -1,0 +1,546 @@
+% The comment below tells Rubber to compile the .dot files.
+%
+% rubber: module graphics
+% rubber: rules rules.ini
+
+% Make sure URLs are broken on hyphens.
+% See <https://tex.stackexchange.com/questions/3033/forcing-linebreaks-in-url>.
+\RequirePackage[hyphens]{url}
+
+\documentclass[aspectratio=169]{beamer}
+
+\usetheme{default}
+
+\usefonttheme{structurebold}
+
+% Nice sans-serif font.
+\usepackage[sfdefault,lining]{FiraSans} %% option 'sfdefault' activates Fira Sans as the default text font
+\renewcommand*\oldstylenums[1]{{\firaoldstyle #1}}
+
+% Nice monospace font.
+\usepackage{inconsolata}
+
+\usepackage[utf8]{inputenc}
+\PassOptionsToPackage{hyphens}{url}\usepackage{hyperref,xspace,multicol}
+
+\usepackage[absolute,overlay]{textpos}
+\usepackage{tikz}
+\usetikzlibrary{arrows,shapes,trees,shadows,positioning,backgrounds}
+\usepackage{fancyvrb}           % for '\Verb'
+\usepackage{xifthen}            % for '\isempty'
+
+% Remember the position of every picture.
+\tikzstyle{every picture}+=[remember picture]
+
+\tikzset{onslide/.code args={<#1>#2}{%
+  \only<#1>{\pgfkeysalso{#2}} % \pgfkeysalso doesn't change the path
+}}
+
+% Colors.
+\definecolor{guixred1}{RGB}{226,0,38}  % red P
+\definecolor{guixorange1}{RGB}{243,154,38}  % guixorange P
+\definecolor{guixyellow}{RGB}{254,205,27}  % guixyellow P
+\definecolor{guixred2}{RGB}{230,68,57}  % red S
+\definecolor{guixred3}{RGB}{115,34,27}  % dark red
+\definecolor{guixorange2}{RGB}{236,117,40}  % guixorange S
+\definecolor{guixtaupe}{RGB}{134,113,127} % guixtaupe S
+\definecolor{guixgrey}{RGB}{91,94,111} % guixgrey S
+\definecolor{guixdarkgrey}{RGB}{46,47,55} % guixdarkgrey S
+\definecolor{guixblue1}{RGB}{38,109,131} % guixblue S
+\definecolor{guixblue2}{RGB}{10,50,80} % guixblue S
+\definecolor{guixgreen1}{RGB}{133,146,66} % guixgreen S
+\definecolor{guixgreen2}{RGB}{157,193,7} % guixgreen S
+
+\setbeamerfont{title}{size=\huge}
+\setbeamerfont{frametitle}{size=\huge}
+\setbeamerfont{normal text}{size=\Large}
+
+% White-on-black color theme.
+\setbeamercolor{structure}{fg=guixorange1,bg=black}
+\setbeamercolor{title}{fg=white,bg=black}
+\setbeamercolor{date}{fg=guixorange1,bg=black}
+\setbeamercolor{frametitle}{fg=white,bg=black}
+\setbeamercolor{titlelike}{fg=white,bg=black}
+\setbeamercolor{normal text}{fg=white,bg=black}
+\setbeamercolor{alerted text}{fg=guixyellow,bg=black}
+\setbeamercolor{section in toc}{fg=white,bg=black}
+\setbeamercolor{section in toc shaded}{fg=white,bg=black}
+\setbeamercolor{subsection in toc}{fg=guixorange1,bg=black}
+\setbeamercolor{subsection in toc shaded}{fg=white,bg=black}
+\setbeamercolor{subsubsection in toc}{fg=guixorange1,bg=black}
+\setbeamercolor{subsubsection in toc shaded}{fg=white,bg=black}
+\setbeamercolor{frametitle in toc}{fg=white,bg=black}
+\setbeamercolor{local structure}{fg=guixorange1,bg=black}
+
+\newcommand{\highlight}[1]{\alert{\textbf{#1}}}
+
+\title{Reproducibility and performance: why choose?}
+
+\author{Ludovic Courtès}
+\date{\small{Forum ORAP, 15 March 2023}}
+
+\setbeamertemplate{navigation symbols}{} % remove the navigation bar
+
+
+\newcommand{\screenshot}[2][width=\paperwidth]{
+  \begin{frame}[plain]
+    \begin{tikzpicture}[remember picture, overlay]
+      \node [at=(current page.center), inner sep=0pt]
+        {\includegraphics[{#1}]{#2}};
+    \end{tikzpicture}
+  \end{frame}
+}
+
+
+\begin{document}
+
+\begin{frame}[plain, fragile]
+  \begin{tikzpicture}[overlay]
+    \node [at=(current page.center)] {
+      % https://images.bnf.fr/#/detail/1535157/9
+      \includegraphics[width=1.5\textwidth]{images/tandem-jules-beau-1896}
+    };
+    \node [at=(current page.center), fill=guixorange2, opacity=.4,
+      text width=1.3\textwidth, text height=\textheight] {
+    };
+    \node [at=(current page.south east), anchor=south east, inner sep=5mm] {
+      {\includegraphics[width=0.2\paperwidth]{images/inria-white-2019}}
+    };
+  \end{tikzpicture}
+
+  \vspace{20mm}
+  \Huge{\textbf{Reproducibility \& performance:\\
+    Why choose?}}
+  \\[15mm]
+  \large{Ludovic Courtès}
+  \\[2mm]
+  \alert{\textbf{Forum ORAP}}
+  \\[1.5mm]
+  \oldstylenums{15 March 2024}
+  \vfill{}
+
+\end{frame}
+
+\setbeamercolor{normal text}{bg=black}
+\begin{frame}[plain, fragile]
+  \begin{tikzpicture}[overlay]
+    \node [at=(current page.center), inner sep=0mm] {
+      \includegraphics[width=1.05\paperwidth, trim=0 0 0 30mm]{images/workshop-group-photo-2023}
+    };
+    \node [at=(current page.center), fill=black, opacity=.3,
+      text width=1.3\textwidth, text height=\textheight] {
+    };
+
+    \node [at=(current page.south), anchor=south, text=white, inner sep=15pt]
+      {\Large{\url{https://hpc.guix.info}}};
+  \end{tikzpicture}
+
+  \Large{
+  \begin{itemize}
+    \item Guix started in \textbf{2012}
+    \item tools for \textbf{reproducible software deployment}
+    \item runs standalone (Guix System) or atop a \textbf{GNU/Linux} distro
+    \item \highlight{50,000+ packages}
+    \item \highlight{100+ monthly contributors}
+    \item<2-> \highlight{Guix-HPC effort (Inria, MDC, UBC, UTHCS) started in 2017}
+  \end{itemize}
+  }
+\end{frame}
+
+\setbeamercolor{normal text}{bg=guixgrey}
+\begin{frame}
+  \Large{
+    \begin{itemize}
+      % http://zvfak.blogspot.ch/2015/07/gnu-guix-for-easily-managing.html
+    \item \highlight{PlaFRIM} (FR): Inria Bordeaux (3,000+ cores)
+    \item \highlight{GriCAD} (FR): Grenoble (1,000+ cores)
+    \item \highlight{GLICID} (FR): Nantes (4,000+ cores)
+    \item \highlight{Grid'5000} (FR): 8 sites (12,000+ cores)
+    \item \highlight{Max Delbrück Center} (DE): 250-node cluster +
+      workstations
+      % https://ubc.uu.nl/infrastructure/
+      % https://wiki.bioinformatics.umcutrecht.nl/pub/HPC/WebHome/HPC_Flyer.png
+    \item \highlight{UMC Utrecht} (NL): 68-node cluster (1,000+ cores)
+      % https://www.qriscloud.org.au/support/qriscloud-documentation/75-euramoo-datasheet
+      % https://www.qriscloud.org.au/support/qriscloud-documentation/76-flashlite-datasheet
+    \item ...
+    \end{itemize}
+  }
+\end{frame}
+
+\setbeamercolor{normal text}{bg=white}
+\begin{frame}[plain]
+  \begin{tikzpicture}[remember picture, overlay]
+    \node [at=(current page.center), inner sep=0pt]{
+      \includegraphics[height=.8\textheight]{images/acm-artifacts-functional}
+    };
+    \node [at=(current page.south), anchor=south,
+      text=guixdarkgrey, fill=white, text opacity=1]{
+      \small{\url{https://www.acm.org/publications/policies/artifact-review-badging}}
+    };
+  \end{tikzpicture}
+\end{frame}
+
+\begin{frame}[plain]
+  \includegraphics[width=\textwidth]{images/big-picture}
+\end{frame}
+
+\setbeamercolor{normal text}{bg=guixgrey}
+\begin{frame}[fragile]
+  \begin{semiverbatim}
+    \LARGE{
+guix \alert{shell}\only<4>{ \alert<4>{--container} \\
+  } \only<1-2>{python python-numpy}\only<3->{\alert<3>{--manifest}=my-packages.scm} \uncover<2>{\\
+  -- python3 -c 'import numpy'
+}
+\uncover<3->{
+    (\alert{specifications->manifest}
+      '("gcc-toolchain" "openmpi"
+        "scotch" "mumps"))
+}
+}
+  \end{semiverbatim}
+\end{frame}
+
+\begin{frame}[fragile]
+  \LARGE\textbf{Reproducible environments: 2 files, 2 commands}
+  \\[2cm]
+  \LARGE{
+  \begin{enumerate}
+  \item \texttt{guix describe -f channels > \highlight{channels.scm}}
+  \item{ \begin{semiverbatim}
+guix time-machine -C \highlight{channels.scm} -- \\
+     shell -m \highlight{manifest.scm}
+    \end{semiverbatim}}
+  \end{enumerate}
+  }
+\end{frame}
+
+\setbeamercolor{normal text}{fg=black,bg=guixtaupe}
+\begin{frame}[plain, fragile]
+  \begin{tikzpicture}[overlay]
+    \node [at=(current page.center)] {
+      \includegraphics[width=\paperwidth]{images/supercomputer-us-doe}
+    };
+  \end{tikzpicture}
+
+  \vfill{}
+  \Huge{\textbf{Two obsessions: MPI and AVX.}}
+\end{frame}
+
+\setbeamercolor{normal text}{fg=black,bg=guixblue1}
+\begin{frame}[plain, fragile]
+  \begin{tikzpicture}[overlay]
+    \node [at=(current page.center), inner sep=0pt, rotate=5,
+    drop shadow={opacity=0.7, fill=black}, draw, color=black, line width=1pt]
+    {\includegraphics[width=0.9\paperwidth]{images/gamblin-binary-portability}};
+
+    \node(ref) [at=(current page.south), anchor=south, color=guixdarkgrey, rounded corners,
+      fill=white, opacity=.7, text opacity=1, inner sep=3mm]
+          {\url{https://trex-coe.eu/events/trex-build-system-hackathon-8-12-nov-2021}};
+    \node [at=(ref.north east), anchor=south east, color=guixdarkgrey, inner sep=3mm, outer sep=3mm] {
+      Todd Gamblin (Spack)
+    };
+
+  \end{tikzpicture}
+\end{frame}
+
+\setbeamercolor{normal text}{fg=black,bg=white}
+\begin{frame}[plain]
+  \begin{tikzpicture}[overlay]
+    \node [at=(current page.center)] {
+      \includegraphics[height=\textheight]{images/openmpi-graph}
+    };
+    \node<2-> [at=(current page.center), fill=guixblue2, opacity=.6,
+      text width=1.3\textwidth, text height=\textheight] {
+    };
+    \node<2-> [at=(current page.south), anchor=south, inner sep=3mm,
+      text=white] {
+      \url{https://hpc.guix.info/blog/2019/12/optimized-and-portable-open-mpi-packaging/}
+    };
+  \end{tikzpicture}
+
+  \Large{
+  \begin{itemize}
+    \item<2-> InfiniBand (UCX, rdma-core)
+    \item<2-> InfiniPath/TrueScale (PSM)
+    \item<2-> Omni-Path (PSM2)
+    \item<2-> Ethernet
+    \item<2-> ...
+  \end{itemize}
+  }
+\end{frame}
+
+\setbeamercolor{normal text}{fg=black,bg=guixtaupe}
+
+\begin{frame}[plain, fragile]
+  \begin{tikzpicture}[
+        box/.style = { fill=guixblue2, inner sep=3mm, rounded corners, font=\Large }
+      ]
+    \matrix[row sep=12mm, column sep=17mm] {
+      \node(bonnel) [box] {bonnel};         & \node(haswell) [box] {haswell};         & \node(broadwell) [box] {broadwell}; \\
+      \node(silvermont) [box] {silvermont}; & \node(ivybridge) [box] {ivybridge};     & \node(skylake) [box] {skylake}; \\
+      \node(core2) [box] {core2};           & \node(sandybridge) [box] {sandybridge}; & \node(skylake-avx512) [box] {skylake-avx512}; \\
+      \node(nehalem) [box] {nehalem};       & \node(westmere) [box] {westmere};       & \node(etc) [box] {\textit{etc}...}; \\
+    };
+
+    \path[very thick, draw=guixorange1, ->] (bonnel) edge (silvermont);
+    \path[very thick, draw=guixorange1, ->] (silvermont) edge (core2);
+    \path[very thick, draw=guixorange1, ->] (core2) edge (nehalem);
+    \path[very thick, draw=guixorange1, ->] (nehalem) edge (westmere);
+    \path[very thick, draw=guixorange1, ->] (westmere) edge (sandybridge);
+    \path[very thick, draw=guixorange1, ->] (sandybridge) edge (ivybridge);
+    \path[very thick, draw=guixorange1, ->] (ivybridge) edge (haswell);
+    \path[very thick, draw=guixorange1, ->] (haswell) edge (broadwell);
+    \path[very thick, draw=guixorange1, ->] (broadwell) edge (skylake);
+    \path[very thick, draw=guixorange1, ->] (skylake) edge (skylake-avx512);
+    \path[very thick, draw=guixorange1, ->] (skylake-avx512) edge (etc);
+  \end{tikzpicture}
+\end{frame}
+
+\begin{frame}[plain, fragile]
+  \begin{semiverbatim}
+$ \alert{spack} spec netcdf-c
+Concretized
+--------------------------------
+netcdf-c@4.8.1\textsf{...} arch=linux-ubuntu18.04-\alert{skylake_avx512}
+    ^hdf5@1.10.7\textsf{...} arch=linux-ubuntu18.04-\alert<2->{skylake_avx512}
+        ^cmake@3.21.4\textsf{...} arch=linux-ubuntu18.04-\alert<3->{skylake_avx512}
+            ^ncurses@6.2\textsf{...} arch=linux-ubuntu18.04-\alert<4->{skylake_avx512}
+                ^pkgconf@1.8.0\textsf{...} arch=linux-ubuntu18.04-\alert<4->{skylake_avx512}
+            ^openssl@1.1.1l\textsf{...} arch=linux-ubuntu18.04-\alert<4->{skylake_avx512}
+                ^perl@5.34.0\textsf{...} arch=linux-ubuntu18.04-\alert<4->{skylake_avx512}
+                    ^berkeley-db@18.1.40\textsf{...} arch=linux-ubuntu18.04-\alert<4->{skylake_avx512}
+                    ^bzip2@1.0.8\textsf{...} arch=linux-ubuntu18.04-\alert<4->{skylake_avx512}
+                        ^diffutils@3.8\textsf{...} arch=linux-ubuntu18.04-\alert<4->{skylake_avx512}
+                            ^libiconv@1.16\textsf{...} arch=linux-ubuntu18.04-\alert<4->{skylake_avx512}
+                    ^gdbm@1.19\textsf{...} arch=linux-ubuntu18.04-\alert<4->{skylake_avx512}
+                        ^readline@8.1\textsf{...} arch=linux-ubuntu18.04-\alert<4->{skylake_avx512}
+                    ^zlib@1.2.11\textsf{...} arch=linux-ubuntu18.04-\alert<4->{skylake_avx512}
+  \end{semiverbatim}
+
+  \begin{tikzpicture}[overlay]
+    \node<4> [at=(current page.south), anchor=south, inner sep=3mm,
+      outer sep=3mm,
+      text=white, fill=black, rounded corners, opacity=.4, text opacity=1] {
+      \url{https://spack.readthedocs.io/en/latest/getting_started.html}
+    };
+
+    \node<5> [at=(current page.center)] {
+      \includegraphics[height=.9\textheight]{images/xkcd-compiling}
+    };
+    \node<5> [at=(current page.west), anchor=north, inner sep=3mm,
+      outer sep=3mm, rotate=90,
+      text=white, fill=black, rounded corners, opacity=.4, text opacity=1] {
+      \url{https://xkcd.com/303/}
+    };
+  \end{tikzpicture}
+\end{frame}
+
+\setbeamercolor{normal text}{fg=black,bg=guixtaupe}
+
+\begin{frame}[plain, fragile]
+  \begin{tikzpicture}[overlay]
+    \node [at=(current page.south), anchor=south, rounded corners, inner sep=3mm, fill=guixdarkgrey, text opacity=1, opacity=.6, text=white, outer sep=3mm] {
+      \small{\url{https://hpc.guix.info/blog/2018/01/pre-built-binaries-vs-performance/}}
+    };
+  \end{tikzpicture}
+
+  \begin{tikzpicture}[
+        box/.style = { inner sep=3mm, rounded corners, font=\Large },
+        crypto/.style = { box, fill=guixblue2 },
+        linalg/.style = { box, fill=guixblue1 },
+        multip/.style = { box, fill=guixdarkgrey },
+        lang/.style = { box, fill=guixred2 },
+      ]
+    \matrix[row sep=12mm, column sep=20mm] {
+      \node[box]{GNU libc}; & \node[crypto]{Libgcrypt}; & \node[crypto]{Nettle}; \\
+      \node[linalg]{OpenBLAS}; & \node[linalg]{BLIS}; & \node[linalg]{FFTW}; \\
+      \node[multip]{GMP}; & \node[lang]{Julia}; & \node[lang]{Rust}; \\
+    };
+  \end{tikzpicture}
+
+  \begin{tikzpicture}[overlay]
+    \node [at=(current page.east), anchor=south east, rotate=-15, inner sep=4mm,
+      rounded corners, fill=guixorange1, text=black, outer sep=10mm,
+      text width=35mm, opacity=.7, text opacity=1]
+              { \large{\textbf{Function\\ multi-versioning}} };
+  \end{tikzpicture}
+\end{frame}
+
+
+\begin{frame}[plain, fragile]
+  \begin{semiverbatim}
+    \Large{
+\$ guix \alert{shell} eigen-benchmarks -- \\
+    benchBlasGemm 240 240 240
+240 x 240 x 240
+cblas: 0.20367 (16.289 GFlops/s)
+eigen : 0.285149 (11.635 GFlops/s)
+
+\uncover<2->{\$ guix \alert{shell} \alert{--tune} eigen-benchmarks -- \\
+    benchBlasGemm 240 240 240
+guix shell: tuning for CPU micro-architecture \alert{skylake}
+240 x 240 x 240
+cblas: 0.203131 (16.333 GFlops/s)
+eigen : 0.0929638 (\alert{35.688} GFlops/s)}
+    }
+  \end{semiverbatim}
+
+  \begin{tikzpicture}[overlay]
+    \node<2-> [at=(current page.east), anchor=south east, rotate=-15, inner sep=4mm,
+      rounded corners, fill=guixorange1, text=black, outer sep=10mm,
+      text width=35mm]
+              { \large{\textbf{Package\\ multi-versioning}} };
+    \node<2-> [at=(current page.south), anchor=south, rounded corners, inner sep=3mm, fill=guixdarkgrey, text opacity=1, opacity=.6, text=white, outer sep=3mm] {
+      \url{https://hpc.guix.info/blog/2022/01/tuning-packages-for-a-cpu-micro-architecture/}
+    };
+  \end{tikzpicture}
+\end{frame}
+
+\setbeamercolor{normal text}{fg=black,bg=white}
+\screenshot[width=0.8\textwidth]{images/rocm-logo}
+
+\setbeamercolor{normal text}{fg=black,bg=guixgrey}
+\begin{frame}[fragile]
+  \begin{semiverbatim}
+\LARGE{
+laptop$ \alert{guix pack} -RR hpcg -S /bin=bin
+
+
+\pause
+
+adastra$ \alert{tar} xf pack.tar.gz
+adastra$ \alert{./bin/mpirun} -n 8 ... \\
+  \alert{./bin/rochpcg} 280 280 280 180
+}
+  \end{semiverbatim}
+
+  \begin{tikzpicture}[overlay]
+    \node<2-> [at=(current page.center), shape=isosceles triangle,
+      rotate=-90, fill=guixorange1, inner sep=3mm, anchor=east] {};
+    \node<2-> [at=(current page.south), anchor=south, rounded corners, inner sep=3mm, fill=guixdarkgrey, text opacity=1, opacity=.6, text=white, outer sep=3mm] {
+      \url{https://hpc.guix.info/blog/2024/01/hip-and-rocm-come-to-guix/}
+    };
+  \end{tikzpicture}
+\end{frame}
+
+\setbeamercolor{normal text}{bg=guixblue2}
+\begin{frame}[plain]
+  \LARGE{
+  \begin{itemize}
+  \item P. Swartvagher,
+    \href{https://theses.hal.science/tel-03989856}{\textit{On the
+        Interactions between HPC Task-based Runtime Systems and
+        Communication Libraries}}, PhD thesis, Dec. 2022
+  \item M. Felšöci,
+    \href{https://theses.hal.science/tel-04077474}\textit{Fast Solvers
+      for High-Frequency Aeroacoustics}, PhD thesis, Feb. 2023
+  \item N. Vallet \textit{et al.},
+    \href{https://doi.org/10.1038/s41597-022-01720-9}{\textit{Toward
+        practical transparent verifiable and long-term reproducible
+        research using Guix}}, Nature Scientific Data, Oct. 2022
+  \end{itemize}
+  }
+\end{frame}
+
+\setbeamercolor{normal text}{bg=guixorange1}
+\begin{frame}[fragile]
+  \Huge{
+    \textbf{Reproducible deployment} \\
+    can be achieved \\
+    \textbf{without sacrificing performance}. \\
+  }
+\end{frame}
+
+
+% conclusion: 
+\setbeamercolor{normal text}{bg=white}
+\begin{frame}[fragile]
+  \vspace{-2cm}
+  \begin{tikzpicture}
+    \matrix[row sep=10mm, column sep=1cm]{
+      % https://git-scm.com/downloads/logos
+      \node {\includegraphics[width=0.2\textwidth]{images/Git-Logo-2Color}}; &
+      \node {\includegraphics[width=0.15\textwidth]{images/arrow-right}}; &
+      \node {\includegraphics[width=0.24\textwidth]{images/Guix-horizontal-print}};
+      \\
+    };
+  \end{tikzpicture}
+
+  \begin{tikzpicture}[overlay]
+    \node [at=(current page.center), anchor=north,
+           text=black, text width=.9\textwidth]{
+      \Huge{Let's add\\ \textbf{reproducible deployment}\\
+        to our best practices book. \par
+      }};
+  \end{tikzpicture}
+\end{frame}
+
+%% \setbeamercolor{normal text}{bg=guixorange1}
+%% \begin{frame}[fragile]
+%%   \center{NumPEx} \\
+%%   \center{+} \\
+%%   \center{Jules-Verne} \\
+%% \end{frame}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\setbeamercolor{normal text}{bg=black}
+\begin{frame}[plain]
+
+\vfill{
+  \vspace{3cm}
+  \center{\includegraphics[width=0.5\textwidth]{images/guixhpc-logo-transparent}}\\[1.0cm]
+  \center{\alert{\url{https://hpc.guix.info}}} \\[0.2cm]
+  \texttt{ludovic.courtes@inria.fr |} @civodul@toot.aquilenet.fr
+  \\[1.2cm]
+}
+\end{frame}
+
+\begin{frame}{}
+  \begin{textblock}{12}(2, 6)
+    \tiny{
+      Copyright \copyright{} 2012--2024 Ludovic Courtès \texttt{ludo@gnu.org}.\\[3.0mm]
+      GNU Guix logo by Luis Felipe, CC-BY-SA 4.0, \url{https://guix.gnu.org/graphics}.
+      \\[1.5mm]
+
+      Tandem picture by Jules Beau, public domain, \url{https://images.bnf.fr/\#/detail/1535157/9}
+      \\[1.5mm]
+      LLNL supercomputer picture by US DoE, public domain,
+      \url{https://commons.wikimedia.org/wiki/File:U.S._Department_of_Energy_-_Science_-_477_018_010_(9563440651).jpg}
+      \\[1.5mm]
+      Copyright of other images included in this document is held by
+      their respective owners.
+      \\[3.0mm]
+      This work is licensed under the \alert{Creative Commons
+        Attribution-Share Alike 4.0} License.  To view a copy of this
+      license, visit
+      \url{https://creativecommons.org/licenses/by-sa/4.0/} or send a
+      letter to Creative Commons, 171 Second Street, Suite 300, San
+      Francisco, California, 94105, USA.
+      \\[2.0mm]
+      At your option, you may instead copy, distribute and/or modify
+      this document under the terms of the \alert{GNU Free Documentation
+        License, Version 1.3 or any later version} published by the Free
+      Software Foundation; with no Invariant Sections, no Front-Cover
+      Texts, and no Back-Cover Texts.  A copy of the license is
+      available at \url{https://www.gnu.org/licenses/gfdl.html}.
+      \\[2.0mm]
+      % Give a link to the 'Transparent Copy', as per Section 3 of the GFDL.
+      The source of this document is available from
+      \url{https://git.sv.gnu.org/cgit/guix/maintenance.git}.
+    }
+  \end{textblock}
+\end{frame}
+
+\end{document}
+
+% Local Variables:
+% coding: utf-8
+% comment-start: "%"
+% comment-end: ""
+% ispell-local-dictionary: "american"
+% compile-command: "guix shell -m ../beamer-manifest.scm -- rubber --pdf talk.tex"
+% End:
+
+%%  LocalWords:  Reproducibility
