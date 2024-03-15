@@ -312,7 +312,7 @@ collection instead."
                 (build '(manifests "etc/time-travel-manifest.scm"))
                 (period (* 12 3600))
                 (priority 3)
-                (systems '("x86_64-linux" "i686-linux")))
+                (systems '("x86_64-linux")))
               (specification
                 (name "rust-team")
                 (build 'all)
