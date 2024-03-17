@@ -325,7 +325,9 @@ PUBLISH-URL."
       ;; Rate limit graphql endpoint.
       (nginx-location-configuration
        (uri "/graphql")
-       (body '("limit_req zone=mumigraphqlzone burst=20 nodelay;"
+       (body '("proxy_pass http://localhost:1234;"
+
+               "limit_req zone=mumigraphqlzone burst=20 nodelay;"
                "limit_req_status 429;")))))
     (raw-content
      (append
