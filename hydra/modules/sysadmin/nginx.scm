@@ -667,18 +667,20 @@ synonymous IETF language tags that should be mapped to the same $lang."
    ;; Let browsers cache files under /static for a while.
 
    (nginx-location-configuration
-    (uri "/static/base/fonts")
+    (uri "/themes/initial/fonts")
     (body (list "expires 30d;"                    ;fonts never change
                 "gzip on;"
                 "gzip_types *;"
-                "alias /srv/guix.gnu.org/static/base/fonts;")))
+                "alias /srv/guix.gnu.org/themes/initial/fonts;")))
 
-   ;; XXX: This is really a hack to work around the fact that we can't have
-   ;; 'If-Modified-Since' because timestamps are zeroed.
    (nginx-location-configuration
-    (uri "/static")
+    (uri "/static")                             ;partly superseded by /themes
     (body (list "expires 1d;"
                 "alias /srv/guix.gnu.org/static;")))
+   (nginx-location-configuration
+    (uri "/themes")
+    (body (list "expires 1d;"
+                "alias /srv/guix.gnu.org/themes;")))
 
    ;; These rules take precedence over the '.pdf' and '.html' rules below.
    (nginx-location-configuration
