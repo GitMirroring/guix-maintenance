@@ -16,6 +16,7 @@
    "texlive-xkeyval" "texlive-mweights" "texlive-fontaxes"
    "texlive-textpos" "texlive-fancyvrb" "texlive-xifthen"
    "texlive-ifmtarg" "texlive-upquote"
+   "texlive-babel-french"
 
    ;; Additional fonts.
    "texlive-cm-super" "texlive-amsfonts"
