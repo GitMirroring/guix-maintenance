@@ -1608,13 +1608,15 @@ proxy_set_header  Via  $via;"
                '((and (stored-on "https://hydra-guix-129.guix.gnu.org")
                       (stored-on "https://hatysa.cbaines.net"))))
               (ttl "180d")
+              (new-ttl "600s")
               (log-level 'INFO)
               (cached-compressions
                (list
                 (nar-herder-cached-compression-configuration
                  (type 'zstd)
                  (level 19)
-                 (directory-max-size (* 400 GiB)))))
+                 (directory-max-size (* 400 GiB))
+                 (unused-removal-duration "2d"))))
               (cached-compression-workers 8)
               (cached-compression-nar-source "https://hydra-guix-129.guix.gnu.org")
               (extra-environment-variables
