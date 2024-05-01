@@ -1384,7 +1384,7 @@ proxy_set_header  Via  $via;"
 
   (packages (cons* certbot wget iptables jnettop
                    mdadm vim lm-sensors openssh
-                   nss-certs guix-build-coordinator
+                   guix-build-coordinator
                    %base-packages))
 
   (services

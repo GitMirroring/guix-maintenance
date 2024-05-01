@@ -374,8 +374,7 @@ ORDER BY id ASC")))))))
                 (home-directory "/home/chris"))
                %base-user-accounts))
 
-  (packages (cons* nss-certs
-                   python-git-multimail
+  (packages (cons* python-git-multimail
                    %base-packages))
 
   (services (cons*

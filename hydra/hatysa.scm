@@ -188,7 +188,6 @@ ssl_prefer_server_ciphers on;"))
   (packages
    (cons* screen
           btrfs-progs
-          nss-certs
           %base-packages))
   (services
    (cons* (service dhcp-client-service-type)

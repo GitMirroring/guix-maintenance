@@ -135,7 +135,7 @@ proxy_set_header  Via  $via;"
                                        "audio" "video")))
               %base-user-accounts))
 
- (packages (cons* screen zile btrfs-progs nss-certs %base-packages))
+ (packages (cons* screen zile btrfs-progs %base-packages))
 
  (services
   (append

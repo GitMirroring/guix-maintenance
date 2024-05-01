@@ -307,7 +307,6 @@ cleanup
                 %base-user-accounts))
 
   (packages (cons* screen
-                   nss-certs ; Needed for the Guix Data Service
                    %base-packages))
 
   (services

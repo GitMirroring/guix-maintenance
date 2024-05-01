@@ -38,10 +38,6 @@
 
   (users %base-user-accounts)
 
-  (packages (append
-             (list (specification->package "nss-certs"))
-             %base-packages))
-
   (services
    (append
     (list (service openssh-service-type

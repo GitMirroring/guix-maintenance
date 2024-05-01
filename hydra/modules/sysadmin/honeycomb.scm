@@ -283,5 +283,5 @@ Match Address 10.0.0.1
                                             '("http://10.0.0.1")) ;berlin
                                            (extra-options
                                             '("--max-jobs=4" "--cores=16")))))))
-    (packages (cons* screen openssh strace nss-certs
+    (packages (cons* screen openssh strace
                      %base-packages))))

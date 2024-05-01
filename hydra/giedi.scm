@@ -37,11 +37,6 @@
                     '("wheel" "netdev" "audio" "video")))
                 %base-user-accounts))
 
-  (packages
-    (append
-      (list (specification->package "nss-certs"))
-      %base-packages))
-
   (services
    (cons*
     (service openssh-service-type

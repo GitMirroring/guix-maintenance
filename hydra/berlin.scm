@@ -474,9 +474,6 @@ An incremental send is attempted if a PARENT snapshot is provided."
 
   (packages (cons* certbot emacs wget iptables
                    jnettop openssh rsync screen strace
-                   ;; This is needed to set GIT_SSL_CAINFO allowing
-                   ;; Cuirass to fetch sources via HTTPS.
-                   nss-certs
                    ;; This is for git-receive-pack et al
                    git-minimal
                    ;; This is for the mumi mailer

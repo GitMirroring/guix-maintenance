@@ -61,10 +61,6 @@
   (operating-system
     (inherit %hurd-vm-operating-system)
     (host-name childhurd-name)
-    (packages
-     (append
-      (list (specification->package "nss-certs"))
-      (operating-system-packages %hurd-vm-operating-system)))
     (services
      (cons*
       (service guix-build-coordinator-agent-service-type
@@ -138,7 +134,7 @@
   (users (append %accounts %base-user-accounts))
 
   (packages (cons* btrfs-progs screen tmux openssh strace
-                   nss-certs %base-packages))
+                   %base-packages))
 
   ;; Services
   (services

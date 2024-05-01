@@ -50,7 +50,7 @@
                 %base-user-accounts))
 
   ;; Globally-installed packages.
-  (packages (cons* nss-certs screen openssh vim %base-packages))
+  (packages (cons* screen openssh vim %base-packages))
 
   (services (cons* (service static-networking-service-type
                      (list

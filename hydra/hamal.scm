@@ -123,7 +123,6 @@
   (users (append %accounts %base-user-accounts))
   (packages
    (cons* screen
-          nss-certs
           %base-packages))
   (services
    (cons* (service dhcp-client-service-type)

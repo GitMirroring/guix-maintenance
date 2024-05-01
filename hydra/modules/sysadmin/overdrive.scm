@@ -175,7 +175,7 @@
                             (extra-options
                              '("--max-jobs=2" "--cores=3")))))))
 
-    (packages (cons* btrfs-progs screen openssh strace nss-certs
+    (packages (cons* btrfs-progs screen openssh strace
                      %base-packages))
 
     ;; Allow sysadmins (sudoers) to use 'sudo' without a password so

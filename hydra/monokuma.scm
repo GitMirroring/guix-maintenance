@@ -118,4 +118,4 @@
                                  (extra-options
                                   '("--max-jobs=4")))))))
 
-  (packages (cons* screen openssh strace nss-certs %base-packages)))
+  (packages (cons* screen openssh strace %base-packages)))

@@ -292,8 +292,6 @@ devices {
         (targets (list "/boot/efi" "/boot/efi2"))))
       (packages
        (cons* multipath-tools
-              ;; Needed for the nar-herder
-              nss-certs
               (operating-system-packages base-os)))
       (file-systems (cons*
 		     (file-system
