@@ -220,7 +220,7 @@ TIMEOUT ~a~%"
                            (mount-point "/")
                            (type "ext4"))
                          (file-system
-                           (device "/dev/sda1")
+                           (device (file-system-label "EFI"))
                            (mount-point "/boot/efi")
                            (type "vfat"))
                          %base-file-systems))
