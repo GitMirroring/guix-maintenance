@@ -6,6 +6,7 @@
 ;;; Copyright © 2023 Maxim Cournoyer <maxim.cournoyer@gmail.com>
 ;;; Copyright © 2023 Andreas Enge <andreas@enge.fr>
 ;;; Copyright © 2023 Lars-Dominik Braun <ldb@leibniz-psychology.org>
+;;; Copyright © 2024 Arun Isaac <arunisaac@systemreboot.net>
 ;;;
 ;;; This program is free software: you can redistribute it and/or modify
 ;;; it under the terms of the GNU General Public License as published by
@@ -394,7 +395,7 @@ collection instead."
        (list (channel
               (name 'skribilo)
               (url "https://git.savannah.gnu.org/git/skribilo.git")
-              (branch "master")
+              (branch "main")
               (introduction
                (make-channel-introduction
                 "adc9aa9600e27e68b48fa8d1477b9f448f0e3490"
