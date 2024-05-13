@@ -1323,7 +1323,8 @@ proxy_set_header  Via  $via;"
                    "x86_64-w64-mingw32")))
            (submit-builds-for-channel-instances? #t)
            (build-priority priority-for-derivation)
-           (data-service-build-server-id 2)))
+           (data-service-build-server-id 2)
+           (parallelism 8)))
          #:web-server-args
          `(#:controller-args
            (#:title "bordeaux.guix.gnu.org"
