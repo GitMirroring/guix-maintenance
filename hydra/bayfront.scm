@@ -973,7 +973,12 @@ proxy_set_header  Via  $via;"
        (body '("proxy_pass http://qa-frontpage;"
                "proxy_http_version 1.1;"
                "proxy_read_timeout 300;"
-               "proxy_set_header Connection \"\";")))
+               "proxy_set_header Connection \"\";"
+
+               ;; Block bots that have taken a liking to QA
+               "if ($http_user_agent ~ (Bytespider|ClaudeBot) ) {
+  return 403;
+}")))
       (nginx-location-configuration
        (uri "/reproducible.json")
        (body '("alias /var/lib/qa-frontpage/reproducible.json;"
