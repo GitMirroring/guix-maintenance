@@ -331,6 +331,9 @@ of Tennessee")))))
 (define %bayfront-nginx-service-extra-config
   (list (accept-languages)
         "
+# Don't clutter the error log with 404's
+log_not_found off;
+
 sendfile        on;
 
 # Maximum chunk size to send.  Partly this is a workaround
