@@ -778,18 +778,11 @@ to a selected directory.")
            (documentation "Run Goggles, the web interface for IRC logs.")
            (modules '((gnu build shepherd)
                       (gnu system file-systems)))
-           (start #~(make-forkexec-constructor/container
+           ;; TODO Use the least-authority-wrapper here
+           (start #~(make-forkexec-constructor
                      (list #$goggles)
                      #:user "goggles" #:group "goggles"
                      #:log-file "/var/log/goggles.log"
-                     #:mappings (list (file-system-mapping
-                                       (source #$%goggles-cache-directory)
-                                       (target source)
-                                       (writable? #t))
-                                      (file-system-mapping
-                                       (source #$%goggles-irc-log-directory)
-                                       (target source)
-                                       (writable? #f)))
 
                      ;; Run in a UTF-8 locale for proper rendering of the
                      ;; logs.
@@ -986,14 +979,11 @@ to a selected directory.")
            (documentation "Run Crash-dump.")
            (modules '((gnu build shepherd)
                       (gnu system file-systems)))
-           (start #~(make-forkexec-constructor/container
+           ;; TODO Use the least-authority-wrapper here
+           (start #~(make-forkexec-constructor
                      (list #$crash-dump)
                      #:user "crash-dump" #:group "crash-dump"
                      #:log-file "/var/log/crash-dump.log"
-                     #:mappings (list (file-system-mapping
-                                       (source #$%crash-dump-cache-directory)
-                                       (target source)
-                                       (writable? #t)))
                      ;; Run in a UTF-8 locale for proper rendering of the
                      ;; logs.
                      #:environment-variables

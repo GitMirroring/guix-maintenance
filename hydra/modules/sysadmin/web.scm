@@ -358,7 +358,8 @@ taken from a Git repository.")
            (documentation "Run Guix Workflow Language web server.")
            (modules '((gnu build shepherd)
                       (gnu system file-systems)))
-           (start #~(make-forkexec-constructor/container
+           ;; TODO Use the least-authority-wrapper here
+           (start #~(make-forkexec-constructor
                      (list #$wrapped-guix "workflow" "web")
                      #:user "gwl-web"
                      #:group "gwl-web"
