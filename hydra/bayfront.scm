@@ -11,7 +11,8 @@
 (use-modules (gnu) (guix) (guix packages) (guix git)
              (guix modules)
              (sysadmin people) (sysadmin services)
-             (sysadmin dns) (sysadmin web) (sysadmin nginx))
+             (sysadmin dns) (sysadmin web) (sysadmin nginx)
+             (ice-9 match))
 (use-service-modules admin avahi base certbot databases dns linux
                      monitoring networking shepherd ssh vpn web mcron guix)
 (use-package-modules admin certs ci databases linux ssh tls vim
@@ -1387,6 +1388,10 @@ proxy_set_header  Via  $via;"
           (target "/swap"))))
 
   (kernel linux-libre-5.10)
+  (kernel-arguments (filter (match-lambda
+                              ("quiet" #f)
+                              (_ #t))
+                            %default-kernel-arguments))
 
   ;; Add a kernel module for RAID-10.
   (initrd-modules (cons "raid10" %base-initrd-modules))
