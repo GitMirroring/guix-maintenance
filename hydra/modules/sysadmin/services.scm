@@ -1172,7 +1172,12 @@ to a selected directory.")
           ;; when Guile tries to load urls.scm
           (substitute* "gweb/urls.scm"
             (("define MANUAL_URL .*$")
-             "define MANUAL_URL \"https://www.gnu.org/software/guix/manual\")\n")))))))
+             "define MANUAL_URL \"https://www.gnu.org/software/guix/manual\")\n"))
+
+          ;; Work around <https://issues.guix.gnu.org/71138>.
+          (substitute* "conf/artanis.conf"
+            (("^cookie\\.expire.*" line)
+             (string-append "# " line "\n"))))))))
 
 (define-record-type* <guix-packages-website-configuration>
   guix-packages-website-configuration make-guix-packages-website-configuration
