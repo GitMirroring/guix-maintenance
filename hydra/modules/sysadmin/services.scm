@@ -1151,33 +1151,34 @@ to a selected directory.")
 ;;; packages.guix.gnu.org
 ;;;
 
+(define %guix-packages-website
+  (let* ((commit "72817057c0ba86663ae0a29bde13c15b686600d0")
+         (version (git-version "0" "0" commit)))
+    (origin
+      (method git-fetch)
+      (uri (git-reference
+            (url "https://codeberg.org/luis-felipe/guix-packages-website.git")
+            (commit commit)))
+      (file-name (git-file-name "guix-packages-website" version))
+      (sha256
+       (base32
+        "0jm0aipdw97sb1lwzczgwzacv9jgyippgq79na87647lqapq8fcx"))
+      (modules '((guix build utils)))
+      (snippet
+       '(begin
+          (use-modules (guix build utils))
+
+          ;; TODO This seemed to be needed to avoid `path` being undefined
+          ;; when Guile tries to load urls.scm
+          (substitute* "gweb/urls.scm"
+            (("define MANUAL_URL .*$")
+             "define MANUAL_URL \"https://www.gnu.org/software/guix/manual\")\n")))))))
+
 (define-record-type* <guix-packages-website-configuration>
   guix-packages-website-configuration make-guix-packages-website-configuration
   guix-packages-website-configuration?
   (origin         guix-packages-website-configuration-origin
-                  (default
-                    (let* ((commit "72817057c0ba86663ae0a29bde13c15b686600d0")
-                          (version (git-version "0" "0" commit)))
-                      (origin
-                        (method git-fetch)
-                        (uri (git-reference
-                              (url "https://codeberg.org/luis-felipe/guix-packages-website.git")
-                              (commit commit)))
-                        (file-name (git-file-name "guix-packages-website" version))
-                        (sha256
-                         (base32
-                          "0jm0aipdw97sb1lwzczgwzacv9jgyippgq79na87647lqapq8fcx"))
-                        (modules '((guix build utils)))
-                        (snippet
-                         '(begin
-                            (use-modules (guix build utils))
-
-                            ;; TODO This seemed to be needed to avoid
-                            ;; `path` being undefined when Guile tries
-                            ;; to load urls.scm
-                            (substitute* "gweb/urls.scm"
-                              (("define MANUAL_URL .*$")
-                               "define MANUAL_URL \"https://www.gnu.org/software/guix/manual\")\n"))))))))
+                  (default %guix-packages-website))
   (port           guix-packages-website-configuration-port
                   (default 3000))
   (host           guix-packages-website-configuration-host
