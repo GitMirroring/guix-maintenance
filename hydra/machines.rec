@@ -204,6 +204,7 @@ SystemType: aarch64-linux
 BaseSystem: Guix System
 
 Nickname: lieserl
+Hostname: 10.0.0.14
 Physical: Yes
 Vendor: SoftIron, OverDrive 1000
 Location: Toulouse, France
