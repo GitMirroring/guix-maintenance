@@ -212,17 +212,12 @@ file system of choice for GNU/Linux-based Guix System build machines.
 ** Btrfs compression and mount options
 
 To get the most out of Btrfs, enabling zstd compression is
-recommended.  When using RAID arrays, it can also be useful to use the
-~degraded~ mount option, otherwise the RAID could fail to assemble at
-boot if any drive part of the array has a problem.  Here's an alist of
-recommended mount options, taken from
-file:../hydra/deploy-node-129.scm for a build machine when high
-availability is preferred over data safety (degraded):
+recommended. Here's an alist of recommended mount options, taken from
+file:../hydra/deploy-node-129.scm:
 
 #+begin_src scheme
 (define %common-btrfs-options '(("compress" . "zstd")
-                                ("space_cache" . "v2")
-                                "degraded"))
+                                ("space_cache" . "v2")))
 #+end_src
 
 ** Btrfs balance mcron job
