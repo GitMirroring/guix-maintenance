@@ -1591,6 +1591,7 @@ add_header Content-Type text/plain;")))
               (global-directives
                '((events . ((use . epoll)))
                  (worker_processes . 16)))
+              (log-level 'warn)
               (modules
                (list
                 ;; Module to redirect users to the localized pages of their choice.

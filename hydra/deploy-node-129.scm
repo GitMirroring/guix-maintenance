@@ -355,6 +355,7 @@ devices {
 
               (service nginx-service-type
                        (nginx-configuration
+                        (log-level 'warn)
                         (upstream-blocks
                          (list (nginx-upstream-configuration
                                 (name "nar-herder")
