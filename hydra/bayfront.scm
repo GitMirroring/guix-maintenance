@@ -836,11 +836,10 @@ add_header Content-Type text/plain;")))
            (body '("rewrite /internal/(.*) /$1 break;"
                    "proxy_pass https://nar-storage;"
                    "
-set  $via  \"1.1 bayfront\";
-if ($http_via) {
-    set $via  \"$http_via, $via\";
-}
-proxy_set_header  Via  $via;"
+        if ($http_via) {
+            set $via  \"$http_via, $via\";
+        }
+        proxy_set_header  Via  $via;"
                    "proxy_cache bordeaux-nar;"
                    "proxy_http_version 1.1;"
                    "proxy_set_header Connection \"\";"
@@ -937,7 +936,8 @@ proxy_set_header  Via  $via;"
       (raw-content
        (list
         %common-tls-options
-        "access_log /var/log/nginx/bordeaux.access.log.gz combined gzip flush=1m;"))
+        "access_log /var/log/nginx/bordeaux.access.log.gz combined gzip flush=1m;"
+        "set  $via  \"1.1 bayfront\";"))
       (locations common-locations)))))
 
 (define %qa.guix.gnu.org-nginx-servers

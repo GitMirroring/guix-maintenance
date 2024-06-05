@@ -85,11 +85,10 @@
            (body '("rewrite /internal/(.*) /$1 break;"
                    "proxy_pass https://nar-storage;"
                    "
-set  $via  \"1.1 hydra-guix-129\";
-if ($http_via) {
-    set $via  \"$http_via, $via\";
-}
-proxy_set_header  Via  $via;"
+        if ($http_via) {
+            set $via  \"$http_via, $via\";
+        }
+        proxy_set_header  Via  $via;"
                    "proxy_set_header Host bordeaux.guix.gnu.org:443;")))
           (nginx-location-configuration
            (uri "= /latest-database-dump")
@@ -159,7 +158,8 @@ proxy_set_header  Via  $via;"
 
  # Disable weak cipher suites.
  ssl_ciphers         HIGH:!aNULL:!MD5;
- ssl_prefer_server_ciphers on;"))
+ ssl_prefer_server_ciphers on;"
+          "set  $via  \"1.1 hydra-guix-129\";"))
        (locations common-locations)))))
 
 (define %btrfs-san-uuid "3bd8e3fb-2ad1-41ff-ac80-4ca3e17950ea")
