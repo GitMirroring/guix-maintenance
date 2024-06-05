@@ -833,18 +833,18 @@ add_header Content-Type text/plain;")))
            (body '("proxy_pass https://nar-storage;")))
           (nginx-named-location-configuration
            (name "nar-storage")
-           (body '("rewrite /internal/(.*) /$1 break;"
-                   "proxy_pass https://nar-storage;"
+           (body '("proxy_http_version 1.1;"
                    "
         if ($http_via) {
             set $via  \"$http_via, $via\";
         }
         proxy_set_header  Via  $via;"
                    "proxy_cache bordeaux-nar;"
-                   "proxy_http_version 1.1;"
                    "proxy_set_header Connection \"\";"
                    "proxy_cache_valid 200 28d;"
-                   "proxy_ignore_client_abort on;")))
+                   "proxy_ignore_client_abort on;"
+                   "rewrite /internal/(.*) /$1 break;"
+                   "proxy_pass https://nar-storage;")))
           (nginx-location-configuration
            (uri "= /latest-database-dump")
            (body '("proxy_pass http://nar-herder;"

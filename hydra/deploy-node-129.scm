@@ -82,14 +82,14 @@
            (body '("proxy_pass http://nar-herder;")))
           (nginx-named-location-configuration
            (name "nar-storage-location")
-           (body '("rewrite /internal/(.*) /$1 break;"
-                   "proxy_pass https://nar-storage;"
-                   "
+           (body '("
         if ($http_via) {
             set $via  \"$http_via, $via\";
         }
         proxy_set_header  Via  $via;"
-                   "proxy_set_header Host bordeaux.guix.gnu.org:443;")))
+                   "proxy_set_header Host bordeaux.guix.gnu.org:443;"
+                   "rewrite /internal/(.*) /$1 break;"
+                   "proxy_pass https://nar-storage;")))
           (nginx-location-configuration
            (uri "= /latest-database-dump")
            (body '("proxy_pass http://nar-herder;")))
