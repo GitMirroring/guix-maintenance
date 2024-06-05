@@ -1074,6 +1074,20 @@ proxy_set_header  Via  $via;"
          (raw-content
           (list "return 308 https://$host$request_uri;")))))
 
+(define %nginx-log-rotation
+  (simple-service
+   'nginx-log-rotation
+   rottlog-service-type
+   (list (log-rotation
+          (files (list "/var/log/nginx/bordeaux.access.log.gz"))
+          (options
+           '("storefile @FILENAME"
+             "nocompress"
+             "notifempty"))
+          (post-rotate #~(let ((pid (call-with-input-file "/var/run/nginx/pid"
+                                      read)))
+                           (kill pid SIGUSR1)))))))
+
 
 (define %guix-build-coordinator-configuration
   (let* ((data.guix.gnu.org-build-event-destination
@@ -1608,6 +1622,8 @@ proxy_set_header  Via  $via;"
                        %packages.guix.gnu.org-nginx-servers
                        %coordinator.bayfront.guix.gnu.org-nginx-servers
                        %coordinator.bordeaux.guix.gnu.org-nginx-servers))))
+
+    %nginx-log-rotation
 
     (service nar-herder-service-type
              (nar-herder-configuration
