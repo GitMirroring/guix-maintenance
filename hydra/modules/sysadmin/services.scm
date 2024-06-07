@@ -658,7 +658,7 @@ to a selected directory.")
                             (branches '("master" "staging" "core-updates"
                                         "kernel-updates"))
                             (systems '("x86_64-linux" "i686-linux"))
-                            (authorized-keys authorized-keys)
+                            (authorized-keys '())
                             (motd %default-motd)
                             (nar-ttl (* 180 24 3600))
 
