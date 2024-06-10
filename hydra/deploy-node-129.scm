@@ -341,7 +341,7 @@ devices {
                        (nar-herder-configuration
                         (mirror "https://bordeaux.guix.gnu.org")
                         (storage "/srv/bordeaux/nars")
-                        (ttl "180d")
+                        (ttl "1800s")
                         (log-level 'DEBUG)))
 
               (service certbot-service-type

@@ -1679,7 +1679,7 @@ add_header Content-Type text/plain;")))
                '((and (stored-on "https://hydra-guix-129.guix.gnu.org")
                       (stored-on "https://hatysa.cbaines.net"))))
               (ttl "180d")
-              (new-ttl "600s")
+              (new-ttl "1800s")
               (log-level 'INFO)
               (cached-compressions
                (list
