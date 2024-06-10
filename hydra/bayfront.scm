@@ -1,6 +1,6 @@
 ;; OS configuration for bayfront
 ;; Copyright © 2016-2024 Ludovic Courtès <ludo@gnu.org>
-;; Copyright © 2016, 2017, 2018, 2019, 2020, 2023 Andreas Enge <andreas@enge.fr>
+;; Copyright © 2016, 2017, 2018, 2019, 2020, 2023, 2024 Andreas Enge <andreas@enge.fr>
 ;; Copyright © 2017, 2019, 2024 Ricardo Wurmus <rekado@elephly.net>
 ;; Copyright © 2019 Julien Lepiller <julien@lepiller.eu>
 ;; Copyright © 2020, 2021 Christopher Baines <mail@cbaines.net>
@@ -133,8 +133,7 @@ Happy hacking!\n"))
 
 (define %build-node-keys
   ;; Signing keys of the build nodes.
-  (list (local-file "keys/guix/harbourfront.guix.info-export.pub")
-        (local-file "keys/guix/milano-guix-1.di.unimi.it-export.pub")))
+  (list (local-file "keys/guix/milano-guix-1.di.unimi.it-export.pub")))
 
 (define %hpcguix-web-channels
   ;; Channels picked up and displayed by hpcguix-web.
