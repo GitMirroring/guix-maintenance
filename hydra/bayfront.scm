@@ -1208,13 +1208,13 @@ add_header Content-Type text/plain;")))
                          "/etc/guix-build-coordinator/signing-key.sec")
                         #:skip-publishing-proc
                         (lambda (narinfo-filename _)
-                          (eq? 200
-                               ((@ (web response) response-code)
-                                (http-get
-                                 (string->uri
-                                  (string-append
-                                   "http://localhost:8734/"
-                                   narinfo-filename))))))
+                          (= 200
+                             ((@ (web response) response-code)
+                              (http-get
+                               (string->uri
+                                (string-append
+                                 "http://localhost:8734/"
+                                 narinfo-filename))))))
                         #:combined-post-publish-hook
                         (lambda (directory narinfos)
                           (let* ((narinfos
@@ -1291,16 +1291,16 @@ add_header Content-Type text/plain;")))
                                  (string-take
                                   (string-drop (assq-ref output 'output) 11)
                                   32)))
-                           (not (eq? 200
-                                     ;; There's some kind of weird
-                                     ;; syntax transformer issue with
-                                     ;; response-code
-                                     ((@ (web response) response-code)
-                                      (http-get
-                                       (string->uri
-                                        (string-append
-                                         "http://localhost:8734/"
-                                         output-hash ".narinfo"))))))))
+                           (not (= 200
+                                   ;; There's some kind of weird
+                                   ;; syntax transformer issue with
+                                   ;; response-code
+                                   ((@ (web response) response-code)
+                                    (http-get
+                                     (string->uri
+                                      (string-append
+                                       "http://localhost:8734/"
+                                       output-hash ".narinfo"))))))))
                        (datastore-list-build-outputs
                         (build-coordinator-datastore build-coordinator) uuid)))))))
      (extra-environment-variables
