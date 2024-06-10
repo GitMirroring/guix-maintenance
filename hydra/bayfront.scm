@@ -1196,7 +1196,7 @@ add_header Content-Type text/plain;")))
                                      (string-append directory "/" narinfo-filename))
                                    narinfos))
                                  (command
-                                  (cons* #$(file-append my-nar-herder "/bin/nar-herder")
+                                  (cons* #$(file-append nar-herder "/bin/nar-herder")
                                          "import"
                                          ;; Set --storage so the
                                          ;; nar-herder moves the nars
