@@ -1727,7 +1727,7 @@ add_header Content-Type text/plain;")))
                    (substitute-urls
                     '("https://bordeaux.guix.gnu.org"))
                    (authorized-keys
-                    (cons*
+                    (list
                      (local-file "keys/guix/bordeaux.guix.gnu.org-export.pub")
                      (local-file "keys/guix/data.guix.gnu.org.pub")
                      (local-file "keys/guix/data.qa.guix.gnu.org.pub")))
