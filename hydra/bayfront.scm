@@ -1070,18 +1070,25 @@ add_header Content-Type text/plain;")))
           (list "return 308 https://$host$request_uri;")))))
 
 (define %nginx-log-rotation
-  (simple-service
-   'nginx-log-rotation
-   rottlog-service-type
-   (list (log-rotation
-          (files (list "/var/log/nginx/bordeaux.access.log.gz"))
-          (options
-           '("storefile @FILENAME"
-             "nocompress"
-             "notifempty"))
-          (post-rotate #~(let ((pid (call-with-input-file "/var/run/nginx/pid"
-                                      read)))
-                           (kill pid SIGUSR1)))))))
+  (let ((nginx-SIGUSR1
+         #~(let ((pid (call-with-input-file "/var/run/nginx/pid"
+                        read)))
+             (kill pid SIGUSR1))))
+    (simple-service
+     'nginx-log-rotation
+     rottlog-service-type
+     (list (log-rotation
+            (files (list "/var/log/nginx/bordeaux.access.log.gz"))
+            (options
+             '("storefile @FILENAME"
+               "nocompress"
+               "notifempty"))
+            (post-rotate nginx-SIGUSR1))
+           (log-rotation
+            (files (list "/var/log/nginx/guix-gnu-org.https.access.log"
+                         "/var/log/nginx/https.access.log"
+                         "/var/log/nginx/coordinator.access.log"))
+            (post-rotate nginx-SIGUSR1))))))
 
 
 (define %guix-build-coordinator-configuration
