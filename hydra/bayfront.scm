@@ -131,10 +131,6 @@ Happy hacking!\n"))
   ;; New IPv4 address of "ns1.gnu.org".
   "192.99.37.66")
 
-(define %build-node-keys
-  ;; Signing keys of the build nodes.
-  (list (local-file "keys/guix/milano-guix-1.di.unimi.it-export.pub")))
-
 (define %hpcguix-web-channels
   ;; Channels picked up and displayed by hpcguix-web.
   #~(append %default-channels
@@ -1727,8 +1723,7 @@ add_header Content-Type text/plain;")))
                     (cons*
                      (local-file "keys/guix/bordeaux.guix.gnu.org-export.pub")
                      (local-file "keys/guix/data.guix.gnu.org.pub")
-                     (local-file "keys/guix/data.qa.guix.gnu.org.pub")
-                     %build-node-keys))
+                     (local-file "keys/guix/data.qa.guix.gnu.org.pub")))
 
                    (max-silent-time (* 12 3600))
                    (timeout (* 48 3600))
