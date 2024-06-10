@@ -1139,8 +1139,35 @@ add_header Content-Type text/plain;")))
         (build-success . 24)))
      (hooks
       `((build-missing-inputs
-         ;; Builds shouldn't be missing inputs, so disable this hook
-         . ,#~(const #t))
+         . ,#~(begin
+                (use-modules (web uri)
+                             (web client)
+                             (guix store))
+
+                (lambda args
+                  (apply
+                   (@ (guix-build-coordinator hooks)
+                      default-build-missing-inputs-hook)
+                   (append
+                    args
+                    (list #:submit-build?
+                          (lambda* (missing-input
+                                    #:key pending-builds
+                                    #:allow-other-keys)
+                            (and (null? pending-builds)
+                                 (let ((code
+                                        ;; There's some kind of weird
+                                        ;; syntax transformer issue
+                                        ;; with response-code
+                                        ((@ (web response) response-code)
+                                         (http-get
+                                          (string->uri
+                                           (string-append
+                                            "http://localhost:8734/"
+                                            (store-path-hash-part missing-input)
+                                            ".narinfo"))))))
+                                   (simple-format #t "build-missing-inputs hook, code ~A for ~A\n" code missing-input)
+                                   (= code 404))))))))))
         (build-submitted
          . ,#~(lambda args
                 #$(send-guix-data-service-event
