@@ -1,6 +1,6 @@
 ;;; SolidRun Honeycomb LX2 build machines.
 ;;;
-;;; Copyright © 2016 2018, 2020-2022 Ludovic Courtès <ludo@gnu.org>
+;;; Copyright © 2016 2018, 2020-2022, 2024 Ludovic Courtès <ludo@gnu.org>
 ;;; Copyright © 2020, 2021 Mathieu Othacehe <othacehe@gnu.org>
 ;;; Copyright © 2021 Christopher Baines <mail@cbaines.net>
 ;;; Copyright © 2021, 2022 Ricardo Wurmus <rekado@elephly.net>
@@ -190,7 +190,8 @@ TIMEOUT ~a~%"
 
          ;; For connecting to ci.guix.gnu.org over VPN.
          ("CONFIG_WIREGUARD" . m))
-       (@@ (gnu packages linux) %default-extra-linux-options))))
+       ((@@ (gnu packages linux) default-extra-linux-options)
+        linux-libre-5.15-version))))
 
 (define gc-job
   ;; Run 'guix gc' at 3AM every day.
