@@ -126,13 +126,14 @@
                 (- now (* 2 3600 24))))
 
            (define (handle-gc-root file stat deleted)
-             ;; Remove disk images, including *-installation (disk
-             ;; images of the targets of installation tests.)
+             ;; Remove disk images, including *-installation (disk images of
+             ;; the targets of installation tests); however preserve GC roots
+             ;; for *.iso, *.qcow2, *raw-image, which might be build products
+             ;; listed at <https://guix.gnu.org/en/download/latest/>.
              (if (and (or (string-suffix? "-test" file)
                           (string-suffix? "-run-vm.sh" file)
                           (string-suffix? "-disk-image" file)
                           (string-suffix? "-iso9660-image" file)
-                          (string-suffix? ".iso" file)
                           (string-suffix? "-iso-image-installer" file)
                           (string-suffix? "-qemu-image" file)
                           (string-suffix? "-image-dir" file)
@@ -141,7 +142,6 @@
                           (string-suffix? "docker-image.tar.gz" file)
                           (string-suffix? "partition.img" file)
                           (string-suffix? "genimage.cfg" file)
-                          (string-suffix? ".qcow2" file)
                           (string-suffix? "-os" file)
                           (string-suffix? "-os-encrypted" file)
                           (string-suffix? "-installation" file))
