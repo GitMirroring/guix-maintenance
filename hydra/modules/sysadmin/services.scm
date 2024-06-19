@@ -629,7 +629,7 @@ to a selected directory.")
   ;; Attempt to renew the Let's Encrypt certificate twice a week.
   #~(job "30 0 * * 2,5"
          (string-append #$certbot "/bin/certbot renew \
---webroot --webroot-path /var/www --deploy-hook " #$certbot-deploy-hook)))
+--webroot --webroot-path /var/www --deploy-hook " #$%certbot-deploy-hook)))
 
 
 
