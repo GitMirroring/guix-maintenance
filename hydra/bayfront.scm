@@ -643,9 +643,9 @@ access_log   /var/log/nginx/logs.access.log;"))
       (server-name '("logs.guix.gnu.org"))
       (listen '("443 ssl" "[::]:443 ssl"))
       (ssl-certificate
-       "/etc/letsencrypt/live/logs.guix.gnu.org/fullchain.pem")
+       "/etc/letsencrypt/live/bayfront.guix.gnu.org/fullchain.pem")
       (ssl-certificate-key
-       "/etc/letsencrypt/live/logs.guix.gnu.org/privkey.pem")
+       "/etc/letsencrypt/live/bayfront.guix.gnu.org/privkey.pem")
       (raw-content
        (list %common-tls-options
              "access_log /var/log/nginx/logs.access.log;"))
