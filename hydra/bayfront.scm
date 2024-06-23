@@ -69,6 +69,9 @@
            (domains '("packages.guix.gnu.org"))
            (deploy-hook %nginx-deploy-hook))
           (certificate-configuration
+           (domains '("10years.guix.gnu.org"))
+           (deploy-hook %nginx-deploy-hook))
+          (certificate-configuration
            (domains '("qa.guix.gnu.org"))
            (deploy-hook %nginx-deploy-hook))
           (certificate-configuration
@@ -491,8 +494,8 @@ add_header X-Frame-Options SAMEORIGIN;"))
      (nginx-server-configuration
       (server-name '("hpc.guix.info"))
       (listen '("443 ssl" "[::]:443 ssl"))
-      (ssl-certificate "/etc/letsencrypt/live/hpc.guix.info/fullchain.pem")
-      (ssl-certificate-key "/etc/letsencrypt/live/hpc.guix.info/privkey.pem")
+      (ssl-certificate "/etc/letsencrypt/live/bayfront.guix.gnu.org/fullchain.pem")
+      (ssl-certificate-key "/etc/letsencrypt/live/bayfront.guix.gnu.org/privkey.pem")
       (root "/srv/guix-hpc-web")
       (raw-content
        (append %disable-last-modified-header
@@ -539,9 +542,9 @@ access_log   /var/log/nginx/guix-hpc.access.log;"))
       (server-name '("guix-hpc.bordeaux.inria.fr"))
       (listen '("443 ssl" "[::]:443 ssl"))
       (ssl-certificate
-       "/etc/letsencrypt/live/guix-hpc.bordeaux.inria.fr/fullchain.pem")
+       "/etc/letsencrypt/live/bayfront.guix.gnu.org/fullchain.pem")
       (ssl-certificate-key
-       "/etc/letsencrypt/live/guix-hpc.bordeaux.inria.fr/privkey.pem")
+       "/etc/letsencrypt/live/bayfront.guix.gnu.org/privkey.pem")
       (raw-content
        (list %common-tls-options
              "access_log /var/log/nginx/guix-hpc.access.log;"))
