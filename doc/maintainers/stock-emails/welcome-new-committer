@@ -1,0 +1,28 @@
+Subject: Some due diligence reminders for a fresh committer
+
+Hi <first-name>,
+
+You should be all set as a new committer to GNU Guix, congratulations!
+
+Here are some obligated reminders designed to make your experience as a
+new committer as smooth as possible:
+
+1. Please take the time to read (again) the Contributing chapter of the
+manual, more specifically its "Commit Access" section to be refreshed
+about the current policies.
+
+2. One of the most critically needed help from committers is to review
+and push other people's work, so please try to help in this regard.  You
+can have a view of patches currently passing the QA checks at
+https://qa.guix.gnu.org/patches.
+
+3. Make sure to keep your GPG key updated on your Savannah account when
+you bump its expiry.  You should not push signed commits with an expired
+GPG key.
+
+I think that's it?  I'll let other maintainers share their tips, if they
+have more.
+
+Have fun, and congratulations :-).
+
+<insert-your-name>

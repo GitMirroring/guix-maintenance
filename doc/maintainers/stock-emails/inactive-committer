@@ -1,0 +1,19 @@
+Subject: Important information about your GNU Guix commit access
+
+Hello <first-name>,
+
+We noticed that you haven't used your commit access to the Guix Git
+repo in the last year.
+
+In accordance with our policy about inactivity [0], we are removing your
+commit access to our 'guix.git' repository on Savannah [1].
+
+Your contributions are always welcome; should you wish to eventually
+reinstate your commit rights, please talk to the maintainers at
+<guix-maintainers@gnu.org>.
+
+Sincerely,
+<insert-your-name>
+
+[0] https://guix.gnu.org/manual/devel/en/html_node/Commit-Access.html
+[1] https://git.savannah.gnu.org/cgit/guix.git
