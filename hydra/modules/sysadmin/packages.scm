@@ -40,8 +40,8 @@
   #:use-module (srfi srfi-26))
 
 (define-public qa-frontpage
-  (let ((commit "e1f9a8e475d5d1719ce3c5a90792254b6ae438bc")
-        (revision "22"))
+  (let ((commit "54a11820d0846026784e59f9aee5d9346aaf4d64")
+        (revision "23"))
     (package
       (name "guix-qa-frontpage")
       (version (git-version "0" revision commit))
@@ -53,7 +53,7 @@
                 (file-name (git-file-name name version))
                 (sha256
                  (base32
-                  "06m1qmhvwjzdaacykzrim4zqnzg8ldbzgpgyah1qlh81b9m3mqi6"))))
+                  "0bq3pmdsn519qqh8bpysk0wnl0jc0km338dcns459fs2zlq40y4r"))))
       (build-system gnu-build-system)
       (arguments
        (list
