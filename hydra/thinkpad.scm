@@ -6,6 +6,7 @@
   #:use-module (gnu services networking)
   #:use-module (gnu services ssh)
   #:use-module (gnu packages gnome)
+  #:use-module (gnu packages version-control)
   #:use-module (gnu packages vim)
   #:export (thinkpad-os))
 
@@ -24,7 +25,7 @@
                     (supplementary-groups '("wheel" "netdev" "audio" "video")))
                   %base-user-accounts))
 
-    (packages (append (list upower vim)
+    (packages (append (list git upower vim)
                       %base-packages))
 
     (bootloader (bootloader-configuration
