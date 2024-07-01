@@ -56,7 +56,8 @@
                 (list
                   (local-file "keys/guix/bordeaux.guix.gnu.org-export.pub")
                   (local-file "keys/guix/data.guix.gnu.org.pub")
-                  (local-file "keys/guix/data.qa.guix.gnu.org.pub")))
+                  (local-file "keys/guix/data.qa.guix.gnu.org.pub")
+                  (local-file "keys/guix/andreas-jurong.pub")))
               (max-silent-time (* 24 3600))
               (timeout (* 48 3600)))))
         (list
