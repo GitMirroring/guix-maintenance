@@ -580,7 +580,32 @@ An incremental send is attempted if a PARENT snapshot is provided."
                        (config-file
                         (postgresql-config-file
                          (extra-config
-                          '(("max_connections" 300)))))))
+                          '(("max_connections" 200)
+
+                            ;; Automatically log and explain queries that
+                            ;; take a long time.
+                            ("session_preload_libraries" "auto_explain")
+                            ("auto_explain.log_min_duration" "5000ms")
+                            ("logging_collector" #t)
+                            ("log_directory" "/var/log/postgresql")
+
+                            ;; Default working memory set is 4 MiB; increase
+                            ;; it.
+                            ("work_mem" "500MB")
+
+                            ;; Number of concurrent I/O operations: we're
+                            ;; using an SSD, so we can do more than the
+                            ;; default.
+                            ("effective_io_concurrency" 100)
+
+                            ;; Random reads are not necessarily slower than
+                            ;; sequential reads since on an SSD, hence this
+                            ;; value.
+                            ("random_page_cost" 1.0)
+
+                            ;; Vacuum more frequently than the default.
+                            ("autovacuum_vacuum_scale_factor" 0.02)
+                            ("autovacuum_vacuum_cost_limit" 2000)))))))
              (service postgresql-role-service-type)
 
              (service ntp-service-type)
