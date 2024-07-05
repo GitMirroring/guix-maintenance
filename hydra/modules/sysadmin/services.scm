@@ -620,10 +620,11 @@ to a selected directory.")
 (define %certbot-deploy-hook
   ;; Reload nginx after a new certificate is deployed.
   (with-imported-modules '((gnu services herd))
-    #~(begin
-        (use-modules (gnu services herd))
-        (with-shepherd-action 'nginx ('reload) result result))))
-
+    (program-file "certbot-deploy-hook.scm"
+                  #~(begin
+                      (use-modules (gnu services herd))
+                      (with-shepherd-action 'nginx ('reload) result
+                        result)))))
 
 (define %certbot-job
   ;; Attempt to renew the Let's Encrypt certificate twice a week.
