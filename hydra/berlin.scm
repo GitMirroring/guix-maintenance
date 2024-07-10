@@ -579,6 +579,10 @@ An incremental send is attempted if a PARENT snapshot is provided."
                        (postgresql postgresql-13)
                        (config-file
                         (postgresql-config-file
+
+                         ;; Log 'auto_explain' output to /var/log, not syslog.
+                         (log-destination "stderr")
+
                          (extra-config
                           '(("max_connections" 200)
 
