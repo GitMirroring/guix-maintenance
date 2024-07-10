@@ -209,6 +209,7 @@ TIMEOUT ~a~%"
 
     (kernel linux-libre-arm64-honeycomb)
     (initrd-modules '())
+    (firmware '())
     (kernel-arguments '("arm-smmu.disable_bypass=0"
                         "default_hugepagesz=1024m"
                         "hugepagesz=1024m"
