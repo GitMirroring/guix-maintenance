@@ -1,6 +1,6 @@
 ;;; SoftIron OverDrive 1000 build machines.
 ;;;
-;;; Copyright © 2016-2018, 2020-2022 Ludovic Courtès <ludo@gnu.org>
+;;; Copyright © 2016-2018, 2020-2022, 2024 Ludovic Courtès <ludo@gnu.org>
 ;;; Copyright © 2020, 2021 Mathieu Othacehe <othacehe@gnu.org>
 ;;; Copyright © 2022, 2023 Andreas Enge <andreas@enge.fr>
 ;;; Copyright © 2022 Maxim Cournoyer <maxim.cournoyer@gmail.com>
@@ -145,7 +145,7 @@
                (cuirass-remote-worker-configuration
                 (workers 2)
                 (server "10.0.0.1:5555") ;berlin
-                (systems '("armhf-linux" "aarch64-linux"))
+                (systems '("aarch64-linux"))     ;leave armhf-linux to others
                 (substitute-urls '("http://10.0.0.1"))))
       (service wireguard-service-type
                (wireguard-configuration
