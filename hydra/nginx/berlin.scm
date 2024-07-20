@@ -158,6 +158,18 @@ PUBLISH-URL."
                         (string-append
                          "add_header Onion-Location http://" %ci-onion
                          "$request_uri;"))))
+
+           ;; Cache the home page for a little while to reduce pressure.
+           (nginx-location-configuration
+            (uri "= /")
+            (body (list "proxy_pass http://localhost:8081;"
+                        "proxy_cache static;"
+                        "proxy_cache_valid 200 120s;"
+                        "proxy_ignore_client_abort on;"
+                        (string-append
+                         "add_header Onion-Location http://" %ci-onion
+                         "$request_uri;"))))
+
            (nginx-location-configuration
             (uri "~ ^/admin")
             (body
