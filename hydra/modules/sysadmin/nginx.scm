@@ -773,5 +773,13 @@ synonymous IETF language tags that should be mapped to the same $lang."
          "if_modified_since off;"
          "etag off;"
 
+         ;; Compress things that can benefit from it.
+         "gzip on;"
+         "gzip_vary on;"
+         "gzip_min_length 4096;"
+         "gzip_types text/html text/css text/plain text/xml \
+                     application/javascript \
+                     image/svg+xml font/ttf font/otf font/opentype;"
+
          "rewrite (.*)/$ $1/index.html;"
          "access_log /var/log/nginx/guix-gnu-org.https.access.log;")))))
