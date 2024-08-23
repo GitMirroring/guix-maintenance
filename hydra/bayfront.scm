@@ -365,9 +365,9 @@ proxy_cache_path /var/cache/nginx/static
 
 proxy_cache_path /var/cache/nginx/bordeaux/nar
                  levels=2
-                 inactive=28d          # inactive keys removed after 28d
+                 inactive=1d          # inactive keys removed after 1d
                  keys_zone=bordeaux-nar:64m
-                 max_size=512g;       # total cache data size max
+                 max_size=64g;       # total cache data size max
 "))
 
 (define %common-tls-options
