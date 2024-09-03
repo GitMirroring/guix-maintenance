@@ -692,6 +692,12 @@ to a selected directory.")
                    (port 3000)
                    (cache "/var/cache/guix/publish")
                    (ttl nar-ttl)
+
+                   ;; Since 'cuirass remote-worker' instances talk to this
+                   ;; 'guix publish', install a negative TTL shorter than the
+                   ;; default 10mn.
+                   (negative-ttl 120)
+
                    ;; See
                    ;; <https://lists.gnu.org/archive/html/guix-devel/2021-01/msg00097.html>
                    ;; for the compression ratio/decompression speed
