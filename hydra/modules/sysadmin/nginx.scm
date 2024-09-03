@@ -76,10 +76,10 @@ synonymous IETF language tags that should be mapped to the same $lang."
 (define guix.gnu.org-redirect-locations
   (list
    (nginx-location-configuration
-    (uri "~ /packages/.*")
+    (uri "~ ^/packages/.*")
     (body (list "return 301 https://packages.guix.gnu.org;")))
    (nginx-location-configuration
-    (uri "~ /([^/]+)/packages/.*")
+    (uri "~ ^/([^/]+)/packages/.*")
     (body (list "return 301 https://packages.guix.gnu.org;")))
 
    ;; Short URL for the installation script
@@ -698,17 +698,17 @@ synonymous IETF language tags that should be mapped to the same $lang."
 
    ;; These rules take precedence over the '.pdf' and '.html' rules below.
    (nginx-location-configuration
-    (uri "~ /manual/devel(|/.*)$")
+    (uri "~ ^/manual/devel(|/.*)$")
     (body (list "expires 4h;"
                 "gzip on;"
                 "alias /srv/guix-manual-devel$1;")))
    (nginx-location-configuration
-    (uri "~ /manual(|/.*)$")
+    (uri "~ ^/manual(|/.*)$")
     (body (list "expires 1d;"
                 "gzip on;"
                 "alias /srv/guix-manual$1;")))
    (nginx-location-configuration
-    (uri "~ /cookbook(|/.*)$")
+    (uri "~ ^/cookbook(|/.*)$")
     (body (list "expires 4h;"
                 "gzip on;"
                 "alias /srv/guix-cookbook$1;")))
