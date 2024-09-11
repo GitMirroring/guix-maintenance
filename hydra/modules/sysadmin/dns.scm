@@ -124,6 +124,8 @@
   ("disarchive" ""  "IN"  "A"    berlin-ip4)
   ("data"     ""  "IN"  "A"      "78.47.68.4")
   ("data.qa"  ""  "IN"  "A"      data.qa-ip4)
+  ("git.qa"   ""  "IN"  "A"      bayfront-ip4)
+  ("git.qa"   ""  "IN"  "AAAA"   bayfront-ip6)
   ("coordinator.bayfront"
               ""  "IN"  "A"      bayfront-ip4)
   ("coordinator.bayfront"
@@ -154,4 +156,4 @@
             (origin "guix.gnu.org")
             (ns primary-ns)
             (entries guix.gnu.org.zone)
-            (serial 2024012814)))))
+            (serial 2024091111)))))
