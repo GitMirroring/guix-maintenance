@@ -1365,38 +1365,41 @@ add_header Content-Type text/plain;")))
 (define %bffe-configuration
   (bffe-configuration
    (arguments
-    #~(let ((priority-for-derivation
+    #~(let ((keyword-arguments-for-derivation
              (lambda (type system target)
-               (cond
-                ((eq? type 'channel-instance)
-                 (cond
-                  ((or (string=? system "x86_64-linux")
-                       (string=? system "aarch64-linux"))
-                   1000)
-                  ((or
-                    ;; i686-linux builds are getting stuck due to memory
-                    ;; issues, so use a lower priority
-                    (string=? system "i686-linux")
-                    ;; prioritise package builds over channel instances for
-                    ;; riscv64-linux aaand powerpc64le-linux
-                    (string=? system "riscv64-linux"))
-                   0)
-                  ;; Prioritise packages for powerpc64le-linux
-                  ((string=? system "powerpc64le-linux") 700)
-                  (else 900)))
-                ((eq? type 'package)
-                 (cond
-                  ((string=? target "none")
-                   (if (or (string=? system "x86_64-linux")
-                           (string=? system "aarch64-linux"))
-                       800
-                       700))
-                  ((string=? target "i586-pc-gnu") 650)
-                  (else
-                   ;; Use a low priority for general cross builds
-                   0)))
-                (else
-                 0)))))
+               `(#:priority
+                 ,(cond
+                   ((eq? type 'channel-instance)
+                    (cond
+                     ((or (string=? system "x86_64-linux")
+                          (string=? system "aarch64-linux"))
+                      1000)
+                     ((or
+                       ;; i686-linux builds are getting stuck due to memory
+                       ;; issues, so use a lower priority
+                       (string=? system "i686-linux")
+                       ;; prioritise package builds over channel instances for
+                       ;; riscv64-linux aaand powerpc64le-linux
+                       (string=? system "riscv64-linux"))
+                      0)
+                     ;; Prioritise packages for powerpc64le-linux
+                     ((string=? system "powerpc64le-linux") 700)
+                     (else 900)))
+                   ((eq? type 'package)
+                    (cond
+                     ((string=? target "none")
+                      (if (or (string=? system "x86_64-linux")
+                              (string=? system "aarch64-linux"))
+                          800
+                          700))
+                     ((string=? target "i586-pc-gnu") 650)
+                     (else
+                      ;; Use a low priority for general cross builds
+                      0)))
+                   (else
+                    0))
+                 #:skip-updating-derived-priorities?
+                 ,(not (string=? target "none"))))))
 
         (define (build-tag build-details key)
           (let ((tag
@@ -1429,9 +1432,33 @@ add_header Content-Type text/plain;")))
                    "i586-pc-gnu"
                    "x86_64-w64-mingw32")))
            (submit-builds-for-channel-instances? #t)
-           (build-priority priority-for-derivation)
+           (build-keyword-arguments keyword-arguments-for-derivation)
            (data-service-build-server-id 2)
-           (parallelism 8)))
+           (parallelism 12)
+           ;; Commits to ignore, mostly commits that include changes
+           ;; that were later reverted because they inadvertently
+           ;; affected too many packages.
+           ;;
+           ;; This list should include commits for each state of the
+           ;; repository that include the reverted change. In other
+           ;; words, if offending commit A was pushed as part of a
+           ;; series leading to master pointing to commit B, then
+           ;; another commit was pushed as C, then the revert was
+           ;; pushed as D, then both B and C should be added to this
+           ;; list (include A and D in a comment).
+           (ignore-commits
+            '(;; 5fb5cbb8b4c8a87cdb49658ab86e2f4c8721c3d2 reverted in
+              ;; 258aab2c9b3cf320fc025c282934f215a0d9ea3e
+              "4c99ef43f09d541890c5b6a7bd1e3207597bae75"
+              "ff7bba8baa293865b92316824e1ae1c3b04db97c"
+
+              ;; Reverted in c4a2b99f7d06ef5676d4148410a3b734c286f7cb
+              "36e30a33e8c67d15ccfae6e4a4289c193f0759ad"
+
+              ;; 26a56f76ab77b6f8bb93ce16d511cc8340a98da5 reverted in
+              ;; 29a0d1c4e6d4c00ddea1674b531312f201675cbb
+              "589afea9e36c75ffe291d89301025b554624c198"
+              "a977900d76b7585c401222a3ce8bbb82e5f6da45"))))
          #:web-server-args
          `(#:controller-args
            (#:title "bordeaux.guix.gnu.org"
