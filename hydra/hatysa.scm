@@ -87,6 +87,13 @@
                         ("CONFIG_CRYPTO_USER_API_RNG" . #t)
                         ("CONFIG_CRYPTO_USER_API_AEAD" . #t)
 
+                        ;; restool support
+                        ("CONFIG_FSL_MC_UAPI_SUPPORT" . #t)
+                        ("CONFIG_FSL_MC_BUS" . #t)
+                        ("CONFIG_VFIO_FSL_MC" . #t)
+                        ("CONFIG_FSL_MC_DPIO" . #t)
+                        ("CONFIG_ARM_GIC_V3_ITS_FSL_MC" . #t)
+
                         ;; Pinebook PRO battery and sound support
                         ("CONFIG_BATTERY_CW2015" . m)
                         ("CONFIG_CHARGER_GPIO" . m)
@@ -102,6 +109,37 @@
                    "proxy_http_version 1.1;"
                    "proxy_set_header Connection \"\";"
                    "proxy_ignore_client_abort on;")))
+          (nginx-location-configuration
+           (uri "/nar/")
+           (body '("proxy_pass http://nar-herder;")))
+          (nginx-location-configuration
+           (uri "/file/")
+           (body '("proxy_pass http://nar-herder;")))
+          (nginx-named-location-configuration
+           (name "nar-storage-location")
+           (body '("
+        if ($http_via) {
+            set $via  \"$http_via, $via\";
+        }
+        proxy_set_header  Via  $via;"
+                   "proxy_set_header Host bordeaux.guix.gnu.org:443;"
+                   "rewrite /internal/(.*) /$1 break;"
+                   "proxy_pass https://nar-storage;")))
+          (nginx-location-configuration
+           (uri "~ ^/internal/nar/(.*)$")
+           (body '("
+    internal;
+    root /var/lib/nars;
+
+    try_files /nar/$1 @nar-storage-location;
+
+    error_page 404 /404;
+
+    client_body_buffer_size 256k;
+
+    # Nars are already compressed.
+    gzip off;
+")))
           (nginx-location-configuration
            (uri "= /metrics")
            (body '("proxy_pass http://nar-herder;"
@@ -173,7 +211,7 @@ ssl_prefer_server_ciphers on;"))
                          (mount-point "/")
                          (type "ext4"))
                        (file-system
-                        (device (uuid "f47f0803-0bdb-4152-93b6-c4719c64d459"))
+                        (device (uuid "01a538e3-fbce-420f-b3e7-58f459436e8a"))
                         (mount-point "/var/lib/nars")
                          (type "btrfs"))
                        (file-system
@@ -221,7 +259,9 @@ ssl_prefer_server_ciphers on;"))
                       (uuid "bc5f3585-03f9-4ab3-8604-6acc89512fba")
                       (password-file
                        "/etc/guix-build-coordinator-agent-password")))
-                    (max-parallel-builds 8)
+                    (max-parallel-builds 6)
+                    (max-parallel-uploads 8)
+                    (max-allocated-builds 512)
                     (systems '("aarch64-linux" "armhf-linux"))
                     (derivation-substitute-urls
                      (list "https://data.guix.gnu.org"
@@ -230,9 +270,10 @@ ssl_prefer_server_ciphers on;"))
                      (list "https://bordeaux.guix.gnu.org"))))
 
           (service nar-herder-service-type
-                   (nar-herder-configuration
-                    (mirror "https://bordeaux.guix.gnu.org")
-                    (storage "/var/lib/nars")))
+                  (nar-herder-configuration
+                   (mirror "https://bordeaux.guix.gnu.org")
+                   (ttl "1800s")
+                   (storage "/var/lib/nars")))
 
           (service certbot-service-type
                    (certbot-configuration
@@ -248,7 +289,10 @@ ssl_prefer_server_ciphers on;"))
                      (list (nginx-upstream-configuration
                             (name "nar-herder")
                             (servers '("127.0.0.1:8734"))
-                            (extra-content '("keepalive 2;")))))
+                            (extra-content '("keepalive 2;")))
+                           (nginx-upstream-configuration
+                            (name "nar-storage")
+                            (servers '("bordeaux.guix.gnu.org:443")))))
                     (server-blocks
                      %nginx-server-blocks)))
 
