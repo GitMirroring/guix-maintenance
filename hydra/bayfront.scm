@@ -846,6 +846,9 @@ add_header Content-Type text/plain;")))
                    "proxy_set_header Connection \"\";"
                    "proxy_cache_valid 200 28d;"
                    "proxy_ignore_client_abort on;"
+                   "proxy_connect_timeout 4s;"
+                   "proxy_read_timeout 10s;"
+                   "proxy_send_timeout 5s;"
                    "rewrite /internal/(.*) /$1 break;"
                    "proxy_pass https://nar-storage;")))
           (nginx-location-configuration
