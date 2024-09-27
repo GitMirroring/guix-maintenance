@@ -1769,7 +1769,8 @@ add_header Content-Type text/plain;")))
                          "keepalive_requests 10000;")))
                      (nginx-upstream-configuration
                       (name "nar-storage")
-                      (servers '("hydra-guix-129.guix.gnu.org:443"))
+                      (servers '("hydra-guix-129.guix.gnu.org:443"
+                                 "hatysa.cbaines.net:443 backup"))
                       (extra-content
                        '("keepalive 2;")))
                      (nginx-upstream-configuration
