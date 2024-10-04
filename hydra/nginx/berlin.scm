@@ -284,7 +284,14 @@ PUBLISH-URL."
        "proxy_set_header X-Forwarded-For  $proxy_add_x_forwarded_for;"
        ;; For Cuirass admin interface authentication
        "ssl_client_certificate /etc/ssl-ca/certs/ca.crt;"
-       "ssl_verify_client optional;"))))
+       "ssl_verify_client optional;"
+
+       ;; Block bots that do not honor 'robots.txt'.
+       "\
+if ($http_user_agent ~ (Bytespider|ClaudeBot|DotBot|PetalBot) ) {
+  return 403;
+  break;
+}\n"))))
 
    (nginx-server-configuration
     (listen '("443 ssl"))
