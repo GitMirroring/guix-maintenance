@@ -336,7 +336,7 @@ collection instead."
                         (inherit %default-guix-channel)
                         (branch "kernel-updates"))))
                 (period 7200)
-                (priority 2)
+                (priority 3)
                 (systems '#$systems)))
             #~())
 
