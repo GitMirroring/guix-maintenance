@@ -1,5 +1,5 @@
 ;; Nginx configuration for ci.guix.gnu.org
-;; Copyright © 2016-2022 Ludovic Courtès <ludo@gnu.org>
+;; Copyright © 2016-2022, 2024 Ludovic Courtès <ludo@gnu.org>
 ;; Copyright © 2017, 2018, 2019, 2020, 2021 Ricardo Wurmus <rekado@elephly.net>
 ;; Copyright © 2020 Christopher Baines <mail@cbaines.net>
 ;; Copyright © 2020, 2021 Florian Pelz <pelzflorian@pelzflorian.de>
@@ -138,6 +138,7 @@ Allow: /$\r
 	   #~(string-append "try_files "
 			    #$(plain-file "robots.txt" publish-robots.txt)
 			    " =404;")
+           "expires 365d;"
 	   "root /;")))))
 
 (define %ci-onion
