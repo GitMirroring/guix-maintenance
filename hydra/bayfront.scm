@@ -155,7 +155,7 @@ Happy hacking!\n"))
                       "3CE4 6455 8A84 FDC6 9DB4  0CFB 090B 1199 3D9A EBB5"))))
                   (channel
                    (name 'guix-science)
-                   (url "https://github.com/guix-science/guix-science.git")
+                   (url "https://codeberg.org/guix-science/guix-science.git")
                    (introduction
                     (make-channel-introduction
                      "b1fe5aaff3ab48e798a4cce02f0212bc91f423dc"
@@ -226,7 +226,7 @@ Happy hacking!\n"))
 
             (channel-description
              (name 'guix-science)
-             (home-page "https://github.com/guix-science/guix-science")
+             (home-page "https://codeberg.org/guix-science/guix-science")
              (synopsis "General scientific and statistics packages")
              (ci-badge (inria-cuirass-badge "guix-science"))
              (ci-url (inria-cuirass-dashboard "guix-science"))
