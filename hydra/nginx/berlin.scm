@@ -526,8 +526,8 @@ if ($http_user_agent ~ (Bytespider|ClaudeBot|DotBot|PetalBot) ) {
    ;; If Hydra cannot honor these delays, then something is wrong and
    ;; we'd better drop the connection and return 504.
    "proxy_connect_timeout 10s;"
-   "proxy_read_timeout 10s;"
-   "proxy_send_timeout 10s;"
+   "proxy_read_timeout 20s;"
+   "proxy_send_timeout 20s;"
 
    ;; Cache timeouts for a little while to avoid increasing pressure.
    "proxy_cache_valid 504 30s;"
