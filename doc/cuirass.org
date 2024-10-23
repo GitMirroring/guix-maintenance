@@ -108,3 +108,41 @@ ssh 10.0.0.x
 
     The external machine should eventually appear [[https://ci.guix.gnu.org/workers][here]] and start building some
     packages.
+
+* Database maintenance tips (SQL!)
+
+This should be the exception, but sometimes, you may have to perform
+database maintenance tasks beyond what the web interface offers.  This
+section is here to help you, poor Cuirass maintainer.
+
+** Starting =psql=
+
+The =psql= command (command-line PostgreSQL interface) must run as the
+=cuirass= user, which can be achieved like this on berlin:
+
+#+begin_src sh
+  sudo su - cuirass -s /bin/sh -c $(type -P psql)
+#+end_src
+
+** Counting pending builds for a given architecture
+
+The SQL query below shows the number of scheduled builds for
+aarch64-linux:
+
+#+begin_src sql
+  select count(*) from builds where status < -1 and system = 'aarch64-linux';
+#+end_src
+
+** Canceling builds from old evaluations of a given spec
+
+The command below cancels all builds of =mesa-updates= corresponding to
+evaluations before 1731776:
+
+#+begin_src sql
+  update builds set status = 4
+   from (select builds.id from builds
+         inner join evaluations on evaluations.id = builds.evaluation
+         where builds.status < 1 and evaluations.specification = 'mesa-updates' and builds.evaluation < 1731776)
+   as old
+   where builds.id = old.id;
+#+end_src
