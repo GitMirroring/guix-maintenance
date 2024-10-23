@@ -147,7 +147,7 @@ Happy hacking!\n"))
                    (url "https://gitlab.inria.fr/guix-hpc/guix-hpc.git"))
                   (channel
                    (name 'guix-past)
-                   (url "https://gitlab.inria.fr/guix-hpc/guix-past")
+                   (url "https://codeberg.org/guix-science/guix-past.git")
                    (introduction
                     (make-channel-introduction
                      "0c119db2ea86a389769f4d2b9c6f5c41c027e336"
@@ -215,7 +215,7 @@ Happy hacking!\n"))
 
             (channel-description
              (name 'guix-past)
-             (home-page "https://gitlab.inria.fr/guix-hpc/guix-past")
+             (home-page "https://codeberg.org/guix-science/guix-past")
              (synopsis "Providing old package versions")
              (logo-url
               "https://gitlab.inria.fr/uploads/-/system/project/avatar/19816/guix-bw.png?width=64")
