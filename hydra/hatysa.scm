@@ -3,20 +3,26 @@
 ;; Copyright © 2021 Christopher Baines <mail@cbaines.net>
 ;; Released under the GNU GPLv3 or any later version.
 
-(use-modules (guix) (gnu))
+(use-modules (guix) (gnu) (sysadmin people))
 (use-service-modules networking mcron ssh monitoring guix web certbot)
 (use-package-modules screen ssh linux certs)
 
-(define (sysadmin name full-name)
-  (user-account
-   (name name)
-   (comment full-name)
-   (group "users")
-   (supplementary-groups '("wheel" "kvm"))
-   (home-directory (string-append "/home/" name))))
-
-(define %accounts
-  (list (sysadmin "cbaines" "Christopher Baines")))
+(define %sysadmins
+  (list (sysadmin (name "andreas")
+                  (full-name "Andreas Enge")
+                  (ssh-public-key (local-file "keys/ssh/andreas.pub")))
+        (sysadmin (name "cbaines")
+                  (full-name "Christopher Baines")
+                  (ssh-public-key (local-file "keys/ssh/cbaines.pub")))
+        (sysadmin (name "ludo")
+                  (full-name "Ludovic Courtès")
+                  (ssh-public-key (local-file "keys/ssh/ludo.pub")))
+        (sysadmin (name "nckx")
+                  (full-name "Tobias Geerinckx-Rice")
+                  (ssh-public-key (local-file "keys/ssh/nckx.pub")))
+        (sysadmin (name "maxim")
+                  (full-name "Maxim Cournoyer")
+                  (ssh-public-key (local-file "keys/ssh/maxim.pub")))))
 
 (define %default-extra-linux-options
   (@@ (gnu packages linux) %default-extra-linux-options))
@@ -222,13 +228,13 @@ ssl_prefer_server_ciphers on;"))
 
   (swap-devices (list (swap-space (target "/swapfile"))))
 
-  (users (append %accounts %base-user-accounts))
   (packages
    (cons* screen
           btrfs-progs
           %base-packages))
   (services
    (cons* (service dhcp-client-service-type)
+          (service sysadmin-service-type %sysadmins)
 
           (service mcron-service-type
                    (mcron-configuration
