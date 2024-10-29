@@ -1,6 +1,6 @@
 (use-modules (thinkpad))
 
-(define names '("kranji" "marsiling"))
+(define names '("kranji" "marsiling" "yishun" "tampines"))
 
 (map
   (lambda (name)
