@@ -998,6 +998,9 @@ add_header Content-Type text/plain;")))
    (nginx-server-configuration
     (server-name '("git.qa.guix.gnu.org"))
     (listen '("80" "[::]:80"))
+    (raw-content
+     '("
+access_log   /var/log/nginx/git.qa.access.log;"))
     (locations
      (list
       (nginx-location-configuration
@@ -1013,6 +1016,9 @@ add_header Content-Type text/plain;")))
     (server-name '("git.qa.guix.gnu.org"))
     (listen '("443 ssl" "[::]:443 ssl"))
     (root cgit)
+    (raw-content
+     (list %common-tls-options
+           "access_log /var/log/nginx/git.qa.access.log;"))
     (locations
      (list
       (let ((base
