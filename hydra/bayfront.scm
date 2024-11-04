@@ -1021,6 +1021,10 @@ access_log   /var/log/nginx/git.qa.access.log;"))
            "access_log /var/log/nginx/git.qa.access.log;"))
     (locations
      (list
+      (nginx-location-configuration
+       (uri "/robots.txt")
+       (body '("add_header  Content-Type  text/plain;"
+               "return 200 \"User-agent: *\\nDisallow: /\\n\";")))
       (let ((base
              (git-http-nginx-location-configuration
               (git-http-configuration
@@ -1034,7 +1038,12 @@ access_log   /var/log/nginx/git.qa.access.log;"))
             "fastcgi_param GIT_CONFIG_SYSTEM \"/etc/gitconfig\";"))))
       (nginx-location-configuration
        (uri "@cgit")
-       (body '("fastcgi_param SCRIPT_FILENAME $document_root/lib/cgit/cgit.cgi;"
+       (body '(;; This can maybe be removed if the robots.txt starts
+               ;; to be effective
+               "if ($http_user_agent ~ (Bytespider|ClaudeBot) ) {
+  return 403;
+}"
+               "fastcgi_param SCRIPT_FILENAME $document_root/lib/cgit/cgit.cgi;"
                "fastcgi_param PATH_INFO $uri;"
                "fastcgi_param QUERY_STRING $args;"
                "fastcgi_param HTTP_HOST $server_name;"
