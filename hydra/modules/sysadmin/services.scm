@@ -1170,7 +1170,7 @@ to a selected directory.")
 ;;;
 
 (define %guix-packages-website
-  (let* ((commit "72817057c0ba86663ae0a29bde13c15b686600d0")
+  (let* ((commit "927b073740c9a12a1f414ce9aee6008add4ef310")
          (version (git-version "0" "0" commit)))
     (origin
       (method git-fetch)
@@ -1180,22 +1180,7 @@ to a selected directory.")
       (file-name (git-file-name "guix-packages-website" version))
       (sha256
        (base32
-        "0jm0aipdw97sb1lwzczgwzacv9jgyippgq79na87647lqapq8fcx"))
-      (modules '((guix build utils)))
-      (snippet
-       '(begin
-          (use-modules (guix build utils))
-
-          ;; TODO This seemed to be needed to avoid `path` being undefined
-          ;; when Guile tries to load urls.scm
-          (substitute* "gweb/urls.scm"
-            (("define MANUAL_URL .*$")
-             "define MANUAL_URL \"https://www.gnu.org/software/guix/manual\")\n"))
-
-          ;; Work around <https://issues.guix.gnu.org/71138>.
-          (substitute* "conf/artanis.conf"
-            (("^cookie\\.expire.*" line)
-             (string-append "# " line "\n"))))))))
+        "0zl5dkz2cipfqhy95y5v3l5l0q1zak7f900q97zvdx9sz8k30wbx")))))
 
 (define-record-type* <guix-packages-website-configuration>
   guix-packages-website-configuration make-guix-packages-website-configuration
