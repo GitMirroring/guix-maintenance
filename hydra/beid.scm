@@ -19,110 +19,18 @@
              (guix packages))
 (use-service-modules networking ssh web certbot databases vpn
                      mail mcron getmail guix monitoring ci
-                     version-control cgit)
+                     version-control cgit linux)
 (use-package-modules admin certs databases package-management
                      patchutils ci web version-control guile pkg-config autotools
-                     guile-xyz python-web gnupg django)
-
-(define my-gitolite-rc-file
-  (plain-file
-   "gitolite.rc"
-   "%RC = (
-    UMASK => 0027,
-    GIT_CONFIG_KEYS => '.*',
-    ROLES => {
-        READERS => 1,
-        WRITERS => 1,
-    },
-    LOCAL_CODE => \"$rc{GL_ADMIN_BASE}/local\",
-
-    ENABLE => [
-        'help',
-        'desc',
-        'info',
-        'perms',
-        'writable',
-        'ssh-authkeys',
-        'git-config',
-        'daemon',
-        'gitweb',
-        'cgit',
-        'update-gitweb-access-list',
-        'repo-specific-hooks',
-        'git-annex-shell ua',
-    ],
-);
-1;"))
-
-(define my-git-http-configuration
-  (git-http-configuration
-   (git-root "/var/lib/gitolite/repositories")))
-
-(define my-cgit-configuration-nginx
-  (list
-   (nginx-server-configuration
-    (server-name '("git.guix-patches.cbaines.net"))
-    (listen '("80"))
-    (locations
-     (list
-      (nginx-location-configuration
-       (uri "^~ /.well-known/acme-challenge/")
-       (body '("root /srv/http/beid.cbaines.net;")))
-      (nginx-location-configuration
-       (uri "= /.well-known/acme-challenge/")
-       (body '("return 404;")))
-      (nginx-location-configuration
-       (uri "/")
-       (body '("return 301 https://git.guix-patches.cbaines.net$request_uri;"))))))
-   (nginx-server-configuration
-    (server-name '("git.guix-patches.cbaines.net"))
-    (root cgit)
-    (locations
-     (list
-      (git-http-nginx-location-configuration my-git-http-configuration)
-      (nginx-location-configuration
-       (uri "@cgit")
-       (body '("fastcgi_param SCRIPT_FILENAME $document_root/lib/cgit/cgit.cgi;"
-               "fastcgi_param PATH_INFO $uri;"
-               "fastcgi_param QUERY_STRING $args;"
-               "fastcgi_param HTTP_HOST $server_name;"
-               "fastcgi_pass 127.0.0.1:9000;")))))
-    (try-files (list "$uri" "@cgit"))
-    (listen '("443 ssl"))
-    (ssl-certificate
-     "/etc/letsencrypt/live/git.guix-patches.cbaines.net/fullchain.pem")
-    (ssl-certificate-key
-     "/etc/letsencrypt/live/git.guix-patches.cbaines.net/privkey.pem"))))
-
-(define my-gitolite-configuration
-  (gitolite-configuration
-   (rc-file my-gitolite-rc-file)
-   (admin-pubkey (local-file "keys/ssh/cbaines.pub"))))
-
-(define my-cgit-configuration
-  (cgit-configuration
-   (enable-git-config? #t)
-   (repository-directory "/var/lib/gitolite/repositories")
-   (project-list "/var/lib/gitolite/projects.list")
-   (root-title "Guix Patches")
-   (root-desc "Git Repositories")
-   (clone-url '("https://git.guix-patches.cbaines.net/git/$CGIT_REPO_URL"
-                "git@git.guix-patches.cbaines.net:$CGIT_REPO_URL"))
-   (max-repo-count 100)
-   (snapshots '("tar" "tar.gz"))
-   (remove-suffix? #t)
-   (enable-index-owner? #f)
-   (enable-index-links? #t)
-   (enable-commit-graph? #t)
-   (nginx my-cgit-configuration-nginx)))
+                     guile-xyz python-web gnupg django sqlite)
 
 (define patchwork-nginx-server-configuration
   (nginx-server-configuration
    (server-name '("patches.guix-patches.cbaines.net"))
    (listen '("443 ssl"))
    (root "/srv/http/patches.guix-patches.cbaines.net")
-   (ssl-certificate "/etc/letsencrypt/live/git.guix-patches.cbaines.net/fullchain.pem")
-   (ssl-certificate-key "/etc/letsencrypt/live/git.guix-patches.cbaines.net/privkey.pem")
+   (ssl-certificate "/etc/letsencrypt/live/patches.guix-patches.cbaines.net/fullchain.pem")
+   (ssl-certificate-key "/etc/letsencrypt/live/patches.guix-patches.cbaines.net/privkey.pem")
    (locations
     (list
      (nginx-location-configuration
@@ -154,7 +62,7 @@
      (nginx-named-location-configuration
       (name "guix-data-service")
       (body '("proxy_pass http://guix-data-service-proxy;"
-              "proxy_read_timeout 300s;"
+              "proxy_read_timeout 400s;"
               "proxy_set_header Host            $host;"
               "proxy_set_header X-Forwarded-For $remote_addr;"
 
@@ -165,6 +73,10 @@
               "proxy_cache_background_update on;"
               "proxy_cache_lock on;"
               "add_header X-Cache-Status $upstream_cache_status;"
+
+              "if ($http_user_agent ~ (Bytespider|ClaudeBot) ) {
+  return 403;
+}"
 
               "gzip on;"
               "gzip_types text/html application/json;"
@@ -240,23 +152,98 @@
                    (uri "= /.well-known/acme-challenge/")
                    (body '("return 404;"))))))))))))
 
+(define (guix-data-service-guix-cleanup guix-data-service)
+  (program-file
+   "guix-cleanup"
+   (with-extensions
+       (cons guix-data-service
+             (map second (package-transitive-propagated-inputs
+                          guix-data-service)))
+     #~(begin
+         (setvbuf (current-output-port) 'line)
+         (setvbuf (current-error-port) 'line)
+
+         (simple-format #t "~A: start: guix-cleanup\n"
+                        (strftime "%c" (localtime (current-time))))
+
+         (use-modules (prometheus)
+                      ((guix scripts processes) #:select (daemon-sessions))
+                      (guix build utils)
+                      (guix build syscalls))
+
+         (with-file-lock/no-wait "/tmp/guix-cleanup-lock"
+           (lambda ()
+             (simple-format #t "~A: skipping: guix-cleanup\n"
+                            (strftime "%c" (localtime (current-time)))))
+           (let* ((daemon-idle? (null? (daemon-sessions)))
+                  (free-space-threshold (* 35 (expt 2 30)))
+                  (free-space (free-disk-space "/gnu/store"))
+                  (daemon-db-size
+                   (stat:size (stat "/var/guix/db/db.sqlite")))
+                  (low-free-space?
+                   (< free-space free-space-threshold))
+                  (large-daemon-db?
+                   (> daemon-db-size
+                      (* 13
+                         (expt 2 30)))))
+             (simple-format #t "guix-cleanup: free-space: ~A, daemon-db-size: ~A\n"
+                            free-space
+                            daemon-db-size)
+             (when low-free-space?
+               (invoke "guix" "gc"))
+             (when large-daemon-db?
+               (let loop ((attempt 0))
+                 (with-exception-handler
+                     (lambda (exn)
+                       (if (< attempt 30)
+                           (begin
+                             (sleep 20)
+                             (loop (+ 1 attempt)))
+                           (simple-format #t "guix-cleanup: giving up vacuuming database\n")))
+                   (lambda ()
+                     (invoke "guix" "gc" "--vacuum-database"))
+                   #:unwind? #t)))
+
+             ;; Just record if something happened
+             (when (or low-free-space?
+                       large-daemon-db?)
+               (let* ((registry (make-metrics-registry
+                                 #:namespace "guixdataservicecleanup"))
+                      (completion-time-metric
+                       (make-gauge-metric registry "guix_cleanup_completion_time")))
+                 (metric-set completion-time-metric (current-time))
+                 (write-textfile registry
+                                 (string-append
+                                  "/var/lib/prometheus/node-exporter/"
+                                  "guix-data-service-guix-cleanup.prom"))))))))))
+
 (define (guix-data-service-derivation-cleanup guix-data-service)
   (program-file
    "guix-data-service-derivation-cleanup"
-   (with-extensions (cons* guix-data-service
-                           guile-gcrypt
-                           (map (match-lambda
-                                  ((name pkg) pkg))
-                                (package-propagated-inputs guix-data-service)))
-                    #~(begin
-                        (setvbuf (current-output-port) 'line)
-                        (setvbuf (current-error-port) 'line)
+   (with-extensions
+       (cons guix-data-service
+             (map second (package-transitive-propagated-inputs
+                          guix-data-service)))
+     #~(begin
+         (setvbuf (current-output-port) 'line)
+         (setvbuf (current-error-port) 'line)
 
-                        (simple-format #t "~A: start: guix-data-service-derivation-cleanup\n"
-                                       (strftime "%c" (localtime (current-time))))
-                        (use-modules (guix-data-service data-deletion))
-                        (begin
-                          (delete-unreferenced-derivations))))
+         (simple-format #t "~A: start: guix-data-service-derivation-cleanup\n"
+                        (strftime "%c" (localtime (current-time))))
+         (use-modules (prometheus)
+                      (guix-data-service data-deletion))
+         (begin
+           (delete-unreferenced-derivations)
+
+           (let* ((registry (make-metrics-registry
+                             #:namespace "guixdataservicecleanup"))
+                  (completion-time-metric
+                   (make-gauge-metric registry "derivation_completion_time")))
+             (metric-set completion-time-metric (current-time))
+             (write-textfile registry
+                             (string-append
+                              "/var/lib/prometheus/node-exporter/"
+                              "guix-data-service-derivation-cleanup.prom"))))))
    #:guile
    (car
     (assoc-ref (package-native-inputs guix-data-service)
@@ -265,20 +252,30 @@
 (define (guix-data-service-nars-cleanup guix-data-service)
   (program-file
    "guix-data-service-nars-cleanup"
-   (with-extensions (cons* guix-data-service
-                           guile-gcrypt
-                           (map (match-lambda
-                                  ((name pkg) pkg))
-                                (package-propagated-inputs guix-data-service)))
-                    #~(begin
-                        (setvbuf (current-output-port) 'line)
-                        (setvbuf (current-error-port) 'line)
+   (with-extensions
+       (cons guix-data-service
+             (map second (package-transitive-propagated-inputs
+                          guix-data-service)))
+     #~(begin
+         (setvbuf (current-output-port) 'line)
+         (setvbuf (current-error-port) 'line)
 
-                        (simple-format #t "~A: start: guix-data-service-nars-cleanup\n"
-                                       (strftime "%c" (localtime (current-time))))
-                        (use-modules (guix-data-service data-deletion))
-                        (begin
-                          (delete-nars-for-unknown-store-paths))))
+         (simple-format #t "~A: start: guix-data-service-nars-cleanup\n"
+                        (strftime "%c" (localtime (current-time))))
+         (use-modules (prometheus)
+                      (guix-data-service data-deletion))
+         (begin
+           (delete-nars-for-unknown-store-paths)
+
+           (let* ((registry (make-metrics-registry
+                             #:namespace "guixdataservicecleanup"))
+                  (completion-time-metric
+                   (make-gauge-metric registry "nars_completion_time")))
+             (metric-set completion-time-metric (current-time))
+             (write-textfile registry
+                             (string-append
+                              "/var/lib/prometheus/node-exporter/"
+                              "guix-data-service-nars-cleanup.prom"))))))
    #:guile
    (car
     (assoc-ref (package-native-inputs guix-data-service)
@@ -288,46 +285,124 @@
   (program-file
    "guix-data-service-branch-cleanup"
    (with-extensions
-    (cons* guix-data-service
-           guile-gcrypt
-           (map (match-lambda
-                  ((name pkg) pkg))
-                (package-propagated-inputs guix-data-service)))
-    #~(begin
-        (setvbuf (current-output-port) 'line)
-        (setvbuf (current-error-port) 'line)
+       (cons guix-data-service
+             (map second (package-transitive-propagated-inputs
+                          guix-data-service)))
+     #~(begin
+         (setvbuf (current-output-port) 'line)
+         (setvbuf (current-error-port) 'line)
 
-        (simple-format #t "~A: start: guix-data-service-branch-cleanup\n"
-                       (strftime "%c" (localtime (current-time))))
-        (use-modules (squee)
-                     (ice-9 match)
-                     (guix-data-service database)
-                     (guix-data-service data-deletion))
-        (begin
-          (delete-data-for-all-deleted-branches)
-          (delete-revisions-for-all-branches-except-most-recent-n 350)
+         (simple-format #t "~A: start: guix-data-service-branch-cleanup\n"
+                        (strftime "%c" (localtime (current-time))))
+         (use-modules (squee)
+                      (ice-9 match)
+                      (prometheus)
+                      (guix-data-service database)
+                      (guix-data-service data-deletion)
+                      (guix-data-service model package-derivation-by-guix-revision-range))
+         (begin
+           (define delete-revisions-from-branch
+             (@@ (guix-data-service data-deletion) delete-revisions-from-branch))
 
-          (with-postgresql-connection
-           "data-deletion"
-           (lambda (conn)
-             (for-each
-              (match-lambda
-                ((git-repository-id branch)
-                 (delete-revisions-from-branch-except-most-recent-n
-                  conn
-                  (string->number git-repository-id)
-                  branch
-                  1)))
-              (exec-query
-               conn
-               "
+           (delete-data-for-all-deleted-branches)
+           (with-exception-handler
+               (lambda (exn)
+                 (simple-format
+                  #t "failed deleting revisions except most recent: ~A\n"
+                  exn))
+             (lambda ()
+               (delete-revisions-for-all-branches-except-most-recent-n 200))
+             #:unwind? #t)
+
+           (with-postgresql-connection
+            "data-deletion"
+            (lambda (conn)
+              (for-each
+               (match-lambda
+                 ((git-repository-id branch-name)
+                  ;; Temporary cleanup
+                  (when (or (string-prefix? "wip-" branch-name)
+                            (string-prefix? "version-" branch-name))
+                    (simple-format #t "deleting ~A\n" branch-name)
+                    (delete-data-for-branch conn
+                                            (string->number git-repository-id)
+                                            branch-name))
+
+                  ;; We want to delete all revisions prior to the
+                  ;; latest processed revision
+                  (let ((commits
+                         (map
+                          car
+                          (exec-query
+                           conn
+                           "
+SELECT commit
+FROM git_commits
+INNER JOIN git_branches
+  ON git_branches.id = git_commits.git_branch_id
+ AND git_branches.git_repository_id = $1
+ AND git_branches.name = $2
+WHERE git_commits.datetime < (
+  SELECT datetime
+  FROM git_commits
+  INNER JOIN git_branches
+    ON git_branches.id = git_commits.git_branch_id
+   AND git_branches.git_repository_id = $1
+   AND git_branches.name = $2
+  INNER JOIN load_new_guix_revision_jobs
+    ON load_new_guix_revision_jobs.commit = git_commits.commit
+   AND load_new_guix_revision_jobs.git_repository_id = $1
+  ORDER BY CASE WHEN load_new_guix_revision_jobs.succeeded_at IS NULL THEN 0
+           ELSE 1
+           END DESC,
+           datetime DESC
+  LIMIT 1
+)
+  AND commit != ''
+ORDER BY datetime DESC"
+                           (list git-repository-id
+                                 branch-name)))))
+                    (unless (null? commits)
+                      (simple-format
+                       #t
+                       "deleting ~A commits from ~A\n"
+                       (length commits)
+                       branch-name)
+                      (delete-revisions-from-branch
+                       conn
+                       (string->number git-repository-id)
+                       branch-name
+                       ;; Delete the "branch deleted" commits as well
+                       ;; TODO Handle this better
+                       (cons "" commits))
+
+                      (simple-format
+                       #t
+                       "repopulating package_derivations_by_guix_revision_range\n")
+                      (insert-guix-revision-package-derivation-entries
+                       conn
+                       git-repository-id
+                       branch-name)))))
+               (exec-query
+                conn
+                "
 SELECT git_repository_id, name
 FROM git_branches
 WHERE
     (git_repository_id = 1 AND name LIKE 'issue-%')
   OR
     (git_repository_id = 2 AND name NOT LIKE 'master')
-ORDER BY id ASC")))))))
+ORDER BY id ASC"))))
+
+           (let* ((registry (make-metrics-registry
+                             #:namespace "guixdataservicecleanup"))
+                  (completion-time-metric
+                   (make-gauge-metric registry "branch_completion_time")))
+             (metric-set completion-time-metric (current-time))
+             (write-textfile registry
+                             (string-append
+                              "/var/lib/prometheus/node-exporter/"
+                              "guix-data-service-branch-cleanup.prom"))))))
    #:guile
    (car
     (assoc-ref (package-native-inputs guix-data-service)
@@ -335,13 +410,23 @@ ORDER BY id ASC")))))))
 
 (define mcron-service-configuration
   (mcron-configuration
-   (jobs (list #~(job "30 */6 * * *"
-                      "guix gc -F 10G")
-               #~(job "0 1 * * *"
-                      "guix gc")
+   (jobs (list #~(job "0 * * * *"
+                      #$(guix-data-service-guix-cleanup my-guix-data-service))
+               #~(job "2 * * * *"
+                      #$(file-append
+                         sqlite
+                         "/bin/sqlite3 /var/guix/db/db.sqlite \"PRAGMA wal_checkpoint(TRUNCATE);\""))
+               #~(job "0 1 * * 1"
+                      "rm -r /var/lib/guix-data-service/.cache/guix/substitute/*")
+               #~(job "0 1 * * 1"
+                      "rm -r /var/log/postgresql/postgres*")
                #~(job "0 0 * * *"
                       #$(guix-data-service-branch-cleanup my-guix-data-service))
-               #~(job "0 0 * * *"
+               #~(job "0 8 * * *"
+                      #$(guix-data-service-branch-cleanup my-guix-data-service))
+               #~(job "0 16 * * *"
+                      #$(guix-data-service-branch-cleanup my-guix-data-service))
+               #~(job "0 1 * * *"
                       #$(guix-data-service-nars-cleanup my-guix-data-service))
                #~(job "0 2 * * 0"
                       #$(guix-data-service-derivation-cleanup my-guix-data-service))))))
@@ -362,9 +447,16 @@ ORDER BY id ASC")))))))
                          (device (file-system-label "root"))
                          (mount-point "/")
                          (type "ext4"))
+                       (file-system
+                        (device "/dev/disk/by-id/scsi-0HC_Volume_101385303")
+                        (mount-point "/mnt/beid-postgresql-additional-data")
+                        (type "ext4")
+                        (options "discard"))
                        %base-file-systems))
 
-  (swap-devices '("/swapfile"))
+  (swap-devices
+   (list (swap-space
+          (target "/swapfile"))))
 
   (users (cons (user-account
                 (name "chris")
@@ -386,6 +478,8 @@ ORDER BY id ASC")))))))
                                  (guix-data-service-nars-cleanup my-guix-data-service))
              (extra-special-file "/usr/bin/guix-data-service-derivation-cleanup"
                                  (guix-data-service-derivation-cleanup my-guix-data-service))
+             (extra-special-file "/usr/bin/guix-data-service-guix-cleanup"
+                                 (guix-data-service-guix-cleanup my-guix-data-service))
 
              (service ntp-service-type)
              (service openssh-service-type
@@ -398,7 +492,6 @@ ORDER BY id ASC")))))))
                         (list (certificate-configuration
                                (domains
                                 '(;; Domains for the guix patches testing setup
-                                  "git.guix-patches.cbaines.net"
                                   "patches.guix-patches.cbaines.net")))
                               (certificate-configuration
                                (domains
@@ -410,24 +503,17 @@ ORDER BY id ASC")))))))
              (service guix-data-service-type
                       (guix-data-service-configuration
                        (package my-guix-data-service)
-                       (getmail-idle-mailboxes '("INBOX"))
                        (extra-options
-                        '("--postgresql-statement-timeout=300000"
-                          "--postgresql-connections=64"))
+                        '("--postgresql-statement-timeout=120000"
+                          "--postgresql-connections=72"))
                        (extra-process-jobs-options
-                        '("--max-processes=1"
-                          "--latest-branch-revision-max-processes=4"))
-                       (commits-getmail-retriever-configuration
-                        (getmail-retriever-configuration
-                         (type "SimpleIMAPSSLRetriever")
-                         (server "imap.cbaines.net")
-                         (port 993)
-                         (username "guix-patches")
-                         (password-command
-                          (list (file-append coreutils "/bin/cat")
-                                "/etc/guix-data-service-guix-patches-imap-password"))
-                         (extra-parameters
-                          '((mailboxes . ("INBOX"))))))))
+                        `("--max-processes=1"
+                          "--latest-branch-revision-max-processes=1"
+                          "--per-job-parallelism=6"
+                          "--inferior-set-environment-variable=GUIX_DOWNLOAD_METHODS=upstream"
+                          "--skip-system-tests"
+                          ,(simple-format #f "--free-space-requirement=~A"
+                                          (* 40 (expt 2 30)))))))
 
              (service prometheus-node-exporter-service-type)
              (service httpd-service-type
@@ -451,7 +537,8 @@ host	all	all	127.0.0.1/32 	md5
 host	all	all	::1/128 	md5"))
                          (extra-config
                           '(("session_preload_libraries" "auto_explain")
-                            ("auto_explain.log_min_duration" "1000ms")
+                            ("auto_explain.log_min_duration" "30000ms")
+                            ("log_autovacuum_min_duration" "30s")
                             ("max_connections" 500)
                             ("random_page_cost" 1.0)
                             ("work_mem" "1GB")
@@ -459,21 +546,21 @@ host	all	all	::1/128 	md5"))
                             ("effective_cache_size" "28 GB")
                             ("max_worker_processes" 4)
                             ("max_parallel_workers_per_gather" 4)
-                            ("autovacuum_vacuum_cost_limit" 2000)
-                            ("autovacuum_vacuum_threshold" 0)
+                            ("vacuum_cost_limit" 10000)
+                            ("autovacuum_max_workers" 6)
+                            ("autovacuum_vacuum_scale_factor" 0.02)
+                            ("autovacuum_vacuum_cost_delay" 0)
+                            ("max_parallel_maintenance_workers" 4)
+                            ;; ("autovacuum_vacuum_threshold" 0)
                             ("default_statistics_target" 10000)
                             ("effective_io_concurrency" 200)
                             ("logging_collector" #t)
                             ("log_directory" "/var/log/postgresql")))))))
-             (service gitolite-service-type my-gitolite-configuration)
-             (simple-service 'gitolite-home-permissions
-                             activation-service-type
-                             #~(chmod "/var/lib/gitolite" #o750))
 
-             (service cgit-service-type my-cgit-configuration)
-             (service fcgiwrap-service-type
-                      (fcgiwrap-configuration
-                       (group "git")))
+             (service earlyoom-service-type
+                      (earlyoom-configuration
+                       (minimum-available-memory 3)
+                       (minimum-free-swap 5)))
 
              (service patchwork-service-type
                       (patchwork-configuration
@@ -533,6 +620,16 @@ DEFAULT_AUTO_FIELD = 'django.db.models.AutoField'
                (guix-service-type
                 config => (guix-configuration
                            (inherit config)
+                           (substitute-urls
+                            `(,@(guix-configuration-substitute-urls config)
+                              ;; So that the data service can
+                              ;; substitute from itself
+                              "https://data.qa.guix.gnu.org"))
+                           (authorized-keys
+                            (list
+                             (local-file "keys/guix/bordeaux.guix.gnu.org-export.pub")
+                             (local-file "keys/guix/berlin.guixsd.org-export.pub")
+                             (local-file "keys/guix/data.qa.guix.gnu.org.pub")))
                            (max-silent-time (* 60 60 3))
                            (timeout (* 60 60 24))
                            (build-accounts 32)
