@@ -146,3 +146,22 @@ evaluations before 1731776:
    as old
    where builds.id = old.id;
 #+end_src
+
+** Analyzing the build backlog
+
+The command below displays pending aarch64-linux builds scheduled more
+than 3 months ago:
+
+#+begin_src sql
+  select id, nix_name, evaluation
+  from builds where status < -1 and system  = 'aarch64-linux'
+   and timestamp < (extract (epoch from now())::int - 7776000);
+#+end_src
+
+The following one cancels them:
+
+#+begin_src sql
+  update builds set status = 4
+  where status < -1 and system  = 'aarch64-linux'
+    and timestamp < (extract (epoch from now())::int - 7776000);
+#+end_src
