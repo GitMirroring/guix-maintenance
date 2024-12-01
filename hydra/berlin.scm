@@ -571,12 +571,12 @@ An incremental send is attempted if a PARENT snapshot is provided."
                                     %zabbix-nginx-local-server))
                        (db-secret-file "/root/zabbix-front-end-secrets")))
 
-             ;; For the Zabbix database.  It was created by manually
-             ;; following the instructions here:
+             ;; For the Cuirass (and Zabbix) database.  It was created by
+             ;; manually following the instructions here:
              ;; https://www.zabbix.com/documentation/3.0/manual/appendix/install/db_scripts
              (service postgresql-service-type
                       (postgresql-configuration
-                       (postgresql postgresql-13)
+                       (postgresql postgresql-15)
                        (config-file
                         (postgresql-config-file
 
