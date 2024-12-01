@@ -123,10 +123,11 @@
      192)
     ;; Node 129 is not listed here, as it's used as Berlin's twin and
     ;; has its own configuration file, deploy-node-129.scm.
-    (130
-     "141.80.167.187"
-     "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAICZilog+9Jdim9k07baYK6QZfkZRZbQQriExjtOEfjQ5"
-     192)))
+
+    ;; Node 130 is not listed here, it's used for
+    ;; data.qa.guix.gnu.org.  The configuration is in
+    ;; deploy-node-130.scm.
+    ))
 
 (define %authorized-guix-keys
   ;; List of authorized 'guix archive' keys.
