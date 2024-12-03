@@ -660,6 +660,23 @@ to a selected directory.")
             (specifications (cuirass-specs branches systems))
             (parameters "/etc/cuirass.scm"))))
 
+(define (wrapped-guix guix)
+  "Wrap GUIX such that the 'GC_RETRY_SIGNALS' environment variable is set to
+\"0\".  This is a workaround for <https://issues.guix.gnu.org/74632>."
+  (let ((wrapper (program-file "guix"
+                               #~(begin
+                                   (setenv "GC_RETRY_SIGNALS" "0")
+                                   (apply execl #$(file-append guix "/bin/guix")
+                                          #$(file-append guix "/bin/guix")
+                                          (cdr (command-line)))))))
+    (computed-file "guix-no-retry-signals"
+                   (with-imported-modules '((guix build utils))
+                     #~(begin
+                         (use-modules (guix build utils))
+                         (mkdir-p (string-append #$output "/bin"))
+                         (copy-file #$wrapper
+                                    (string-append #$output "/bin/guix")))))))
+
 (define* (frontend-services sysadmins #:key
                             (gc-threshold (* 800 GiB))
                             nginx-config-file
@@ -691,6 +708,12 @@ to a selected directory.")
          ;; The Web service.
          (service guix-publish-service-type
                   (guix-publish-configuration
+
+                   ;; XXX: Work around <https://issues.guix.gnu.org/74632>:
+                   ;; occasional "Signals delivery fails constantly" from
+                   ;; libgc under high load.
+                   (guix (wrapped-guix guix))
+
                    (port 3000)
                    (cache "/var/cache/guix/publish")
                    (ttl nar-ttl)
