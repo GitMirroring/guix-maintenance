@@ -59,7 +59,6 @@
 (define fosshost-2-ip4 "147.75.35.155")
 (define overdrive1-ip4 "91.160.117.201")
 (define overdrive1-ip6 "2a01:e0a:1d:7270:af76:b9b:ca24:c465")
-(define data.qa-ip4 "88.99.33.53")
 (define monokuma-ip6 "2a02:8010:68c1:0:e2ff:f7ff:fe00:2059")
 (define dover-ip6 "2a02:8010:68c1::e2ff:f7ff:fe00:20b3")
 (define hatysa-ip6 "2a02:8010:68c1::d263:b4ff:fe03:b9af")
@@ -123,7 +122,7 @@
   ("ci"       ""  "IN"  "A"      berlin-ip4)
   ("disarchive" ""  "IN"  "A"    berlin-ip4)
   ("data"     ""  "IN"  "A"      "78.47.68.4")
-  ("data.qa"  ""  "IN"  "A"      data.qa-ip4)
+  ("data.qa"  ""  "IN"  "A"      hydra-guix-129-ip4)
   ("git.qa"   ""  "IN"  "A"      bayfront-ip4)
   ("git.qa"   ""  "IN"  "AAAA"   bayfront-ip6)
   ("coordinator.bayfront"
@@ -156,4 +155,4 @@
             (origin "guix.gnu.org")
             (ns primary-ns)
             (entries guix.gnu.org.zone)
-            (serial 2024091111)))))
+            (serial 2024120821)))))
