@@ -313,7 +313,7 @@ collection instead."
                 (systems '("x86_64-linux")))
                (specification
                 (name "time-travel")
-                (build '(manifests "etc/time-travel-manifest.scm"))
+                (build '(manifests "etc/manifests/time-travel.scm"))
                 (period (* 12 3600))
                 (priority 3)
                 (systems '("x86_64-linux")))
