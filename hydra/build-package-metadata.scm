@@ -48,7 +48,7 @@
              (srfi srfi-1)
              (srfi srfi-26))
 
-(define (all-packages)             ;XXX: copied form 'etc/source-manifest.scm'
+(define (all-packages)             ;XXX: copied form 'etc/manifests/source.scm'
   "Return the list of all the packages, public or private, omitting only
 superseded packages."
   (fold-packages (lambda (package lst)
@@ -59,7 +59,7 @@ superseded packages."
                  '()
                  #:select? (negate package-superseded)))
 
-(define (all-origins)              ;XXX: copied form 'etc/source-manifest.scm'
+(define (all-origins)              ;XXX: copied form 'etc/manifests/source.scm'
   "Return the list of origins referred to by all the packages."
   (let loop ((packages (all-packages))
              (origins  '())

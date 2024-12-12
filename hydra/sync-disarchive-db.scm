@@ -2,7 +2,7 @@
 !#
 ;;; Synchronizing a copy of the Disarchive database.
 ;;;
-;;; Copyright © 2021 Ludovic Courtès <ludo@gnu.org>
+;;; Copyright © 2021, 2024 Ludovic Courtès <ludo@gnu.org>
 ;;;
 ;;; This program is free software: you can redistribute it and/or modify
 ;;; it under the terms of the GNU General Public License as published by
@@ -63,7 +63,7 @@ successfully built, or the store file name of its derivation."
   ;; Note: In both cases, the build farm at *CUIRASS-URL* is trusted to
   ;; provide a valid database.  If the build farm is compromised, it could
   ;; give something that does not correspond to 'guix build -m
-  ;; etc/disarchive-manifest.scm'.  Such malicious changes to the database
+  ;; etc/manifests/disarchive.scm'.  Such malicious changes to the database
   ;; would be detected since the database is content-addressed; the only risk
   ;; is denial of service, if the database lacks entries or if it contains
   ;; bogus entries.

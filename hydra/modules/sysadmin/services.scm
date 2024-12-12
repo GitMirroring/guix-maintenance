@@ -296,13 +296,13 @@ collection instead."
                 (systems '("x86_64-linux")))
                (specification
                 (name "source")
-                (build '(manifests "etc/source-manifest.scm"))
+                (build '(manifests "etc/manifests/source.scm"))
                 (period 7200)
                 (priority 3)
                 (systems '("x86_64-linux")))
                (specification
                 (name "disarchive")
-                (build '(manifests "etc/disarchive-manifest.scm"))
+                (build '(manifests "etc/manifests/disarchive.scm"))
                 (build-outputs
                  (list (build-output
                         (job "disarchive-collection")
@@ -330,7 +330,7 @@ collection instead."
      #$@(if (member "kernel-updates" branches)
             #~((specification
                 (name "kernel-updates")
-                (build '(manifests "etc/kernels-manifest.scm"))
+                (build '(manifests "etc/manifests/kernels.scm"))
                 (channels
                  (list (channel
                         (inherit %default-guix-channel)
