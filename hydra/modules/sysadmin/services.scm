@@ -312,9 +312,21 @@ collection instead."
                 (priority 2)
                 (systems '("x86_64-linux")))
                (specification
+                (name "security-updates")
+                (build '(manifests "etc/manifests/upgrade.scm"))
+                (period (* 12 3600))
+                (priority 7)
+                (systems '("x86_64-linux" "i686-linux")))
+               (specification
+                (name "ungrafting")
+                (build '(manifests "etc/manifests/ungraft.scm"))
+                (period (* 12 3600))
+                (priority 6)
+                (systems '("x86_64-linux" "i686-linux")))
+               (specification
                 (name "time-travel")
                 (build '(manifests "etc/manifests/time-travel.scm"))
-                (period (* 12 3600))
+                (period (* 24 3600))
                 (priority 3)
                 (systems '("x86_64-linux")))
               (specification
