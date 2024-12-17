@@ -1005,7 +1005,7 @@ access_log   /var/log/nginx/git.qa.access.log;"))
      (list
       (nginx-location-configuration
        (uri "^~ /.well-known/acme-challenge/")
-       (body '("root /srv/http/qa.guix.gnu.org;")))
+       (body '("root /var/www;")))
       (nginx-location-configuration
        (uri "= /.well-known/acme-challenge/")
        (body '("return 404;")))
