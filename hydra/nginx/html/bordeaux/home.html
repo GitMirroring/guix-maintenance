@@ -42,3 +42,38 @@
   bordeaux.guix.gnu.org, so no extra configuration should be
   necessary.
 </p>
+
+<h2>Roadmap</h2>
+
+Current open issues:
+<ul>
+  <li>
+    Hosting for <a href="https://data.guix.gnu.org/">data.guix.gnu.org</a>
+    <p>
+      data.guix.gnu.org is currently used to compute and provide
+      derivations for builds, Chris rents the hosting from Hetzner but
+      this isn't a long term approach
+    </p>
+  </li>
+  <li>
+    Computing the guix self derivations can require performing builds
+    (<a href="https://issues.guix.gnu.org/74942">#74942</a>)
+    <p>
+      This slows down the data service, requires it to use emulation
+      to compute derivations for non x86_64-linux systems, and can
+      cause it to fail to process revisions when builds take too long.
+    </p>
+  </li>
+  <li>
+    Monitoring and observability
+    <p>
+      Currently Prometheus and Alertmanager are used, but this needs
+      moving to proper hosting as well as getting packages and
+      services in to Guix.
+    </p>
+    <p>
+      There's also a need to improve the bffe to show more information
+      about agents, for example recent build events.
+    </p>
+  </li>
+</ul>
