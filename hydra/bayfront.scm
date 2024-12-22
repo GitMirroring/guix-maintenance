@@ -1480,7 +1480,21 @@ access_log   /var/log/nginx/git.qa.access.log;"))
               ;; 26a56f76ab77b6f8bb93ce16d511cc8340a98da5 reverted in
               ;; 29a0d1c4e6d4c00ddea1674b531312f201675cbb
               "589afea9e36c75ffe291d89301025b554624c198"
-              "a977900d76b7585c401222a3ce8bbb82e5f6da45"))))
+              "a977900d76b7585c401222a3ce8bbb82e5f6da45"
+
+              ;; 36e30a33e8c67d15ccfae6e4a4289c193f0759ad reverted in
+              ;; c4a2b99f7d06ef5676d4148410a3b734c286f7cb
+              "36e30a33e8c67d15ccfae6e4a4289c193f0759ad"
+
+              ;; 5fb5cbb8b4c8a87cdb49658ab86e2f4c8721c3d2 reverted in
+              ;; 258aab2c9b3cf320fc025c282934f215a0d9ea3e
+              "4c99ef43f09d541890c5b6a7bd1e3207597bae75"
+              "ff7bba8baa293865b92316824e1ae1c3b04db97c"
+
+              ;; a9abf9a7b30f6801e122cae759df87b44c458773 reverted in
+              ;; ea11d3608566174c4bae70faa4f9d0c67748d2db
+              "a9abf9a7b30f6801e122cae759df87b44c458773"
+              "bb5ccbfc70e833dadb0e6445422c6254a9de3002"))))
          #:web-server-args
          `(#:controller-args
            (#:title "bordeaux.guix.gnu.org"
