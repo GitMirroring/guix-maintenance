@@ -1452,6 +1452,10 @@ access_log   /var/log/nginx/git.qa.access.log;"))
            (submit-builds-for-channel-instances? #t)
            (build-keyword-arguments keyword-arguments-for-derivation)
            (data-service-build-server-id 2)
+           (revision-parameters
+            ;; Fetch a few more revisions to make sure we cover slow
+            ;; to process revisions
+            '((limit_results . 300)))
            (parallelism 12)
            ;; Commits to ignore, mostly commits that include changes
            ;; that were later reverted because they inadvertently
