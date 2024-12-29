@@ -34,4 +34,6 @@
   (;; From commit 2cbede5935eb6a40173bbdf30a9ad22bf7574c22 (Jan. 2020).  See
    ;; <https://lists.gnu.org/archive/html/guix-devel/2020-01/msg00499.html>.
    "1EFB 0909 1F17 D28C CBF9  B13A 53D4 57B2 D636 EE82"
-   (name "roptat"))))
+   (name "roptat"))
+  ("705A 29B7 01EE 410E B6F9  236E 92F1 D22C 608E E7E5"
+   (name "zimoun"))))
