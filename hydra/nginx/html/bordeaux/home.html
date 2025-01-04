@@ -43,6 +43,19 @@
   necessary.
 </p>
 
+<h2>Aim</h2>
+
+<p>
+  The primary aim is to enable <a href="https://qa.guix.gnu.org/">qa.guix.gnu.org</a>
+  both by building the Guix master branch as a baseline and also
+  performing builds for other branches and patches.
+</p>
+
+<p>
+  As a secondary aim, the bordeaux build farm aims to be a good source
+  of substitutes, providing a large number of nars at fast speeds.
+</p>
+
 <h2>Roadmap</h2>
 
 If you have any comments or questions about the roadmap, email
@@ -83,12 +96,53 @@ guix-devel@gnu.org. Current open issues:
     </p>
   </li>
   <li>
+    Build coordinator database backup
+    <p>
+      The build coordinator SQLite database is stored on bayfront, but
+      isn't currently backed up.
+    </p>
+    <p>
+      Having backups would make it easier to restore the database to a
+      recent state in the case of a problem (hardware or otherwise)
+      that causes the database to be lost or corrupted.
+    </p>
+  </li>
+  <li>
     Computing the guix self derivations can require performing builds
     (<a href="https://issues.guix.gnu.org/74942">#74942</a>)
     <p>
       This slows down the data service, requires it to use emulation
       to compute derivations for non x86_64-linux systems, and can
       cause it to fail to process revisions when builds take too long.
+    </p>
+  </li>
+  <li>
+    bordeaux build logs storage and backup
+    <p>
+      The build coordinator collects build logs and they're currently
+      stored on bayfront in
+      /var/lib/guix-build-coordinator/build-logs. There should be a
+      log file for every build that's ever happened, so ~7,400,000 as
+      of the start of 2025. There's not a plan currently about what to
+      do with the logs long term.
+    </p>
+    <p>
+      Assuming long term storage is the plan, as they're just stored
+      on a single machine, having some additional redundancy would
+      decrease the chance that any are lost.
+    </p>
+  </li>
+  <li>
+    Build coordinator database maintenance
+    <p>
+      The build coordinator SQLite database grew from 43.2GiB to
+      97.4GiB in 2024. Performance still seems to be OK.
+    </p>
+    <p>
+      The database will continue to grow, so if performance does
+      become and issue or there's just a need to save space, then the
+      build coordinator will need some work to enable pruning the
+      database.
     </p>
   </li>
 </ul>
