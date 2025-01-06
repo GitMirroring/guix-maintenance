@@ -181,36 +181,42 @@
           (ssl-certificate "/etc/letsencrypt/live/data.qa.guix.gnu.org/fullchain.pem")
           (ssl-certificate-key "/etc/letsencrypt/live/data.qa.guix.gnu.org/privkey.pem")
           (locations
-           (list
-            (nginx-location-configuration
-             (uri "/")
-             (body '("try_files $uri $uri/ @guix-data-service;")))
-            (nginx-location-configuration
-             (uri "~ /dumps/(.+)")
-             (body `(("root /var/lib/guix-data-service;"
-                      "try_files $uri =404;"))))
-            (nginx-named-location-configuration
-             (name "guix-data-service")
-             (body '("proxy_pass http://qa-data-service;"
-                     "proxy_read_timeout 400s;"
-                     "proxy_set_header Host            $host;"
-                     "proxy_set_header X-Forwarded-For $remote_addr;"
+           (let ((common-lines
+                  '("proxy_pass http://qa-data-service;"
+                    "proxy_read_timeout 400s;"
+                    "proxy_set_header Host            $host;"
+                    "proxy_set_header X-Forwarded-For $remote_addr;"
 
-                     "proxy_cache guix-data-service;"
-                     "proxy_cache_revalidate on;"
-                     "proxy_cache_min_uses 3;"
-                     "proxy_cache_use_stale error timeout updating http_500 http_502 http_503 http_504;"
-                     "proxy_cache_background_update on;"
-                     "proxy_cache_lock on;"
-                     "add_header X-Cache-Status $upstream_cache_status;"
+                    "proxy_cache guix-data-service;"
+                    "proxy_cache_revalidate on;"
+                    "proxy_cache_min_uses 3;"
+                    "proxy_cache_use_stale error timeout updating http_500 http_502 http_503 http_504;"
+                    "proxy_cache_background_update on;"
+                    "proxy_cache_lock on;"
+                    "add_header X-Cache-Status $upstream_cache_status;"
 
-                     "if ($http_user_agent ~ (Bytespider|ClaudeBot) ) {
+                    "if ($http_user_agent ~ (Bytespider|ClaudeBot) ) {
   return 403;
 }"
 
-                     "gzip on;"
-                     "gzip_types text/html application/json;"
-                     "gzip_proxied any;"))))))))
+                    "gzip on;"
+                    "gzip_types text/html application/json;"
+                    "gzip_proxied any;")))
+             (list
+              (nginx-location-configuration
+               (uri "~ /(builds|statistics|revision|package|gnu)/")
+               (body `(,@common-lines
+
+                       "limit_req zone=webpagezone burst=20 nodelay;"
+                       "limit_req_status 429;")))
+              (nginx-location-configuration
+               (uri "/")
+               (body common-lines))
+
+              (nginx-location-configuration
+               (uri "~ /dumps/(.+)")
+               (body `(("root /var/lib/guix-data-service;"
+                        "try_files $uri =404;"))))))))))
     (list
      base
      (nginx-server-configuration
@@ -239,7 +245,10 @@
                      inactive=2d
                      keys_zone=guix-data-service:4m  # ~32K keys
                      max_size=1g
-                     use_temp_path=off;")
+                     use_temp_path=off;
+
+    limit_req_zone $binary_remote_addr zone=webpagezone:1m rate=1r/s;
+")
 
 (define %btrfs-san-uuid "3bd8e3fb-2ad1-41ff-ac80-4ca3e17950ea")
 
