@@ -47,12 +47,23 @@
                       (guix build utils)
                       (guix build syscalls))
 
-         (with-file-lock/no-wait "/tmp/guix-cleanup-lock"
+         ;; Truncate the WAL so that this doesn't impact the free disk
+         ;; space
+         (with-exception-handler
+             (lambda (exn)
+               (simple-format #t "exception truncating WAL: ~A\n" exn))
            (lambda ()
+             (invoke
+              #$(file-append sqlite "/bin/sqlite3")
+              "/var/guix/db/db.sqlite"
+              "PRAGMA wal_checkpoint(TRUNCATE);")))
+
+         (with-file-lock/no-wait "/tmp/guix-cleanup-lock"
+           (lambda _
              (simple-format #t "~A: skipping: guix-cleanup\n"
                             (strftime "%c" (localtime (current-time)))))
            (let* ((daemon-idle? (null? (daemon-sessions)))
-                  (free-space-threshold (* 35 (expt 2 30)))
+                  (free-space-threshold (* 55 (expt 2 30)))
                   (free-space (free-disk-space "/gnu/store"))
                   (daemon-db-size
                    (stat:size (stat "/var/guix/db/db.sqlite")))
@@ -60,12 +71,13 @@
                    (< free-space free-space-threshold))
                   (large-daemon-db?
                    (> daemon-db-size
-                      (* 13
+                      (* 30
                          (expt 2 30)))))
              (simple-format #t "guix-cleanup: free-space: ~A, daemon-db-size: ~A\n"
                             free-space
                             daemon-db-size)
-             (when low-free-space?
+             (when (or low-free-space?
+                       large-daemon-db)
                (invoke "guix" "gc"))
              (when large-daemon-db?
                (let loop ((attempt 0))
@@ -77,6 +89,11 @@
                              (loop (+ 1 attempt)))
                            (simple-format #t "guix-cleanup: giving up vacuuming database\n")))
                    (lambda ()
+                     (invoke
+                      #$(file-append sqlite "/bin/sqlite3")
+                      "/var/guix/db/db.sqlite"
+                      "PRAGMA wal_checkpoint(TRUNCATE);")
+
                      (invoke "guix" "gc" "--vacuum-database"))
                    #:unwind? #t)))
 
@@ -92,6 +109,78 @@
                                  (string-append
                                   "/var/lib/prometheus/node-exporter/"
                                   "guix-data-service-guix-cleanup.prom"))))))))))
+
+(define (guix-data-service-update-included-branches guix-data-service)
+  (program-file
+   "guix-data-service-update-included-branches"
+   (with-extensions
+       (cons guix-data-service
+             (map second (package-transitive-propagated-inputs
+                          guix-data-service)))
+       #~(begin
+           (use-modules (srfi srfi-1)
+                        (srfi srfi-71)
+                        (ice-9 match)
+                        (web uri)
+                        (web client)
+                        (squee)
+                        (json)
+                        (guix-data-service database)
+                        (guix-data-service model utils))
+
+           (setvbuf (current-output-port) 'line)
+           (setvbuf (current-error-port) 'line)
+
+           (simple-format #t "~A: start: guix-data-service-update-included-branches\n"
+                          (strftime "%c" (localtime (current-time))))
+
+           (with-postgresql-connection
+            "update-included-branches"
+            (lambda (conn)
+              (let ((response
+                     body
+                     (http-get
+                      (string->uri "https://qa.guix.gnu.org/branches.json")
+                      #:streaming? #t)))
+                (let* ((json-body (json->scm body))
+                       (branch-names
+                        (filter-map (lambda (branch)
+                                      (if (assoc-ref branch "issue_number")
+                                          (assoc-ref branch "name")
+                                          #f))
+                                    (vector->list
+                                     (assoc-ref json-body "branches"))))
+                       (db-branch-names
+                        (match (exec-query
+                                conn
+                                "
+SELECT included_branches FROM git_repositories WHERE label = 'guix'")
+                          (((branches))
+                           (if branches
+                               (parse-postgresql-array-string branches)
+                               '())))))
+
+                  (if (lset= string=?
+                             branch-names
+                             db-branch-names)
+                      (simple-format #t "no need to update branch names\n")
+
+                      (begin
+                        (exec-query
+                         conn
+                         (string-append
+                          "
+UPDATE git_repositories SET included_branches = ARRAY["
+                          (string-join (map quote-string branch-names)
+                                       ",")
+                          "]
+WHERE label = 'guix'"))
+                        (simple-format #t "updated included branches to ~A\n"
+                                       branch-names)))))))))
+   #:guile
+   (car
+    (assoc-ref (package-native-inputs guix-data-service)
+               "guile"))))
 
 (define (guix-data-service-derivation-cleanup guix-data-service)
   (program-file
@@ -170,11 +259,13 @@
 
          (simple-format #t "~A: start: guix-data-service-branch-cleanup\n"
                         (strftime "%c" (localtime (current-time))))
-         (use-modules (squee)
+         (use-modules (srfi srfi-71)
+                      (squee)
                       (ice-9 match)
                       (prometheus)
                       (guix-data-service database)
                       (guix-data-service data-deletion)
+                      (guix-data-service model git-repository)
                       (guix-data-service model package-derivation-by-guix-revision-range))
          (begin
            (define delete-revisions-from-branch
@@ -196,13 +287,23 @@
               (for-each
                (match-lambda
                  ((git-repository-id branch-name)
-                  ;; Temporary cleanup
-                  (when (or (string-prefix? "wip-" branch-name)
-                            (string-prefix? "version-" branch-name))
-                    (simple-format #t "deleting ~A\n" branch-name)
-                    (delete-data-for-branch conn
-                                            (string->number git-repository-id)
-                                            branch-name))
+
+                  (let* ((included-branches
+                          excluded-branches
+                          (select-includes-and-excluded-branches-for-git-repository
+                           conn
+                           (string->number git-repository-id)))
+                         (excluded-branch?
+                          (branch-in-list? excluded-branches branch-name))
+                         (included-branch?
+                          (branch-in-list? included-branches branch-name)))
+                    (when (or excluded-branch?
+                              (and (not (null? included-branches))
+                                   (not included-branch?)))
+                      (simple-format #t "deleting ~A\n" branch-name)
+                      (delete-data-for-branch conn
+                                              (string->number git-repository-id)
+                                              branch-name)))
 
                   ;; We want to delete all revisions prior to the
                   ;; latest processed revision
@@ -261,13 +362,14 @@ ORDER BY datetime DESC"
                        branch-name)))))
                (exec-query
                 conn
+                ;; TODO Don't hardcode repository id's here
                 "
 SELECT git_repository_id, name
 FROM git_branches
 WHERE
-    (git_repository_id = 1 AND name LIKE 'issue-%')
+    (git_repository_id = 2 AND name LIKE 'issue-%')
   OR
-    (git_repository_id = 2 AND name NOT LIKE 'master')
+    (git_repository_id = 1 AND name NOT LIKE 'master')
 ORDER BY id ASC"))))
 
            (let* ((registry (make-metrics-registry
@@ -306,6 +408,8 @@ ORDER BY id ASC"))))
             #$(guix-data-service-branch-cleanup guix-data-service))
      #~(job "0 1 * * *"
             #$(guix-data-service-nars-cleanup guix-data-service))
+     #~(job "0 * * * *"
+            #$(guix-data-service-update-included-branches guix-data-service))
      #~(job "0 2 * * 0"
             #$(guix-data-service-derivation-cleanup guix-data-service))))))
 
@@ -333,12 +437,12 @@ ORDER BY id ASC"))))
                      "--host=0.0.0.0"))
                   (extra-process-jobs-options
                    `("--max-processes=1"
-                     "--latest-branch-revision-max-processes=3"
-                     "--per-job-parallelism=6"
+                     "--latest-branch-revision-max-processes=2"
+                     "--per-job-parallelism=8"
                      "--inferior-set-environment-variable=GUIX_DOWNLOAD_METHODS=upstream"
                      "--skip-system-tests"
                      ,(simple-format #f "--free-space-requirement=~A"
-                                     (* 60 (expt 2 30)))))
+                                     (* 50 (expt 2 30)))))
                   (git-repositories
                    '(((id . 1)
                       (label . "guix")
@@ -404,6 +508,22 @@ ORDER BY id ASC"))))
                           ("x86_64-linux" . "i686-w64-mingw32")
                           ("x86_64-linux" . "powerpc-linux-gnu")))
                       (token-seeds . ("token1")))))))
+
+        (extra-special-file
+         "/usr/bin/guix-data-service-branch-cleanup"
+         (guix-data-service-branch-cleanup guix-data-service))
+        (extra-special-file
+         "/usr/bin/guix-data-service-nars-cleanup"
+         (guix-data-service-nars-cleanup guix-data-service))
+        (extra-special-file
+         "/usr/bin/guix-data-service-derivation-cleanup"
+         (guix-data-service-derivation-cleanup guix-data-service))
+        (extra-special-file
+         "/usr/bin/guix-data-service-guix-cleanup"
+         (guix-data-service-guix-cleanup guix-data-service))
+        (extra-special-file
+         "/usr/bin/guix-data-service-update-included-branches"
+         (guix-data-service-update-included-branches guix-data-service))
 
         (service mcron-service-type
                  mcron-service-configuration)
