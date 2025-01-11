@@ -1,6 +1,6 @@
 ;;; GNU Guix system administration tools.
 ;;;
-;;; Copyright © 2016-2024 Ludovic Courtès <ludo@gnu.org>
+;;; Copyright © 2016-2025 Ludovic Courtès <ludo@gnu.org>
 ;;; Copyright © 2017, 2018, 2020, 2022, 2024 Ricardo Wurmus <rekado@elephly.net>
 ;;; Copyright © 2022 Leo Famulari <leo@famulari.name>
 ;;; Copyright © 2023 Maxim Cournoyer <maxim.cournoyer@gmail.com>
@@ -664,6 +664,12 @@ to a selected directory.")
             ;; branches have a push hook that triggers Cuirass:
             ;; <https://savannah.nongnu.org/support/index.php?110939>.
             (interval (* 10 60))
+
+            ;; Cancel builds that have not been completed one month after
+            ;; being queued.  This is unfortunately necessary for
+            ;; aarch64-linux, for which build power is lacking.
+            (build-expiry (* 30 24 3600))
+
             (remote-server (cuirass-remote-server-configuration
                             (publish? #f)
                             (trigger-url "http://127.0.0.1")
