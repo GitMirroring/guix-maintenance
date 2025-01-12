@@ -1,6 +1,6 @@
 ;; OS configuration for "berlin", the frontend of the compile farm
 ;; hosted at the MDC.
-;; Copyright © 2016-2024 Ludovic Courtès <ludo@gnu.org>
+;; Copyright © 2016-2025 Ludovic Courtès <ludo@gnu.org>
 ;; Copyright © 2017-2024 Ricardo Wurmus <rekado@elephly.net>
 ;; Copyright © 2019, 2021 Julien Lepiller <julien@lepiller.eu>
 ;; Copyright © 2020, 2021 Florian Pelz <pelzflorian@pelzflorian.de>
@@ -650,6 +650,9 @@ An incremental send is attempted if a PARENT snapshot is provided."
                        (smtp "sendmail:///var/mumi/mumi-mailer")))
              ;; For the Mumi mailer queue
              (service redis-service-type)
+
+             ;; Mirroring the Savannah Guix repo on Codeberg.
+             (service guix-mirror-service-type)
 
              ;; Guix CRAN and Bioconductor channel updater
              (service guix-cran-service-type)

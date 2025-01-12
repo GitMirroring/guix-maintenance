@@ -53,7 +53,9 @@
   #:use-module (gnu packages guile-xyz)
   #:use-module (gnu packages linux)
   #:use-module (gnu packages package-management)
+  #:use-module (gnu packages ssh)
   #:use-module (gnu packages tls)
+  #:use-module (gnu packages version-control)
   #:use-module (gnu packages web)
   #:use-module ((sysadmin build-machines)
                 #:select (berlin-offloading-service-type))
@@ -91,7 +93,9 @@
             guix-packages-website-configuration-port
             guix-packages-website-configuration-host
 
-            guix-packages-website-service-type))
+            guix-packages-website-service-type
+
+            guix-mirror-service-type))
 
 (define not-config?
   ;; Select (guix …) and (gnu …) modules, except (guix config).
@@ -1356,6 +1360,61 @@ to a selected directory.")
    (default-value (guix-packages-website-configuration))
    (description "Run the Guix Packages website.")))
 
+
+;;;
+;;; Guix mirroring.
+;;;
+
+(define %guix-mirror-accounts
+  (list (user-group (name "guix-mirror") (system? #t))
+        (user-account
+         (name "guix-mirror")
+         (group "guix-mirror")
+         (system? #t)
+         (comment "User for Guix mirror updates")
+         (home-directory "/var/lib/guix-mirror")
+         (shell (file-append shadow "/sbin/nologin")))))
+
+(define (update-guix-mirror source target)
+  "Return a program that pulls from SOURCE and mirrors it to TARGET."
+  (program-file "update-guix-mirror.scm"
+                (with-imported-modules '((guix build utils))
+                  #~(begin
+                      (use-modules (guix build utils))
+
+                      (setenv "PATH"
+                              (string-join '(#$(file-append git-minimal
+                                                            "/bin")
+                                             #$(file-append openssh-sans-x
+                                                            "/bin"))
+                                           ":"))
+
+                      (unless (file-exists? "checkout")
+                        (invoke "git" "clone" "--mirror"
+                                #$source "checkout")
+                        (invoke "git" "-C" "checkout"
+                                "remote" "add" "mirror" #$target))
+
+                      (invoke "git" "-C" "checkout" "fetch" "origin")
+                      (invoke "git" "-C" "checkout" "push" "--mirror"
+                              "mirror")))))
+
+(define guix-mirror-job
+  #~(job "42 */2 * * *"
+         #$(update-guix-mirror "https://git.savannah.gnu.org/git/guix.git"
+                               "git@codeberg.org:guix/guix-mirror.git")))
+
+(define guix-mirror-service-type
+  (service-type (name 'guix-mirror)
+                (extensions
+                 (list (service-extension mcron-service-type
+                                          (const (list guix-mirror-job)))
+                       (service-extension account-service-type
+                                          (const %guix-mirror-accounts))))
+                (description "Update the Guix mirror at Codeberg.")
+                (default-value #f)))
+
+
 ;;;
 ;;; Guix CRAN
 ;;;
