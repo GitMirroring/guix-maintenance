@@ -1864,24 +1864,6 @@ access_log   /var/log/nginx/git.qa.access.log;"))
     (service bffe-service-type
              %bffe-configuration)
 
-    (service guix-build-coordinator-agent-service-type
-             (guix-build-coordinator-agent-configuration
-              (coordinator "https://coordinator.bordeaux.guix.gnu.org")
-              (authentication
-               (guix-build-coordinator-agent-password-file-auth
-                (uuid "0c973ac8-4e62-4889-87b4-31c9536641db")
-                (password-file
-                 "/etc/guix-build-coordinator-agent-password")))
-              (max-parallel-builds 6)
-              (max-parallel-uploads 6)
-              (max-1min-load-average 18)
-              (systems '("x86_64-linux" "i686-linux"))
-              (derivation-substitute-urls
-               (list "https://data.guix.gnu.org"
-                     "https://data.qa.guix.gnu.org"))
-              (non-derivation-substitute-urls
-               (list "https://bordeaux.guix.gnu.org"))))
-
     (append
      (website-services)
      (modify-services %base-services
