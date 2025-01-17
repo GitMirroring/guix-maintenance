@@ -1494,7 +1494,17 @@ access_log   /var/log/nginx/git.qa.access.log;"))
               ;; a9abf9a7b30f6801e122cae759df87b44c458773 reverted in
               ;; ea11d3608566174c4bae70faa4f9d0c67748d2db
               "a9abf9a7b30f6801e122cae759df87b44c458773"
-              "bb5ccbfc70e833dadb0e6445422c6254a9de3002"))))
+              "bb5ccbfc70e833dadb0e6445422c6254a9de3002"
+
+              ;; da69a9e15115d6acc7e4a95cc6295f97c97f827e reverted in
+              ;; f0804b0c2253542e9f0e255fbf8dc5847bba919d
+              "da69a9e15115d6acc7e4a95cc6295f97c97f827e"
+              "94cd4227bd26b3c61c8c3e9be22b97ff5adfc3f9"
+              "a42d57a935009e4dd9b9e9464458540def2cb576"
+              "e902f73f6043cd857e58b4ee78e8d22f5c6d2aba"
+              "0b06a5bc97938cae3da19e566c2f6f71cc299d78"
+              "ff4d0a129d658e14d3a46c35f0556435e997dbd3"
+              "cd12fa4e2051925eaa9833035fef019315c4b721"))))
          #:web-server-args
          `(#:controller-args
            (#:title "bordeaux.guix.gnu.org"
