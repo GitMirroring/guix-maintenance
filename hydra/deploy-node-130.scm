@@ -137,6 +137,11 @@
            (with-postgresql-connection
             "update-included-branches"
             (lambda (conn)
+              (define (take* lst n)
+                (if (< (length lst) n)
+                    lst
+                    (take lst n)))
+
               (let ((response
                      body
                      (http-get
@@ -144,12 +149,16 @@
                       #:streaming? #t)))
                 (let* ((json-body (json->scm body))
                        (branch-names
-                        (filter-map (lambda (branch)
-                                      (if (assoc-ref branch "issue_number")
-                                          (assoc-ref branch "name")
-                                          #f))
-                                    (vector->list
-                                     (assoc-ref json-body "branches"))))
+                        (cons
+                         "master"
+                         (take*
+                          (filter-map (lambda (branch)
+                                        (if (assoc-ref branch "issue_number")
+                                            (assoc-ref branch "name")
+                                            #f))
+                                      (vector->list
+                                       (assoc-ref json-body "branches")))
+                          2)))
                        (db-branch-names
                         (match (exec-query
                                 conn
@@ -294,12 +303,11 @@ WHERE label = 'guix'"))
                            conn
                            (string->number git-repository-id)))
                          (excluded-branch?
-                          (branch-in-list? excluded-branches branch-name))
-                         (included-branch?
-                          (branch-in-list? included-branches branch-name)))
+                          (branch-in-list? excluded-branches branch-name)))
                     (when (or excluded-branch?
-                              (and (not (null? included-branches))
-                                   (not included-branch?)))
+                              (and (not (NULL? included-branches))
+                                   (not (branch-in-list? included-branches
+                                                         branch-name))))
                       (simple-format #t "deleting ~A\n" branch-name)
                       (delete-data-for-branch conn
                                               (string->number git-repository-id)
