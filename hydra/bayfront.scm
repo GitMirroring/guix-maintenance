@@ -1035,6 +1035,7 @@ access_log   /var/log/nginx/git.qa.access.log;"))
          (uri (nginx-location-configuration-uri base))
          (body
           `(,@(nginx-location-configuration-body base)
+            "fastcgi_read_timeout 300s;"
             "fastcgi_param GIT_CONFIG_SYSTEM \"/etc/gitconfig\";"))))
       (nginx-location-configuration
        (uri "@cgit")
