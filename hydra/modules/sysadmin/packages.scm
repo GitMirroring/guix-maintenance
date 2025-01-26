@@ -40,8 +40,8 @@
   #:use-module (srfi srfi-26))
 
 (define-public qa-frontpage
-  (let ((commit "572be25bcf29e5e4d0977bbdd661006bfbadd2cc")
-        (revision "27"))
+  (let ((commit "058e1c062031c1dae0f1be6c5fb312e34406c6a9")
+        (revision "28"))
     (package
       (name "guix-qa-frontpage")
       (version (git-version "0" revision commit))
@@ -53,15 +53,15 @@
                 (file-name (git-file-name name version))
                 (sha256
                  (base32
-                  "1yg12sqdqpg17fm3bmnf2qlszr3wy1adknq7czw67rhw7j0n2yrd"))))
+                  "1j4bx4frz8r98djclhglhgs16i14xg9zprkn8ggsyw86mnib3xcv"))))
       (build-system gnu-build-system)
       (arguments
        (list
         #:modules `(((guix build guile-build-system)
                      #:select (target-guile-effective-version))
-                    ,@%gnu-build-system-modules)
+                    ,@%default-gnu-imported-modules)
         #:imported-modules `((guix build guile-build-system)
-                             ,@%gnu-build-system-modules)
+                             ,@%default-gnu-imported-modules)
         #:phases
         #~(modify-phases %standard-phases
             (add-after 'install 'wrap-executable
