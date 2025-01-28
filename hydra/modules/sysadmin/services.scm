@@ -351,7 +351,6 @@ collection instead."
                  (list (channel
                         (inherit %default-guix-channel)
                         (branch "kernel-updates"))))
-                (period 7200)
                 (priority 3)
                 (systems '#$systems)))
             #~())
@@ -368,7 +367,7 @@ collection instead."
               (branch "main"))
              %default-guix-channel))
       (priority 5)
-      (period (* 20 60))
+      (period 3600)
       (systems '#$systems))
 
      (specification
@@ -386,7 +385,6 @@ collection instead."
                  "7F73 0343 F2F0 9F3C 77BF  79D3 2E25 EE8B 6180 2BB3"))))
              %default-guix-channel))
       (priority 5)
-      (period (* 20 60))
       (systems '#$systems))
 
      (specification
@@ -404,7 +402,7 @@ collection instead."
                  "3CE4 6455 8A84 FDC6 9DB4  0CFB 090B 1199 3D9A EBB5"))))
              %default-guix-channel))
       (priority 5)
-      (period (* 20 60))
+      (period 3600)
       (systems '#$systems))
 
      (specification
@@ -422,7 +420,6 @@ collection instead."
                  "7F73 0343 F2F0 9F3C 77BF  79D3 2E25 EE8B 6180 2BB3"))))
              %default-guix-channel))
       (priority 5)
-      (period (* 20 60))
       (systems '#$systems))
 
      (specification
@@ -440,7 +437,6 @@ collection instead."
                  "3CE4 6455 8A84 FDC6 9DB4  0CFB 090B 1199 3D9A EBB5"))))
              %default-guix-channel))
       (priority 5)
-      (period (* 20 60))
       (systems '#$systems))))
 
 
@@ -664,10 +660,11 @@ to a selected directory.")
 (define* (cuirass-service #:key branches systems nar-ttl)
   (service cuirass-service-type
            (cuirass-configuration
-            ;; Choose a high default polling interval because important
-            ;; branches have a push hook that triggers Cuirass:
+            ;; Choose a high default polling interval (for specifications
+            ;; where period = 0) because most branches have a push hook that
+            ;; triggers Cuirass:
             ;; <https://savannah.nongnu.org/support/index.php?110939>.
-            (interval (* 10 60))
+            (interval (* 6 3600))
 
             ;; Cancel builds that have not been completed one month after
             ;; being queued.  This is unfortunately necessary for
