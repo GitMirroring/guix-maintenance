@@ -1,0 +1,27 @@
+#+TITLE: Outline
+
+- what it is
+  - CLI demo: `herd status` & co.
+    - fork+exec service
+    - inetd-style
+    - systemd-style
+    - timer
+  - config
+    - fork+exec, inetd, systemd, timer
+    - extensibility: file systems, containerized, etc.
+- what it does
+  - single-threaded: fork() in the road
+  - concurrency: wait for SIGCHLD, wait for PID files, wait for
+    incoming connections, do SIGTERM + wait + SIGKILL, etc.
+  - how one does it in C (systemd examples)
+    - [[file:/data/src/systemd/src/core/service.c::if (allow_restart) {][auto-restart (respawning a service)]]
+    - [[file:/data/src/systemd/src/core/service.c::kill_operation = state_to_kill_operation(s, state);][kill with grace period]]
+    - [[file:/data/src/systemd/src/core/service.c::case SERVICE_START_POST:][waiting for PID file]]
+  - how one does it with Fibers (CSP)
+- threats
+  - GC
+  - continuation barriers
+  - blocking: get-message/put-message
+  - `thread apply all bt`
+- the future
+  - Goblins
