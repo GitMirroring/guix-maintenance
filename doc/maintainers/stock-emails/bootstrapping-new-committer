@@ -1,0 +1,26 @@
+Hi <first-name>,
+
+Good news!  We've received three vouchers in support of you becoming a
+committer to the Guix project.  To proceed, we need you to create an
+account on Savannah and upload your public GPG key in your user
+profile there.
+
+You can then send us a PGP-signed email containing the Savannah
+username with us so we can verify the key is really yours.
+
+After which we should be able to complete the rest of the process,
+which involves:
+
+1. Adding your public GPG key to the keyring branch of the Guix
+repository.
+2. Adding you to the Guix project using the Savannah web interface.
+3. Authorizing your key in the .guix-authorizations file at the root of
+the Guix repository
+4. Communicate the news to guix-devel.
+
+We'll be awaiting your (signed) reply.
+
+Thank you!
+
+<maintainer-first-name>,
+On behalf of the GNU Guix co-maintainers
