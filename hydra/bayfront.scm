@@ -1505,7 +1505,15 @@ access_log   /var/log/nginx/git.qa.access.log;"))
               "e902f73f6043cd857e58b4ee78e8d22f5c6d2aba"
               "0b06a5bc97938cae3da19e566c2f6f71cc299d78"
               "ff4d0a129d658e14d3a46c35f0556435e997dbd3"
-              "cd12fa4e2051925eaa9833035fef019315c4b721"))))
+              "cd12fa4e2051925eaa9833035fef019315c4b721"
+
+              ;; 2804ca7cb7012dcb6c4226c5445b9a23c84f356b reverted in
+              ;; dbe1711a3a8aa4d6e1bef8285270e07579a74f19
+              "2804ca7cb7012dcb6c4226c5445b9a23c84f356b"
+
+              ;; 1b88114ff67cdbb3253c3e44e16d2f99acc7a588 reverted in
+              ;; 1b1387c44a3a6107e7a9a232e0ec207c98acbf15
+              "1b88114ff67cdbb3253c3e44e16d2f99acc7a588"))))
          #:web-server-args
          `(#:controller-args
            (#:title "bordeaux.guix.gnu.org"
