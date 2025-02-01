@@ -117,10 +117,13 @@
      "141.80.167.184"
      "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIHdrEcEoo2AQ6aDXhLUWxLhp4kTq+DJLwXxvgu4As1bo"
      192)
-    (128
-     "141.80.167.185"
-     "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIAIomlYpFmdaTiWGf4DWs6sc831zbNlU5XBjicHmZINA"
-     192)
+
+    ;; Node 128 is being used for the bordeaux build farm
+    ;; (128
+    ;;  "141.80.167.185"
+    ;;  "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIAIomlYpFmdaTiWGf4DWs6sc831zbNlU5XBjicHmZINA"
+    ;;  192)
+
     ;; Node 129 is not listed here, as it's used as Berlin's twin and
     ;; has its own configuration file, deploy-node-129.scm.
 
