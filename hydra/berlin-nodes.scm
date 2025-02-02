@@ -99,10 +99,13 @@
      "141.80.167.180"
      "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIOM29Lj7rNDDsU5JOuDgFGfepWY9WHs6WaMLj9/7IceX"
      128)
-    (124
-     "141.80.167.181"
-     "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIODiKP7qIkkDeqvzKG2JsrDlNRe3CTN+icGgQ1J5ZUP+"
-     128)
+
+    ;; Node 124 is being used for the bordeaux build farm
+    ;; (124
+    ;;  "141.80.167.181"
+    ;;  "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIODiKP7qIkkDeqvzKG2JsrDlNRe3CTN+icGgQ1J5ZUP+"
+    ;;  128)
+
     ;; This is the former head node.  What used to be node 125 is now
     ;; the new head.
     (125
