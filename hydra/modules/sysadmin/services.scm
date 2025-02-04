@@ -1386,6 +1386,10 @@ to a selected directory.")
                                                             "/bin"))
                                            ":"))
 
+                      (setenv "SSL_CERT_FILE"
+                              "/etc/ssl/certs/ca-certificates.crt")
+                      (setenv "SSL_CERT_DIR" "/etc/ssl/certs")
+
                       (unless (file-exists? "checkout")
                         (invoke "git" "clone" "--mirror"
                                 #$source "checkout")
