@@ -1372,6 +1372,14 @@ to a selected directory.")
          (home-directory "/var/lib/guix-mirror")
          (shell (file-append shadow "/sbin/nologin")))))
 
+(define %codeberg-known-hosts
+  (plain-file "codeberg-ssh-known-hosts"
+              "\
+codeberg.org ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIIVIC02vnjFyL+I4RHfvIGNtOgJMe769VTF1VR4EB3ZB
+codeberg.org ssh-rsa AAAAB3NzaC1yc2EAAAADAQABAAABAQC8hZi7K1/2E2uBX8gwPRJAHvRAob+3Sn+y2hxiEhN0buv1igjYFTgFO2qQD8vLfU/HT/P/rqvEeTvaDfY1y/vcvQ8+YuUYyTwE2UaVU5aJv89y6PEZBYycaJCPdGIfZlLMmjilh/Sk8IWSEK6dQr+g686lu5cSWrFW60ixWpHpEVB26eRWin3lKYWSQGMwwKv4LwmW3ouqqs4Z4vsqRFqXJ/eCi3yhpT+nOjljXvZKiYTpYajqUC48IHAxTWugrKe1vXWOPxVXXMQEPsaIRc2hpK+v1LmfB7GnEGvF1UAKnEZbUuiD9PBEeD5a1MZQIzcoPWCrTxipEpuXQ5Tni4mN
+codeberg.org ecdsa-sha2-nistp256 AAAAE2VjZHNhLXNoYTItbmlzdHAyNTYAAAAIbmlzdHAyNTYAAABBBL2pDxWr18SoiDJCGZ5LmxPygTlPu+cCKSkpqkvCyQzl5xmIMeKNdfdBpfbCGDPoZQghePzFZkKJNR/v9Win3Sc=
+"))
+
 (define (update-guix-mirror source target)
   "Return a program that pulls from SOURCE and mirrors it to TARGET."
   (program-file "update-guix-mirror.scm"
@@ -1389,6 +1397,11 @@ to a selected directory.")
                       (setenv "SSL_CERT_FILE"
                               "/etc/ssl/certs/ca-certificates.crt")
                       (setenv "SSL_CERT_DIR" "/etc/ssl/certs")
+
+                      (mkdir-p ".ssh")
+                      (copy-file #$%codeberg-known-hosts ".ssh/known_hosts")
+                      (chmod ".ssh/known_hosts" #o600)
+                      (chmod ".ssh" #o700)
 
                       (unless (file-exists? "checkout")
                         (invoke "git" "clone" "--mirror"
