@@ -1416,7 +1416,8 @@ codeberg.org ecdsa-sha2-nistp256 AAAAE2VjZHNhLXNoYTItbmlzdHAyNTYAAAAIbmlzdHAyNTY
 (define guix-mirror-job
   #~(job "42 */2 * * *"
          #$(update-guix-mirror "https://git.savannah.gnu.org/git/guix.git"
-                               "git@codeberg.org:guix/guix-mirror.git")))
+                               "git@codeberg.org:guix/guix-mirror.git")
+         #:user "guix-mirror"))
 
 (define guix-mirror-service-type
   (service-type (name 'guix-mirror)
