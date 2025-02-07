@@ -1513,7 +1513,7 @@ access_log   /var/log/nginx/git.qa.access.log;"))
 
               ;; 1b88114ff67cdbb3253c3e44e16d2f99acc7a588 reverted in
               ;; 1b1387c44a3a6107e7a9a232e0ec207c98acbf15
-              "1b88114ff67cdbb3253c3e44e16d2f99acc7a588"))))
+              "19e7200286989a7afc90adecb415cf09093cc4dd"))))
          #:web-server-args
          `(#:controller-args
            (#:title "bordeaux.guix.gnu.org"
