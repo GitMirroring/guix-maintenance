@@ -14,9 +14,9 @@
              (guix git-download)
              (guix gexp))
 (use-service-modules admin databases getmail guix networking mcron ssh
-                     virtualization web mail monitoring certbot)
+                     virtualization web mail monitoring certbot linux)
 (use-package-modules certs screen ssh linux web bash version-control
-                     haskell-apps python-web databases guile-xyz)
+                     haskell-apps python-web databases guile-xyz sqlite)
 
 (define backup-script
   (package
@@ -184,16 +184,16 @@ cleanup
                      max_size=1g
                      use_temp_path=off;
 
-    limit_req_zone $binary_remote_addr zone=webpagezone:1m rate=1r/s;
+    limit_req_zone $binary_remote_addr zone=webpagezone:1m rate=2r/s;
 ")
    (upstream-blocks
     (list
      (nginx-upstream-configuration
       (name "guix-data-service-proxy")
-      (servers '("localhost:8765")))
-     (nginx-upstream-configuration
-      (name "wasabi-proxy")
-      (servers '("s3.eu-central-1.wasabisys.com:443")))))
+      (servers '("localhost:8765"))
+      (extra-content
+       '("keepalive 8;"
+         "keepalive_requests 1000;")))))
    (server-blocks
     (list
      (nginx-server-configuration
@@ -226,9 +226,12 @@ cleanup
 
                  "keepalive_requests 20000;"
 
-                 "limit_req zone=webpagezone burst=20 nodelay;"
+                 "limit_req zone=webpagezone burst=40 nodelay;"
                  "limit_req_status 429;"
 
+                 "if ($http_user_agent ~ (Bytespider|ClaudeBot) ) {
+  return 403;
+}"
                  "gzip on;"
                  "gzip_types text/html text/css application/json;"
                  "gzip_proxied any;")))
@@ -253,11 +256,6 @@ cleanup
                  "gzip_types text/html text/css application/json;"
                  "gzip_proxied any;")))
         (nginx-location-configuration
-         (uri "~ ^/dumps/(?!latest)(.+)")
-         (body '("rewrite    /dumps/(.+) /data-guix-gnu-org-database-dumps/$1 break;"
-                 "proxy_pass https://wasabi-proxy;"
-                 "proxy_set_header Host            s3.eu-central-1.wasabisys.com;")))
-        (nginx-location-configuration
          (uri "^~ /.well-known/acme-challenge/")
          (body '("root /srv/http/data.guix.gnu.org;")))
         (nginx-location-configuration
@@ -281,12 +279,6 @@ cleanup
                         (device (file-system-label "root"))
                         (mount-point "/")
                         (type "ext4"))
-                       ;; sudo mount -o discard,defaults /dev/disk/by-id/scsi-0HC_Volume_4469096 /mnt/guix-data-service-temp-data
-                       (file-system
-                        (device "/dev/disk/by-id/scsi-0HC_Volume_4469096")
-                        (mount-point "/mnt/guix-data-service-temp-data")
-                        (type "ext4")
-                        (options "discard"))
                        ;; sudo mount -o discard,defaults /dev/disk/by-id/scsi-0HC_Volume_5374344 /mnt/guix-data-service-postgresql-additional-data
                        (file-system
                         (device "/dev/disk/by-id/scsi-0HC_Volume_5374344")
@@ -341,7 +333,7 @@ host	all	all	::1/128 	md5
 "))
                         (extra-config
                          '(("session_preload_libraries" "auto_explain")
-                           ("auto_explain.log_min_duration" "500ms")
+                           ("auto_explain.log_min_duration" "1000ms")
                            ("random_page_cost" 1.0)
                            ("work_mem" "500MB")
                            ;; ("shared_buffers" "1G")
@@ -359,9 +351,10 @@ host	all	all	::1/128 	md5
                                     "guix gc -F 50G")
                              #~(job "0 1 */14 * *"
                                     "guix gc")
-                             #~(job "45 23 * * */2"
-                                    "data-guix-gnu-org-backup"
-                                    #:user "guix-data-service")))))
+                             #~(job "2 * * * *"
+                                    #$(file-append
+                                       sqlite
+                                       "/bin/sqlite3 /var/guix/db/db.sqlite \"PRAGMA wal_checkpoint(TRUNCATE);\""))))))
 
             (simple-service 'guix-data-service-backup-script
                             profile-service-type
@@ -374,7 +367,7 @@ host	all	all	::1/128 	md5
                         "arm"
                         "aarch64"
                         "ppc64le"
-                        ;;"riscv64"
+                        "riscv64"
                         ;; I'm not sure which mips thing is relevant
                         ;; "mips" "mipsel" "mipsn32" "mipsn32el" "mips64" "mips64el"
                         ))))
@@ -459,6 +452,8 @@ host	all	all	::1/128 	md5
                               ("x86_64-linux" . "powerpc-linux-gnu")))
                           (token-seeds . ("token1")))))))
 
+            (service earlyoom-service-type)
+
             (service certbot-service-type
                      (certbot-configuration
                       (certificates
@@ -470,34 +465,20 @@ host	all	all	::1/128 	md5
             (service nginx-service-type %nginx-configuration))
 
            (modify-services %base-services
-             (rottlog-service-type
-              config => (rottlog-configuration
-                         (inherit config)
-                         (rc-file
-                          (plain-file
-                           "rottlog-rc"
-                           "
-packer=gzip
-compress=\"-9c\"
-unpacker=gunzip
-uncompress=\"-c\"
-extension=\"gz\"
-pager=\"less\"
-packdir=\"/var/log\"
-fromuser=\"root@data.guix.gnu.org\"
-touser=\"mail@cbaines.net\"
-notifempty=1
-mail=\"sendmail -t\"
-maxdepth=0
-dir_own=root
-dir_grp=root
-dir_perm=0700
-remove_missing
-"))))
              (guix-service-type
               config => (guix-configuration
                          (inherit config)
+                         (substitute-urls
+                          `(,@(guix-configuration-substitute-urls config)
+                            ;; So that the data service can
+                            ;; substitute from itself
+                            "https://data.guix.gnu.org"))
+                         (authorized-keys
+                          (list
+                           (local-file "keys/guix/bordeaux.guix.gnu.org-export.pub")
+                           (local-file "keys/guix/berlin.guixsd.org-export.pub")
+                           (local-file "keys/guix/data.guix.gnu.org.pub")))
                          (timeout (* 60 60 6))
+                         (build-accounts 30)
                          (max-silent-time (* 60 60 2)) ; max 2 hours of silence
-                         (extra-options '("--max-jobs=3"
-                                          "--cache-failures"))))))))
+                         (extra-options '("--max-jobs=1"))))))))
