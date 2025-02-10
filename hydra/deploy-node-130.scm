@@ -442,15 +442,37 @@ ORDER BY id ASC"))))
                      "--postgresql-connections=72"
                      "--narinfo-signing-public-key=/etc/guix-data-service/signing-key.pub"
                      "--narinfo-signing-private-key=/etc/guix-data-service/signing-key.sec"
-                     "--host=0.0.0.0"))
+                     "--host=0.0.0.0"
+                     "--secret-key-base-file=/etc/guix-data-service/secret-key-base"))
                   (extra-process-jobs-options
                    `("--max-processes=1"
                      "--latest-branch-revision-max-processes=2"
-                     "--per-job-parallelism=8"
+                     "--per-job-parallelism=12"
                      "--inferior-set-environment-variable=GUIX_DOWNLOAD_METHODS=upstream"
                      "--skip-system-tests"
+                     ,(string-append
+                       "--ignore-systems="
+                       (string-join
+                        '("powerpc-linux"
+                          "mips64el-linux")
+                        ","))
+                     ,(string-append
+                       "--ignore-targets="
+                       (string-join
+                        '("avr"
+                          "i686-w64-mingw32"
+                          "mips64el-linux-gnu"
+                          "or1k-elf"
+                          "powerpc64le-linux-gnu"
+                          "powerpc64-linux-gnu"
+                          "powerpc-linux-gnu"
+                          "x86_64-linux-gnux32"
+                          "xtensa-ath9k-elf")
+                        ","))
                      ,(simple-format #f "--free-space-requirement=~A"
-                                     (* 50 (expt 2 30)))))
+                                     (* 50 (expt 2 30)))
+                     ,(simple-format #f "--timeout=~A"
+                                     (* 60 60 24))))
                   (git-repositories
                    '(((id . 1)
                       (label . "guix")
