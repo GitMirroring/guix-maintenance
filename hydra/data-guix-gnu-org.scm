@@ -382,10 +382,15 @@ host	all	all	::1/128 	md5
             (service guix-data-service-type
                      (guix-data-service-configuration
                       (extra-options
-                       '("--thread-pool-threads=32"))
+                       '("--postgresql-connections=60"
+                         "--secret-key-base-file=/etc/guix-data-service-secret-key-base"))
                       (extra-process-jobs-options
-                       '("--max-processes=2"
-                         "--latest-branch-revision-max-processes=4"))
+                       `("--max-processes=1"
+                         "--latest-branch-revision-max-processes=1"
+                         "--per-job-parallelism=8"
+                         "--skip-system-tests"
+                         ,(simple-format #f "--free-space-requirement=~A"
+                                         (* 30 (expt 2 30)))))
                       (getmail-idle-mailboxes '("Commits"))
                       (commits-getmail-retriever-configuration
                        (getmail-retriever-configuration
@@ -397,7 +402,62 @@ host	all	all	::1/128 	md5
                          (list (file-append coreutils "/bin/cat")
                                "/etc/guix-data-service-commits-imap-password"))
                         (extra-parameters
-                         '((mailboxes . ("Commits"))))))))
+                         '((mailboxes . ("Commits"))))))
+                      (git-repositories
+                       '(((id . 1)
+                          (label . "guix")
+                          (url . "https://git.savannah.gnu.org/git/guix.git")
+                          (cgit_url_base . "https://git.savannah.gnu.org/cgit/guix.git/")
+                          (x_git_repo_header . "guix")
+                          (included_branches . #("master"))
+                          (fetch_with_authentication . #t)
+                          (query_substitutes . #t)
+                          (poll_interval . 300)
+                          (job_priority . 0))))
+                      (build-servers
+                       `(((id . 1)
+                          (url . "https://ci.guix.gnu.org/")
+                          (lookup_all_derivations . #t)
+                          (lookup_builds . #t)
+                          (systems-and-targets
+                           . (("x86_64-linux" . "")
+                              ("i686-linux" . "")
+                              ("aarch64-linux" . "")
+                              ("armhf-linux" . "")
+                              ("powerpc64le-linux" . "")
+                              ("i586-gnu" . "")
+                              ("riscv64-linux" . "")
+                              ("x86_64-linux" . "i586-pc-gnu")
+                              ("x86_64-linux" . "mips64el-linux-gnu")
+                              ("x86_64-linux" . "aarch64-linux-gnu")
+                              ("x86_64-linux" . "powerpc64le-linux-gnu")
+                              ("x86_64-linux" . "riscv64-linux-gnu")
+                              ("x86_64-linux" . "x86_64-w64-mingw32")
+                              ("x86_64-linux" . "arm-linux-gnueabihf")
+                              ("x86_64-linux" . "i686-w64-mingw32")
+                              ("x86_64-linux" . "powerpc-linux-gnu"))))
+                         ((id . 2)
+                          (url . "https://bordeaux.guix.gnu.org/")
+                          (lookup_all_derivations . #t)
+                          (lookup_builds . #t)
+                          (systems-and-targets
+                           . (("x86_64-linux" . "")
+                              ("i686-linux" . "")
+                              ("aarch64-linux" . "")
+                              ("armhf-linux" . "")
+                              ("powerpc64le-linux" . "")
+                              ("i586-gnu" . "")
+                              ("riscv64-linux" . "")
+                              ("x86_64-linux" . "i586-pc-gnu")
+                              ("x86_64-linux" . "mips64el-linux-gnu")
+                              ("x86_64-linux" . "aarch64-linux-gnu")
+                              ("x86_64-linux" . "powerpc64le-linux-gnu")
+                              ("x86_64-linux" . "riscv64-linux-gnu")
+                              ("x86_64-linux" . "x86_64-w64-mingw32")
+                              ("x86_64-linux" . "arm-linux-gnueabihf")
+                              ("x86_64-linux" . "i686-w64-mingw32")
+                              ("x86_64-linux" . "powerpc-linux-gnu")))
+                          (token-seeds . ("token1")))))))
 
             (service certbot-service-type
                      (certbot-configuration
