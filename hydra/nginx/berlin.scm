@@ -1,5 +1,5 @@
 ;; Nginx configuration for ci.guix.gnu.org
-;; Copyright © 2016-2022, 2024 Ludovic Courtès <ludo@gnu.org>
+;; Copyright © 2016-2022, 2024-2025 Ludovic Courtès <ludo@gnu.org>
 ;; Copyright © 2017, 2018, 2019, 2020, 2021 Ricardo Wurmus <rekado@elephly.net>
 ;; Copyright © 2020 Christopher Baines <mail@cbaines.net>
 ;; Copyright © 2020, 2021 Florian Pelz <pelzflorian@pelzflorian.de>
@@ -324,6 +324,10 @@ if ($http_user_agent ~ (Bytespider|ClaudeBot|DotBot|PetalBot) ) {
     (ssl-certificate (le "disarchive.guix.gnu.org"))
     (ssl-certificate-key (le "disarchive.guix.gnu.org" 'key))
     (root "/gnu/disarchive")
+    (locations
+     (list (nginx-location-configuration ;certbot
+            (uri "/.well-known")
+            (body (list "root /var/www;")))))
     (raw-content
      (list "gzip_static always; gunzip on;\n"
            "access_log /var/run/anonip/disarchive.access.log;")))
