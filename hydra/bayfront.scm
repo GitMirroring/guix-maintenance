@@ -1378,6 +1378,7 @@ access_log   /var/log/nginx/git.qa.access.log;"))
                                        output-hash ".narinfo"))))))))
                        (datastore-list-build-outputs
                         (build-coordinator-datastore build-coordinator) uuid)))))))
+     (listen-repl #t)
      (extra-environment-variables
       '("GC_RETRY_SIGNALS=0")))))
 
