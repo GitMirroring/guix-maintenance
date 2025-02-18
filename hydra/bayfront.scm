@@ -1382,6 +1382,63 @@ access_log   /var/log/nginx/git.qa.access.log;"))
      (extra-environment-variables
       '("GC_RETRY_SIGNALS=0")))))
 
+(define %bffe-ignore-commits
+  ;; Commits to ignore, mostly commits that include changes that were
+  ;; later reverted because they inadvertently affected too many
+  ;; packages.
+  ;;
+  ;; This list should include commits for each state of the repository
+  ;; that include the reverted change. In other words, if offending
+  ;; commit A was pushed as part of a series leading to master
+  ;; pointing to commit B, then another commit was pushed as C, then
+  ;; the revert was pushed as D, then both B and C should be added to
+  ;; this list (include A and D in a comment).
+  (ignore-commits
+   '(;; 5fb5cbb8b4c8a87cdb49658ab86e2f4c8721c3d2 reverted in
+     ;; 258aab2c9b3cf320fc025c282934f215a0d9ea3e
+     "4c99ef43f09d541890c5b6a7bd1e3207597bae75"
+     "ff7bba8baa293865b92316824e1ae1c3b04db97c"
+
+     ;; Reverted in c4a2b99f7d06ef5676d4148410a3b734c286f7cb
+     "36e30a33e8c67d15ccfae6e4a4289c193f0759ad"
+
+     ;; 26a56f76ab77b6f8bb93ce16d511cc8340a98da5 reverted in
+     ;; 29a0d1c4e6d4c00ddea1674b531312f201675cbb
+     "589afea9e36c75ffe291d89301025b554624c198"
+     "a977900d76b7585c401222a3ce8bbb82e5f6da45"
+
+     ;; 36e30a33e8c67d15ccfae6e4a4289c193f0759ad reverted in
+     ;; c4a2b99f7d06ef5676d4148410a3b734c286f7cb
+     "36e30a33e8c67d15ccfae6e4a4289c193f0759ad"
+
+     ;; 5fb5cbb8b4c8a87cdb49658ab86e2f4c8721c3d2 reverted in
+     ;; 258aab2c9b3cf320fc025c282934f215a0d9ea3e
+     "4c99ef43f09d541890c5b6a7bd1e3207597bae75"
+     "ff7bba8baa293865b92316824e1ae1c3b04db97c"
+
+     ;; a9abf9a7b30f6801e122cae759df87b44c458773 reverted in
+     ;; ea11d3608566174c4bae70faa4f9d0c67748d2db
+     "a9abf9a7b30f6801e122cae759df87b44c458773"
+     "bb5ccbfc70e833dadb0e6445422c6254a9de3002"
+
+     ;; da69a9e15115d6acc7e4a95cc6295f97c97f827e reverted in
+     ;; f0804b0c2253542e9f0e255fbf8dc5847bba919d
+     "da69a9e15115d6acc7e4a95cc6295f97c97f827e"
+     "94cd4227bd26b3c61c8c3e9be22b97ff5adfc3f9"
+     "a42d57a935009e4dd9b9e9464458540def2cb576"
+     "e902f73f6043cd857e58b4ee78e8d22f5c6d2aba"
+     "0b06a5bc97938cae3da19e566c2f6f71cc299d78"
+     "ff4d0a129d658e14d3a46c35f0556435e997dbd3"
+     "cd12fa4e2051925eaa9833035fef019315c4b721"
+
+     ;; 2804ca7cb7012dcb6c4226c5445b9a23c84f356b reverted in
+     ;; dbe1711a3a8aa4d6e1bef8285270e07579a74f19
+     "2804ca7cb7012dcb6c4226c5445b9a23c84f356b"
+
+     ;; 1b88114ff67cdbb3253c3e44e16d2f99acc7a588 reverted in
+     ;; 1b1387c44a3a6107e7a9a232e0ec207c98acbf15
+     "19e7200286989a7afc90adecb415cf09093cc4dd")))
+
 (define %bffe-configuration
   (bffe-configuration
    (arguments
@@ -1459,62 +1516,7 @@ access_log   /var/log/nginx/git.qa.access.log;"))
             ;; to process revisions
             '((limit_results . 300)))
            (parallelism 12)
-           ;; Commits to ignore, mostly commits that include changes
-           ;; that were later reverted because they inadvertently
-           ;; affected too many packages.
-           ;;
-           ;; This list should include commits for each state of the
-           ;; repository that include the reverted change. In other
-           ;; words, if offending commit A was pushed as part of a
-           ;; series leading to master pointing to commit B, then
-           ;; another commit was pushed as C, then the revert was
-           ;; pushed as D, then both B and C should be added to this
-           ;; list (include A and D in a comment).
-           (ignore-commits
-            '(;; 5fb5cbb8b4c8a87cdb49658ab86e2f4c8721c3d2 reverted in
-              ;; 258aab2c9b3cf320fc025c282934f215a0d9ea3e
-              "4c99ef43f09d541890c5b6a7bd1e3207597bae75"
-              "ff7bba8baa293865b92316824e1ae1c3b04db97c"
-
-              ;; Reverted in c4a2b99f7d06ef5676d4148410a3b734c286f7cb
-              "36e30a33e8c67d15ccfae6e4a4289c193f0759ad"
-
-              ;; 26a56f76ab77b6f8bb93ce16d511cc8340a98da5 reverted in
-              ;; 29a0d1c4e6d4c00ddea1674b531312f201675cbb
-              "589afea9e36c75ffe291d89301025b554624c198"
-              "a977900d76b7585c401222a3ce8bbb82e5f6da45"
-
-              ;; 36e30a33e8c67d15ccfae6e4a4289c193f0759ad reverted in
-              ;; c4a2b99f7d06ef5676d4148410a3b734c286f7cb
-              "36e30a33e8c67d15ccfae6e4a4289c193f0759ad"
-
-              ;; 5fb5cbb8b4c8a87cdb49658ab86e2f4c8721c3d2 reverted in
-              ;; 258aab2c9b3cf320fc025c282934f215a0d9ea3e
-              "4c99ef43f09d541890c5b6a7bd1e3207597bae75"
-              "ff7bba8baa293865b92316824e1ae1c3b04db97c"
-
-              ;; a9abf9a7b30f6801e122cae759df87b44c458773 reverted in
-              ;; ea11d3608566174c4bae70faa4f9d0c67748d2db
-              "a9abf9a7b30f6801e122cae759df87b44c458773"
-              "bb5ccbfc70e833dadb0e6445422c6254a9de3002"
-
-              ;; da69a9e15115d6acc7e4a95cc6295f97c97f827e reverted in
-              ;; f0804b0c2253542e9f0e255fbf8dc5847bba919d
-              "da69a9e15115d6acc7e4a95cc6295f97c97f827e"
-              "94cd4227bd26b3c61c8c3e9be22b97ff5adfc3f9"
-              "a42d57a935009e4dd9b9e9464458540def2cb576"
-              "e902f73f6043cd857e58b4ee78e8d22f5c6d2aba"
-              "0b06a5bc97938cae3da19e566c2f6f71cc299d78"
-              "ff4d0a129d658e14d3a46c35f0556435e997dbd3"
-              "cd12fa4e2051925eaa9833035fef019315c4b721"
-
-              ;; 2804ca7cb7012dcb6c4226c5445b9a23c84f356b reverted in
-              ;; dbe1711a3a8aa4d6e1bef8285270e07579a74f19
-              "2804ca7cb7012dcb6c4226c5445b9a23c84f356b"
-
-              ;; 1b88114ff67cdbb3253c3e44e16d2f99acc7a588 reverted in
-              ;; 1b1387c44a3a6107e7a9a232e0ec207c98acbf15
-              "19e7200286989a7afc90adecb415cf09093cc4dd"))))
+           (ignore-commits %bffe-ignore-commits)))
          #:web-server-args
          `(#:controller-args
            (#:title "bordeaux.guix.gnu.org"
