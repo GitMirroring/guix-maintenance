@@ -1442,41 +1442,58 @@ access_log   /var/log/nginx/git.qa.access.log;"))
 (define %bffe-configuration
   (bffe-configuration
    (arguments
-    #~(let ((keyword-arguments-for-derivation
-             (lambda (type system target)
-               `(#:priority
-                 ,(cond
-                   ((eq? type 'channel-instance)
-                    (cond
-                     ((or (string=? system "x86_64-linux")
-                          (string=? system "aarch64-linux"))
-                      1000)
-                     ((or
-                       ;; i686-linux builds are getting stuck due to memory
-                       ;; issues, so use a lower priority
-                       (string=? system "i686-linux")
-                       ;; prioritise package builds over channel instances for
-                       ;; riscv64-linux aaand powerpc64le-linux
-                       (string=? system "riscv64-linux"))
-                      0)
-                     ;; Prioritise packages for powerpc64le-linux
-                     ((string=? system "powerpc64le-linux") 700)
-                     (else 900)))
-                   ((eq? type 'package)
-                    (cond
-                     ((string=? target "none")
-                      (if (or (string=? system "x86_64-linux")
-                              (string=? system "aarch64-linux"))
-                          800
-                          700))
-                     ((string=? target "i586-pc-gnu") 650)
-                     (else
-                      ;; Use a low priority for general cross builds
-                      0)))
-                   (else
-                    0))
-                 #:skip-updating-derived-priorities?
-                 ,(not (string=? target "none"))))))
+    #~(let* ((keyword-arguments-for-derivation
+              (lambda (type system target)
+                `(#:priority
+                  ,(cond
+                    ((eq? type 'channel-instance)
+                     (cond
+                      ((or (string=? system "x86_64-linux")
+                           (string=? system "aarch64-linux"))
+                       1000)
+                      ((or
+                        ;; i686-linux builds are getting stuck due to memory
+                        ;; issues, so use a lower priority
+                        (string=? system "i686-linux")
+                        ;; prioritise package builds over channel instances for
+                        ;; riscv64-linux aaand powerpc64le-linux
+                        (string=? system "riscv64-linux"))
+                       0)
+                      ;; Prioritise packages for powerpc64le-linux
+                      ((string=? system "powerpc64le-linux") 700)
+                      (else 900)))
+                    ((eq? type 'package)
+                     (cond
+                      ((string=? target "none")
+                       (if (or (string=? system "x86_64-linux")
+                               (string=? system "aarch64-linux"))
+                           800
+                           700))
+                      ((string=? target "i586-pc-gnu") 650)
+                      (else
+                       ;; Use a low priority for general cross builds
+                       0)))
+                    (else
+                     0))
+                  #:skip-updating-derived-priorities?
+                  ,(not (string=? target "none")))))
+             (build-common
+              (build-from-guix-data-service
+               (data-service-url "https://data.guix.gnu.org")
+               (build-coordinator-url "http://127.0.0.1:8746")
+               (branches '("master"))
+               (build-keyword-arguments keyword-arguments-for-derivation)
+               (data-service-build-server-id 2)
+               (systems '())
+               (revision-parameters
+                ;; Fetch a few more revisions to make sure we cover slow
+                ;; to process revisions
+                '((limit_results . 300)))
+               (parallelism
+                ;; This is per build-from-guix-data-service entry, so
+                ;; the resulting parallelism will be higher than 4
+                4)
+               (ignore-commits %bffe-ignore-commits))))
 
         (define (build-tag build-details key)
           (let ((tag
@@ -1489,16 +1506,28 @@ access_log   /var/log/nginx/git.qa.access.log;"))
 
         (list
          #:build
+         ;; Use three separate build-from-guix-data-service records so
+         ;; that all the builds for a revision don't have to be
+         ;; submitted before the high priority builds for more recent
+         ;; revisions can be submitted
          (list
           (build-from-guix-data-service
-           (data-service-url "https://data.guix.gnu.org")
-           (build-coordinator-url "http://127.0.0.1:8746")
-           (branches '("master"))
-           (systems '("x86_64-linux" "i686-linux"
-                      "aarch64-linux"
+           (inherit build-common)
+           (id 'priority)
+           (systems '("x86_64-linux"
+                      "aarch64-linux"))
+           (submit-builds-for-channel-instances? #t))
+          (build-from-guix-data-service
+           (inherit build-common)
+           (id 'other-native)
+           (systems '("i686-linux"
                       "armhf-linux"
                       "powerpc64le-linux"
                       "riscv64-linux"))
+           (submit-builds-for-channel-instances? #t))
+          (build-from-guix-data-service
+           (inherit build-common)
+           (id 'package-cross-builds)
            (systems-and-targets
             (map (lambda (target)
                    (cons "x86_64-linux" target))
@@ -1507,16 +1536,8 @@ access_log   /var/log/nginx/git.qa.access.log;"))
                    "powerpc64le-linux-gnu"
                    "riscv64-linux-gnu"
                    "i586-pc-gnu"
-                   "x86_64-w64-mingw32")))
-           (submit-builds-for-channel-instances? #t)
-           (build-keyword-arguments keyword-arguments-for-derivation)
-           (data-service-build-server-id 2)
-           (revision-parameters
-            ;; Fetch a few more revisions to make sure we cover slow
-            ;; to process revisions
-            '((limit_results . 300)))
-           (parallelism 12)
-           (ignore-commits %bffe-ignore-commits)))
+                   "x86_64-w64-mingw32")))))
+
          #:web-server-args
          `(#:controller-args
            (#:title "bordeaux.guix.gnu.org"
