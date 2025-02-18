@@ -1378,7 +1378,7 @@ access_log   /var/log/nginx/git.qa.access.log;"))
                                        output-hash ".narinfo"))))))))
                        (datastore-list-build-outputs
                         (build-coordinator-datastore build-coordinator) uuid)))))))
-     (listen-repl #t)
+;     (listen-repl #t)
      (extra-environment-variables
       '("GC_RETRY_SIGNALS=0")))))
 
@@ -1599,10 +1599,13 @@ access_log   /var/log/nginx/git.qa.access.log;"))
           (target "/swap"))))
 
   (kernel linux-libre-5.10)
-  (kernel-arguments (filter (match-lambda
-                              ("quiet" #f)
-                              (_ #t))
-                            %default-kernel-arguments))
+  (kernel-arguments (cons*
+                      "console=tty0"
+                      "console=ttyS0,115200n8"
+                      (filter (match-lambda
+                                ("quiet" #f)
+                                (_ #t))
+                              %default-kernel-arguments)))
 
   ;; Add a kernel module for RAID-10.
   (initrd-modules (cons "raid10" %base-initrd-modules))
@@ -1729,13 +1732,13 @@ access_log   /var/log/nginx/git.qa.access.log;"))
 
     (service certbot-service-type %certbot-configuration)
 
-    (service goggles-service-type)
-    (service goggles-bot-service-type
-             (goggles-bot-configuration
-              (channels '("#guix" "#guix-hpc" "#guile"
-                          "#guile-steel" "#hurd"
-                          "#bootstrappable"
-                          "#ocapn" "#spritely"))))
+;    (service goggles-service-type)
+;    (service goggles-bot-service-type
+;             (goggles-bot-configuration
+;              (channels '("#guix" "#guix-hpc" "#guile"
+;                          "#guile-steel" "#hurd"
+;                          "#bootstrappable"
+;                          "#ocapn" "#spritely"))))
 
     (service gitolite-service-type
              (gitolite-configuration
@@ -1786,12 +1789,12 @@ access_log   /var/log/nginx/git.qa.access.log;"))
         directory = *
 "))
 
-    (service qa-frontpage-service-type
-             (qa-frontpage-configuration
-              (submit-builds? #t)
-              (manage-patch-branches? #t)))
+;    (service qa-frontpage-service-type
+;             (qa-frontpage-configuration
+;              (submit-builds? #t)
+;              (manage-patch-branches? #t)))
 
-    (service guix-packages-website-service-type)
+;    (service guix-packages-website-service-type)
 
     (service mcron-service-type
              (mcron-configuration
@@ -1905,6 +1908,11 @@ access_log   /var/log/nginx/git.qa.access.log;"))
 
     (service bffe-service-type
              %bffe-configuration)
+
+    (agetty-service (agetty-configuration
+                      (tty "ttyS0")
+                      (baud-rate "115200")
+                      (term "vt100")))
 
     (append
      (website-services)
