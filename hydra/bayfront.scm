@@ -1492,7 +1492,8 @@ access_log   /var/log/nginx/git.qa.access.log;"))
                 ;; This is per build-from-guix-data-service entry, so
                 ;; the resulting parallelism will be higher than 4
                 4)
-               (ignore-commits %bffe-ignore-commits))))
+               (ignore-commits
+                (list #$@%bffe-ignore-commits)))))
 
         (define (build-tag build-details key)
           (let ((tag
