@@ -1380,7 +1380,8 @@ access_log   /var/log/nginx/git.qa.access.log;"))
                         (build-coordinator-datastore build-coordinator) uuid)))))))
      (listen-repl #t)
      (extra-environment-variables
-      '("GC_RETRY_SIGNALS=0")))))
+      '("GC_RETRY_SIGNALS=0"
+        "GUILE_JIT_THRESHOLD=-1")))))
 
 (define %bffe-ignore-commits
   ;; Commits to ignore, mostly commits that include changes that were
