@@ -1327,11 +1327,11 @@ access_log   /var/log/nginx/git.qa.access.log;"))
                                               "deleting ~A\n"
                                               narinfo)
                                (delete-file narinfo))
-                             narinfos)
-                            (delete-file-recursively temporary-publish-directory)))
+                             narinfos)))
                         #:derivation-substitute-urls
                         '("https://data.guix.gnu.org" "https://data.qa.guix.gnu.org"))
                        args)
+                (delete-file-recursively temporary-publish-directory)
                 #$(send-guix-data-service-event
                    'build-success-send-event-to-guix-data-service-hook)
                 (apply (@ (guix-build-coordinator hooks)
