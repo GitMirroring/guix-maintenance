@@ -27,6 +27,8 @@
   #:use-module (gnu packages package-management)
   #:use-module (gnu packages pkg-config)
   #:use-module (gnu packages ssh)
+  #:use-module (gnu packages tls)
+  #:use-module (gnu packages gdb)
   #:use-module (gnu packages uml)
   #:use-module (gnu packages version-control)
   #:use-module (gnu packages web)
@@ -40,8 +42,8 @@
   #:use-module (srfi srfi-26))
 
 (define-public qa-frontpage
-  (let ((commit "8aa72265c7a602b78aa91442aa2fd5cd309b9ffd")
-        (revision "31"))
+  (let ((commit "c8a641846ac4ed3bd883861cefca1758a2a05ff8")
+        (revision "32"))
     (package
       (name "guix-qa-frontpage")
       (version (git-version "0" revision commit))
@@ -53,14 +55,16 @@
                 (file-name (git-file-name name version))
                 (sha256
                  (base32
-                  "1hh8xxvby7mfbgvws9wd5gmna3xwz52zxpb1zwvb7dm9kvdkpq8j"))))
+                  "0snc5aq7inhwyfk5b155f6aycb5s2iazh313crn2jcminyzqf1dr"))))
       (build-system gnu-build-system)
       (arguments
        (list
         #:modules `(((guix build guile-build-system)
                      #:select (target-guile-effective-version))
+                    (guix build union)
                     ,@%default-gnu-imported-modules)
         #:imported-modules `((guix build guile-build-system)
+                             (guix build union)
                              ,@%default-gnu-imported-modules)
         #:phases
         #~(modify-phases %standard-phases
@@ -68,8 +72,8 @@
               (lambda* (#:key inputs outputs target #:allow-other-keys)
                 (let* ((out (assoc-ref outputs "out"))
                        (bin (string-append out "/bin"))
-                       (guile (assoc-ref inputs "guile"))
-                       (version (target-guile-effective-version))
+                       (guile (assoc-ref inputs "guile-next"))
+                       (version (target-guile-effective-version guile))
                        (scm (string-append out "/share/guile/site/" version))
                        (go  (string-append out "/lib/guile/" version "/site-ccache")))
                   (for-each
@@ -85,7 +89,44 @@
                          (,scm ,(getenv "GUILE_LOAD_PATH")))
                        `("GUILE_LOAD_COMPILED_PATH" ":" prefix
                          (,go ,(getenv "GUILE_LOAD_COMPILED_PATH")))))
-                   (find-files bin))))))))
+                   (find-files bin)))))
+            (add-after 'install 'install-debug-helpers
+              (lambda* (#:key inputs #:allow-other-keys)
+                ;; Grafts can mean that the outputs in use don't match
+                ;; up with the outputs referenced by debug outputs,
+                ;; which in turn causes problems with debugging
+                ;; symbols in gdb.
+                ;;
+                ;; Work around this by including lib/debug in this
+                ;; package that references usable debug outputs that
+                ;; can be used in GDB_DEBUG_FILE_DIRECTORY.
+                (union-build (string-append #$output "/lib/debug")
+                             (search-path-as-list
+                              '("lib/debug")
+                              (map cdr inputs)))
+                (call-with-output-file
+                    (string-append #$output "/share/guix-qa-frontpage/gdb-init")
+                  (lambda (port)
+                    (simple-format
+                     port
+                     "
+set debug-file-directory ~A
+
+set auto-load safe-path /gnu/store/*/lib\n"
+                     (string-append #$output "/lib/debug"))))
+                (let ((gdb-script
+                       (string-append #$output "/bin/guix-qa-frontpage-gdb")))
+                  (call-with-output-file gdb-script
+                    (lambda (port)
+                      (simple-format
+                       port
+                       "#!~A
+~A -ix ~A/share/guix-qa-frontpage/gdb-init ~A /var/lib/qa-frontpage/core\n"
+                       (which "sh")
+                       (which "gdb")
+                       #$output
+                       (string-append (assoc-ref inputs "guile-next") "/bin/guile"))))
+                  (chmod gdb-script #o555)))))))
       (inputs
        (list guix
              guix-data-service
@@ -99,6 +140,13 @@
              guile-prometheus
              guix-build-coordinator
              guile-next
+             (list guile-next "debug")
+             (list guile-gnutls "debug")
+             (list gnutls "debug")
+             ;; TODO This doesn't seem to match up with the glibc used
+             ;; by guile?
+             (list glibc "debug")
+             gdb
              git
              openssh))
       (native-inputs
