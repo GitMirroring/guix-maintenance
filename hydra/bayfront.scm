@@ -1,5 +1,5 @@
 ;; OS configuration for bayfront
-;; Copyright © 2016-2024 Ludovic Courtès <ludo@gnu.org>
+;; Copyright © 2016-2025 Ludovic Courtès <ludo@gnu.org>
 ;; Copyright © 2016, 2017, 2018, 2019, 2020, 2023, 2024 Andreas Enge <andreas@enge.fr>
 ;; Copyright © 2017, 2019, 2024 Ricardo Wurmus <rekado@elephly.net>
 ;; Copyright © 2019 Julien Lepiller <julien@lepiller.eu>
@@ -1087,6 +1087,9 @@ access_log   /var/log/nginx/git.qa.access.log;"))
                    "proxy_http_version 1.1;"
                    "proxy_set_header Connection \"\";")))
       (list
+       (nginx-named-location-configuration
+        (name "guixhpcpackages")
+        (body '("return 307 https://hpc.guix.info/browse;")))
        (nginx-location-configuration
         ;; Cache URLs such as /packages/openmpi/4.1.6 aggressively since, by
         ;; definition, they rarely change.
@@ -1128,7 +1131,8 @@ access_log   /var/log/nginx/git.qa.access.log;"))
                 "proxy_cache static;"
                 "proxy_cache_valid 200 15m;"   ;cache hits for a while
                 "proxy_cache_valid any 1m;"
-                "add_header Cache-Control max-age=300;")))
+                "add_header Cache-Control max-age=300;"
+                "error_page 500 502 503 504 = @guixhpcpackages;")))
 
        (nginx-location-configuration
         (uri "/")
