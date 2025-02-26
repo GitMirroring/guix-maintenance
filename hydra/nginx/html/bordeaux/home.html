@@ -62,6 +62,20 @@ If you have any comments or questions about the roadmap, email
 guix-devel@gnu.org. Current open issues:
 <ul>
   <li>
+    Build coordinator segfaults
+    <p>
+      The build coordinator is segfaulting, here are the current known
+      issues:
+      <li>
+        <ul>
+          <a href="https://gitlab.com/gnutls/guile/-/issues/29">
+            Segmentation fault following `read_from_session_record_port`, calling `scm_to_bool` with an invalid value
+          </a>
+        </ul>
+      </li>
+    </p>
+  </li>
+  <li>
     Automatic nar removal policy
     <p>
       qa.guix.gnu.org submits builds for branches and patches, and
@@ -73,14 +87,6 @@ guix-devel@gnu.org. Current open issues:
       they're in place, then a script will need running regularly to
       schedule removing the old and irrelevant nars. This should free
       at least a small amount of storage space.
-    </p>
-  </li>
-  <li>
-    Hosting for <a href="https://data.guix.gnu.org/">data.guix.gnu.org</a>
-    <p>
-      data.guix.gnu.org is currently used to compute and provide
-      derivations for builds, Chris rents the hosting from Hetzner but
-      this isn't a viable long term approach.
     </p>
   </li>
   <li>
