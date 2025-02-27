@@ -135,15 +135,14 @@ Cuirass remote worker building substitutes for the given SYSTEMS."
     (operating-system
       (inherit %hurd-vm-operating-system)
       (host-name (format #f "berlin-childhurd-~3,'0d" id))
-      (hosts-file
-       (plain-file "hosts"
-                   (string-append "127.0.0.1 localhost " host-name "\n"
-                                  "::1       localhost " host-name "\n"
-                                  "141.80.167.131 ci.guix.gnu.org\n")))
       (services
        (cons* (service mcron-service-type
                        (mcron-configuration
                         (jobs (list childhurd-gc-job))))
+              (simple-service
+               'ci-host
+               hosts-service-type
+               (list (host "141.80.167.131" "ci.guix.gnu.org")))
               (modify-services
                (operating-system-user-services %hurd-vm-operating-system)
                (guix-service-type
@@ -226,11 +225,6 @@ are 10022 and 15900.  Keep secret-service port local."
       (terminal-outputs '(serial))))
     (initrd-modules (append (list "megaraid_sas")
                             %base-initrd-modules))
-    (hosts-file
-     (plain-file "hosts"
-                 (string-append "127.0.0.1 localhost " host-name "\n"
-                                "::1       localhost " host-name "\n"
-                                "141.80.167.131 ci.guix.gnu.org\n")))
     (swap-devices (list (swap-space
                          (target "/dev/sda2"))))
     (file-systems
@@ -257,6 +251,10 @@ are 10022 and 15900.  Keep secret-service port local."
                       (tty "ttyS0")
                       (baud-rate "57600")))
             (service dhcp-client-service-type)
+            (simple-service
+             'ci-host
+             hosts-service-type
+             (list (host "141.80.167.131" "ci.guix.gnu.org")))
             (service zabbix-agent-service-type
                      (zabbix-agent-configuration
                       (server '("141.80.167.131"))
