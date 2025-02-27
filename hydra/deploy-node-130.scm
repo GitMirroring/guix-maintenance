@@ -77,7 +77,7 @@
                             free-space
                             daemon-db-size)
              (when (or low-free-space?
-                       large-daemon-db)
+                       large-daemon-db?)
                (invoke "guix" "gc"))
              (when large-daemon-db?
                (let loop ((attempt 0))
