@@ -134,6 +134,12 @@
           ;; Port 9100 isn't reachable externally, so proxy to allow
           ;; machine metrics out
           (nginx-location-configuration
+           (uri "/hydra-guix-124-metrics")
+           (body '(("proxy_pass http://141.80.167.181:9100/metrics;"))))
+          (nginx-location-configuration
+           (uri "/hydra-guix-128-metrics")
+           (body '(("proxy_pass http://141.80.167.185:9100/metrics;"))))
+          (nginx-location-configuration
            (uri "/hydra-guix-129-metrics")
            (body '(("proxy_pass http://127.0.0.1:9100/metrics;"))))
           (nginx-location-configuration
