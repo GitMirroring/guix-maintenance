@@ -12,11 +12,33 @@
              (guix packages)
              (guix build-system trivial)
              (guix git-download)
-             (guix gexp))
+             (guix gexp)
+             (sysadmin people))
 (use-service-modules admin databases getmail guix networking mcron ssh
                      virtualization web mail monitoring certbot linux)
 (use-package-modules certs screen ssh linux web bash version-control
                      haskell-apps python-web databases guile-xyz sqlite)
+
+(define %sysadmins
+  ;; The sysadmins.
+  (list (sysadmin (name "andreas")
+                  (full-name "Andreas Enge")
+                  (ssh-public-key (local-file "keys/ssh/andreas.pub")))
+        (sysadmin (name "cbaines")
+                  (full-name "Christopher Baines")
+                  (ssh-public-key (local-file "keys/ssh/cbaines.pub")))
+        (sysadmin (name "ludo")
+                  (full-name "Ludovic Courtès")
+                  (ssh-public-key (local-file "keys/ssh/ludo.pub")))
+        (sysadmin (name "rekado")
+                  (full-name "Ricardo Wurmus")
+                  (ssh-public-key (local-file "keys/ssh/rekado.pub")))
+        (sysadmin (name "nckx")
+                  (full-name "Tobias Geerinckx-Rice")
+                  (ssh-public-key (local-file "keys/ssh/nckx.pub")))
+        (sysadmin (name "maxim")
+                  (full-name "Maxim Cournoyer")
+                  (ssh-public-key (local-file "keys/ssh/maxim.pub")))))
 
 (define backup-script
   (package
@@ -308,6 +330,7 @@ cleanup
             (service openssh-service-type
                      (openssh-configuration
                       (password-authentication? #f)))
+            (service sysadmin-service-type %sysadmins)
             (service prometheus-node-exporter-service-type)
             (service opensmtpd-service-type
                      (opensmtpd-configuration
