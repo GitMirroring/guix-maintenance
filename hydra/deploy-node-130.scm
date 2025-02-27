@@ -123,6 +123,7 @@
                         (ice-9 match)
                         (web uri)
                         (web client)
+                        (web response)
                         (squee)
                         (json)
                         (guix-data-service database)
@@ -147,6 +148,12 @@
                      (http-get
                       (string->uri "https://qa.guix.gnu.org/branches.json")
                       #:streaming? #t)))
+                (unless (= (response-code response)
+                           200)
+                  (error
+                   (simple-format #f "response not 200: ~A"
+                                  (response-code response))))
+
                 (let* ((json-body (json->scm body))
                        (branch-names
                         (cons
