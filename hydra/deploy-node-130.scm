@@ -442,6 +442,11 @@ ORDER BY id ASC"))))
        (cons*
         (service prometheus-node-exporter-service-type)
 
+        (simple-service
+         'data-qa-host
+         hosts-service-type
+         (list (host "141.80.167.186" "data.qa.guix.gnu.org")))
+
         (service guix-data-service-type
                  (guix-data-service-configuration
                   (extra-options
@@ -608,10 +613,8 @@ host	all	all	::1/128 	md5"))
                        `("https://bordeaux.guix.gnu.org"
                          "https://ci.guix.gnu.org"
                          ;; So that the data service can substitute
-                         ;; from itself, for some reason node 130
-                         ;; can't talk to node 129 so use the local
-                         ;; address
-                         "http://localhost:8765"))
+                         ;; from itself
+                         "https://data.qa.guix.gnu.org"))
                       (authorized-keys
                        (list
                         (local-file "keys/guix/bordeaux.guix.gnu.org-export.pub")
