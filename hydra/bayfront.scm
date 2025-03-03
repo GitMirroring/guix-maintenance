@@ -70,6 +70,9 @@
                       "coordinator.bayfront.guix.gnu.org"))
            (deploy-hook %nginx-deploy-hook))
           (certificate-configuration
+           (domains '("guix.gnu.org"))
+           (deploy-hook %nginx-deploy-hook))
+          (certificate-configuration
            (domains '("packages.guix.gnu.org"))
            (deploy-hook %nginx-deploy-hook))
           (certificate-configuration
