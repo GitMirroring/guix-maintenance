@@ -193,6 +193,17 @@ Cores: 16
 SystemType: aarch64-linux
 BaseSystem: Guix System
 
+Nickname: hadar
+Hostname: hadar.cbaines.net
+Port: 22
+Physical: Yes
+Vendor: SolidRun, HoneyComb LX2
+Location: London, United Kingdom
+Contact: Christopher Baines <mail@cbaines.net>
+Cores: 16
+SystemType: aarch64-linux
+BaseSystem: Guix System
+
 Nickname: dover
 Hostname: dover.guix.gnu.org
 Physical: Yes
