@@ -5,7 +5,7 @@
 ;; Copyright © 2020, 2021 Florian Pelz <pelzflorian@pelzflorian.de>
 ;; Copyright © 2020, 2021 Tobias Geerinckx-Rice <me@tobias.gr>
 ;; Copyright © 2021 Mathieu Othacehe <othacehe@gnu.org>
-;; Copyright © 2024 Arun Isaac <arunisaac@systemreboot.net>
+;; Copyright © 2024, 2025 Arun Isaac <arunisaac@systemreboot.net>
 ;; Released under the GNU GPLv3 or any later version.
 
 (use-modules (gnu services web)
@@ -345,11 +345,13 @@ if ($http_user_agent ~ (Bytespider|ClaudeBot|DotBot|PetalBot) ) {
        (body (list "root /var/www;")))
       (nginx-location-configuration
        (uri "/")
-       (body '("proxy_pass http://localhost:1234;")))
+       (body '("proxy_cache mumi;"
+               "proxy_pass http://localhost:1234;")))
       ;; Rate limit graphql endpoint.
       (nginx-location-configuration
        (uri "/graphql")
-       (body '("proxy_pass http://localhost:1234;"
+       (body '("proxy_cache mumi;"
+               "proxy_pass http://localhost:1234;"
 
                "limit_req zone=mumigraphqlzone burst=20 nodelay;"
                "limit_req_status 429;")))))
@@ -526,6 +528,13 @@ if ($http_user_agent ~ (Bytespider|ClaudeBot|DotBot|PetalBot) ) {
    "     inactive=10d"	       ; inactive keys removed after 10d
    "     keys_zone=static:1m"   ; nar cache meta data: ~8K keys
    "     max_size=200m;"        ; total cache data size max
+
+   ;; cache for mumi
+   "proxy_cache_path /var/cache/nginx/mumi"
+   "     levels=1"
+   "     inactive=10m"	        ; inactive keys removed after 10m
+   "     keys_zone=mumi:10m"    ; nar cache meta data: ~80K keys
+   "     max_size=1g;"          ; total cache data size max
 
    ;; If Hydra cannot honor these delays, then something is wrong and
    ;; we'd better drop the connection and return 504.
