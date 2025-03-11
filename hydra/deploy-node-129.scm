@@ -236,7 +236,7 @@
         (list
          (nginx-location-configuration
           (uri "^~ /.well-known/acme-challenge/")
-          (body '("root /srv/http/beid.cbaines.net;")))
+          (body '("root /var/www;")))
          (nginx-location-configuration
           (uri "= /.well-known/acme-challenge/")
           (body '("return 404;"))))))))))
