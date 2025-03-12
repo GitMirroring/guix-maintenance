@@ -85,7 +85,8 @@
               (non-derivation-substitute-urls
                 '("https://bordeaux.guix.gnu.org"))
               (systems '("x86_64-linux" "i686-linux"))
+              (max-allocated-builds 16)
               (max-parallel-builds 8)
-              (max-parallel-uploads 2)
+              (max-parallel-uploads 4)
               (max-1min-load-average 8))))))))
 
