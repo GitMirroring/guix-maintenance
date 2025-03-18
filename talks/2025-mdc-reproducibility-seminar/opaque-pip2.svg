@@ -1,0 +1,655 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!-- Created with Inkscape (http://www.inkscape.org/) -->
+
+<svg
+   width="1920"
+   height="1080"
+   viewBox="0 0 507.99999 285.75001"
+   version="1.1"
+   id="svg8"
+   inkscape:version="1.2.1 (9c6d41e410, 2022-07-14)"
+   sodipodi:docname="opaque-pip2.svg"
+   xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape"
+   xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd"
+   xmlns:xlink="http://www.w3.org/1999/xlink"
+   xmlns="http://www.w3.org/2000/svg"
+   xmlns:svg="http://www.w3.org/2000/svg"
+   xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"
+   xmlns:cc="http://creativecommons.org/ns#"
+   xmlns:dc="http://purl.org/dc/elements/1.1/">
+  <defs
+     id="defs2">
+    <linearGradient
+       id="linearGradient4094">
+      <stop
+         style="stop-color:#232323;stop-opacity:1;"
+         offset="0"
+         id="stop4096" />
+      <stop
+         style="stop-color:#4d4d4d;stop-opacity:1;"
+         offset="1"
+         id="stop4098" />
+    </linearGradient>
+    <linearGradient
+       id="linearGradient4014">
+      <stop
+         style="stop-color:#a0a0a0;stop-opacity:1;"
+         offset="0"
+         id="stop4016" />
+      <stop
+         style="stop-color:#ffffff;stop-opacity:1;"
+         offset="1"
+         id="stop4018" />
+    </linearGradient>
+    <linearGradient
+       id="linearGradient4678">
+      <stop
+         style="stop-color:#e5e5e5;stop-opacity:1;"
+         offset="0"
+         id="stop4680" />
+      <stop
+         style="stop-color:#d3cdcd;stop-opacity:1;"
+         offset="1"
+         id="stop4682" />
+    </linearGradient>
+    <linearGradient
+       id="linearGradient4341">
+      <stop
+         id="stop4343"
+         offset="0"
+         style="stop-color:#333333;stop-opacity:1;" />
+      <stop
+         id="stop4345"
+         offset="1"
+         style="stop-color:#484848;stop-opacity:1;" />
+    </linearGradient>
+    <linearGradient
+       id="linearGradient4696-5">
+      <stop
+         id="stop4698-6"
+         offset="0"
+         style="stop-color:#ffb638;stop-opacity:1;" />
+      <stop
+         id="stop4700-2"
+         offset="1"
+         style="stop-color:#f0ae26;stop-opacity:1;" />
+    </linearGradient>
+    <linearGradient
+       id="linearGradient4702-3">
+      <stop
+         id="stop4704-1"
+         offset="0"
+         style="stop-color:#e34646;stop-opacity:1;" />
+      <stop
+         id="stop4706-8"
+         offset="1"
+         style="stop-color:#ffbf2d;stop-opacity:1;" />
+    </linearGradient>
+    <color-profile
+       name="Artifex-PS-CMYK-Profile"
+       xlink:href="/usr/share/color/icc/ghostscript/ps_cmyk.icc"
+       id="color-profile11751" />
+    <clipPath
+       id="clipPath4501"
+       clipPathUnits="userSpaceOnUse">
+      <path
+         style="clip-rule:evenodd"
+         inkscape:connector-curvature="0"
+         id="path4499"
+         d="M 0,0 H 124.992 V 144 H 0 Z" />
+    </clipPath>
+    <clipPath
+       id="clipPath4525"
+       clipPathUnits="userSpaceOnUse">
+      <path
+         inkscape:connector-curvature="0"
+         id="path4523"
+         d="M 0,0 H 100 V 125 H 0 Z" />
+    </clipPath>
+    <clipPath
+       id="clipPath4545"
+       clipPathUnits="userSpaceOnUse">
+      <path
+         inkscape:connector-curvature="0"
+         id="path4543"
+         d="M 0,0 H 100 V 125 H 0 Z" />
+    </clipPath>
+    <clipPath
+       id="clipPath4561"
+       clipPathUnits="userSpaceOnUse">
+      <path
+         inkscape:connector-curvature="0"
+         id="path4559"
+         d="M 0,0 H 100 V 125 H 0 Z" />
+    </clipPath>
+    <clipPath
+       id="clipPath4577"
+       clipPathUnits="userSpaceOnUse">
+      <path
+         inkscape:connector-curvature="0"
+         id="path4575"
+         d="M 0,0 H 100 V 125 H 0 Z" />
+    </clipPath>
+    <clipPath
+       id="clipPath4593"
+       clipPathUnits="userSpaceOnUse">
+      <path
+         inkscape:connector-curvature="0"
+         id="path4591"
+         d="M 0,0 H 100 V 125 H 0 Z" />
+    </clipPath>
+    <clipPath
+       id="clipPath4609"
+       clipPathUnits="userSpaceOnUse">
+      <path
+         inkscape:connector-curvature="0"
+         id="path4607"
+         d="M 0,0 H 100 V 125 H 0 Z" />
+    </clipPath>
+    <clipPath
+       id="clipPath4625"
+       clipPathUnits="userSpaceOnUse">
+      <path
+         inkscape:connector-curvature="0"
+         id="path4623"
+         d="M 0,0 H 100 V 125 H 0 Z" />
+    </clipPath>
+    <clipPath
+       id="clipPath4641"
+       clipPathUnits="userSpaceOnUse">
+      <path
+         inkscape:connector-curvature="0"
+         id="path4639"
+         d="M 0,0 H 100 V 125 H 0 Z" />
+    </clipPath>
+    <clipPath
+       id="clipPath4657"
+       clipPathUnits="userSpaceOnUse">
+      <path
+         inkscape:connector-curvature="0"
+         id="path4655"
+         d="M 0,0 H 100 V 125 H 0 Z" />
+    </clipPath>
+    <clipPath
+       id="clipPath4673"
+       clipPathUnits="userSpaceOnUse">
+      <path
+         inkscape:connector-curvature="0"
+         id="path4671"
+         d="M 0,0 H 100 V 125 H 0 Z" />
+    </clipPath>
+    <clipPath
+       id="clipPath4577-3"
+       clipPathUnits="userSpaceOnUse">
+      <path
+         inkscape:connector-curvature="0"
+         id="path4575-6"
+         d="M 0,0 H 100 V 125 H 0 Z" />
+    </clipPath>
+    <clipPath
+       id="clipPath4577-3-1"
+       clipPathUnits="userSpaceOnUse">
+      <path
+         inkscape:connector-curvature="0"
+         id="path4575-6-6"
+         d="M 0,0 H 100 V 125 H 0 Z" />
+    </clipPath>
+    <clipPath
+       id="clipPath4577-3-1-0"
+       clipPathUnits="userSpaceOnUse">
+      <path
+         inkscape:connector-curvature="0"
+         id="path4575-6-6-0"
+         d="M 0,0 H 100 V 125 H 0 Z" />
+    </clipPath>
+    <clipPath
+       id="clipPath4577-3-3"
+       clipPathUnits="userSpaceOnUse">
+      <path
+         inkscape:connector-curvature="0"
+         id="path4575-6-4"
+         d="M 0,0 H 100 V 125 H 0 Z" />
+    </clipPath>
+    <clipPath
+       id="clipPath4501-6"
+       clipPathUnits="userSpaceOnUse">
+      <path
+         style="clip-rule:evenodd"
+         inkscape:connector-curvature="0"
+         id="path4499-6"
+         d="M 0,0 H 124.992 V 144 H 0 Z" />
+    </clipPath>
+    <clipPath
+       id="clipPath4525-0"
+       clipPathUnits="userSpaceOnUse">
+      <path
+         inkscape:connector-curvature="0"
+         id="path4523-2"
+         d="M 0,0 H 100 V 125 H 0 Z" />
+    </clipPath>
+    <clipPath
+       id="clipPath4545-5"
+       clipPathUnits="userSpaceOnUse">
+      <path
+         inkscape:connector-curvature="0"
+         id="path4543-8"
+         d="M 0,0 H 100 V 125 H 0 Z" />
+    </clipPath>
+    <clipPath
+       id="clipPath4561-9"
+       clipPathUnits="userSpaceOnUse">
+      <path
+         inkscape:connector-curvature="0"
+         id="path4559-5"
+         d="M 0,0 H 100 V 125 H 0 Z" />
+    </clipPath>
+    <clipPath
+       id="clipPath4577-0"
+       clipPathUnits="userSpaceOnUse">
+      <path
+         inkscape:connector-curvature="0"
+         id="path4575-60"
+         d="M 0,0 H 100 V 125 H 0 Z" />
+    </clipPath>
+    <clipPath
+       id="clipPath4593-8"
+       clipPathUnits="userSpaceOnUse">
+      <path
+         inkscape:connector-curvature="0"
+         id="path4591-3"
+         d="M 0,0 H 100 V 125 H 0 Z" />
+    </clipPath>
+    <clipPath
+       id="clipPath4609-7"
+       clipPathUnits="userSpaceOnUse">
+      <path
+         inkscape:connector-curvature="0"
+         id="path4607-8"
+         d="M 0,0 H 100 V 125 H 0 Z" />
+    </clipPath>
+    <clipPath
+       id="clipPath4625-2"
+       clipPathUnits="userSpaceOnUse">
+      <path
+         inkscape:connector-curvature="0"
+         id="path4623-1"
+         d="M 0,0 H 100 V 125 H 0 Z" />
+    </clipPath>
+    <clipPath
+       id="clipPath4641-0"
+       clipPathUnits="userSpaceOnUse">
+      <path
+         inkscape:connector-curvature="0"
+         id="path4639-5"
+         d="M 0,0 H 100 V 125 H 0 Z" />
+    </clipPath>
+    <clipPath
+       id="clipPath4657-8"
+       clipPathUnits="userSpaceOnUse">
+      <path
+         inkscape:connector-curvature="0"
+         id="path4655-5"
+         d="M 0,0 H 100 V 125 H 0 Z" />
+    </clipPath>
+    <clipPath
+       id="clipPath4673-5"
+       clipPathUnits="userSpaceOnUse">
+      <path
+         inkscape:connector-curvature="0"
+         id="path4671-0"
+         d="M 0,0 H 100 V 125 H 0 Z" />
+    </clipPath>
+    <filter
+       inkscape:collect="always"
+       style="color-interpolation-filters:sRGB"
+       id="filter2545"
+       x="-0.031853408"
+       y="-0.10171059"
+       width="1.0637068"
+       height="1.2034212">
+      <feGaussianBlur
+         inkscape:collect="always"
+         stdDeviation="5.0135456"
+         id="feGaussianBlur2547" />
+    </filter>
+  </defs>
+  <sodipodi:namedview
+     id="base"
+     pagecolor="#ffffff"
+     bordercolor="#f70bff"
+     borderopacity="1"
+     inkscape:pageopacity="0.0"
+     inkscape:pageshadow="2"
+     inkscape:zoom="2.2898404"
+     inkscape:cx="357.66685"
+     inkscape:cy="814.2489"
+     inkscape:document-units="px"
+     inkscape:current-layer="layer1"
+     showgrid="false"
+     units="px"
+     borderlayer="true"
+     inkscape:showpageshadow="false"
+     inkscape:pagecheckerboard="true"
+     inkscape:window-width="1920"
+     inkscape:window-height="1003"
+     inkscape:window-x="0"
+     inkscape:window-y="40"
+     inkscape:window-maximized="1"
+     showguides="false"
+     inkscape:deskcolor="#d1d1d1" />
+  <metadata
+     id="metadata5">
+    <rdf:RDF>
+      <cc:Work
+         rdf:about="">
+        <dc:format>image/svg+xml</dc:format>
+        <dc:type
+           rdf:resource="http://purl.org/dc/dcmitype/StillImage" />
+        <cc:license
+           rdf:resource="http://creativecommons.org/licenses/by-sa/4.0/" />
+      </cc:Work>
+      <cc:License
+         rdf:about="http://creativecommons.org/licenses/by-sa/4.0/">
+        <cc:permits
+           rdf:resource="http://creativecommons.org/ns#Reproduction" />
+        <cc:permits
+           rdf:resource="http://creativecommons.org/ns#Distribution" />
+        <cc:requires
+           rdf:resource="http://creativecommons.org/ns#Notice" />
+        <cc:requires
+           rdf:resource="http://creativecommons.org/ns#Attribution" />
+        <cc:permits
+           rdf:resource="http://creativecommons.org/ns#DerivativeWorks" />
+        <cc:requires
+           rdf:resource="http://creativecommons.org/ns#ShareAlike" />
+      </cc:License>
+    </rdf:RDF>
+  </metadata>
+  <g
+     inkscape:label="background"
+     inkscape:groupmode="layer"
+     id="layer1"
+     transform="translate(0,-11.249975)"
+     style="display:inline">
+    <rect
+       style="color:#000000;clip-rule:nonzero;display:inline;overflow:visible;visibility:visible;opacity:1;isolation:auto;mix-blend-mode:normal;color-interpolation:sRGB;color-interpolation-filters:linearRGB;solid-color:#000000;solid-opacity:1;vector-effect:none;fill:#e6e6e6;fill-opacity:1;fill-rule:nonzero;stroke:none;stroke-width:0.3055087;stroke-linecap:round;stroke-linejoin:round;stroke-miterlimit:4;stroke-dasharray:none;stroke-dashoffset:0;stroke-opacity:1;color-rendering:auto;image-rendering:auto;shape-rendering:auto;text-rendering:auto;enable-background:accumulate"
+       id="rect2926"
+       width="512.95203"
+       height="292.72192"
+       x="-2.0354033"
+       y="8.4516382" />
+    <text
+       xml:space="preserve"
+       style="font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;font-size:9.87778px;line-height:6.61458px;font-family:Arial;-inkscape-font-specification:Arial;letter-spacing:0px;word-spacing:0px;fill:#000000;fill-opacity:1;stroke:none;stroke-width:0.264583px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1"
+       x="269.14041"
+       y="219.49182"
+       id="text5975" />
+    <text
+       xml:space="preserve"
+       style="font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;font-size:9.87778px;line-height:6.61458px;font-family:Arial;-inkscape-font-specification:Arial;letter-spacing:0px;word-spacing:0px;fill:#000000;fill-opacity:1;stroke:none;stroke-width:0.264583px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1"
+       x="50.179855"
+       y="256.77591"
+       id="text9913" />
+    <text
+       xml:space="preserve"
+       style="font-size:7.76111px;line-height:1.25;font-family:'League Gothic';-inkscape-font-specification:'League Gothic';stroke-width:0.264583"
+       x="100.66348"
+       y="28.532328"
+       id="text909"><tspan
+         sodipodi:role="line"
+         style="font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;font-size:7.76111px;font-family:'Fira Code';-inkscape-font-specification:'Fira Code';fill:#999999;stroke-width:0.264583"
+         x="100.66348"
+         y="28.532328"
+         id="tspan955">$ FILE=torch-1.9.0-cp38-cp38-manylinux1_x86_64.whl</tspan><tspan
+         sodipodi:role="line"
+         style="font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;font-size:7.76111px;font-family:'Fira Code';-inkscape-font-specification:'Fira Code';fill:#999999;stroke-width:0.264583"
+         x="100.66348"
+         y="38.350132"
+         id="tspan1256">$ unzip -l $FILE | grep '\.so'</tspan><tspan
+         sodipodi:role="line"
+         style="font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;font-size:7.76111px;font-family:'Fira Code';-inkscape-font-specification:'Fira Code';fill:#999999;stroke-width:0.264583"
+         x="100.66348"
+         y="48.167934"
+         id="tspan1258">     29832  torch/_dl.cpython-38-x86_64-linux-gnu.so</tspan><tspan
+         sodipodi:role="line"
+         style="font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;font-size:7.76111px;font-family:'Fira Code';-inkscape-font-specification:'Fira Code';fill:#999999;stroke-width:0.264583"
+         x="100.66348"
+         y="57.985741"
+         id="tspan1260">     29296  torch/_C.cpython-38-x86_64-linux-gnu.so</tspan><tspan
+         sodipodi:role="line"
+         style="font-style:normal;font-variant:normal;font-weight:500;font-stretch:normal;font-size:7.76111px;font-family:'Fira Code';-inkscape-font-specification:'Fira Code Medium';fill:#ff0000;stroke-width:0.264583"
+         x="100.66348"
+         y="67.803543"
+         id="tspan1262"> 372539384  torch/lib/libtorch_cpu.so</tspan><tspan
+         sodipodi:role="line"
+         style="font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;font-size:7.76111px;font-family:'Fira Code';-inkscape-font-specification:'Fira Code';fill:#666666;stroke-width:0.264583"
+         x="100.66348"
+         y="77.621346"
+         id="tspan1264">     <tspan
+   style="fill:#999999"
+   id="tspan1439">43520  torch/lib/libnvToolsExt-3965bdd0.so.1</tspan></tspan><tspan
+         sodipodi:role="line"
+         style="font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;font-size:7.76111px;font-family:'Fira Code';-inkscape-font-specification:'Fira Code';fill:#999999;stroke-width:0.264583"
+         x="100.66348"
+         y="87.439148"
+         id="tspan1266">  28964064  torch/lib/libtorch_python.so</tspan><tspan
+         sodipodi:role="line"
+         style="font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;font-size:7.76111px;font-family:'Fira Code';-inkscape-font-specification:'Fira Code';fill:#999999;stroke-width:0.264583"
+         x="100.66348"
+         y="97.256958"
+         id="tspan1302" /><tspan
+         sodipodi:role="line"
+         style="font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;font-size:7.76111px;font-family:'Fira Code';-inkscape-font-specification:'Fira Code';fill:#999999;stroke-width:0.264583"
+         x="100.66348"
+         y="107.07476"
+         id="tspan1304" /><tspan
+         sodipodi:role="line"
+         style="font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;font-size:7.76111px;font-family:'Fira Code';-inkscape-font-specification:'Fira Code';fill:#999999;stroke-width:0.264583"
+         x="100.66348"
+         y="116.89256"
+         id="tspan1306" /><tspan
+         sodipodi:role="line"
+         style="font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;font-size:7.76111px;font-family:'Fira Code';-inkscape-font-specification:'Fira Code';fill:#999999;stroke-width:0.264583"
+         x="100.66348"
+         y="126.71037"
+         id="tspan1268">  46351784  torch/lib/libcaffe2_detectron_ops_gpu.so</tspan><tspan
+         sodipodi:role="line"
+         style="font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;font-size:7.76111px;font-family:'Fira Code';-inkscape-font-specification:'Fira Code';fill:#999999;stroke-width:0.264583"
+         x="100.66348"
+         y="136.52817"
+         id="tspan1270">1159370040  torch/lib/libtorch_cuda.so</tspan><tspan
+         sodipodi:role="line"
+         style="font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;font-size:7.76111px;font-family:'Fira Code';-inkscape-font-specification:'Fira Code';fill:#999999;stroke-width:0.264583"
+         x="100.66348"
+         y="146.34598"
+         id="tspan1272">   4862944  torch/lib/libnvrtc-builtins.so</tspan><tspan
+         sodipodi:role="line"
+         style="font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;font-size:7.76111px;font-family:'Fira Code';-inkscape-font-specification:'Fira Code';fill:#999999;stroke-width:0.264583"
+         x="100.66348"
+         y="156.16377"
+         id="tspan1274">    168720  torch/lib/libgomp-a34b3233.so.1</tspan><tspan
+         sodipodi:role="line"
+         style="font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;font-size:7.76111px;font-family:'Fira Code';-inkscape-font-specification:'Fira Code';fill:#999999;stroke-width:0.264583"
+         x="100.66348"
+         y="165.98158"
+         id="tspan1276">    116240  torch/lib/libtorch.so</tspan><tspan
+         sodipodi:role="line"
+         style="font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;font-size:7.76111px;font-family:'Fira Code';-inkscape-font-specification:'Fira Code';fill:#999999;stroke-width:0.264583"
+         x="100.66348"
+         y="175.79939"
+         id="tspan1278">    523816  torch/lib/libcudart-80664282.so.10.2</tspan><tspan
+         sodipodi:role="line"
+         style="font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;font-size:7.76111px;font-family:'Fira Code';-inkscape-font-specification:'Fira Code';fill:#999999;stroke-width:0.264583"
+         x="100.66348"
+         y="185.61719"
+         id="tspan1280">    222224  torch/lib/libc10_cuda.so</tspan><tspan
+         sodipodi:role="line"
+         style="font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;font-size:7.76111px;font-family:'Fira Code';-inkscape-font-specification:'Fira Code';fill:#999999;stroke-width:0.264583"
+         x="100.66348"
+         y="195.435"
+         id="tspan1282">     36360  torch/lib/libshm.so</tspan><tspan
+         sodipodi:role="line"
+         style="font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;font-size:7.76111px;font-family:'Fira Code';-inkscape-font-specification:'Fira Code';fill:#999999;stroke-width:0.264583"
+         x="100.66348"
+         y="205.25279"
+         id="tspan1284">     47944  torch/lib/libcaffe2_module_test_dynamic.so</tspan><tspan
+         sodipodi:role="line"
+         style="font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;font-size:7.76111px;font-family:'Fira Code';-inkscape-font-specification:'Fira Code';fill:#999999;stroke-width:0.264583"
+         x="100.66348"
+         y="215.0706"
+         id="tspan1286">  22045456  torch/lib/libnvrtc-08c4863f.so.10.2</tspan><tspan
+         sodipodi:role="line"
+         style="font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;font-size:7.76111px;font-family:'Fira Code';-inkscape-font-specification:'Fira Code';fill:#999999;stroke-width:0.264583"
+         x="100.66348"
+         y="224.88841"
+         id="tspan1288">     12616  torch/lib/libtorch_global_deps.so</tspan><tspan
+         sodipodi:role="line"
+         style="font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;font-size:7.76111px;font-family:'Fira Code';-inkscape-font-specification:'Fira Code';fill:#999999;stroke-width:0.264583"
+         x="100.66348"
+         y="234.70621"
+         id="tspan1290">     21352  torch/lib/libcaffe2_nvrtc.so</tspan><tspan
+         sodipodi:role="line"
+         style="font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;font-size:7.76111px;font-family:'Fira Code';-inkscape-font-specification:'Fira Code';fill:#999999;stroke-width:0.264583"
+         x="100.66348"
+         y="244.52402"
+         id="tspan1292">    842376  torch/lib/libc10.so</tspan><tspan
+         sodipodi:role="line"
+         style="font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;font-size:7.76111px;font-family:'Fira Code';-inkscape-font-specification:'Fira Code';fill:#999999;stroke-width:0.264583"
+         x="100.66348"
+         y="254.34181"
+         id="tspan1294">    552808  torch/lib/libcaffe2_observers.so</tspan><tspan
+         sodipodi:role="line"
+         style="font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;font-size:7.76111px;font-family:'Fira Code';-inkscape-font-specification:'Fira Code';fill:#999999;stroke-width:0.264583"
+         x="100.66348"
+         y="264.15961"
+         id="tspan1296">  46651272  caffe2/python/caffe2_pybind11_state.cpython-38-x86_64-linux-gnu.so</tspan><tspan
+         sodipodi:role="line"
+         style="font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;font-size:7.76111px;font-family:'Fira Code';-inkscape-font-specification:'Fira Code';fill:#999999;stroke-width:0.264583"
+         x="100.66348"
+         y="273.97742"
+         id="tspan1298">  47391432  caffe2/python/caffe2_pybind11_state_gpu.cpython-38-x86_64-linux-gnu.so</tspan><tspan
+         sodipodi:role="line"
+         style="font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;font-size:7.76111px;font-family:'Fira Code';-inkscape-font-specification:'Fira Code';fill:#999999;stroke-width:0.264583"
+         x="100.66348"
+         y="283.6788"
+         id="tspan1300" /></text>
+    <g
+       id="g2288"
+       transform="rotate(-1.9583659,57.036502,459.98153)">
+      <rect
+         style="display:inline;fill:#808080;stroke:none;stroke-width:1.68884;paint-order:stroke markers fill;filter:url(#filter2545);stop-color:#000000"
+         id="rect1493-5"
+         width="377.74637"
+         height="118.30144"
+         x="64.802124"
+         y="145.85483"
+         ry="0" />
+      <rect
+         style="fill:#ffffff;stroke:none;stroke-width:1.68884;paint-order:stroke markers fill;stop-color:#000000"
+         id="rect1493"
+         width="377.74637"
+         height="118.30144"
+         x="67.185333"
+         y="142.28989"
+         ry="0" />
+      <text
+         xml:space="preserve"
+         style="font-size:9.87778px;line-height:1.25;font-family:'League Gothic';-inkscape-font-specification:'League Gothic';stroke-width:0.264583"
+         x="80.495926"
+         y="167.69356"
+         id="text2207"><tspan
+           sodipodi:role="line"
+           id="tspan2205"
+           style="font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;font-size:9.87778px;font-family:'Fira Code';-inkscape-font-specification:'Fira Code';stroke-width:0.264583"
+           x="80.495926"
+           y="167.69356">$ ldd torch/lib/libtorch_cpu.so </tspan><tspan
+           sodipodi:role="line"
+           style="font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;font-size:9.87778px;font-family:'Fira Code';-inkscape-font-specification:'Fira Code';stroke-width:0.264583"
+           x="80.495926"
+           y="180.18895"
+           id="tspan2209">    linux-vdso.so.1 (0x00007ffca6d31000)</tspan><tspan
+           sodipodi:role="line"
+           style="font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;font-size:9.87778px;font-family:'Fira Code';-inkscape-font-specification:'Fira Code';stroke-width:0.264583"
+           x="80.495926"
+           y="192.68434"
+           id="tspan2211">    libgomp-a34b3233.so.1 =&gt;</tspan><tspan
+           sodipodi:role="line"
+           style="font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;font-size:9.87778px;font-family:'Fira Code';-inkscape-font-specification:'Fira Code';stroke-width:0.264583"
+           x="80.495926"
+           y="205.17973"
+           id="tspan2219">      torch/lib/libgomp-a34b3233.so.1 (0x00007ff435723000)</tspan><tspan
+           sodipodi:role="line"
+           style="font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;font-size:9.87778px;font-family:'Fira Code';-inkscape-font-specification:'Fira Code';stroke-width:0.264583"
+           x="80.495926"
+           y="217.67513"
+           id="tspan2213">    …</tspan><tspan
+           sodipodi:role="line"
+           style="font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;font-size:9.87778px;font-family:'Fira Code';-inkscape-font-specification:'Fira Code';stroke-width:0.264583"
+           x="80.495926"
+           y="230.17052"
+           id="tspan2215">    libstdc++.so.6 =&gt; <tspan
+   style="fill:#ff0000"
+   id="tspan2221">not found</tspan></tspan><tspan
+           sodipodi:role="line"
+           style="font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;font-size:9.87778px;font-family:'Fira Code';-inkscape-font-specification:'Fira Code';stroke-width:0.264583"
+           x="80.495926"
+           y="242.66591"
+           id="tspan2217">    libgcc_s.so.1 =&gt; <tspan
+   style="fill:#ff0000"
+   id="tspan2223">not found</tspan></tspan></text>
+    </g>
+    <path
+       style="fill:#ff0000;stroke:none;stroke-width:1.68884;paint-order:stroke markers fill;stop-color:#000000"
+       id="path2353"
+       d="m 300.21081,64.508871 c 9.1635,-3.078411 18.44442,-5.787205 27.65388,-8.721286 32.41543,-10.327384 -10.69025,3.224284 22.22336,-7.090548 18.03757,-5.327568 36.66109,-8.465394 55.4123,-9.785027 3.15931,-0.22234 6.32687,-0.305139 9.49034,-0.457706 7.46535,-0.159345 14.92707,0.343961 22.20851,2.057612 2.96228,0.697156 6.96564,1.897848 9.64108,3.467931 1.38051,0.81017 2.54984,1.935768 3.82476,2.903654 1.0586,1.300213 2.25449,2.499802 3.17582,3.900638 4.57184,6.951171 5.82938,16.470345 5.81218,24.60388 -0.005,2.383401 -0.26043,4.759691 -0.39065,7.139538 -0.51867,6.298476 -1.79766,12.486236 -3.83107,18.467473 -0.53898,1.58538 -1.08508,3.17603 -1.80353,4.68855 -1.71331,3.60689 -2.82654,4.70326 -5.2366,7.81599 -4.27586,4.69542 -9.33469,8.60956 -14.46401,12.32585 0,0 3.55309,-1.4085 3.55309,-1.4085 v 0 c 5.0369,-3.7361 10.0344,-7.62432 14.20627,-12.33346 2.39668,-3.16194 3.4824,-4.24362 5.16753,-7.89956 0.69736,-1.51293 1.21806,-3.10311 1.73773,-4.685896 1.9699,-5.999821 3.19577,-12.19186 3.69141,-18.489602 0.12182,-2.388312 0.36171,-4.773523 0.36539,-7.164936 0.0127,-8.211478 -1.17266,-17.842931 -5.75913,-24.883769 -0.93009,-1.427811 -2.13635,-2.655321 -3.20455,-3.982985 -1.29318,-0.989438 -2.47698,-2.141209 -3.87956,-2.968315 -2.79705,-1.649413 -6.67523,-2.758284 -9.7858,-3.465896 -7.37214,-1.677062 -14.91377,-2.166688 -22.46024,-1.974046 -3.18636,0.164088 -6.37683,0.261302 -9.55906,0.492264 -18.78814,1.363632 -37.45299,4.475772 -55.53633,9.79752 -16.40086,5.125069 -32.75544,10.394402 -49.23192,15.274869 0,0 -3.0212,2.375763 -3.0212,2.375763 z" />
+    <path
+       style="fill:#ff0000;stroke:none;stroke-width:1.68884;paint-order:stroke markers fill;stop-color:#000000"
+       id="path2359"
+       d="m 432.81204,98.692345 c 0.0156,0.344649 0.0544,0.689023 0.0469,1.033944 -0.0262,1.208681 -0.16306,2.412431 -0.24707,3.618471 -0.17473,2.50849 -0.39317,5.00964 -0.63026,7.51297 -0.3152,3.28708 -0.60653,6.57704 -0.80449,9.87347 -0.0732,1.27031 -0.0759,2.5435 -0.0797,3.81555 -0.006,1.01006 0.0111,2.01993 0.009,3.03003 0,0 3.45165,-1.75928 3.45165,-1.75928 v 0 c -0.005,-1.01057 0.008,-2.02107 -0.007,-3.03155 -0.009,-1.25477 -0.0122,-2.5095 0.0156,-3.76411 0.0762,-3.24893 0.2717,-6.49361 0.56038,-9.73063 0.2267,-2.51594 0.4494,-5.03351 0.69694,-7.54745 0.12266,-1.24558 0.30102,-2.485698 0.40193,-3.73322 0.0291,-0.359743 0.0313,-0.721161 0.0469,-1.081741 0,0 -3.46115,1.763546 -3.46115,1.763546 z" />
+    <path
+       style="fill:#ff0000;stroke:none;stroke-width:1.68884;paint-order:stroke markers fill;stop-color:#000000"
+       id="path2361"
+       d="m 432.13675,129.14814 c 3.36438,-0.34846 6.74528,-0.49335 10.11954,-0.71948 4.15581,-0.28724 8.32017,-0.41254 12.48487,-0.46177 2.21554,-0.069 4.42304,-0.27543 6.63313,-0.43355 1.46614,-0.10873 2.93709,-0.11836 4.40645,-0.13176 0.93797,-0.005 1.87595,0.001 2.81392,0.007 0,0 3.0869,-2.24246 3.0869,-2.24246 v 0 c -0.94581,0.005 -1.89164,0.01 -2.83745,0.008 -1.45687,-0.005 -2.91822,-0.0466 -4.37187,0.0691 -2.26115,0.20775 -4.51829,0.4708 -6.78762,0.57712 -4.18745,0.0912 -8.3752,0.20382 -12.55479,0.49093 -0.88011,0.0578 -3.49663,0.23384 -4.39196,0.27634 -1.8121,0.086 -3.63111,0.0772 -5.43771,0.26177 0,0 -3.16341,2.29835 -3.16341,2.29835 z" />
+  </g>
+  <g
+     inkscape:groupmode="layer"
+     id="layer3"
+     inkscape:label="title"
+     style="display:inline">
+    <text
+       xml:space="preserve"
+       style="font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;font-size:25.4px;line-height:6.6146px;font-family:'League Gothic';-inkscape-font-specification:'League Gothic';letter-spacing:0px;word-spacing:0px;display:inline;fill:#ff3807;fill-opacity:1;stroke:none;stroke-width:0.965;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1"
+       x="248.29214"
+       y="98.396873"
+       id="text836"><tspan
+         sodipodi:role="line"
+         id="tspan834"
+         x="248.29214"
+         y="98.396873"
+         style="font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;font-size:25.4px;font-family:Vollkorn;-inkscape-font-specification:Vollkorn;fill:#ff3807;fill-opacity:1;stroke:none;stroke-width:0.965;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1">?</tspan></text>
+    <text
+       xml:space="preserve"
+       style="font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;font-size:25.4px;line-height:6.6146px;font-family:'League Gothic';-inkscape-font-specification:'League Gothic';letter-spacing:0px;word-spacing:0px;display:inline;fill:#000000;fill-opacity:1;stroke:none;stroke-width:0.264583px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1"
+       x="28.543798"
+       y="98.730309"
+       id="text840"><tspan
+         sodipodi:role="line"
+         x="28.543798"
+         y="98.730309"
+         style="font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;font-size:25.4px;font-family:Vollkorn;-inkscape-font-specification:Vollkorn;stroke-width:0.264583px"
+         id="tspan842">What’s in a package</tspan></text>
+  </g>
+  <g
+     inkscape:groupmode="layer"
+     id="layer2"
+     inkscape:label="attributions"
+     style="display:inline" />
+  <style
+     id="style10096"
+     type="text/css">
+	.st0{fill:#020202;}
+	.st1{fill:#030303;}
+	.st2{fill:#119549;}
+	.st3{fill:#1D9A52;}
+</style>
+</svg>
