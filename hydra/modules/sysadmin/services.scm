@@ -871,10 +871,6 @@ to a selected directory.")
          (name "goggles")
          (system? #t))))
 
-(define %goggles-log-rotations
-  (list (log-rotation
-         (files (list "/var/log/goggles.log")))))
-
 (define goggles-service-type
   (service-type
    (name 'goggles)
@@ -884,8 +880,6 @@ to a selected directory.")
                                         (const %goggles-activation))
                      (service-extension mcron-service-type
                                         goggles-mcron-jobs)
-                     (service-extension rottlog-service-type
-                                        (const %goggles-log-rotations))
                      (service-extension shepherd-root-service-type
                                         goggles-shepherd-services)))
    (default-value goggles)
@@ -1065,10 +1059,6 @@ to a selected directory.")
          (name "crash-dump")
          (system? #t))))
 
-(define %crash-dump-log-rotations
-  (list (log-rotation
-         (files (list "/var/log/crash-dump.log")))))
-
 (define crash-dump-service-type
   (service-type
    (name 'crash-dump)
@@ -1076,8 +1066,6 @@ to a selected directory.")
                                         (const %crash-dump-accounts))
                      (service-extension activation-service-type
                                         (const %crash-dump-activation))
-                     (service-extension rottlog-service-type
-                                        (const %crash-dump-log-rotations))
                      (service-extension shepherd-root-service-type
                                         crash-dump-shepherd-services)))
    (default-value crash-dump)
