@@ -954,10 +954,6 @@ to a selected directory.")
          (name "goggles-bot")
          (system? #t))))
 
-(define %goggles-bot-log-rotations
-  (list (log-rotation
-         (files (list "/var/log/goggles-bot.log")))))
-
 (define (goggles-bot-activation config)
   (let ((log-directory (goggles-bot-configuration-log-directory config)))
     (with-imported-modules '((guix build utils))
@@ -976,8 +972,6 @@ to a selected directory.")
                                         (const %goggles-bot-accounts))
                      (service-extension activation-service-type
                                         goggles-bot-activation)
-                     (service-extension rottlog-service-type
-                                        (const %goggles-bot-log-rotations))
                      (service-extension shepherd-root-service-type
                                         goggles-bot-shepherd-services)))
    (default-value (goggles-bot-configuration))
