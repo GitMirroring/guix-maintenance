@@ -1,5 +1,5 @@
 ;; Nginx configuration for ci.guix.gnu.org
-;; Copyright © 2016-2024 Ludovic Courtès <ludo@gnu.org>
+;; Copyright © 2016-2025 Ludovic Courtès <ludo@gnu.org>
 ;; Copyright © 2017, 2018, 2019, 2020, 2021 Ricardo Wurmus <rekado@elephly.net>
 ;; Copyright © 2020 Christopher Baines <mail@cbaines.net>
 ;; Copyright © 2020, 2021, 2024 Florian Pelz <pelzflorian@pelzflorian.de>
@@ -8,13 +8,79 @@
 ;; Released under the GNU GPLv3 or any later version.
 
 (define-module (sysadmin nginx)
+  #:use-module (guix gexp)
+  #:use-module (guix git-download)
+  #:use-module (guix packages)
   #:use-module (gnu services web)
   #:use-module (gnu services version-control)
   #:use-module (srfi srfi-1)
   #:export (%tls-settings
             le
             accept-languages
-            guix.gnu.org-nginx-server))
+            guix.gnu.org-nginx-server
+            robot-exclusion-nginx-file))
+
+
+;;;
+;;; Blocking robots that ignore 'robots.txt'.
+;;;
+
+(define ai.robots.txt
+  (let ((commit "5e7c3c432f8bad894363c7289b888328f98963f3"))
+    (origin
+      (method git-fetch)
+      (uri (git-reference
+            (url "https://github.com/ai-robots-txt/ai.robots.txt")
+            (commit commit)))
+      (file-name (string-append "ai.robots.txt-" (string-take commit 7)
+                                "-checkout"))
+      (sha256
+       (base32
+        "14yblgpnnndzphfi8d6hlc44j7daz0w7x1p55if45jpsz34z1czc")))))
+
+(define robot-exclusion-nginx-file
+  ;; Return an nginx configuration file that can be included in the main file
+  ;; to return 403 when the user-agent string matches a known AI robot that
+  ;; does not respect 'robots.txt'.
+  (computed-file "robot-exclusion.nginx.conf"
+                 (with-imported-modules '((guix build utils))
+                   #~(begin
+                       (use-modules (guix build utils)
+                                    (ice-9 match)
+                                    (ice-9 rdelim)
+                                    (ice-9 regex))
+
+                       (define (robot-user-agents)
+                         (define prefix
+                           "User-agent: ")
+
+                         (call-with-input-file #$(file-append ai.robots.txt
+                                                              "/robots.txt")
+                           (lambda (port)
+                             (let loop ((user-agents '()))
+                               (match (read-line port)
+                                 ((? eof-object?)
+                                  (reverse user-agents))
+                                 (line
+                                  (if (string-prefix? prefix line)
+                                      (loop (cons (string-drop line
+                                                               (string-length
+                                                                prefix))
+                                                  user-agents))
+                                      (loop user-agents))))))))
+
+                       (call-with-output-file #$output
+                         (lambda (port)
+                           (format port "\
+# Automatically generated from 'ai.robots.txt'.
+
+if ($http_user_agent ~~ \"(~a)\" ) {
+  return 403;
+  break;
+}\n"
+                                   (string-join (map regexp-quote
+                                                     (robot-user-agents))
+                                                "|"))))))))
 
 
 ;;;
@@ -782,4 +848,6 @@ synonymous IETF language tags that should be mapped to the same $lang."
                      image/svg+xml font/ttf font/otf font/opentype;"
 
          "rewrite (.*)/$ $1/index.html;"
-         "access_log /var/log/nginx/guix-gnu-org.https.access.log;")))))
+         "access_log /var/log/nginx/guix-gnu-org.https.access.log;"
+
+         "include " robot-exclusion-nginx-file ";")))))

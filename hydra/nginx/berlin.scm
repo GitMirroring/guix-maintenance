@@ -287,11 +287,7 @@ PUBLISH-URL."
        "ssl_verify_client optional;"
 
        ;; Block bots that do not honor 'robots.txt'.
-       "\
-if ($http_user_agent ~ (Bytespider|ClaudeBot|DotBot|PetalBot) ) {
-  return 403;
-  break;
-}\n"))))
+       "include " robot-exclusion-nginx-file ";"))))
 
    (nginx-server-configuration
     (listen '("443 ssl"))
@@ -366,7 +362,8 @@ if ($http_user_agent ~ (Bytespider|ClaudeBot|DotBot|PetalBot) ) {
        "proxy_send_timeout          600;"
        "proxy_read_timeout          600;"
        "send_timeout                600;"
-       "access_log /var/run/anonip/issues-guix-gnu-org.https.access.log;"))))
+       "access_log /var/run/anonip/issues-guix-gnu-org.https.access.log;"
+       "include " robot-exclusion-nginx-file ";"))))
 
    (nginx-server-configuration
     (listen '("443 ssl"))
