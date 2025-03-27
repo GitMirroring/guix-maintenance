@@ -184,27 +184,44 @@
                          deleted))))))))
 
 (define (gc-jobs threshold)
-  "Return the garbage collection mcron jobs.  The garbage collection
+  "Return the garbage collection Shepherd timers.  The garbage collection
 jobs are run twice a day, when the available free space falls below
 THRESHOLD.  THRESHOLD can be set to #f to run a daily full garbage
 collection instead."
   (define (make-guix-gc-command threshold)
-    `(,(file-append guix "/bin/guix")  "gc"
-      ,@(if threshold
-            (list "-F" (number->string threshold))
-            '())))
+    #~(#$(file-append guix "/bin/guix") "gc"
+       #$@(if threshold
+              #~("-F" #$(number->string threshold))
+              #~())))
 
-  `(,#~(job '(next-hour '(3 15))
-            #$cleanup-cuirass-roots)
+  `(,(shepherd-timer '(cleanup-cuirass-roots)
+                     #~(calendar-event #:minutes '(0)
+                                       #:hours '(3 15))
+                     #~(#$cleanup-cuirass-roots)
+                     #:requirement '(user-processes))
 
-    ,#~(job '(next-hour '(4))
-            (string-join '#$(make-guix-gc-command threshold)))
+    ,(shepherd-service
+      (provision '(gc))
+      (requirement '(user-processes))
+      (modules '((shepherd service timer)))
+      (start #~(make-timer-constructor
+                (calendar-event #:minutes '(0) #:hours '(4))
+                (command '#$(make-guix-gc-command threshold))
+                ;; Avoid cluttering /var/log/messages.
+                #:log-file "/var/log/gc.log"
+                #:wait-for-termination? #t))
+      (stop #~(make-timer-destructor))
+      (documentation "Periodically collect garbage.")
+      (actions (list shepherd-trigger-action)))
 
     ;; Half a day later, make sure half of our quota is available.
     ,@(if threshold
-          (list #~(job '(next-hour '(16))
-                       (string-join '#$(make-guix-gc-command
-                                        (quotient threshold 2)))))
+          (list #~(shepherd-timer '(gc-half)
+                                  #~(calendar-event #:minutes '(0)
+                                                    #:hours '(16))
+                                  (make-guix-gc-command
+                                   (quotient threshold 2))
+                                  #:requirement '(user-processes)))
           '())))
 
 (define* (guix-daemon-config #:key (max-jobs 5) (cores 4)
@@ -642,9 +659,12 @@ to a selected directory.")
 
 (define %certbot-job
   ;; Attempt to renew the Let's Encrypt certificate twice a week.
-  #~(job "30 0 * * 2,5"
-         (string-append #$certbot "/bin/certbot renew \
---webroot --webroot-path /var/www --deploy-hook " #$%certbot-deploy-hook)))
+  (shepherd-timer '(certbot-renewal)
+                  "30 0 * * 2,5"
+                  #~(#$(file-append certbot "/bin/certbot")
+                     "renew" "--webroot" "--webroot-path" "/var/www"
+                     "--deploy-hook" #$%certbot-deploy-hook)
+                  #:requirement '(user-processes nginx)))
 
 
 
@@ -717,10 +737,9 @@ to a selected directory.")
 
                             (publish-workers 6))
   "Return the list of services for the build farm frontend."
-  (cons* (service mcron-service-type
-                  (mcron-configuration
-                   (jobs (cons %certbot-job
-                               (gc-jobs gc-threshold)))))
+  (cons* (simple-service 'timers
+                         shepherd-root-service-type
+                         (cons %certbot-job (gc-jobs gc-threshold)))
 
          firewall-service
 

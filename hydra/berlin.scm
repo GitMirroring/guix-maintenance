@@ -432,7 +432,7 @@ An incremental send is attempted if a PARENT snapshot is provided."
                    (mount-point "/boot/efi")
                    (device (uuid "43AE-6859" 'fat)) ;/dev/sdg2
                    (type "vfat"))
-                 %btrfs-pool-san        ;for convenience
+                 %btrfs-pool-san                  ;for convenience
                  ;; The root subvolume contains 'secrets' a directory
                  ;; for storing secrets in files.
                  (btrfs-subvolume-mount "@root" "/")
@@ -1036,32 +1036,29 @@ An incremental send is attempted if a PARENT snapshot is provided."
                           (public-key "CeRd0ZKjlyMDSMbSes1UQ43lADxWX2X8dS/VFo9qej8=")
                           (allowed-ips '("10.0.0.14/32")))))))
 
+             (service mcron-service-type
+                      (mcron-configuration
+                       (jobs (list btrfs-balance-job
+                                   btrfs-send-job
+                                   rsync-debbugs-job))))
+
              (append
               (map anonip-service %anonip-log-files)
               (website-services)
-              (modify-services
-                  (frontend-services %sysadmins
-                                     #:authorized-keys %build-node-keys
+              (frontend-services %sysadmins
+                                 #:authorized-keys %build-node-keys
 
-                                     ;; Get substitutes from our local 'guix
-                                     ;; publish' cache.
-                                     #:substitute-urls '("http://ci.guix.gnu.org")
+                                 ;; Get substitutes from our local 'guix
+                                 ;; publish' cache.
+                                 #:substitute-urls '("http://ci.guix.gnu.org")
 
-                                     ;; Make sure we get enough build users.
-                                     #:build-accounts-to-max-jobs-ratio 5
+                                 ;; Make sure we get enough build users.
+                                 #:build-accounts-to-max-jobs-ratio 5
 
-                                     #:gc-threshold #f
-                                     #:systems '("x86_64-linux" "i686-linux"
-                                                 "aarch64-linux"
-                                                 "powerpc64le-linux")
-                                     #:motd %motd
-                                     #:publish-workers 8
-                                     #:max-jobs 20)
-                (mcron-service-type
-                 config => (mcron-configuration
-                            (inherit config)
-                            (jobs (cons* btrfs-balance-job
-                                         btrfs-send-job
-                                         rsync-debbugs-job
-                                         (mcron-configuration-jobs
-                                          config))))))))))
+                                 #:gc-threshold #f
+                                 #:systems '("x86_64-linux" "i686-linux"
+                                             "aarch64-linux"
+                                             "powerpc64le-linux")
+                                 #:motd %motd
+                                 #:publish-workers 8
+                                 #:max-jobs 20)))))
