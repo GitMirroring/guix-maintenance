@@ -1288,7 +1288,7 @@ to a selected directory.")
 
     (list (shepherd-service
            (provision '(guix-packages-website))
-           (requirement '(user-processes networking))
+           (requirement '(user-processes))
            (start #~(make-forkexec-constructor
                      (list #$program/wrapped
                            "work"
