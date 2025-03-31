@@ -1,6 +1,6 @@
 ;;; GNU Guix system administration tools.
 ;;;
-;;; Copyright © 2019-2023 Ludovic Courtès <ludo@gnu.org>
+;;; Copyright © 2019-2023, 2025 Ludovic Courtès <ludo@gnu.org>
 ;;; Copyright © 2020, 2021 Ricardo Wurmus <rekado@elephly.net>
 ;;;
 ;;; This program is free software: you can redistribute it and/or modify
@@ -222,6 +222,7 @@ that's built with Haunt or similar."
                 (command '(#$(update config))
                          #:user "static-web-site"
                          #:group "static-web-site")
+                #:wait-for-termination? #t
                 #:log-file #$(string-append "/var/log/static-web-sites/"
                                             name ".log")))
             (stop #~(make-timer-destructor))
@@ -340,7 +341,8 @@ taken from a Git repository.")
            (start #~(make-timer-constructor
                      (calendar-event #:minutes '(30)
                                      #:hours '(0 6 12 18))
-                     (command '(#$program) #:user "static-web-site")))
+                     (command '(#$program) #:user "static-web-site")
+                     #:wait-for-termination? #t))
            (stop #~(make-timer-destructor))
            (actions (list shepherd-trigger-action))
            (documentation "Update package metadata served as
