@@ -206,12 +206,12 @@ that's built with Haunt or similar."
                 #$(period->calendar-event period offset)
                 (command '(#$(update config))
                          #:user "static-web-site"
-                         #:group "static-web-site")
+                         #:group "static-web-site"
+                         #:environment-variables
+                         '("HOME=/home/static-web-site")) ;for ~/.cache/guix/checkouts
                 #:wait-for-termination? #t
                 #:max-duration #$(static-web-site-configuration-period
                                   config)
-                #:environment-variables
-                '("HOME=/home/static-web-site")  ;for ~/.cache/guix/checkouts
                 #:log-file #$(string-append "/var/log/static-web-sites/"
                                             name ".log")))
             (stop #~(make-timer-destructor))
