@@ -103,12 +103,15 @@ that's built with Haunt or similar."
                        '())))
 
           (define obj
-            (let ((variables '#$environment-variables))
+            (let ((variables '#$environment-variables)
+                  (file #$file))
               (for-each (match-lambda
                           ((name . value)
                            (setenv name value)))
                         variables)
-              (primitive-load (string-append checkout "/" #$file))))
+              (primitive-load (if (string-prefix? "/" file)
+                                  file
+                                  (in-vicinity checkout file)))))
 
           (format #t "building web site from '~a'...~%" #$url)
 
@@ -302,7 +305,24 @@ taken from a Git repository.")
 
          (build-file "doc/build.scm")
          (environment-variables '(("GUIX_MANUAL" . "guix-cookbook")
-                                  ("GUIX_WEB_SITE_URL" . "/"))))))
+                                  ("GUIX_WEB_SITE_URL" . "/"))))
+
+        (static-web-site-configuration
+         (git-url "https://git.savannah.gnu.org/git/guix.git")
+         (directory "/srv/guix-install")
+         (period (* 4 3600))
+
+         ;; XXX: Use a different cache directory (see above).
+         (cache-directory "guix-install-script")
+
+         (build-file (scheme-file "copy-guix-install"
+                                  ;; XXX: Use a quote because nested gexps
+                                  ;; don't quite work. (-:
+                                  '(computed-file "guix-install.sh"
+                                                  #~(copy-file
+                                                     #$(local-file
+                                                        "etc/guix-install.sh")
+                                                     #$output)))))))
 
 (define %package-metadata-directory
   ;; Directory where to store 'packages.json' and 'sources.json'.

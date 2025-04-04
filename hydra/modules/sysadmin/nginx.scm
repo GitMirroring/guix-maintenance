@@ -148,8 +148,6 @@ synonymous IETF language tags that should be mapped to the same $lang."
     (uri "~ ^/([^/]+)/packages/.*")
     (body (list "return 301 https://packages.guix.gnu.org;")))
 
-   ;; Short URL for the installation script
-   (redirect "/install.sh" "https://git.savannah.gnu.org/cgit/guix.git/plain/etc/guix-install.sh")
    ;; What follows is a list of redirects for URLs that used to be
    ;; available at gnu.org/s/guix--e.g.,
    ;; <http://gnu.org/s/guix/news/porting-guix-and-guixsd.html>.
@@ -781,6 +779,12 @@ synonymous IETF language tags that should be mapped to the same $lang."
    (nginx-location-configuration
     (uri "~ \\.pdf$")                             ;*.pdf at the top level
     (body (list "root /srv/guix-pdfs;")))
+
+   ;; Cached copy of the 'guix-install.sh' script.
+   (nginx-location-configuration
+    (uri "= /install.sh")
+    (body (list "expires 4h;"
+                "alias /srv/guix-install;")))
 
    (git-http-nginx-location-configuration
     (git-http-configuration))
