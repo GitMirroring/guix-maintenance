@@ -208,7 +208,10 @@ that's built with Haunt or similar."
                          #:user "static-web-site"
                          #:group "static-web-site")
                 #:wait-for-termination? #t
-                #:max-duration #$(static-web-site-configuration-period config)
+                #:max-duration #$(static-web-site-configuration-period
+                                  config)
+                #:environment-variables
+                '("HOME=/home/static-web-site")  ;for ~/.cache/guix/checkouts
                 #:log-file #$(string-append "/var/log/static-web-sites/"
                                             name ".log")))
             (stop #~(make-timer-destructor))
