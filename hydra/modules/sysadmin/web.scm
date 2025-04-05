@@ -92,6 +92,9 @@ that's built with Haunt or similar."
                      (string-append (%repository-cache-directory)
                                     "/" directory))))
 
+          (setvbuf (current-output-port) 'line)
+          (setvbuf (current-error-port) 'line)
+
           ;; Properly handle UTF-8 file names in the repo.
           (setenv "GUIX_LOCPATH"
                   #+(file-append glibc-utf8-locales "/lib/locale"))
@@ -99,6 +102,7 @@ that's built with Haunt or similar."
 
           (define-values (checkout commit relation)
             (apply update-cached-checkout #$url #:ref '#$ref
+                   #:log-port (current-output-port)
                    (if cache
                        `(#:cache-directory ,cache)
                        '())))
