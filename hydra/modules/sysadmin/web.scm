@@ -330,10 +330,10 @@ taken from a Git repository.")
                                                   ;; Assume cwd is the
                                                   ;; checkout.
                                                   #~(copy-file
-                                                     #$(local-file
-                                                        (in-vicinity
-                                                         (getcwd)
-                                                         "etc/guix-install.sh"))
+                                                     #$(let ((file (in-vicinity
+                                                                    (getcwd)
+                                                                    "etc/guix-install.sh")))
+                                                         (local-file file))
                                                      #$output)))))))
 
 (define %package-metadata-directory
