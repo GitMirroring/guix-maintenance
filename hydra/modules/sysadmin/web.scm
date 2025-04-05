@@ -73,6 +73,7 @@ that's built with Haunt or similar."
     (with-extensions guix-extensions
       #~(begin
           (use-modules (guix) (guix git) (guix ui)
+                       (guix build utils)
                        (srfi srfi-11) (srfi srfi-19)
                        (ice-9 match))
 
@@ -109,9 +110,11 @@ that's built with Haunt or similar."
                           ((name . value)
                            (setenv name value)))
                         variables)
-              (primitive-load (if (string-prefix? "/" file)
-                                  file
-                                  (in-vicinity checkout file)))))
+              ;; Resolve FILE relative to CHECKOUT if it's a relative file
+              ;; name, and let code in FILE assume that its working directory
+              ;; is the checkout.
+              (with-directory-excursion checkout
+                (primitive-load file))))
 
           (format #t "building web site from '~a'...~%" #$url)
 
@@ -322,9 +325,13 @@ taken from a Git repository.")
                                   ;; XXX: Use a quote because nested gexps
                                   ;; don't quite work. (-:
                                   '(computed-file "guix-install.sh"
+                                                  ;; Assume cwd is the
+                                                  ;; checkout.
                                                   #~(copy-file
                                                      #$(local-file
-                                                        "etc/guix-install.sh")
+                                                        (in-vicinity
+                                                         (getcwd)
+                                                         "etc/guix-install.sh"))
                                                      #$output)))))))
 
 (define %package-metadata-directory
