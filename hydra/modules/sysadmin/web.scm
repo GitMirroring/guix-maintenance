@@ -96,9 +96,7 @@ that's built with Haunt or similar."
           (setvbuf (current-error-port) 'line)
 
           ;; Properly handle UTF-8 file names in the repo.
-          (setenv "GUIX_LOCPATH"
-                  #+(file-append glibc-utf8-locales "/lib/locale"))
-          (setlocale LC_ALL "en_US.utf8")
+          (setlocale LC_ALL "C.UTF-8")
 
           (define-values (checkout commit relation)
             (apply update-cached-checkout #$url #:ref '#$ref
