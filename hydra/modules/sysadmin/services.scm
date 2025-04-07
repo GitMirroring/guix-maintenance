@@ -1418,17 +1418,29 @@ codeberg.org ecdsa-sha2-nistp256 AAAAE2VjZHNhLXNoYTItbmlzdHAyNTYAAAAIbmlzdHAyNTY
                       (invoke "git" "-C" "checkout" "push" "--mirror"
                               "mirror")))))
 
-(define guix-mirror-job
-  #~(job "42 */2 * * *"
-         #$(update-guix-mirror "https://git.savannah.gnu.org/git/guix.git"
-                               "git@codeberg.org:guix/guix-mirror.git")
-         #:user "guix-mirror"))
+(define (guix-mirror-shepherd-services _)
+  (list (shepherd-service
+         (provision '(update-guix-mirror))
+         (requirement '(user-processes networking))
+         (modules '((shepherd service timer)))
+         (start
+          #~(make-timer-constructor
+             (cron-string->calendar-event "42 */2 * * *")
+             (command '(#$(update-guix-mirror
+                           "https://git.savannah.gnu.org/git/guix.git"
+                           "git@codeberg.org:guix/guix-mirror.git"))
+                      #:user "guix-mirror"
+                      #:directory "/var/lib/guix-mirror")
+             #:wait-for-termination? #t))
+         (stop #~(make-timer-destructor))
+         (actions (list shepherd-trigger-action))
+         (documentation "Update the repository mirror at Codeberg."))))
 
 (define guix-mirror-service-type
   (service-type (name 'guix-mirror)
                 (extensions
-                 (list (service-extension mcron-service-type
-                                          (const (list guix-mirror-job)))
+                 (list (service-extension shepherd-root-service-type
+                                          guix-mirror-shepherd-services)
                        (service-extension account-service-type
                                           (const %guix-mirror-accounts))))
                 (description "Update the Guix mirror at Codeberg.")
