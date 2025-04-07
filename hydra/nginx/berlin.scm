@@ -172,6 +172,12 @@ PUBLISH-URL."
                          "$request_uri;"))))
 
            (nginx-location-configuration
+            (uri "~ ^/(eval|jobset|build)/")
+            (body (list "proxy_pass http://localhost:8081;"
+                        "limit_req zone=cuirasswebzone burst=20 nodelay;"
+                        "limit_req_status 429;")))
+
+           (nginx-location-configuration
             (uri "~ ^/admin")
             (body
              (list "if ($ssl_client_verify != SUCCESS) { return 403; } proxy_pass http://localhost:8081;")))
@@ -541,6 +547,9 @@ PUBLISH-URL."
 
    ;; Cache timeouts for a little while to avoid increasing pressure.
    "proxy_cache_valid 504 30s;"
+
+   ;; Rate-limit the Cuirass Web interface.
+   "limit_req_zone $binary_remote_addr zone=cuirasswebzone:1m rate=5r/s;"
 
    ;; Rate limit mumi graphql endpoint.
    "limit_req_zone $binary_remote_addr zone=mumigraphqlzone:1m rate=10r/s;"))
