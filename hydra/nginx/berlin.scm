@@ -172,7 +172,7 @@ PUBLISH-URL."
                          "$request_uri;"))))
 
            (nginx-location-configuration          ;don't pass them upstream
-            (uri "~ (joomla/|^\\.htaccess$|\\.php$|\\.cgi$)")
+            (uri "~ (joomla/|^\\.htaccess$|\\.php$|\\.cgi$|\\.aspx?$|\\.dat$|\\.jsf$)")
             (body (list "return 404;")))
 
            (nginx-location-configuration
