@@ -171,6 +171,10 @@ PUBLISH-URL."
                          "add_header Onion-Location http://" %ci-onion
                          "$request_uri;"))))
 
+           (nginx-location-configuration          ;don't pass them upstream
+            (uri "~ (joomla/|^\\.htaccess$|\\.php$|\\.cgi$)")
+            (body (list "return 404;")))
+
            (nginx-location-configuration
             (uri "~ ^/(eval|jobset|build)/")
             (body (list "proxy_pass http://localhost:8081;"
