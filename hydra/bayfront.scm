@@ -1235,8 +1235,10 @@ access_log   /var/log/nginx/git.qa.access.log;"))
                     (list #:submit-build?
                           (lambda* (missing-input
                                     #:key pending-builds
+                                    successful-builds-with-pending-hook-events
                                     #:allow-other-keys)
                             (and (null? pending-builds)
+                                 (null? successful-builds-with-pending-hook-events)
                                  (let ((code
                                         ;; There's some kind of weird
                                         ;; syntax transformer issue
