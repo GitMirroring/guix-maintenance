@@ -15,20 +15,21 @@ network. The next section describes how to add a new external machine.
 
 * External machines
 
-| Machine    |   Address | Contact               |
-|------------+-----------+-----------------------|
-| overdrive1 |  10.0.0.3 | Ludovic Courtès       |
-| dover      |  10.0.0.4 | Christopher Baines    |
-| guix-x15   |  10.0.0.5 | Simon Josefsson       |
-| guix-x15b  |  10.0.0.6 | Simon Josefsson       |
-| guixp9     |  10.0.0.7 | Tobias Geerinckx-Rice |
-| pankow     |  10.0.0.8 | Ricardo Wurmus        |
-| kreuzberg  |  10.0.0.9 | Ricardo Wurmus        |
-| grunewald  | 10.0.0.10 | Ricardo Wurmus        |
-| bayfront   | 10.0.0.11 | Andreas Enge          |
-| jade       | 10.0.0.12 | Chris Marusich        |
-| sjd-p9     | 10.0.0.13 | Simon Josefsson       |
-| lieserl    | 10.0.0.14 | Julien Lepiller       |
+| Machine     |   Address | Contact               |
+|-------------+-----------+-----------------------|
+| overdrive1  |  10.0.0.3 | Ludovic Courtès       |
+| dover       |  10.0.0.4 | Christopher Baines    |
+| guix-x15    |  10.0.0.5 | Simon Josefsson       |
+| guix-x15b   |  10.0.0.6 | Simon Josefsson       |
+| guixp9      |  10.0.0.7 | Tobias Geerinckx-Rice |
+| pankow      |  10.0.0.8 | Ricardo Wurmus        |
+| kreuzberg   |  10.0.0.9 | Ricardo Wurmus        |
+| grunewald   | 10.0.0.10 | Ricardo Wurmus        |
+| bayfront    | 10.0.0.11 | Andreas Enge          |
+| jade        | 10.0.0.12 | Chris Marusich        |
+| sjd-p9      | 10.0.0.13 | Simon Josefsson       |
+| lieserl     | 10.0.0.14 | Julien Lepiller       |
+| visionfive2 | 10.0.0.15 | Zheng Junjie          |
 
 * Connect an external machine
 

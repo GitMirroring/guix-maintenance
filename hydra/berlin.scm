@@ -1034,7 +1034,11 @@ An incremental send is attempted if a PARENT snapshot is provided."
                          (wireguard-peer
                           (name "lieserl")
                           (public-key "CeRd0ZKjlyMDSMbSes1UQ43lADxWX2X8dS/VFo9qej8=")
-                          (allowed-ips '("10.0.0.14/32")))))))
+                          (allowed-ips '("10.0.0.14/32")))
+                         (wireguard-peer
+                          (name "visionfive2")
+                          (public-key "SqYmxROCFtCAnyTDtLlHQiZ4nSOjXEY10XusHnNee1A=")
+                          (allowed-ips '("10.0.0.15/32")))))))
 
              (service mcron-service-type
                       (mcron-configuration
