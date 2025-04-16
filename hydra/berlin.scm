@@ -1064,5 +1064,5 @@ An incremental send is attempted if a PARENT snapshot is provided."
                                              "aarch64-linux"
                                              "powerpc64le-linux")
                                  #:motd %motd
-                                 #:publish-workers 8
+                                 #:publish-workers 6
                                  #:max-jobs 20)))))
