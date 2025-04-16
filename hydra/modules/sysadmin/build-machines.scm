@@ -1,6 +1,6 @@
 ;;; GNU Guix system administration tools.
 ;;;
-;;; Copyright © 2016-2017, 2019-2024 Ludovic Courtès <ludo@gnu.org>
+;;; Copyright © 2016-2017, 2019-2025 Ludovic Courtès <ludo@gnu.org>
 ;;; Copyright © 2017, 2018, 2019, 2024 Ricardo Wurmus <rekado@elephly.net>
 ;;; Copyright © 2020 Jan (janneke) Nieuwenhuizen <janneke@gnu.org>
 ;;;
@@ -24,10 +24,11 @@
   #:use-module (gnu services avahi)
   #:use-module (gnu services base)
   #:use-module (gnu services cuirass)
-  #:use-module (gnu services ssh)
   #:use-module (gnu services mcron)
   #:use-module (gnu services monitoring)
   #:use-module (gnu services networking)
+  #:use-module (gnu services shepherd)
+  #:use-module (gnu services ssh)
   #:use-module (gnu services virtualization)
   #:use-module (guix gexp)
   #:use-module (guix records)
@@ -104,6 +105,33 @@ HOST-NAME and accessibly by SYSADMINS, with the given AUTHORIZED-GUIX-KEYS."
   "Return #t if IP should be running a virtual build machine."
   (member ip '("141.80.167.182" "141.80.167.183"
                "141.80.167.184" "141.80.167.185")))
+
+(define childhurd-watchdog-service
+  ;; Currently GNU/Hurd on i586-gnu crashes after it has performed many
+  ;; builds.  Shamelessly reboot it regularly to work around that.
+  (simple-service 'childhurd-watchdog
+                  shepherd-root-service-type
+                  (list (shepherd-service
+                         (provision '(childhurd-watchdog
+                                      hurd-vm-watchdog
+                                      hurd-vm-reboot-kludge))
+                         (requirement '(user-processes))
+                         (modules '((shepherd service timer)))
+                         (start #~(make-timer-constructor
+                                   (calendar-event #:minutes '(30) #:hours '(6))
+                                   (lambda ()
+                                     (let ((service
+                                            (lookup-service 'hurd-vm)))
+                                       (when (service-running? service)
+                                         (format #t "Rejuvenating childhurd...~%")
+                                         (perform-service-action service
+                                                                 'restart))))
+                                   #:wait-for-termination? #t))
+                         (stop #~(make-timer-destructor))
+                         (documentation
+                          "Periodically restart the childhurd to work around
+*cough* possible issues causing it to crash.")
+                         (actions (list shepherd-trigger-action))))))
 
 (define* (berlin-new-build-machine-os id
                                       #:key
@@ -296,7 +324,8 @@ Match Address 141.80.167.131
                                     (disk-size (* 50000 (expt 2 20))) ;50G
                                     (memory-size (* 4 1024)) ;4GiB
                                     (net-options
-                                     (childhurd-net-options this-record))))))
+                                     (childhurd-net-options this-record))))
+                          childhurd-watchdog-service))
 
               ,@(if build-vm?
                     ;; A virtual build machine to build software in the past
