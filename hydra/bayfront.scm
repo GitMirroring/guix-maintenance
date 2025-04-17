@@ -1460,14 +1460,9 @@ access_log   /var/log/nginx/git.qa.access.log;"))
                       ((or (string=? system "x86_64-linux")
                            (string=? system "aarch64-linux"))
                        1000)
-                      ((or
-                        ;; i686-linux builds are getting stuck due to memory
-                        ;; issues, so use a lower priority
-                        (string=? system "i686-linux")
-                        ;; prioritise package builds over channel instances for
-                        ;; riscv64-linux aaand powerpc64le-linux
-                        (string=? system "riscv64-linux"))
-                       0)
+                      ;; i686-linux builds are getting stuck due to
+                      ;; memory issues, so use a lower priority
+                      ((string=? system "i686-linux") 0)
                       ;; Prioritise packages for powerpc64le-linux
                       ((string=? system "powerpc64le-linux") 700)
                       (else 900)))
