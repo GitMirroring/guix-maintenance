@@ -278,7 +278,9 @@ collection instead."
                 (name "master")
                 (build 'all)
                 (priority 2)
-                (systems '#$systems))
+                ;; TODO: Move "riscv64-linux" to SYSTEMS when it's stable and
+                ;; scalable enough.
+                (systems (cons "riscv64-linux" '#$systems)))
                (specification
                 (name "images")
                 (build 'images)
