@@ -19,6 +19,7 @@
              (guix gexp)
              (guix packages)
              (guix git-download)
+             (sysadmin people)
              (sysadmin build-machines))
 
 (define %ip-address "141.80.167.187")
@@ -27,6 +28,30 @@
 (define %authorized-guix-keys
   ;; List of authorized 'guix archive' keys.
   (list (local-file "keys/guix/berlin.guixsd.org-export.pub")))
+
+(define %sysadmins
+  (list (sysadmin (name "ludo")
+                  (full-name "Ludovic Courtès")
+                  (ssh-public-key (local-file "keys/ssh/ludo.pub")))
+        (sysadmin (name "rekado")
+                  (full-name "Ricardo Wurmus")
+                  (ssh-public-key (local-file "keys/ssh/rekado.pub")))
+        (sysadmin (name "mathieu")
+                  (full-name "Mathieu Othacehe")
+                  (ssh-public-key
+                   (local-file "keys/ssh/mathieu.pub")))
+        (sysadmin (name "maxim")
+                  (full-name "Maxim Cournoyer")
+                  (ssh-public-key (local-file "keys/ssh/maxim.pub")))
+        (sysadmin (name "nckx")
+                  (full-name "Tobias Geerinckx-Rice")
+                  (ssh-public-key (local-file "keys/ssh/nckx.pub")))
+        (sysadmin (name "cbaines")
+                  (full-name "Christopher Baines")
+                  (ssh-public-key (local-file "keys/ssh/cbaines.pub")))
+        (sysadmin (name "andreas")
+                  (full-name "Andreas Enge")
+                  (ssh-public-key (local-file "keys/ssh/andreas.pub")))))
 
 (define (guix-data-service-guix-cleanup guix-data-service)
   (program-file
@@ -605,6 +630,8 @@ host	all	all	::1/128 	md5"))
                        ("log_directory" "/var/log/postgresql")))))))
 
         (modify-services (operating-system-user-services base-os)
+          (sysadmin-service-type
+           config => %sysadmins)
           (guix-service-type
            config => (guix-configuration
                       ;; Don't inherit so avoid build machine specific
