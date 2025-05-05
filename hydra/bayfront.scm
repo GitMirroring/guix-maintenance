@@ -1587,7 +1587,7 @@ access_log   /var/log/nginx/git.qa.access.log;"))
   (bootloader (bootloader-configuration
                (bootloader grub-bootloader)
                (targets '("/dev/sda"))
-               (terminal-outputs '(console))))
+               (terminal-outputs '(console serial))))
 
   (mapped-devices (list (mapped-device
                          (source (list "/dev/sda2" "/dev/sdb2"))
