@@ -290,3 +290,27 @@ devices of the SAN (Storage Area Network) array.  Ensure multipath is
 in use to mount the SAN (TBD), which adds resiliency to this problem,
 and report the problem to Ricardo Wurmus/the SIMB infrastructure
 department.
+
+* Bayfront
+
+** Hosting
+
+bayfront.guix.gnu.org is hosted by French not-for-profit ISP [[https://aquilenet.fr][Aquilenet]]
+in a data center in Bordeaux, France.
+
+** Serial access
+
+Anyone with an account on bayfront can access it via a separate machine
+(a Debian VM) that is connected to its serial output:
+
+#+begin_src sh
+  ssh guix-serial.aquilenet.fr -p 55555
+#+end_src
+
+From there, you can connect to the serial port using Minicom:
+
+#+begin_src sh
+  minicom /dev/ttyUSB0
+#+end_src
+
+Contact Philippe Swartvagher <phil.swart@gmx.fr> for inquiries.
