@@ -3,7 +3,7 @@
 ;; Released under the GNU GPLv3 or any later version.
 
 (use-modules (gnu))
-(use-service-modules desktop networking ssh xorg guix monitoring)
+(use-service-modules desktop networking ssh xorg guix monitoring linux mcron)
 
 (operating-system
   (host-name "giedi")
@@ -14,11 +14,12 @@
 
   (bootloader (bootloader-configuration
                (bootloader grub-bootloader)
-               (target "/dev/sda")
+               (targets '("/dev/sda"))
                (keyboard-layout keyboard-layout)))
 
   (swap-devices
-    (list (uuid "2f702555-e270-473a-b572-e9d29fcb2786")))
+   (list (swap-space
+           (target (uuid "2f702555-e270-473a-b572-e9d29fcb2786")))))
   (file-systems
     (cons* (file-system
              (mount-point "/")
@@ -44,6 +45,11 @@
               (password-authentication? #f)))
     (service dhcp-client-service-type)
 
+    (service mcron-service-type
+             (mcron-configuration
+              (jobs
+               (list #~(job '(next-hour '(3)) "guix gc -F 250G")))))
+
     (service guix-build-coordinator-agent-service-type
              (guix-build-coordinator-agent-configuration
               (coordinator "https://coordinator.bordeaux.guix.gnu.org")
@@ -52,9 +58,9 @@
                 (uuid "c8a787dd-1e6c-4a31-a2ba-cbab7917fafd")
                 (password-file
                  "/etc/guix-build-coordinator-agent-password")))
-              (max-parallel-builds 6)
-              (max-1min-load-average 5)
-              (systems '("x86_64-linux" "i686-linux"))
+              (max-parallel-builds 4)
+              (max-1min-load-average 4)
+              (systems '("i686-linux"))
               (derivation-substitute-urls
                (list "https://data.guix.gnu.org"
                      "https://data.qa.guix.gnu.org"))
@@ -62,6 +68,7 @@
                (list "https://bordeaux.guix.gnu.org"))))
 
     (service prometheus-node-exporter-service-type)
+    (service earlyoom-service-type)
 
     (modify-services
         %base-services
