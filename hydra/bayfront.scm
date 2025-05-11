@@ -900,8 +900,8 @@ add_header Content-Type text/plain;")))
     gzip off;
 ")))
           (nginx-location-configuration
-           (uri "~ \"\\/build\\/([a-z0-9-]{36})/log$\"")
-           (body '("alias /var/lib/guix-build-coordinator/build-logs/$1/log;"
+           (uri "~ \"\\/build\\/([a-z0-9-]{2})([a-z0-9-]{34})/log$\"")
+           (body '("alias /var/lib/guix-build-coordinator/build-logs/$1/$2/log;"
                    "add_header Content-Type 'text/plain; charset=UTF-8';"
                    "gzip_static always;"
                    "gunzip on;")))
@@ -1388,6 +1388,8 @@ access_log   /var/log/nginx/git.qa.access.log;"))
                        (datastore-list-build-outputs
                         (build-coordinator-datastore build-coordinator) uuid)))))))
      (listen-repl #t)
+     (extra-build-coordinator-arguments
+      #~(#:build-log-directory-structure '(2)))
      (extra-environment-variables
       '("GC_RETRY_SIGNALS=0"
         "GUILE_JIT_THRESHOLD=-1")))))
